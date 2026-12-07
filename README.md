@@ -16,8 +16,10 @@ Mock slides for "Slip superlattices: bending the rules of moiré" (CTCP, NYCU, W
 The generators in `tools/`:
 - `svgkit.py`: drawing helpers and the TexText equations;
 - `figures.py`: the vector figures; `flat_bands_figure.py`: the flat-band figure from the output of `bm/bm_flat_bands.jl`;
-- `slides.py` (title, acknowledgments, outline, part 1), `slides2.py` (part 2), `slides3.py` (part 3), `slides_backup.py` (backup);
-- `suspended_maps.py`: the maps and 3D views of the free-standing moirés, from the fields that `studies/Suspended-TBG/Export-Fields.jl` writes;
+- `slides.py` (title, acknowledgments, outline, part 1), `slides2.py` (part 2), `slides3.py` (part 3), `slides4.py` (part 4, the outlook), `slides_backup.py` (backup);
+- `suspended_maps.py`: the maps and 3D views of the free-standing moirés, from the fields that `studies/Suspended-TBG/Export-Fields.jl` writes; `energetics_figure.py`: their energetics (backup);
+- `relaxed_tbg.jl`: the in-plane relaxed TBG of frame 7 (MoireRelax, 0.5°; data in `tools/data/relaxed/`);
+- `bumps_fields.jl` and `tunneling_maps.py`: the interlayer tunneling of the relaxed slip superlattice (outlook), from the fields of `studies/Patterned-Bernal`;
 - `paper_panels.py`: the literature panels, cropped from the papers' PDFs (which are not in the repository);
 - `patterned_panels.py`: the 1D and 2D maps of the Patterned-Bernal study, from its poster figures;
 - `slip_mechanism_figure.tex`: the TikZ source of the slip figure.
@@ -33,7 +35,9 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - Here they are compiled with the same packages in the standalone class, with a 2 pt border so that no glyph is clipped to the TeX box (`textext_preamble.tex`).
   - Recompiling them with your TexText 1.13 (and that preamble) leaves each one where it is, to within 0.001 mm.
 - **Part 3 opening slide** (`bending-to-moire/question.svg`): the hinge read backward; the 1D and 2D results of Patterned-Bernal; Ho et al. (2021) and Hsieh et al. (arXiv:2609.31581) as experimental realizations.
-- **Backup** (`backup/`): the local stacking of a bent bilayer in detail (from `interlayer_curved_substrate.tex`), and the free-standing moirés for the three box conditions, one slide per system.
+- **Free-standing moirés** (frame 17): the fixed box (clamped), with the moiré cell and the 2×1 and √3×√3 supercells for both systems. `moire-to-bending/suspended-free-*.svg` is the same frame with free contraction; it is kept but not in `talk.tex`.
+- **Outlook** (`outlook/`): your tight-binding model and its continuum limit, an extension of Vafek and Kang; the interlayer tunneling of the bilayer; the moiré potential of the slip superlattice.
+- **Backup** (`backup/`): the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); their energetics.
 
 ## Figures
 
@@ -45,7 +49,11 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - `title_slip_superlattice.png`: the 3D view of the title slide (Patterned-Bernal, AB bilayer graphene on a lattice of bumps, period 20 nm).
 - `suspended/`: the free-standing moirés (MoireRelaxBuckling, `studies/Suspended-TBG`, 18 shells, no substrate or tension).
   - `map_<system>_<θ>_<box>.png`: the mid-surface h̄ over three moiré periods, red up and blue down, each scaled to its own extreme (graphene on hBN seen from the graphene side); `maps.json` holds the extremes, the cells and the AA points drawn as dots.
-  - `view3d_tbg_1.00_free.png`, `view3d_ghbn_0.00_free.png`: 3D views in the title's style (heights and interlayer distance ×5 and ×4, top layer colored by the stacking energy; honeycomb textures of lattice constant L/22, twisted or mismatched so that they make the moiré).
+  - The maps are drawn in the moiré frame (a moiré lattice vector along y); the nematic states of the moiré cell are shown in one of their three equivalent domains. `ghbnsc` is G/hBN with the supercells, `ghbn` the moiré cell alone.
+  - `view3d_<system>_<θ>_<box>.png`: 3D views in the title's style (heights and interlayer distance ×5 and ×4, top layer colored by the stacking energy on the linear scale of `energy_bar.svg`; honeycomb textures of lattice constant L/22, twisted or mismatched so that they make the moiré).
+  - `energetics.svg`: the energy of each supercell relative to the moiré cell and the rms buckling, against θ, per box.
+- `twist_moire_relaxed.svg`: frame 7's relaxed moiré: the relaxed stacking energy of TBG at 0.5° in the frame of `twist_moire_stackings.svg`, with the honeycombs moved by ±u/2.
+- `outlook/tunneling_maps.svg`: |T_BA|, |T_AB|, |T_AA| of the relaxed slip superlattice (bumps, 20 nm, 6 Å rms).
 - `papers/`: the literature panels (each one's source and figure number in `tools/paper_panels.py`); panel letters are removed.
 - `patterned/`: the substrate-height and stacking-energy maps of Patterned-Bernal, 1D (stripes) and 2D (bumps).
 - `logos/`: NCKU and QFort, from your title slide.
@@ -54,13 +62,14 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 ## To fill in
 
 - Photos of Lucian Covaci and Tse-Ming Chen (acknowledgments).
-- The relaxed stacking map of twisted bilayer graphene (frame 7, from your soft-side talk).
 - The height maps of the NCKU poster (frame 16, buckled graphene on hBN).
 
 ## Style
 
 - **Fonts:** Noto Sans for text; math in standard LaTeX (Computer Modern), scaled 1.15× to match the text. All text is black; no gray text.
-- **Key boxes (yours):** 0.2 mm black line, 2.9 times the text height, 2.5 mm side padding, a bold keyword; pink highlight `#ffd5d5`; gray side remarks `#eaeaea`.
+- **Key boxes (yours):** 0.2 mm black line, 2.0 times the text height (Dec 7: shorter), 2.5 mm side padding; pink highlight `#ffd5d5`; gray side remarks `#eaeaea`.
+- **Bold:** only headings, the label before a colon (the keyword of a box), and CDB in citations; no bold for emphasis inside sentences, and none on backup slides.
+- **Margins:** the last line at least 4 mm above the footer, like the gap under the header. No "see backup" on slides.
 - **Citations:** green `#44aa00`, "A. Author et al., Journal **vol**, page (year)", centered under each panel; your own work with CDB in bold.
 - **Stacking:** the stacking-energy map (white to gold) with AA, AB and BA written on it, as on the poster.
 - **Colors:**
@@ -71,7 +80,7 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   | slip and bending | red `#b30000` |
   | moiré period L | crimson `#c0143c` |
   | outline accent | navy `#011f5b` (the poster's) |
-  | phases (free-standing) | bending `#c4c4c4`, nematic `#cdb8de`, 2×1 `#bcdcae`, √3×√3 `#79b273`, flat `#f0f0f0` |
+  | phases (free-standing) | bending `#c4c4c4`, nematic `#cdb8de`, 2×1 `#bcdcae`, √3×√3 `#79b273`, stripes `#f2d39b`, flat `#f0f0f0` |
 
 - **Font sizes (mm):** key messages 2.8, body 2.33, labels 2.08, small 1.85, citations 1.76, outline 3.4.
 - **Outline:** four numbered parts; on each divider the current part has a filled navy number, a bold title and a one-line description, and the others fade to 30%.
@@ -86,11 +95,16 @@ Numbers on the slides:
 - **Elastic constants:** graphene λ + 2μ ≈ 21 eV/Å², κ ≈ 1.5 eV.
 - **Cost of shifting the stacking (heterobilayer):** in plane E = ½ Σ g² |Δ_g|²/K∥ with K∥ = Σ_l 1/(λ_l + 2μ_l); by bending E = ½ Σ κ_b g² |Δ_g|²/h₀². Bending is cheaper by h₀²/(κ_b K∥) ≈ 40 (G/hBN), for every period.
 - **Full model, G/hBN at θ = 0:** −0.78 meV/cell flat, −3.13 meV/cell buckled, ≈ 5 Å peak to peak.
-- **Free-standing (free contraction):** G/hBN bending 0–0.30°, nematic 0.35–2.10°, bending 2.15–3.80°, flat above; TBG √3×√3 0.50–0.80°, 2×1 0.85–3.40°, √3×√3 3.45–3.55°, flat above 3.60°.
+- **Free-standing, fixed box (frame 17):** G/hBN bending 0–3.75°, flat above (no supercell gains); TBG 2×1 0.50–2.70°, √3×√3 2.75–3.45°, flat above. With a 0.05 % pretension: G/hBN bending up to 3.5°; TBG 2×1 up to 2.0°, √3×√3 to 2.35°, flat above.
+- **Free contraction (kept for reference):** G/hBN with supercells: bending at 0°, 2×1 0.05–2.85°, bending 2.90–3.80°; in the moiré cell alone: nematic 0.35–2.10°. TBG: stripes (one K mode, period 1.5 L, amplitude set by the cell) 0.50–0.80°, 2×1 0.85–3.40°, √3×√3 3.45–3.55°.
 - **Domain walls:** ℓ ≈ 4 nm in bilayer graphene.
 
 ## References on the slides (DOIs checked)
 
+- J. Wang and E. Tosatti, PNAS 121, e2418390121 (2024), https://doi.org/10.1073/pnas.2418390121 (read with its SI)
+- S. Dai, Y. Xiang, and D. J. Srolovitz, Nano Lett. 16, 5923 (2016), https://doi.org/10.1021/acs.nanolett.6b02870 (read with its SI)
+- O. Vafek and J. Kang, PRB 107, 075123 (2023), https://doi.org/10.1103/PhysRevB.107.075123 (not read; cited as the basis of your model)
+- J. Kang and O. Vafek, PRB 107, 075408 (2023), https://doi.org/10.1103/PhysRevB.107.075408 (not read; cited as the basis of your model)
 - R. Bistritzer and A. H. MacDonald, PNAS 108, 12233 (2011), https://doi.org/10.1073/pnas.1108174108
 - Y. Cao et al., Nature 556, 43 (2018), https://doi.org/10.1038/nature26160
 - Y. Cao et al., Nature 556, 80 (2018), https://doi.org/10.1038/nature26154

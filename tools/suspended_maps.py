@@ -45,17 +45,28 @@ def window(F, xs, w):
     return F[np.ix_(k, k)], xs[k]
 
 
-EPS0 = {"tbg": 0.0, "ghbn": 0.0187}                      # lattice mismatch of the study (G/hBN: the package's)
+EPS0 = {"tbg": 0.0, "ghbn": 0.0187, "ghbnsc": 0.0187}    # lattice mismatch of the study (G/hBN: the package's)
+
+
+def moire_turn(system, theta):
+    """the angle (rad) that turns the moiré lattice of (system, theta) into the moiré frame of the talk, where a moiré
+    lattice vector points along y (as for twisted bilayer graphene): the G/hBN moiré turns with theta in the lab frame"""
+    e, t = EPS0[system], np.radians(theta)
+    rot = lambda a: np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    M = (1 + e / 2) * rot(t / 2) - (1 - e / 2) * rot(-t / 2)
+    v = np.linalg.inv(M) @ np.array([-1.0, 0.0])
+    ang = np.arctan2(v[1], v[0])
+    return (np.pi / 2 - ang + np.pi / 6) % (np.pi / 3) - np.pi / 6    # the smallest turn, modulo 60 degrees
 
 
 def aa_sites(system, theta, w):
-    """the AA points of the rigid moiré in [-w, w]² (units L): phi0 = M r = 0 modulo the lattice, with MoireRelax's
-    M = (1 + e/2) R(theta/2) - (1 - e/2) R(-theta/2) and lattice vectors (-1/2, sqrt3/2), (-1, 0)"""
+    """the AA points of the rigid moiré in [-w, w]² (units L), in the moiré frame: phi0 = M r = 0 modulo the lattice,
+    with MoireRelax's M = (1 + e/2) R(theta/2) - (1 - e/2) R(-theta/2) and lattice vectors (-1/2, sqrt3/2), (-1, 0)"""
     e, t = EPS0[system], np.radians(theta)
     rot = lambda a: np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
     M = (1 + e / 2) * rot(t / 2) - (1 - e / 2) * rot(-t / 2)
     a1, a2 = np.array([-0.5, np.sqrt(3) / 2]), np.array([-1.0, 0.0])
-    Mi = np.linalg.inv(M)
+    Mi = rot(moire_turn(system, theta)) @ np.linalg.inv(M)
     L = (np.linalg.norm(Mi @ a1) + np.linalg.norm(Mi @ a2)) / 2
     K = int(3 * w) + 3
     pts = [Mi @ (i * a1 + j * a2) / L for i in range(-K, K + 1) for j in range(-K, K + 1)]
@@ -63,11 +74,32 @@ def aa_sites(system, theta, w):
 
 
 def hbar_map(system, theta, box, w=1.5, px=520):
-    """a PNG of hbar over [-w, w]² (units L), red up and blue down, scaled to its own extreme; returns the metadata"""
+    """a PNG of hbar over [-w, w]² (units L) in the moiré frame (moire_turn), red up and blue down, scaled to its own
+    extreme; returns the metadata"""
+    from scipy.interpolate import RegularGridInterpolator
     q = load(system, theta, box)
-    hb, xs = window(q["hb"], q["xs"], w)
-    hb = hb - hb.mean()
+    f = RegularGridInterpolator((q["xs"], q["xs"]), q["hb"].T)          # hb[y, x]
+    xs = np.linspace(-w, w, 241)
+    X, Y = np.meshgrid(xs, xs)                                          # [y, x], the moiré frame
+
+    def sample(extra=0.0):
+        c, s_ = np.cos(-moire_turn(system, theta) - extra), np.sin(-moire_turn(system, theta) - extra)
+        return f(np.column_stack([(c * X - s_ * Y).ravel(), (s_ * X + c * Y).ravel()])).reshape(X.shape)
+    hb = sample()
     if system == "ghbn":
+        # a nematic state breaks C3: of its three equivalent domains (120 degree turns about AA, an exact symmetry of the
+        # model) show the one whose strongest first-shell component lies along b1 = (4 pi/sqrt3, 0)/L, for every angle
+        win = np.outer(np.hanning(len(xs)), np.hanning(len(xs)))
+        amps = []
+        for k in range(3):
+            ang = 2 * np.pi * k / 3
+            bx, by = 4 * np.pi / np.sqrt(3) * np.cos(ang), 4 * np.pi / np.sqrt(3) * np.sin(ang)
+            amps.append(abs((win * (hb - hb.mean()) * np.exp(-1j * (bx * X + by * Y))).sum()))
+        k = int(np.argmax(amps))
+        if max(amps) > 1.2 * min(amps) and k:
+            hb = sample(-2 * np.pi * k / 3)
+    hb = hb - hb.mean()
+    if system.startswith("ghbn"):
         hb = -hb                                             # seen from the graphene side (graphene on top)
     vmax = float(np.abs(hb).max())
     rgb = diverging(hb / max(vmax, 1e-9))
@@ -94,7 +126,7 @@ def view_3d(system, theta, box, R=1.4, zx=4.0, elev=36, azim=-60, ntex=22, power
     xs = q["xs"] * L
     hb0 = q["hb"].mean()
     top, bot = q["h1"] - hb0, q["h2"] - hb0
-    if system == "ghbn":                                     # layer 2 is graphene: show it on top (z -> -z)
+    if system.startswith("ghbn"):                            # layer 2 is graphene: show it on top (z -> -z)
         top, bot = -(q["h2"] - hb0), -(q["h1"] - hb0)
     ztop = RegularGridInterpolator((xs, xs), top.T * zx)    # heights and the interlayer distance, zx times
     zbot = RegularGridInterpolator((xs, xs), bot.T * zx)
@@ -226,7 +258,8 @@ def view_3d(system, theta, box, R=1.4, zx=4.0, elev=36, azim=-60, ntex=22, power
     return dict(name=out.stem, size=pic.size, L=q["L"], theta=theta, box=box, cell=q["cell"])
 
 
-MAPS = {"tbg": [0.6, 1.0, 2.0, 3.0, 3.5], "ghbn": [0.0, 1.2, 2.0, 3.0]}
+MAPS = {"tbg": [0.6, 0.85, 1.0, 2.0, 3.0, 3.5], "ghbnsc": [0.0, 0.6, 1.2, 2.0, 3.0], "ghbn": [0.0, 1.2, 2.0, 3.0]}
+VIEW = {"fixed": {"tbg": 1.0, "ghbnsc": 0.0}, "free": {"tbg": 1.0, "ghbnsc": 0.0}}
 
 if __name__ == "__main__":
     meta = {}
@@ -236,9 +269,7 @@ if __name__ == "__main__":
                 m = hbar_map(system, th, box)
                 meta[m["name"]] = m
     (OUT / "maps.json").write_text(json.dumps(meta, indent=1))
-    which = sys.argv[2:] if len(sys.argv) > 2 else ["tbg", "ghbn"]
-    if "tbg" in which:
-        print(view_3d("tbg", 1.0, "free", R=1.45, zx=5.0, elev=32, power=1.0))
-    if "ghbn" in which:
-        print(view_3d("ghbn", 0.0, "free", R=1.3, zx=4.0, elev=36, power=0.7))
+    for box in ("fixed", "free"):                            # the 3D views of the main slide, on the energy bar's linear scale
+        print(view_3d("tbg", VIEW[box]["tbg"], box, R=1.45, zx=5.0, elev=32, power=1.0))
+        print(view_3d("ghbnsc", VIEW[box]["ghbnsc"], box, R=1.3, zx=4.0, elev=36, power=1.0))
     print(len(meta), "maps")

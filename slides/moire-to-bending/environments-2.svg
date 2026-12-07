@@ -33,7 +33,7 @@
 <text x="130.00" y="49.70" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">held flat: almost no buckling</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="31.17" y="61.94" width="97.67" height="8.12" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="33.67" y="67.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve">same materials, <tspan font-weight="bold">different moirés</tspan>: the environment sets the relaxation</text>
+<rect x="31.31" y="58.20" width="97.37" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="33.81" y="62.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve">same materials, different moirés: the <tspan font-weight="bold">environment</tspan> sets the relaxation</text>
 </g>
 </svg>

@@ -55,6 +55,12 @@ PANELS = {
     "ho2021_afm": ("aab770e9-s41928-021-00537-5.pdf", 2, (261.0, 283.0, 370.0, 380.0), "png",
                    "Ho et al., Nat. Electron. 4, 116 (2021), Fig. 1i: AFM topography of the corrugated bilayer and its "
                    "height profile"),
+    "ho2021_afm_map": ("aab770e9-s41928-021-00537-5.pdf", 2, (261.0, 284.5, 370.0, 326.0), "png",
+                       "Ho et al., Nat. Electron. 4, 116 (2021), Fig. 1i (top): AFM topography of the bilayer on the "
+                       "corrugated hBN (height 0 to 9.2 nm, scale bar 100 nm)"),
+    "hsieh2026_afm": ("arxiv-2609.31581.pdf", 10, (159.6, 86.4, 216.0, 138.7), "png",
+                      "Hsieh, ..., De Beule et al., arXiv:2609.31581 (2026), Fig. 4a (left part, without the KPFM "
+                      "hexagon): AFM topography of graphene on hBN with a hexagonal lattice of nanoholes (scale bar 500 nm)"),
     "hsieh2026_pmf": ("arxiv-2609.31581.pdf", 7, (70.0, 176.0, 219.0, 330.0), "png",
                       "Hsieh, ..., De Beule et al., arXiv:2609.31581 (2026), Fig. 1b: graphene on hBN with a hexagonal "
                       "array of nanoholes: 3D view of the pseudo-magnetic field (top) and the strain (bottom)"),

@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>pn-1</title>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<g id="eq164" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,53.5791,3.3553)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
+<g id="eq124" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,53.5791,3.3553)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,15.552)">
@@ -206,7 +206,7 @@
 </g>
 <text x="81.48" y="13.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">elastic energy of each layer</text>
 <text x="84.48" y="13.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">stacking energy: favors AB and BA</text>
-<g id="eq170" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,57.5864,16.1215)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)+h_0\\nabla\\bar h(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq130" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,57.5864,16.1215)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)+h_0\\nabla\\bar h(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -527,7 +527,7 @@ stacking_energy</title>
 <text x="35.50" y="29.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">stacking along the armchair line</text>
 
 </g>
-<g id="eq174" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,12.0847,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq134" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,12.0847,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -618,7 +618,7 @@ stacking_energy</title>
 
 </g>
 <text x="31.38" y="56.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> for any lattice vector </text>
-<g id="eq175" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,52.0849,54.8518)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq135" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,52.0849,54.8518)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.42)">
@@ -3031,7 +3031,7 @@ energy_bar</title>
 <text x="24.00" y="7.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">max</text>
 
 </g>
-<g id="eq180" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,98.4771,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi_0(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq140" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,98.4771,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi_0(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -3094,7 +3094,7 @@ energy_bar</title>
 
 </g>
 <text x="108.89" y="56.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">, with </text>
-<g id="eq181" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,114.3822,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r+\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq141" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,114.3822,54.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r+\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">

@@ -182,6 +182,98 @@ def moire(kind, stackings=False):
     return write(f"{kind}_moire" + ("_stackings" if stackings else ""), body, w, h)
 
 
+def relaxed_fields(path=None):
+    """the in-plane relaxed moiré of twisted bilayer graphene written by tools/relaxed_tbg.jl (MoireRelax, theta =
+    0.5 deg, the stacking energy of the talk): grid xs (units L), stacking energy V (meV/cell), u = u1 - u2 (units a)
+    as [i, j] at (xs[i], xs[j]), and V over all registries (lo, hi)"""
+    path = path or DATA / "relaxed" / "tbg_0.50.bin"
+    raw = path.read_bytes()
+    n = int(np.frombuffer(raw[:8], np.int64)[0])
+    th, Lc, lo, hi = np.frombuffer(raw[8:40], np.float64)
+    arr = np.frombuffer(raw[40:], np.float32).astype(float)
+    xs = arr[:n]
+    V, ux, uy = (arr[n + k * n * n: n + (k + 1) * n * n].reshape(n, n, order="F") for k in range(3))
+    return dict(theta=th, xs=xs, V=V, ux=ux, uy=uy, lo=lo, hi=hi)
+
+
+def relaxed_moire(px=480):
+    """the relaxed counterpart of twist_moire_stackings, in the same frame: the stacking energy of the in-plane relaxed
+    moiré (twisted bilayer graphene at 0.5 deg), and the two honeycombs of the rigid panel (exaggerated, 6 deg) moved by
+    +u/2 (top) and -u/2 (bottom), so that their local stacking is the relaxed one: they lock into AB and BA domains and
+    twist at AA. AA, AB and BA are written where the rigid panel has them."""
+    from scipy.interpolate import RegularGridInterpolator
+    R, a, t = MOIRE["R"], MOIRE["a"], MOIRE["theta"]
+    w, h = 2 * R, S3 * R
+    c = (R, h / 2)
+    L1, L2, Lv = moire_lattice("twist")
+    o = (-Lv[0] / 2, -Lv[1] / 2)                           # the AA site, as in the rigid panel
+    Lfig = float(np.linalg.norm(L1))
+    F = relaxed_fields()
+    interp = {k: RegularGridInterpolator((F["xs"], F["xs"]), F[k]) for k in ("V", "ux", "uy")}
+    Lm = np.column_stack([L1, L2])
+    shifts = np.array([(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], float)
+
+    def cell(P):
+        """points P (N x 2, mm, y up, relative to the center) -> the nearest image in the Wigner-Seitz cell of AA, in
+        units of L"""
+        q = P - np.array(o)
+        f = np.linalg.solve(Lm, q.T).T
+        f -= np.round(f)
+        cand = (f[:, None, :] + shifts[None]) @ Lm.T                  # the neighbors of the rounded image
+        k = np.argmin(np.linalg.norm(cand, axis=2), axis=1)
+        return cand[np.arange(len(P)), k] / Lfig
+
+    # the stacking energy on the hexagon
+    nx, ny = px, int(px * h / w)
+    X, Y = np.meshgrid(np.linspace(-R, R, nx), np.linspace(h / 2, -h / 2, ny))
+    s = cell(np.column_stack([X.ravel(), Y.ravel()]))
+    tval = ((interp["V"](s) - F["lo"]) / (F["hi"] - F["lo"])).reshape(ny, nx)
+    cols = np.array([[int(col[k:k + 2], 16) for k in (1, 3, 5)] for col in ENERGY], float)
+    sc = np.clip(tval, 0, 1) * (len(ENERGY) - 1)
+    i = np.minimum(sc.astype(int), len(ENERGY) - 2)
+    fr = (sc - i)[..., None]
+    rgb = cols[i] * (1 - fr) + cols[i + 1] * fr
+    inside = (np.abs(Y) <= S3 / 2 * R) & (S3 * np.abs(X) + np.abs(Y) <= S3 * R)
+    png = TMP / "energy_twist_relaxed.png"
+    Image.fromarray(np.dstack([rgb, 255 * inside]).astype(np.uint8), "RGBA").save(png)
+    body = image(0, 0, w, h, png)
+
+    # the honeycombs, each atom moved by +-u/2 (u in units of a, drawn in units of the figure's a)
+    def bonds(theta, sign):
+        a1, a2 = np.array([a, 0.0]), np.array([a / 2, a * S3 / 2])
+        nb = [np.array([0.0, a / S3]), np.array([-a / 2, -a / (2 * S3)]), np.array([a / 2, -a / (2 * S3)])]
+        n = int((R + abs(o[0]) + abs(o[1])) / a * 1.3) + 3
+        rotm = np.array([[math.cos(theta), -math.sin(theta)], [math.sin(theta), math.cos(theta)]])
+        A = np.array([i * a1 + j * a2 for i in range(-n, n + 1) for j in range(-n, n + 1)])
+        P0 = A @ rotm.T + np.array(o)
+        keep = np.array([in_hexagon(p, 1.1 * R) for p in P0])
+        A, P0 = A[keep], P0[keep]
+
+        def moved(P):
+            sP = cell(P)
+            return P + sign * 0.5 * a * np.column_stack([interp["ux"](sP), interp["uy"](sP)])
+        PA = moved(P0)
+        d = []
+        for b in nb:
+            PB = moved((A + b) @ rotm.T + np.array(o))
+            for p, q in zip(PA, PB):
+                if in_hexagon(p, R) and in_hexagon(q, R):
+                    d.append(f"M{c[0] + p[0]:.2f} {c[1] - p[1]:.2f}L{c[0] + q[0]:.2f} {c[1] - q[1]:.2f}")
+        return "\n".join("".join(d[k:k + 40]) for k in range(0, len(d), 40))
+    body += (f'<path d="{bonds(-t / 2, -1)}" fill="none" stroke="{C["bottom"]}" stroke-width="0.17"/>'
+             f'<path d="{bonds(t / 2, +1)}" fill="none" stroke="{C["top"]}" stroke-width="0.17"/>')
+    hexpts = [(c[0] + R * math.cos(math.radians(60 * k)), c[1] - R * math.sin(math.radians(60 * k))) for k in range(6)]
+    body += polyline(hexpts, color="#555555", sw=0.25, closed=True)
+    sites = stacking_sites("twist", R, o)
+    ref = np.array([-0.45 * R, -0.25 * R])
+    p0, p1 = o, (o[0] + Lv[0], o[1] + Lv[1])
+    for name in ("AA", "AB", "BA"):
+        cand = [p for p in sites[name] if in_hexagon(p, 0.9 * R) and _dist_to_segment(p, p0, p1) > 3.5]
+        p = min(cand, key=lambda q: np.linalg.norm(np.array(q) - ref))
+        body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
+    return write("twist_moire_relaxed", body, w, h)
+
+
 def energy_bar(w=24.0, h=1.8):
     """the colorbar of the stacking-energy maps, with 'stacking energy', min and max"""
     n = 60
@@ -348,6 +440,7 @@ def make_all():
     for kind in ("twist", "mismatch"):
         moire(kind)
         moire(kind, stackings=True)
+    relaxed_moire()
     energy_bar()
     stacking_icons()
     stacking_energy()

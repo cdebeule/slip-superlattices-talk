@@ -30,7 +30,7 @@ C = dict(navy="#011f5b", cite="#44aa00", slip="#b30000", period="#c0143c", ph="#
          top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa")
 ENERGY = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]       # stacking energy, min -> max (the poster's maps)
 BOX = 0.15                                                  # stroke width of boxes (mm), as in the decks
-KEYBOX = dict(sw=0.2, h=2.9, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)
+KEYBOX = dict(sw=0.2, h=2.0, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)
 MARGIN = 8.0                                                # left and right margins of the content (mm)
 
 
@@ -330,7 +330,7 @@ def _parts(content):
 
 
 def keybox(cx, cy, content, size=SZ["key"], padx=KEYBOX["padx"], width=None, fill="none", sw=KEYBOX["sw"]):
-    """a key message in CDB's style: a thin black box (0.2 mm), about 2.9 times the text height, centered at
+    """a key message in CDB's style: a thin black box (0.2 mm), 2.0 times the text height, centered at
     (cx, cy); content: text, runs (fmt 'b' bold, 'h' pink highlight), or mixed() parts. width: force the box width
     (several boxes on one slide of one size). Returns (group, w, h)"""
     g, w = mixed(cx, cy + 0.36 * size, _parts(content), size, "middle")

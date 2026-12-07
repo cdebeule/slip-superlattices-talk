@@ -8,7 +8,7 @@
 <text x="42.00" y="30.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">reuse: height maps from the NCKU poster</tspan></text>
 <text x="42.00" y="32.68" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">(nearly flat, bending (C₃), nematic)</tspan></text>
 <text x="42.00" y="35.37" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">and the buckling amplitude against θ</tspan></text>
-<g id="eq183" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,13.0000,53.8512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq143" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,13.0000,53.8512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -48,7 +48,7 @@
 <line x1="104.000" y1="15.000" x2="104.000" y2="29.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="98.03" y="36.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">linear response: bending gains 40× more</text>
 <text x="92.62" y="40.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">the tilt stretches the layers </text>
-<g id="eq185" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,118.6994,37.5639)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$(\\propto|\\nabla h|^4)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq145" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,118.6994,37.5639)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$(\\propto|\\nabla h|^4)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">

@@ -4,21 +4,24 @@ Part 1 (title, acknowledgments, outline and dividers, introduction) and shared h
 Grid: content between x = 8 and 152 mm; boxes 0.15 mm; key messages at 3.0 mm in boxes of one height."""
 import pathlib
 
-from svgkit import (BOX, C, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
+from svgkit import (BOX, C, KEYBOX, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
                     mixed, own, placeholder, rect, text, textwidth)
 from svgkit import cite as _cite
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SL, FG = ROOT / "slides", ROOT / "figures"
 SL.mkdir(parents=True, exist_ok=True)
-KEYH = 2.9 * SZ["key"]                       # height of every key-message box (CDB's style)
+KEYH = KEYBOX["h"] * SZ["key"]               # height of every key-message box (CDB's style)
+BOTTOM = 72.0                                # the last baseline: 4 mm above the footer, as the gap under the header
 
 
 # slides of a part go into a folder of their own (as in CDB's talks): slides/<folder>/<frame>-<k>.svg
 FOLDERS = {"introduction": ("moire", "flatbands", "phases", "relax", "relaxbands"),
-           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "suspended"),
+           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "suspended",
+                                "suspended-free"),
            "bending-to-moire": ("question",),
-           "backup": ("stacking", "suspended-ghbn", "suspended-tbg")}
+           "outlook": ("electrons", "tunneling"),
+           "backup": ("stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "suspended-tbg", "energetics")}
 
 
 def save(name, content, h=76.4, title=None):
@@ -62,7 +65,7 @@ def terms(frags, x, y, size=SZ["key"], anchor="bc"):
 def eqline_box(cx, cy, expr, size=SZ["key"], padx=2.2, color=None):
     """an equation in a box of the key-message height, centered at (cx, cy)"""
     e, w, h, asc = eq(expr, cx, cy, size, "c", color=color)
-    bh = max(KEYH, h + 1.6)
+    bh = max(KEYH, h + 1.2)
     return rect(cx - w / 2 - padx, cy - bh / 2, w + 2 * padx, bh) + e, w + 2 * padx, bh
 
 
@@ -253,9 +256,9 @@ def flatbands(n):
               + mixed(80, 59.6, ["continuum model of twisted bilayer graphene, ", ("$", r"w=110"), " meV, ",
                                  ("$", r"v_F=10^6"), " m/s"], SZ["small"], "middle")[0])
     if n >= 2:
-        g += layer("message", keybox(80, 66.5, [("flat bands: kinetic energy is quenched, ", ""),
-                                            ("Coulomb interaction dominates", "b")])[0]
-                   + mixed(80, 73.2, ["in this rigid model the dispersive bands still touch the flat bands at Γ"], SZ["small"],
+        g += layer("message", keybox(80, 65.0, [("flat bands", "b"), (": kinetic energy is quenched, Coulomb interaction "
+                                                                  "dominates", "")])[0]
+                   + mixed(80, 71.2, ["in this rigid model the dispersive bands still touch the flat bands at Γ"], SZ["small"],
                            "middle")[0])
     save(f"flatbands-{n}", g)
 
@@ -294,22 +297,21 @@ def jpeg(x, y, w, h, path):
 
 
 def phases(n):
-    top = [("flat moiré bands: strong ", ""), ("correlations", "b"), (", ", ""), ("topology", "b"), (", and ", ""),
-           ("quantum geometry", "b")]
-    bot = [("the local stacking sets the moiré potential, so ", ""), ("it depends on the structure", "b")]
+    top = [("flat moiré bands", "b"), (": strong correlations, topology, and quantum geometry", "")]
+    bot = [("the ", ""), ("local stacking", "b"), (" sets the moiré potential, so it depends on the structure", "")]
     bw = max(boxwidth(top), boxwidth(bot))
     g = layer("message", keybox(80, 4.0 + KEYH / 2, top, width=bw)[0])
     cx, cw = columns(3)
     for i, (head, sub, png, refs) in enumerate(COLS[:n]):
         x = cx[i]
-        c = (text(x, 16.0, [(head, "b")], SZ["body"], anchor="middle")
-             + text(x, 19.6, sub, SZ["small"], anchor="middle")
-             + paper(png, x, 21.8, height=27.0)[0])
+        c = (text(x, 14.6, [(head, "b")], SZ["body"], anchor="middle")
+             + text(x, 18.2, sub, SZ["small"], anchor="middle")
+             + paper(png, x, 20.4, height=27.0)[0])
         for j, (au, jo, vo, rest) in enumerate(refs):
-            c += cite(x, 52.0 + 2.6 * j, au, jo, vo, rest, anchor="middle")
+            c += cite(x, 50.6 + 2.6 * j, au, jo, vo, rest, anchor="middle")
         g += layer(head, c)
     if n == 3:
-        g += layer("structure matters", keybox(80, 69.0, bot, width=bw)[0])
+        g += layer("structure matters", keybox(80, 65.4, bot, width=bw)[0])
     save(f"phases-{n}", g)
 
 
@@ -317,7 +319,8 @@ def phases(n):
 def relax(n):
     """lattice relaxation, for twisted bilayer graphene: the rigid stacking phi0(r) = theta z x r visits every
     stacking; AB and BA are lowest; the layers twist locally so that AB/BA domains grow, separated by partial shear
-    dislocations (Alden et al. 2013: dark-field TEM of AB/BA domains; Yoo et al. 2019: TEM of reconstructed TBG)"""
+    dislocations (figures/twist_moire_relaxed.svg: MoireRelax at 0.5 deg, tools/relaxed_tbg.jl; Alden et al. 2013:
+    dark-field TEM of AB/BA domains; Yoo et al. 2019: TEM of reconstructed TBG)"""
     cx, cw = columns(3)
     top, yc = 4.6, 36.4                                      # headings; first caption line
     heads = [("rigid moiré", ""), ("stacking energy", "bilayer graphene"), ("relaxed", "")]
@@ -331,15 +334,14 @@ def relax(n):
               + mixed(cx[1], yc, [("$", r"V(\bm\phi)"), ": AB and BA lowest, AA highest"], SZ["label"], "middle")[0])
     g = layer("rigid moiré", rigid) + layer("stacking energy", energy)
     if n >= 2:
-        relaxed = (text(cx[2], top, [(heads[2][0], "b")], SZ["body"], anchor="middle")
-                   + placeholder(cx[2] - 15.0, top + 2.0, 30.0, mh, ["reuse: relaxed stacking", "map of TBG (soft-side",
-                                                                     "talk, triangular", "soliton network)"])
+        relaxed = (text(cx[2], top, [(heads[2][0], "b"), (" (θ = 0.5°)", "")], SZ["body"], anchor="middle")
+                   + fig("twist_moire_relaxed", cx[2], top + 2.0, 30)
                    + mixed(cx[2], yc, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)")],
                            SZ["body"], "middle")[0]
                    + text(cx[2], yc + 3.8, "the layers twist locally: AB and BA grow", SZ["label"], anchor="middle"))
         g += layer("relaxed", relaxed)
     if n >= 3:
-        ph_top, ph_h = 44.0, 15.0
+        ph_top, ph_h = 42.6, 15.0
         xa, xy = 36.0, 106.0
         alden, wa, _ = paper("alden2013_df.jpg", xa, ph_top, height=ph_h)
         yoo, wy, _ = paper("yoo2019_df.jpg", xy, ph_top, height=ph_h * 0.86)
@@ -348,11 +350,10 @@ def relax(n):
              + cite(xa, ph_top + ph_h + 5.0, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)", "middle")
              + yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, ph_top + ph_h * 0.86 + 2.4, lab, SZ["small"],
                                   anchor="middle") for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
-             + text(xy, ph_top + ph_h + 2.4, "twisted bilayer graphene: triangles at small angles", SZ["small"],
-                    anchor="middle")
+             + text(xy, ph_top + ph_h + 2.4, "twisted bilayer graphene (dark-field TEM): AB/BA triangles below ~1°",
+                    SZ["small"], anchor="middle")
              + cite(xy, ph_top + ph_h + 5.0, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle")
-             + keybox(80, 71.0, [("relaxation: ", ""), ("AB/BA domains", "b"),
-                                 (" separated by partial shear dislocations", "")])[0])
+             + keybox(80, 68.6, [("relaxation", "b"), (": AB/BA domains separated by partial shear dislocations", "")])[0])
         g += layer("experiment and message", c)
     save(f"relax-{n}", g)
 
@@ -365,11 +366,11 @@ def relaxbands(n):
     hBN: the gap at the Dirac point is ~1 meV with rigid lattices, ~7 meV with relaxation, ~20 meV with exchange
     (Fig. 1b)."""
     cx, cw = columns(2, gutter=8)
-    top, ph_h = 13.0, 33.0
+    top, ph_h = 11.2, 32.0
     nk, wn, hn = paper("namkoshino2020_bands.png", cx[0], top, height=ph_h)
     g = layer("twisted bilayer graphene",
-              text(cx[0], 6.5, [("twisted bilayer graphene", "b")], SZ["body"], anchor="middle")
-              + text(cx[0], 10.2, "relaxation isolates the flat bands", SZ["label"], anchor="middle")
+              text(cx[0], 5.4, [("twisted bilayer graphene", "b")], SZ["body"], anchor="middle")
+              + text(cx[0], 9.0, "relaxation isolates the flat bands", SZ["label"], anchor="middle")
               + nk + text(cx[0] + wn / 2 + 1.2, top + 6.0, "relaxed", SZ["small"])
               + text(cx[0] + wn / 2 + 1.2, top + 9.0, "rigid", SZ["small"], color="#d40000")
               + mixed(cx[0], top + ph_h + 4.6, ["gaps of ~25 meV between the flat bands and the next ones"],
@@ -383,15 +384,15 @@ def relaxbands(n):
     if n >= 2:
         jg, wj, hj = paper("jung2015_gap.png", cx[1], top, height=ph_h)
         g += layer("graphene on hBN",
-                   text(cx[1], 6.5, [("graphene on hBN", "b")], SZ["body"], anchor="middle")
-                   + text(cx[1], 10.2, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
+                   text(cx[1], 5.4, [("graphene on hBN", "b")], SZ["body"], anchor="middle")
+                   + text(cx[1], 9.0, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
                    + jg
                    + mixed(cx[1], top + ph_h + 4.6, ["aligned: ~1 meV rigid, ~7 meV relaxed,"], SZ["label"], "middle")[0]
                    + mixed(cx[1], top + ph_h + 8.2, ["~20 meV with exchange"], SZ["label"], "middle")[0]
                    + cite(cx[1], top + ph_h + 12.2, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
-        g += layer("message", keybox(80, 65.6, [("structural relaxation", "b"), (" reshapes the moiré bands", "")])[0]
-                   + highlight(80, 73.0, [("different environments → different relaxation → ", ""),
-                                          ("different electronic properties", "b")], SZ["body"]))
+        g += layer("message", keybox(80, 63.4, [("structural relaxation", "b"), (" reshapes the moiré bands", "")])[0]
+                   + highlight(80, 69.8, [("different environments → different relaxation → different electronic "
+                                           "properties", "")], SZ["body"]))
     save(f"relaxbands-{n}", g)
 
 

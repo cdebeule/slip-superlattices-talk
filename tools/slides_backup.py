@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from slides import KEYH, save
+from slides import FG, KEYH, fig, save
 from slides2 import (BOXNAME, PHASE, SYSNAME, TMAX, angle_axis, map_meta, map_tile, phase_rows, phase_strip)
 from svgkit import C, SZ, arrow, circle, columns, eq, keybox, layer, line, mixed, polyline, rect, text, textwidth
 
@@ -51,50 +51,73 @@ def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075):
 
 
 def stacking_derivation():
-    """CDB, Dec 7: a backup slide with the nitty-gritty of the local stacking of a bent bilayer. Atoms are labeled by
-    their reference position r; the stacking is set by the atom of layer 2 that faces X1(r) along the normal. Splitting
-    Delta X = X2(r) - X1(r) into normal and tangential parts gives D = n . Delta X and r - r' = sigma, so that
-    phi = phi0 + w + (D/N) grad h; to the order of Föppl-von Kármán, phi = phi0 + u2 - u1 + h0 grad hbar."""
+    """CDB, Dec 7: a backup slide with the nitty-gritty of the local stacking of a bent bilayer, without boxes or bold
+    (CDB, Dec 7, late). Atoms are labeled by their reference position r; the stacking is set by the atom of layer 2 that
+    faces X1(r) along the normal. Splitting Delta X = X2(r) - X1(r) into normal and tangential parts gives
+    D = n . Delta X and r - r' = sigma, so that phi = phi0 + w + (D/N) grad h; to second order in the slope,
+    phi = phi0 + u2 - u1 + h0 grad hbar."""
     cx, cw = columns(2, gutter=6)
     g = layer("figure", facing_figure(cx[0] - 4.0, 12.0)
-              + mixed(cx[0] - 4.0, 39.0, ["the stacking is set by the atom that ", ("faces", "b"), " ",
-                                          ("$", r"\bm X^1(\bm r)"), " along the normal,"], SZ["label"], "middle")[0]
-              + mixed(cx[0] - 4.0, 42.8, ["not by the atom of the same label: ", ("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'")],
-                      SZ["label"], "middle")[0])
-    x0 = cx[1] - cw / 2 - 4.0
+              + mixed(cx[0] - 4.0, 40.0, ["the stacking is set by the atom that faces ", ("$", r"\bm X^1(\bm r)"),
+                                          " along the normal"], SZ["label"], "middle")[0])
+    x0 = cx[1] - cw / 2 - 2.0
     rows = [
-        (6.0, ["atoms by reference position: ", ("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
-        (12.0, ["frame of layer 1: ", ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)"), ",  ",
-                ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N"), ",  ", ("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
-        (18.0, ["facing atom: ", ("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}"), "  defines ", ("$", "D"),
-                " and ", ("$", r"\bm r'")]),
-        (24.0, ["split ", ("$", r"\Delta\bm X=\bm X^2(\bm r)-\bm X^1(\bm r)=(\bm w,\Delta h)=\nu\,\hat{\bm n}+\sigma^i\bm t_i"),
-                ",  ", ("$", r"\bm w=\bm u_2-\bm u_1")]),
-        (30.0, ["with ", ("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i"), ":  ", ("$", r"D=\nu"), ",  ",
-                ("$", r"\bm r-\bm r'=\bm\sigma")]),
+        (9.0, ["atoms: ", ("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
+        (16.0, ["facing atom: ", ("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}"), ",  ",
+                ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
+        (23.0, ["expand: ", ("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i"), ",  ",
+                ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
+        (31.0, [("$", r"D=\frac{\Delta h-\bm w\cdot\nabla h_1}{N}"), ",   ",
+                ("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+\frac{D}{N}\nabla h_1")]),
+        (38.0, [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1"), ",  ",
+                ("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
     ]
-    der = "".join(mixed(x0, y, parts, SZ["label"])[0] for y, parts in rows)
-    der += mixed(x0, 38.6, [("result", "b"), ":  ", ("$", r"D=\frac{\Delta h-\bm w\cdot\nabla h_1}{N}"), ",   ",
-                            ("$", r"\bm\phi=\bm\phi_0+\bm w+\frac{D}{N}\nabla h_1")], SZ["body"])[0]
-    g += layer("derivation", der)
-    g += layer("Föppl-von Kármán order",
-               keybox(80, 52.6, [("to second order in the slope", "b"), (":  ", ""),
-                                 ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
-                                 ("$", r"D\simeq\Delta h-\bm w\cdot\nabla h-\tfrac12h_0|\nabla h|^2")])[0])
-    notes = [
-        ["the normal of layer 1, of layer 2 or of the mid-surface ", ("$", r"\bar h"), " differ at order ",
-         ("$", r"h_0/R"), " (", ("$", "R"), ": radius of curvature), so we use ", ("$", r"\bar h")],
-        [("rigid tilt", "b"), ": ", ("$", r"\bm w=-h_0\nabla\bar h"), " keeps ", ("$", r"\bm\phi=\bm\phi_0"), ";  ",
-         ("bend", "b"), ": the stacking changes by ", ("$", r"h_0\,\Delta(\nabla\bar h)"), " across a bump;  ",
-         ("$", r"\textstyle E_{\rm int}=\int d^2\bm r\,V(\bm\phi,D)"), ", no factor ", ("$", "N"), ": ", ("$", r"\bm r"),
-         " counts the atoms"],
-    ]
-    g += layer("notes", "".join(mixed(80, 62.6 + 5.0 * i, r, SZ["small"], "middle")[0] for i, r in enumerate(notes)))
+    g += layer("derivation", "".join(mixed(x0, y, parts, SZ["body"])[0] for y, parts in rows))
+    g += layer("second order",
+               mixed(80, 54.0, ["to second order in the slope:   ",
+                                ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
+                                ("$", r"D\simeq\Delta h-\bm w\cdot\nabla h-\tfrac12h_0|\nabla h|^2")],
+                     SZ["body"], "middle")[0])
     save("stacking", g)
 
 
+def cost_derivation():
+    """the steps behind 'two ways to fix the stacking' (slides2.mechanisms), as plain lines (CDB, Dec 7: the main slide
+    keeps only the results). Graphene on hBN: lambda + 2 mu = 21.45 and 17.44 eV/A^2, kappa_b = 1.46 + 1.29 eV,
+    h0 = 3.4 A: h0^2/(kappa_b K_par) = 40.4, sqrt(kappa_b K_par) = 0.53 A."""
+    x0 = 12.0
+    rows = [
+        (8.0, ["near the rigid stacking, ", ("$", r"\bm\phi=\bm\phi_0+\bm\Delta"), ":   ",
+               ("$", r"\textstyle\int V(\bm\phi)\simeq\int V(\bm\phi_0)+\int\bm f\cdot\bm\Delta"),
+               ",   moiré force ", ("$", r"\bm f=\partial V/\partial\bm\phi")]),
+        (17.0, ["in-plane, each layer:   ",
+                ("$", r"\textstyle E_l=\frac12(\lambda_l+2\mu_l)\sum_{\bm g}g^2|\bm u_{l,\bm g}|^2"),
+                "   (longitudinal)"]),
+        (24.0, ["at fixed ", ("$", r"\bm\Delta=\bm u_2-\bm u_1"), ", minimize over ", ("$", r"\bm u_1+\bm u_2"), ":   ",
+                ("$", r"\textstyle E=\frac12\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel"), ",   ",
+                ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")]),
+        (33.0, ["bending:   ", ("$", r"\textstyle E_b=\frac12\kappa_b\sum_{\bm g}g^4|\bar h_{\bm g}|^2"), ",   ",
+                ("$", r"\kappa_b=\kappa_1+\kappa_2")]),
+        (40.0, [("$", r"\bm\Delta=h_0\nabla\bar h"), "  ⇒  ", ("$", r"\bm\Delta_{\bm g}=ih_0\,\bm g\,\bar h_{\bm g}"),
+                "   (longitudinal),   so   ",
+                ("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")]),
+        (49.0, ["ratio, the same for every ", ("$", r"\bm g"), ":   ", ("$", r"h_0^2/\kappa_bK_\parallel\approx40"),
+                "   for graphene on hBN   (", ("$", r"\lambda+2\mu=21.5"), " and ", ("$", "17.4"), " eV/Å², ",
+                ("$", r"\kappa_b=2.75"), " eV, ", ("$", r"h_0=3.4"), " Å)"]),
+        (58.0, ["twisted bilayer graphene: ", ("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"),
+                " relaxes by local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"), "; ", ("$", r"h_0\nabla\bar h"),
+                " is curl free and cannot supply them"]),
+    ]
+    g = layer("steps", "".join(mixed(x0, y, parts, SZ["body"])[0] for y, parts in rows))
+    save("cost", g)
+
+
 # ------------------------------------------------------------------ free-standing moirés: the three box conditions
-ANGLES = {"ghbn": [0.0, 1.2, 2.0, 3.0], "tbg": [0.6, 1.0, 2.0, 3.0, 3.5]}
+ANGLES = {"ghbnsc": [0.0, 0.6, 1.2, 2.0, 3.0], "ghbn": [0.0, 1.2, 2.0, 3.0], "tbg": [0.6, 1.0, 2.0, 3.0, 3.5]}
+
+
+PRETENSION = {"tbg": "fixed box with a 0.05 % pretension: 2×1 up to 2.0°, √3×√3 up to 2.35°, flat above",
+              "ghbnsc": "fixed box with a 0.05 % pretension: bending up to 3.5°"}
 
 
 def suspended_backup(system):
@@ -131,24 +154,35 @@ def suspended_backup(system):
         lx += 4.0 + textwidth(PHASE[p][0], SZ["small"]) + 4.0
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>')
-    note = [["the average slope tensor ", ("$", r"\langle\nabla h\,\nabla h\rangle"),
-             " (the zero Fourier mode of the out-of-plane strain) is relaxed by no periodic displacement; it costs"],
-            [("$", r"E^0_l=b_{\rm iso}\frac{\lambda_l+\mu_l}8(\mathrm{tr}\,\bar f_l)^2"
-                   r"+b_{\rm aniso}\frac{\mu_l}8\big|\bar f_{l,xx}-\bar f_{l,yy}+2i\bar f_{l,xy}\big|^2"),
-             ":  fixed box ", ("$", r"b_{\rm iso}=b_{\rm aniso}=1"), ",  isotropic ", ("$", r"b_{\rm iso}=0"),
-             ",  free: both 0"]]
-    g += layer("box conditions", mixed(80, 63.4, note[0], SZ["small"], "middle")[0]
-               + mixed(80, 69.6, note[1], SZ["small"], "middle")[0]
-               + mixed(80, 74.6, ["free contraction lets the layers contract uniformly in any direction: stripes and "
-                                  "nematic states gain; maps: ", ("$", r"\bar h"), ", red up, blue down; dots: AA"],
-                       SZ["small"], "middle")[0])
-    save(f"suspended-{system}", g)
+    if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
+        g += layer("pretension", text(80, 60.6, PRETENSION[system], SZ["small"], anchor="middle"))
+    note = [["the average slope ", ("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs ",
+             ("$", r"\frac{H_0}A=\frac{\lambda+\mu}8(\mathrm{tr}\,\bar f)^2+\frac\mu8\big|\bar f_{xx}-\bar f_{yy}+2i\bar f_{xy}\big|^2"),
+             " per layer"],
+            ["fixed box: both terms;  isotropic contraction: the second;  free contraction: neither;   maps: ",
+             ("$", r"\bar h"), ", red up, blue down;  dots: AA"]]
+    g += layer("box conditions", mixed(80, 66.0, note[0], SZ["small"], "middle")[0]
+               + mixed(80, 71.2, note[1], SZ["small"], "middle")[0])
+    save({"ghbnsc": "suspended-ghbn", "ghbn": "suspended-ghbn-moire"}.get(system, f"suspended-{system}"), g)
+
+
+def energetics():
+    """the energetics of the free-standing moirés (CDB, Dec 7: is the 2x1 really much more stable?), in the style of
+    the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py"""
+    g = layer("energetics", fig("suspended/energetics", 80, 3.0, 144)
+              + mixed(80, 70.4, [("$", r"\Delta E"), ": the lowest state of each supercell minus that of the moiré cell;  "
+                                 "rms: the lowest state over the three cells (solid) and the moiré cell alone (dotted);  "
+                                 "18 shells"], SZ["small"], "middle")[0])
+    save("energetics", g)
 
 
 def make_all():
     stacking_derivation()
-    suspended_backup("ghbn")
+    cost_derivation()
+    suspended_backup("ghbnsc")
+    suspended_backup("ghbn")                                # the moiré cell alone, as on the poster: the nematic phase
     suspended_backup("tbg")
+    energetics()
 
 
 if __name__ == "__main__":
