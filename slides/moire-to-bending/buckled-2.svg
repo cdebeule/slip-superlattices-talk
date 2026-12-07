@@ -8,16 +8,16 @@
 <text x="42.00" y="30.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">reuse: height maps from the NCKU poster</tspan></text>
 <text x="42.00" y="32.68" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">(nearly flat, bending (C₃), nematic)</tspan></text>
 <text x="42.00" y="35.37" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">and the buckling amplitude against θ</tspan></text>
-<g id="eq155" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,13.9429,54.4135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=0$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq156" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,13.9429,54.4135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=0$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
-    <clipPath id="u155-clip-0">
+    <clipPath id="u156-clip-0">
 
       <path clip-rule="nonzero" d="M 0 0 L 6 0 L 6 7.695312 L 0 7.695312 Z M 0 0 " />
 
     </clipPath>
 
-    <clipPath id="u155-clip-1">
+    <clipPath id="u156-clip-1">
 
       <path clip-rule="nonzero" d="M 17 0 L 22 0 L 22 7.695312 L 17 7.695312 Z M 17 0 " />
 
@@ -25,7 +25,7 @@
 
   </defs>
 
-  <g clip-path="url(#u155-clip-0)">
+  <g clip-path="url(#u156-clip-0)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -45,7 +45,7 @@
       </g>
 </g>
 
-  <g clip-path="url(#u155-clip-1)">
+  <g clip-path="url(#u156-clip-1)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -72,16 +72,16 @@
 <line x1="104.000" y1="15.000" x2="104.000" y2="29.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="98.03" y="36.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">linear response: bending gains 40× more</text>
 <text x="92.92" y="40.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">the tilt stretches the layers </text>
-<g id="eq157" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,119.4749,38.0822)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (\\propto|\\nabla h|^4)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq158" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,119.4749,38.0822)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (\\propto|\\nabla h|^4)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
-    <clipPath id="u157-clip-0">
+    <clipPath id="u158-clip-0">
 
       <path clip-rule="nonzero" d="M 15 1 L 17 1 L 17 11.578125 L 15 11.578125 Z M 15 1 " />
 
     </clipPath>
 
-    <clipPath id="u157-clip-1">
+    <clipPath id="u158-clip-1">
 
       <path clip-rule="nonzero" d="M 35 1 L 37 1 L 37 11.578125 L 35 11.578125 Z M 35 1 " />
 
@@ -105,7 +105,7 @@
       </g>
 </g>
 
-  <g clip-path="url(#u157-clip-0)">
+  <g clip-path="url(#u158-clip-0)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -133,7 +133,7 @@
       </g>
 </g>
 
-  <g clip-path="url(#u157-clip-1)">
+  <g clip-path="url(#u158-clip-1)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -166,10 +166,10 @@
 </g>
 <g inkscape:groupmode="layer" inkscape:label="longitudinal">
 <text x="96.51" y="51.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">only longitudinal shifts: </tspan></text>
-<g id="eq159" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,121.6775,49.1353)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0\\nabla\\bar h$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq160" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,121.6775,49.1353)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0\\nabla\\bar h$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
-    <clipPath id="u159-clip-0">
+    <clipPath id="u160-clip-0">
 
       <path clip-rule="nonzero" d="M 6 5 L 10 5 L 10 10.636719 L 6 10.636719 Z M 6 5 " />
 
@@ -185,7 +185,7 @@
       </g>
 </g>
 
-  <g clip-path="url(#u159-clip-0)">
+  <g clip-path="url(#u160-clip-0)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -225,10 +225,10 @@
 <text x="126.88" y="51.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> is a gradient</text>
 <text x="100.05" y="55.50" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">mismatch: corrugated at every angle</text>
 <text x="98.30" y="59.50" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">twist: buckles only below </text>
-<g id="eq161" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,123.1790,57.9134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta_c\\approx2.8^\\circ$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq162" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,123.1790,57.9134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta_c\\approx2.8^\\circ$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
-    <clipPath id="u161-clip-0">
+    <clipPath id="u162-clip-0">
 
       <path clip-rule="nonzero" d="M 5 5 L 9 5 L 9 9.152344 L 5 9.152344 Z M 5 5 " />
 
@@ -244,7 +244,7 @@
       </g>
 </g>
 
-  <g clip-path="url(#u161-clip-0)">
+  <g clip-path="url(#u162-clip-0)">
 
     <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 

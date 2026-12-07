@@ -30,6 +30,52 @@ def boxed(cx, cy, expr, size=SZ["key"], padx=2.4):
     return rect(cx - w / 2 - padx, cy - bh / 2, w + 2 * padx, bh) + e
 
 
+# ------------------------------------------------------------------ frame: one moiré, three environments
+def bilayer(x0, x1, y, amp=0.0, periods=0, gap=0.9, flat=0.0):
+    """the bilayer as two lines, top black and bottom gray, flat or rippled (amp, periods) between flat ends"""
+    xs = [x0 + (x1 - x0) * i / 240 for i in range(241)]
+    a, b = x0 + flat, x1 - flat
+    f = lambda x: amp * math.sin(2 * math.pi * periods * (x - a) / (b - a)) if periods and a <= x <= b else 0.0
+    return (polyline([(x, y + f(x) + gap / 2) for x in xs], color=C["bottom"], sw=0.35)
+            + polyline([(x, y + f(x) - gap / 2) for x in xs], color=C["top"], sw=0.35))
+
+
+def slab(x, y, w, h, label=None):
+    g = rect(x, y, w, h, stroke="none", fill=C["substrate"])
+    if label:
+        g += text(x + w / 2, y + h / 2 + 0.36 * SZ["small"], label, SZ["small"], anchor="middle")
+    return g
+
+
+ENVIRONMENTS = [("encapsulated", ["out-of-plane motion suppressed", "relaxes in plane only"]),
+                ("free-standing", ["free to bend", "buckles: heterobilayers and homobilayers"]),
+                ("on a thick substrate", ["held flat by the substrate", "almost no buckling"])]
+
+
+def environments(n):
+    """the same moiré in three environments: hBN on both sides, suspended, on thick hBN (CDB, Dec 7)"""
+    cx, _ = columns(3)
+    w, yb = 38.0, 25.0                              # schematic width; the bilayer's center line
+    g = ""
+    for i, (head, lines) in enumerate(ENVIRONMENTS):
+        x, x0, x1 = cx[i], cx[i] - w / 2, cx[i] + w / 2
+        s = text(x, 8.0, [(head, "b")], SZ["body"], anchor="middle")
+        if i == 0:
+            s += slab(x0, yb - 9.5, w, 8.0, "hBN") + bilayer(x0, x1, yb) + slab(x0, yb + 1.5, w, 8.0, "hBN")
+        elif i == 1:
+            s += slab(x0, yb + 0.55, 5.0, 8.5) + slab(x1 - 5.0, yb + 0.55, 5.0, 8.5)
+            s += bilayer(x0, x1, yb, amp=1.3, periods=3, flat=5.0)
+        else:
+            s += bilayer(x0, x1, yb) + slab(x0, yb + 1.5, w, 11.0, "hBN")
+        for j, line_ in enumerate(lines):
+            s += text(x, 44.0 + 3.6 * j, line_, SZ["label"], anchor="middle")
+        g += layer(head, s)
+    if n >= 2:
+        g += layer("message", keybox(80, 66.0, [("same materials, ", ""), ("different moirés", "b"),
+                                                (": can the bilayer bend?", "")])[0])
+    save(f"environments-{n}", g)
+
+
 # ------------------------------------------------------------------ frame 4: graphene on hBN
 def ghbn(n):
     """Woods et al. (2014): graphene on thick hBN; commensurate domains in the Young's-modulus map of a 14 nm
@@ -303,6 +349,18 @@ def buckled(n):
     save(f"buckled-{n}", g)
 
 
+# ------------------------------------------------------------------ frame: free-standing moirés (after "buckled")
+def suspended(n):
+    """free-standing graphene on hBN (the poster's diagram, recomputed) and twisted bilayer graphene: the lowest state
+    against the twist for the three box conditions, over the moiré cell and the 2×1 and √3×√3 supercells
+    (MoireRelaxBuckling, studies/Suspended-TBG; figures/suspended_phases.svg from tools/suspended_figure.py)"""
+    g = layer("phases", fig("suspended_phases", 80, 2.0, 144))
+    if n >= 2:
+        g += layer("message", keybox(80, 70.0, [("twisted bilayer graphene buckles ", ""), ("in larger cells", "b"),
+                                                (" first: up to 3.5°, the moiré cell below 2.8°", "")])[0])
+    save(f"suspended-{n}", g)
+
+
 def question():
     g = text(80, 22.0, "if a moiré can bend a bilayer,", 4.2, anchor="middle")
     g += text(80, 30.0, [("can bending make a moiré?", "b")], 4.2, anchor="middle")
@@ -316,6 +374,7 @@ def question():
 
 def make_all():
     for k in (1, 2):
+        environments(k)
         ghbn(k)
     for k in (1, 2, 3):
         fvk(k)
@@ -324,6 +383,7 @@ def make_all():
     for k in (1, 2):
         pn(k)
         buckled(k)
+        suspended(k)
     question()
 
 

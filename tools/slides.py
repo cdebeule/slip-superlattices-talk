@@ -16,7 +16,8 @@ KEYH = 1.9 * SZ["key"]                       # height of every key-message box
 
 # slides of a part go into a folder of their own (as in CDB's talks): slides/<folder>/<frame>-<k>.svg
 FOLDERS = {"introduction": ("moire", "flatbands", "phases", "relax", "relaxbands"),
-           "moire-to-bending": ("ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "question")}
+           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "suspended",
+                                "question")}
 
 
 def save(name, content, h=76.4, title=None):

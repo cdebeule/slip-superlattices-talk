@@ -9,7 +9,7 @@ Mock slides for "Slip superlattices: bending the rules of moiré" (CTCP, NYCU, W
 | `talk.tex`, `textext_noto_sans.tex` | the talk (svgbeamer) and the TexText preamble of its equations |
 | `slides/` | the slides, one Inkscape SVG per subslide, a folder per part |
 | `figures/` | the figures the slides embed |
-| `tools/` | the Python generators: `svgkit.py` (drawing helpers, TexText equations), `figures.py`, `slides.py` (opening and part 1), `slides2.py` (part 2), `flat_bands_figure.py` (the flat-band figure from the output of `bm/bm_flat_bands.jl`); `slip_mechanism_figure.tex`, the TikZ source of the slip figure; `data/gamma_cut.csv`, the stacking energy of bilayer graphene along AA–AB–SP–BA–AA, from `gamma_cut.jl` (MoireRelaxBuckling) |
+| `tools/` | the Python generators (`suspended_figure.py`: the free-standing phase diagram from MoireRelaxBuckling's `studies/Suspended-TBG`): `svgkit.py` (drawing helpers, TexText equations), `figures.py`, `slides.py` (opening and part 1), `slides2.py` (part 2), `flat_bands_figure.py` (the flat-band figure from the output of `bm/bm_flat_bands.jl`); `slip_mechanism_figure.tex`, the TikZ source of the slip figure; `data/gamma_cut.csv`, the stacking energy of bilayer graphene along AA–AB–SP–BA–AA, from `gamma_cut.jl` (MoireRelaxBuckling) |
 | `bm/` | the Bistritzer–MacDonald continuum model in Julia (`BMContinuum.jl`) and the script that computes the flat-band figure's data with checks (`bm_flat_bands.jl`) |
 
 To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py` and `python3 tools/slides2.py`. They need Python 3 with Pillow, pdflatex with the `noto-sans` and `mathastext` packages (set `TEXMFHOME` if they are not in your TeX distribution), and Inkscape. A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy. The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.
@@ -37,6 +37,9 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - `stacking_energy.svg`: bilayer graphene along AA–AB–SP–BA–AA, from the stacking energy in MoireRelaxBuckling (AA 17.6, SP 3.06 meV/cell). The markers carry the map colors.
   - `tilt_flat.svg`, `tilt_bent.svg`: your tilt schematic (tilt_shift_schematic.py), redrawn in the talk's style. It shows the atoms that face each other along the normal and the offset h₀ sin θ.
   - `slip_teaser.svg`, `slip_mechanism.svg`: your TikZ slip figure, now typeset in Noto Sans (converted with Inkscape's PDF import, at true size).
+  - `suspended_phases.svg`: the lowest state of free-standing graphene on hBN (the poster's diagram, recomputed) and of twisted bilayer graphene, against the twist angle, for the three box conditions.
+    - Computed with MoireRelaxBuckling, `studies/Suspended-TBG`: no substrate, no pretension; for TBG the lowest state over the moiré cell and the 2×1 and √3×√3 supercells.
+    - Drawn by `tools/suspended_figure.py` from the study's CSV files.
   - `tbg_flat_bands.svg`: bands of twisted bilayer graphene in the Bistritzer–MacDonald continuum model (one valley), computed with the Julia reference implementation `BMContinuum.jl`.
     - Parameters: w₀ = w₁ = 110 meV (theirs); v_F = 10⁶ m/s and a = 0.246 nm (my picks); plane waves with |G| ≤ 4|b| (converged: 3|b| to 6|b| give the same bandwidth to 0.001 meV).
     - Panels: the bands at 2° and at this model's magic angle (0.975°), and the bandwidth of the two central bands against the twist (1.15 meV at the magic angle). The flat bands are crimson, the color of the magic-angle marker.
