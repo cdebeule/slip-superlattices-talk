@@ -40,7 +40,7 @@ def question():
                      anchor="middle")
           + cite(cx[0], 54.0 + h + 5.6, "S.-C. Ho et al.", "Nat. Electron.", "4", "116 (2021)", anchor="middle"))
     pic, w, h = picture(FG / "papers" / "hsieh2026_pmf.png", cx[1], 52.6, height=14.0)
-    e2 = (pic + text(cx[1], 52.6 + h + 2.7, "experiment: graphene on hBN with nanoholes", SZ["small"],
+    e2 = (pic + text(cx[1], 52.6 + h + 2.7, "experiment: Bernal graphene on hBN with nanoholes", SZ["small"],
                      anchor="middle")
           + text(cx[1], 52.6 + h + 5.6, [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")],
                  SZ["cite"], anchor="middle", color=C["cite"]))
