@@ -58,24 +58,24 @@ def environments(n):
     """the same moiré in three environments (CDB, Dec 7): hBN / twisted bilayer graphene / hBN; a suspended homo- or
     heterobilayer; monolayer graphene on thick hBN, whose moiré forms with the top hBN layer"""
     cx, _ = columns(3)
-    w, yb = 38.0, 24.0                              # schematic width; the center line of the moiré interface
+    w, yb = 42.0, 27.5                              # schematic width; the center line of the moiré interface (Dec 8: larger)
     g = ""
     for i, (head, rows) in enumerate(ENVIRONMENTS):
         x, x0, x1 = cx[i], cx[i] - w / 2, cx[i] + w / 2
-        s_ = text(x, 7.5, [(head, "b")], SZ["body"], anchor="middle")
+        s_ = text(x, 8.0, [(head, "b")], SZ["body"], anchor="middle")
         if i == 0:
-            s_ += slab(x0, yb - 9.5, w, 8.0, "hBN") + bilayer(x0, x1, yb) + slab(x0, yb + 1.5, w, 8.0, "hBN")
+            s_ += slab(x0, yb - 11.5, w, 10.0, "hBN") + bilayer(x0, x1, yb) + slab(x0, yb + 1.5, w, 10.0, "hBN")
         elif i == 1:
-            s_ += slab(x0, yb + 0.55, 5.0, 8.5) + slab(x1 - 5.0, yb + 0.55, 5.0, 8.5)
-            s_ += bilayer(x0, x1, yb, amp=1.3, periods=3, flat=5.0)
+            s_ += slab(x0, yb + 0.55, 5.5, 10.5) + slab(x1 - 5.5, yb + 0.55, 5.5, 10.5)
+            s_ += bilayer(x0, x1, yb, amp=1.6, periods=3, flat=5.5)
         else:
             s_ += polyline([(x0, yb - 0.45), (x1, yb - 0.45)], color=C["top"], sw=0.35)       # monolayer graphene
-            s_ += slab(x0, yb + 0.2, w, 12.0, "hBN")
+            s_ += slab(x0, yb + 0.2, w, 14.0, "hBN")
         for j, row in enumerate(rows):
-            s_ += text(x, 42.5 + 3.6 * j, row, SZ["label"], anchor="middle")
+            s_ += text(x, 48.0 + 4.0 * j, row, SZ["body"], anchor="middle")
         g += layer(head, s_)
     if n >= 2:
-        g += layer("message", keybox(80, 61.0, [("same materials, different moirés: the ", ""), ("environment", "b"),
+        g += layer("message", keybox(80, 65.0, [("same materials, different moirés: the ", ""), ("environment", "b"),
                                                 (" sets the relaxation", "")])[0])
     save(f"environments-{n}", g)
 

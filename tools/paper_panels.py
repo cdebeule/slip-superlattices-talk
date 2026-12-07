@@ -68,7 +68,7 @@ PANELS = {
 
 
 MASKS = {"regan2020_odrc": [(41.0, 50.0, 52.0, 62.0)], "hsieh2026_pmf": [(82.0, 170.0, 101.0, 189.0)]}          # panel letters, in pt on the page
-CORNERS = {"cao2018_sc": 30, "lu2024_fqah": 22, "jung2015_gap": 36, "ho2021_schematic": 20}   # px at the top left
+CORNERS = {"cao2018_sc": 30, "lu2024_fqah": 22, "jung2015_gap": 36, "ho2021_schematic": 40}   # px at the top left
 
 
 def trim(im, pad=4, thresh=245):

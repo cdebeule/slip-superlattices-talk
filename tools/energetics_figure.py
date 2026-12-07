@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "data" / "suspended"
 OUT = ROOT / "figures" / "suspended" / "energetics.svg"
 BOXES = {"free": ("free contraction", "#d9822b"), "iso": ("isotropic contraction", "#2a9d8f"),
-         "fixed": ("fixed box", "#1f4e9a")}
+         "fixed": ("fixed box (main slide)", "#1f4e9a")}
 SYSTEMS = {"tbg": "twisted bilayer graphene", "ghbnsc": "graphene on hBN"}
 MM = 1 / 25.4
 
@@ -34,9 +34,13 @@ def _noto():
     """register Noto Sans with matplotlib (fontconfig knows it; matplotlib's cache may not)"""
     import subprocess
     from matplotlib import font_manager
-    for style in ("Regular", "Bold"):
-        f = subprocess.run(["fc-match", "-f", "%{file}", f"Noto Sans:style={style}"], capture_output=True, text=True).stdout
-        if f:
+    import glob
+    files = [subprocess.run(["fc-match", "-f", "%{file}", f"Noto Sans:style={style}"], capture_output=True,
+                            text=True).stdout for style in ("Regular", "Bold")]
+    files += glob.glob("/root/.julia/artifacts/*/fonts/NotoSans-Regular.ttf")[:1]      # where fc-match does not see it
+    files += glob.glob("/root/.julia/artifacts/*/fonts/NotoSans-Bold.ttf")[:1]
+    for f in files:
+        if pathlib.Path(f).name.startswith("NotoSans-"):
             font_manager.fontManager.addfont(f)
 
 
@@ -61,7 +65,7 @@ def make(width_mm=144.0, height_mm=62.0):
             ax_r.plot(th, [float(r["rms_A"]) for r in rs], "-", color=col, lw=0.9, label=label if j == 0 else None)
             ax_r.plot(th, [float(r["rms_1x1"]) for r in rs], ":", color=col, lw=0.7)
         ax_e.axhline(0, color="#888888", lw=0.4)
-        ax_e.set_title(title, fontsize=6.6, fontweight="bold", loc="center", pad=3)
+        ax_e.set_title(title, fontsize=6.6, loc="center", pad=3)              # backups: no bold (CDB, Dec 7)
         ax_e.set_ylabel("ΔE (μeV/cell)")
         ax_r.set_ylabel("rms (Å)")
         ax_r.set_xlabel("twist angle θ (°)")

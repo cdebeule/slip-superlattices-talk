@@ -72,35 +72,47 @@ def tunneling(px, py, d, shells=3):
     return out
 
 
-def make(width_mm=112.0, height_mm=36.0):
+# the layout in mm (CDB, Dec 8: the panel titles are slide text, set by slides4.tunneling; the color bar has the height
+# of the panels): three square panels of side S, gaps G, then the color bar
+S, G, CBGAP, CBW, CBLAB, M = 40.0, 3.0, 2.0, 2.4, 10.0, 1.8        # M: room above and below for the end ticks
+WIDTH = 3 * S + 2 * G + CBGAP + CBW + CBLAB
+HEIGHT = S + 2 * M
+
+
+def make():
     import subprocess
     from matplotlib import font_manager
-    for style in ("Regular", "Bold"):
-        f = subprocess.run(["fc-match", "-f", "%{file}", f"Noto Sans:style={style}"], capture_output=True, text=True).stdout
-        if f:
+    import glob
+    files = [subprocess.run(["fc-match", "-f", "%{file}", f"Noto Sans:style={style}"], capture_output=True,
+                            text=True).stdout for style in ("Regular", "Bold")]
+    files += glob.glob("/root/.julia/artifacts/*/fonts/NotoSans-Regular.ttf")[:1]      # where fc-match does not see it
+    files += glob.glob("/root/.julia/artifacts/*/fonts/NotoSans-Bold.ttf")[:1]
+    for f in files:
+        if pathlib.Path(f).name.startswith("NotoSans-"):
             font_manager.fontManager.addfont(f)
-    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 6.6, "svg.fonttype": "none", "axes.linewidth": 0.4})
+    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 5.6, "svg.fonttype": "none", "axes.linewidth": 0.4,
+                         "savefig.bbox": "standard"})                     # the exact canvas, not a tight crop
     q = load()
     rel = tunneling(*tb_stacking(q["s1"], q["s2"]), q["dist"])
     norm = float(np.abs(rel["BA"]).max())                             # the AB dimer, where the layers are closest
     X = q["xs"] * q["nm"]
     ext = (X[0], X[-1], X[0], X[-1])
-    fig, axes = plt.subplots(1, 3, figsize=(width_mm * MM, height_mm * MM))
-    cols = (("BA", r"$|T_{\rm BA}|$: the AB dimer"), ("AB", r"$|T_{\rm AB}|$: the BA dimer"), ("AA", r"$|T_{\rm AA}|$: AA"))
-    for j, (key, title) in enumerate(cols):
-        ax = axes[j]
+    fig = plt.figure(figsize=(WIDTH * MM, HEIGHT * MM))
+    for j, key in enumerate(("BA", "AB", "AA")):
+        ax = fig.add_axes([j * (S + G) / WIDTH, M / HEIGHT, S / WIDTH, S / HEIGHT])
         im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=1,
                        interpolation="bilinear")
         ax.set_xticks([]), ax.set_yticks([])
-        ax.set_title(title, fontsize=6.6, pad=2)
-    axes[0].plot([X[0] + 2, X[0] + 12], [X[0] + 2] * 2, color="white", lw=1.6, solid_capstyle="butt")
-    axes[0].text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=6.0, ha="center", va="bottom", fontweight="bold")
-    cb = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02)
-    cb.set_label(r"$|T|$ / its AB value", fontsize=6.6)
-    cb.ax.tick_params(labelsize=6.0, width=0.4, length=1.5)
+        if j == 0:
+            ax.plot([X[0] + 2, X[0] + 12], [X[0] + 2] * 2, color="white", lw=1.6, solid_capstyle="butt")
+            ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold")
+    cax = fig.add_axes([(3 * S + 2 * G + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
+    cb = fig.colorbar(im, cax=cax)
+    cb.set_label(r"$|T|$ / its AB value", fontsize=5.6)
+    cb.ax.tick_params(labelsize=5.2, width=0.4, length=1.5)
     cb.outline.set_linewidth(0.4)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, transparent=True, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(OUT, transparent=True)                                  # the exact canvas: the slide places the titles
     return fig, dict(rel={k: float(np.abs(v).max() / norm) for k, v in rel.items()}, nm=q["nm"], amp=q["amp"],
                      dist=(float(q["dist"].min()), float(q["dist"].max())))
 

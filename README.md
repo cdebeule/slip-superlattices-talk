@@ -24,7 +24,7 @@ The generators in `tools/`:
 - `patterned_panels.py`: the 1D and 2D maps of the Patterned-Bernal study, from its poster figures;
 - `slip_mechanism_figure.tex`: the TikZ source of the slip figure.
 
-To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py`, `tools/slides2.py`, `tools/slides3.py` and `tools/slides_backup.py`. They need Python 3 with Pillow and numpy, pdflatex (amsmath, bm, standalone) and Inkscape. The raster figures are rebuilt separately and need more: `suspended_maps.py` needs matplotlib, scipy and the exported fields; `paper_panels.py` needs the PDFs (`python3 tools/paper_panels.py FOLDER`). A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy (`slides/titleslide.svg` is the exception, below). The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.
+To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py`, `tools/slides2.py`, `tools/slides3.py`, `tools/slides4.py` and `tools/slides_backup.py`. They need Python 3 with Pillow and numpy, pdflatex (amsmath, bm, standalone) and Inkscape. The raster figures are rebuilt separately and need more: `suspended_maps.py` needs matplotlib, scipy and the exported fields; `paper_panels.py` needs the PDFs (`python3 tools/paper_panels.py FOLDER`). A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy (`slides/titleslide.svg` is the exception, below). The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.
 
 ## Slides
 
@@ -34,10 +34,10 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - Each one stores your preamble path, `/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex`, and uses only its packages (amsmath, amssymb, color, bm).
   - Here they are compiled with the same packages in the standalone class, with a 2 pt border so that no glyph is clipped to the TeX box (`textext_preamble.tex`).
   - Recompiling them with your TexText 1.13 (and that preamble) leaves each one where it is, to within 0.001 mm.
-- **Part 3 opening slide** (`bending-to-moire/question.svg`): the hinge read backward; the 1D and 2D results of Patterned-Bernal; Ho et al. (2021) and Hsieh et al. (arXiv:2609.31581) as experimental realizations.
+- **Part 3 opening slide** (`bending-to-moire/question.svg`, rebuilt Dec 8): the hinge, centered; the 1D and 2D results of Patterned-Bernal on top; below, the experiments of Tse-Ming Chen's group: Ho et al.'s 3D schematic of the corrugated substrate (2021) and the AFM of the nanohole lattice (Hsieh et al., arXiv:2609.31581).
 - **Free-standing moirés** (frame 17): the fixed box (clamped), with the moiré cell and the 2×1 and √3×√3 supercells for both systems. `moire-to-bending/suspended-free-*.svg` is the same frame with free contraction; it is kept but not in `talk.tex`.
-- **Outlook** (`outlook/`): your tight-binding model and its continuum limit, an extension of Vafek and Kang; the interlayer tunneling of the bilayer; the moiré potential of the slip superlattice.
-- **Backup** (`backup/`): the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); their energetics.
+- **Outlook** (`outlook/`): your tight-binding model and its continuum limit, an extension of the continuum model of Vafek and Kang (in-plane deformations and the local interlayer distance: their Eq. (15) takes the heights at the center of mass, so the slope of the layers is not in it) to bent layers; the interlayer tunneling of the bilayer; the moiré potential of the slip superlattice (panel titles are slide text; the color bar has the height of the panels).
+- **Backup** (`backup/`): the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15, in two columns); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); their energetics (all three boxes; the fixed box is the main slide's); the tunneling of a bent bilayer with the corrected α₁ (no ½) and α₂ (opposite sign), the hopping at a + φ + dẑ, and the comparison with Vafek and Kang's Eq. (15).
 
 ## Figures
 
@@ -103,8 +103,7 @@ Numbers on the slides:
 
 - J. Wang and E. Tosatti, PNAS 121, e2418390121 (2024), https://doi.org/10.1073/pnas.2418390121 (read with its SI)
 - S. Dai, Y. Xiang, and D. J. Srolovitz, Nano Lett. 16, 5923 (2016), https://doi.org/10.1021/acs.nanolett.6b02870 (read with its SI)
-- O. Vafek and J. Kang, PRB 107, 075123 (2023), https://doi.org/10.1103/PhysRevB.107.075123 (not read; cited as the basis of your model)
-- J. Kang and O. Vafek, PRB 107, 075408 (2023), https://doi.org/10.1103/PhysRevB.107.075408 (not read; cited as the basis of your model)
+- O. Vafek and J. Kang, PRB 107, 075123 (2023), https://doi.org/10.1103/PhysRevB.107.075123 (read in full, Dec 8, from your PDF; the only citation on the outlook slide)
 - R. Bistritzer and A. H. MacDonald, PNAS 108, 12233 (2011), https://doi.org/10.1073/pnas.1108174108
 - Y. Cao et al., Nature 556, 43 (2018), https://doi.org/10.1038/nature26160
 - Y. Cao et al., Nature 556, 80 (2018), https://doi.org/10.1038/nature26154

@@ -11,7 +11,7 @@ from svgkit import C, SZ, arrow, circle, columns, eq, keybox, layer, line, mixed
 
 
 # ------------------------------------------------------------------ the local stacking of a bent bilayer
-def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075):
+def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075, ra=0.6, sw=0.45, ls=SZ["label"]):
     """two concentric arcs (layer 1 inside, layer 2 outside, a distance D apart along the normal), atoms at equal
     spacing; layer 2 shifted along the arc by `shift` atom spacings, so that the atom of the same label r is not the one
     that faces X1(r) along the normal. (x, y): the top of the outer arc"""
@@ -19,34 +19,35 @@ def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075):
     P = lambda r, a: (cx + r * math.sin(a), cy - r * math.cos(a))
     arc = lambda r, a0_, a1_: [P(r, a) for a in np.linspace(a0_, a1_, 60)]
     step = 2 * half / (k - 1)
-    g = polyline(arc(R, -half - 0.05, half + 0.05), color=C["bottom"], sw=0.45)
-    g += polyline(arc(R + D, -half - 0.05, half + 0.05), color=C["top"], sw=0.45)
+    g = polyline(arc(R, -half - 0.05, half + 0.05), color=C["bottom"], sw=sw)
+    g += polyline(arc(R + D, -half - 0.05, half + 0.05), color=C["top"], sw=sw)
     bot = [-half + i * step for i in range(k)]
     top = [a + shift * step for a in bot[:-1]]
     for a in bot:
-        g += circle(*P(R, a), 0.6, C["bottom"])
+        g += circle(*P(R, a), ra, C["bottom"])
     for a in top:
-        g += circle(*P(R + D, a), 0.6, C["top"])
+        g += circle(*P(R + D, a), ra, C["top"])
     ar = bot[k // 2 - 1]                                      # the atom r of layer 1
     X1, X2p, X2 = P(R, ar), P(R + D, ar), P(R + D, top[k // 2 - 1])
-    g += arrow(*X1, *X2p, sw=0.3, head=1.0)                    # D n
-    g += arrow(*X1, *X2, color="#7a7a7a", sw=0.25, head=0.9)   # Delta X between the atoms of the same label
-    g += polyline(arc(R + D + 1.3, ar, top[k // 2 - 1]), color=C["slip"], sw=0.35)
+    f = sw / 0.45                                              # line widths scale with the arcs
+    g += arrow(*X1, *X2p, sw=0.3 * f, head=1.0 * f)            # D n
+    g += arrow(*X1, *X2, color="#7a7a7a", sw=0.25 * f, head=0.9 * f)   # Delta X between the atoms of the same label
+    g += polyline(arc(R + D + 1.3 * f, ar, top[k // 2 - 1]), color=C["slip"], sw=0.35 * f)
     for a in (ar, top[k // 2 - 1]):
-        g += line(*P(R + D + 0.8, a), *P(R + D + 1.8, a), color=C["slip"], sw=0.35)
+        g += line(*P(R + D + 0.8 * f, a), *P(R + D + 1.8 * f, a), color=C["slip"], sw=0.35 * f)
     # tangent and normal at X1(r)
     t_ = (math.cos(ar), math.sin(ar))
-    g += arrow(X1[0], X1[1], X1[0] + 6.5 * t_[0], X1[1] + 6.5 * t_[1], sw=0.25, head=0.8)
-    lab = lambda s, px, py, anchor="c", color=None: eq(s, px, py, SZ["label"], anchor, color=color)[0]
-    g += lab(r"\bm X^1(\bm r)", X1[0] - 1.2, X1[1] + 3.0, "e")
-    g += lab(r"\bm X^2(\bm r')", X2p[0] - 1.8, X2p[1] - 2.0, "e")
-    g += lab(r"\bm X^2(\bm r)", X2[0] + 1.2, X2[1] - 2.4, "w")
-    g += lab(r"D\,\hat{\bm n}", (X1[0] + X2p[0]) / 2 - 1.2, (X1[1] + X2p[1]) / 2, "e")
-    g += lab(r"\Delta\bm X", (X1[0] + X2[0]) / 2 + 1.6, (X1[1] + X2[1]) / 2 + 1.0, "w", color="#7a7a7a")
+    g += arrow(X1[0], X1[1], X1[0] + 6.5 * f * t_[0], X1[1] + 6.5 * f * t_[1], sw=0.25 * f, head=0.8 * f)
+    lab = lambda s, px, py, anchor="c", color=None: eq(s, px, py, ls, anchor, color=color)[0]
+    g += lab(r"\bm X^1(\bm r)", X1[0] - 1.2 * f, X1[1] + 3.0 * f, "e")
+    g += lab(r"\bm X^2(\bm r')", X2p[0] - 1.8 * f, X2p[1] - 2.0 * f, "e")
+    g += lab(r"\bm X^2(\bm r)", X2[0] + 1.2 * f, X2[1] - 2.4 * f, "w")
+    g += lab(r"D\,\hat{\bm n}", (X1[0] + X2p[0]) / 2 - 1.2 * f, (X1[1] + X2p[1]) / 2, "e")
+    g += lab(r"\Delta\bm X", (X1[0] + X2[0]) / 2 + 1.6 * f, (X1[1] + X2[1]) / 2 + 1.0 * f, "w", color="#7a7a7a")
     mid = (ar + top[k // 2 - 1]) / 2
-    g += lab(r"\bm\sigma", *P(R + D + 4.4, mid), "c", color=C["slip"])
-    g += lab(r"\bm t", X1[0] + 7.6 * t_[0] + 0.6, X1[1] + 7.6 * t_[1] + 1.2, "w")
-    g += lab(r"1", *P(R - 3.2, -half), "c") + lab(r"2", *P(R + D + 3.0, -half), "c")
+    g += lab(r"\bm\sigma", *P(R + D + 4.4 * f, mid), "c", color=C["slip"])
+    g += lab(r"\bm t", X1[0] + 7.6 * f * t_[0] + 0.6 * f, X1[1] + 7.6 * f * t_[1] + 1.2 * f, "w")
+    g += lab(r"1", *P(R - 3.2 * f, -half), "c") + lab(r"2", *P(R + D + 3.0 * f, -half), "c")
     return g
 
 
@@ -57,59 +58,92 @@ def stacking_derivation():
     D = n . Delta X and r - r' = sigma, so that phi = phi0 + w + (D/N) grad h; to second order in the slope,
     phi = phi0 + u2 - u1 + h0 grad hbar."""
     cx, cw = columns(2, gutter=6)
-    g = layer("figure", facing_figure(cx[0] - 4.0, 12.0)
-              + mixed(cx[0] - 4.0, 40.0, ["the stacking is set by the atom that faces ", ("$", r"\bm X^1(\bm r)"),
-                                          " along the normal"], SZ["label"], "middle")[0])
+    fs = 2.6                                                     # CDB, Dec 8: larger, over the full height
+    g = layer("figure", facing_figure(cx[0] - 2.0, 16.0, R=72.0, D=14.0, half=0.33, ra=0.85, sw=0.6, ls=fs)
+              + mixed(cx[0] - 2.0, 44.6, ["the stacking is set by the atom that faces ", ("$", r"\bm X^1(\bm r)"),
+                                          " along the normal"], SZ["body"], "middle")[0])
     x0 = cx[1] - cw / 2 - 2.0
     rows = [
-        (9.0, ["atoms: ", ("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
-        (16.0, ["facing atom: ", ("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}"), ",  ",
+        (10.0, ["atoms: ", ("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
+        (19.5, ["facing atom: ", ("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}"), ",  ",
                 ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
-        (23.0, ["expand: ", ("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i"), ",  ",
+        (29.0, ["expand: ", ("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i"), ",  ",
                 ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
-        (31.0, [("$", r"D=\frac{\Delta h-\bm w\cdot\nabla h_1}{N}"), ",   ",
+        (40.0, [("$", r"D=\frac{\Delta h-\bm w\cdot\nabla h_1}{N}"), ",   ",
                 ("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+\frac{D}{N}\nabla h_1")]),
-        (38.0, [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1"), ",  ",
+        (50.0, [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1"), ",  ",
                 ("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
     ]
     g += layer("derivation", "".join(mixed(x0, y, parts, SZ["body"])[0] for y, parts in rows))
     g += layer("second order",
-               mixed(80, 54.0, ["to second order in the slope:   ",
+               mixed(80, 64.0, ["to second order in the slope:   ",
                                 ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
                                 ("$", r"D\simeq\Delta h-\bm w\cdot\nabla h-\tfrac12h_0|\nabla h|^2")],
-                     SZ["body"], "middle")[0])
+                     SZ["key"], "middle")[0])
     save("stacking", g)
 
 
 def cost_derivation():
     """the steps behind 'two ways to fix the stacking' (slides2.mechanisms), as plain lines (CDB, Dec 7: the main slide
-    keeps only the results). Graphene on hBN: lambda + 2 mu = 21.45 and 17.44 eV/A^2, kappa_b = 1.46 + 1.29 eV,
-    h0 = 3.4 A: h0^2/(kappa_b K_par) = 40.4, sqrt(kappa_b K_par) = 0.53 A."""
-    x0 = 12.0
-    rows = [
-        (8.0, ["near the rigid stacking, ", ("$", r"\bm\phi=\bm\phi_0+\bm\Delta"), ":   ",
-               ("$", r"\textstyle\int V(\bm\phi)\simeq\int V(\bm\phi_0)+\int\bm f\cdot\bm\Delta"),
-               ",   moiré force ", ("$", r"\bm f=\partial V/\partial\bm\phi")]),
-        (17.0, ["in-plane, each layer:   ",
-                ("$", r"\textstyle E_l=\frac12(\lambda_l+2\mu_l)\sum_{\bm g}g^2|\bm u_{l,\bm g}|^2"),
-                "   (longitudinal)"]),
-        (24.0, ["at fixed ", ("$", r"\bm\Delta=\bm u_2-\bm u_1"), ", minimize over ", ("$", r"\bm u_1+\bm u_2"), ":   ",
-                ("$", r"\textstyle E=\frac12\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel"), ",   ",
-                ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")]),
-        (33.0, ["bending:   ", ("$", r"\textstyle E_b=\frac12\kappa_b\sum_{\bm g}g^4|\bar h_{\bm g}|^2"), ",   ",
-                ("$", r"\kappa_b=\kappa_1+\kappa_2")]),
-        (40.0, [("$", r"\bm\Delta=h_0\nabla\bar h"), "  ⇒  ", ("$", r"\bm\Delta_{\bm g}=ih_0\,\bm g\,\bar h_{\bm g}"),
-                "   (longitudinal),   so   ",
-                ("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")]),
-        (49.0, ["ratio, the same for every ", ("$", r"\bm g"), ":   ", ("$", r"h_0^2/\kappa_bK_\parallel\approx40"),
-                "   for graphene on hBN   (", ("$", r"\lambda+2\mu=21.5"), " and ", ("$", "17.4"), " eV/Å², ",
-                ("$", r"\kappa_b=2.75"), " eV, ", ("$", r"h_0=3.4"), " Å)"]),
-        (58.0, ["twisted bilayer graphene: ", ("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"),
-                " relaxes by local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"), "; ", ("$", r"h_0\nabla\bar h"),
-                " is curl free and cannot supply them"]),
-    ]
-    g = layer("steps", "".join(mixed(x0, y, parts, SZ["body"])[0] for y, parts in rows))
+    keeps only the results; Dec 8: larger, in two columns, in-plane and bending, over the full height). Graphene on hBN:
+    lambda + 2 mu = 21.45 and 17.44 eV/A^2, kappa_b = 1.46 + 1.29 eV, h0 = 3.4 A: h0^2/(kappa_b K_par) = 40.4."""
+    cx, cw = columns(2, gutter=8)
+    fs = 2.5
+    g = layer("moire force", mixed(80, 7.0, ["near the rigid stacking, ", ("$", r"\bm\phi=\bm\phi_0+\bm\Delta"), ":   ",
+                                             ("$", r"\textstyle\int V(\bm\phi)\simeq\int V(\bm\phi_0)+\int\bm f\cdot\bm\Delta"),
+                                             ",   moiré force ", ("$", r"\bm f=\partial V/\partial\bm\phi")], fs, "middle")[0])
+    left = [(18.0, ["in-plane, each layer (longitudinal):"]),
+            (26.0, [("$", r"\textstyle E_l=\frac12(\lambda_l+2\mu_l)\sum_{\bm g}g^2|\bm u_{l,\bm g}|^2")]),
+            (35.0, ["at fixed ", ("$", r"\bm\Delta=\bm u_2-\bm u_1"), ", minimize over ", ("$", r"\bm u_1+\bm u_2"), ":"]),
+            (43.0, [("$", r"\textstyle E=\frac12\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel"), ",   ",
+                    ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")])]
+    right = [(18.0, ["bending:"]),
+             (26.0, [("$", r"\textstyle E_b=\frac12\kappa_b\sum_{\bm g}g^4|\bar h_{\bm g}|^2"), ",   ",
+                     ("$", r"\kappa_b=\kappa_1+\kappa_2")]),
+             (35.0, [("$", r"\bm\Delta=h_0\nabla\bar h"), "  ⇒  ", ("$", r"\bm\Delta_{\bm g}=ih_0\,\bm g\,\bar h_{\bm g}"),
+                     "  (longitudinal), so"]),
+             (43.0, [("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")])]
+    g += layer("in-plane", "".join(mixed(cx[0], y, parts, fs, "middle")[0] for y, parts in left))
+    g += layer("bending", "".join(mixed(cx[1], y, parts, fs, "middle")[0] for y, parts in right))
+    g += layer("ratio", mixed(80, 55.0, ["ratio, the same for every ", ("$", r"\bm g"), ":   ",
+                                         ("$", r"h_0^2/\kappa_bK_\parallel\approx40"), "   for graphene on hBN"],
+                              SZ["key"], "middle")[0]
+               + mixed(80, 59.6, ["(", ("$", r"\lambda+2\mu=21.5"), " and ", ("$", "17.4"), " eV/Å², ",
+                                  ("$", r"\kappa_b=2.75"), " eV, ", ("$", r"h_0=3.4"), " Å)"], SZ["label"], "middle")[0])
+    g += layer("twisted bilayer", mixed(80, 68.0, ["twisted bilayer graphene: ", ("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"),
+                                                   " relaxes by local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"), "; ",
+                                                   ("$", r"h_0\nabla\bar h"), " is curl free and cannot supply them"],
+                                        fs, "middle")[0])
     save("cost", g)
+
+
+def interlayer():
+    """CDB, Dec 8: the interlayer tunneling of a bent bilayer with the corrected coefficients (checked against the
+    lattice sums, Dec 7): alpha_1 without the 1/2, alpha_2 with the opposite sign, the hopping at a + phi + d z. The
+    slope enters through y . grad h; Vafek and Kang [PRB 107, 075123, Eq. (15)] take the heights at the center of mass,
+    which keeps the interlayer distance but not the slope."""
+    fs = 2.5
+    rows = [
+        (8.0, ["pure out-of-plane, layers at ", ("$", r"h\pm d/2"), ", in-plane separation ",
+               ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"]),
+        (16.0, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
+                      r"t\big(\bm y+[d+h(\bm r+\tfrac{\bm y}2)-h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)"), ",   ",
+                ("$", r"t\simeq t_0+(\bm y\cdot\nabla h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla h)^2\,\partial_z^2t_0")]),
+        (25.0, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), ", ", ("$", r"T_{\rm BA}"),
+                " the dimer):   ", ("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla h|^2"), ",   ",
+                ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_xh+i\partial_yh)+\alpha_2(\partial_xh-i\partial_yh)^2")]),
+        (34.5, [("$", r"\alpha_1=-\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+d\hat{\bm z})"),
+                ",   ", ("$", r"\alpha_2=-\frac12\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+                             r"\partial_z^2t(\bm a+\bm\phi+d\hat{\bm z})")]),
+        (44.0, [("$", r"\alpha_3=\frac14\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,a^2\,\partial_z^2t(\bm a+d\hat{\bm z})")]),
+        (53.5, ["isotropic hopping: ", ("$", r"(\bm y\cdot\nabla h)\,\partial_zt=d\,(\nabla h\cdot\nabla_{\bm y})\,t"),
+                ",  so to first order ", ("$", r"T(\bm\phi)\to T(\bm\phi+d\nabla h)"), ": the stacking along the normal"]),
+        (63.0, ["Vafek and Kang [Eq. (15)]: the heights at the center of mass, ",
+                ("$", r"t\big(\bm y+[h_1(\bm r)-h_2(\bm r)]\hat{\bm z}\big)"),
+                ": the interlayer distance, not the slope"]),
+    ]
+    g = layer("tunneling", "".join(mixed(80, y, parts, fs, "middle")[0] for y, parts in rows))
+    save("interlayer", g)
 
 
 # ------------------------------------------------------------------ free-standing moirés: the three box conditions
@@ -170,15 +204,15 @@ def energetics():
     """the energetics of the free-standing moirés (CDB, Dec 7: is the 2x1 really much more stable?), in the style of
     the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py"""
     g = layer("energetics", fig("suspended/energetics", 80, 3.0, 144)
-              + mixed(80, 70.4, [("$", r"\Delta E"), ": the lowest state of each supercell minus that of the moiré cell;  "
-                                 "rms: the lowest state over the three cells (solid) and the moiré cell alone (dotted);  "
-                                 "18 shells"], SZ["small"], "middle")[0])
+              + mixed(80, 69.4, [("$", r"\Delta E"), ": lowest supercell state minus the moiré cell;   rms: lowest state "
+                                 "(solid), moiré cell alone (dotted)"], SZ["label"], "middle")[0])
     save("energetics", g)
 
 
 def make_all():
     stacking_derivation()
     cost_derivation()
+    interlayer()
     suspended_backup("ghbnsc")
     suspended_backup("ghbn")                                # the moiré cell alone, as on the poster: the nematic phase
     suspended_backup("tbg")

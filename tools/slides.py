@@ -21,7 +21,8 @@ FOLDERS = {"introduction": ("moire", "flatbands", "phases", "relax", "relaxbands
                                 "suspended-free"),
            "bending-to-moire": ("question",),
            "outlook": ("electrons", "tunneling"),
-           "backup": ("stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "suspended-tbg", "energetics")}
+           "backup": ("stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "suspended-tbg", "energetics",
+                      "interlayer")}
 
 
 def save(name, content, h=76.4, title=None):
