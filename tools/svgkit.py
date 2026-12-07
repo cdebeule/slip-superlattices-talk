@@ -1,8 +1,8 @@
 """svgkit.py: helpers to write Inkscape-editable slide SVGs in the style of CDB's talks (v2, Dec 7 2026).
 
-Units are mm (viewBox in mm). All text is Noto Sans. Equations are TexText objects (LaTeX in Noto Sans:
-noto-sans with mathastext, preamble textext_noto_sans.tex) that can be re-edited with TexText in Inkscape. Citations are green,
-details are black (no gray text), boxes are thin (0.15 mm), as in the decks."""
+Units are mm (viewBox in mm). Text is Noto Sans; equations are TexText objects in standard LaTeX (Computer Modern, the
+packages of CDB's TexText preamble, textext_preamble.tex), which can be re-edited with TexText in Inkscape. Citations are
+green, details are black (no gray text), key boxes follow CDB's style (0.2 mm line, bold keyword), as in the decks."""
 import base64
 import copy
 import hashlib
@@ -21,15 +21,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent      # the repository: sli
 TMP = pathlib.Path(tempfile.gettempdir()) / "slip_talk_build"
 DATA = ROOT / "tools" / "data"                            # inputs of the generators, e.g. gamma_cut.csv
 TMP.mkdir(parents=True, exist_ok=True)
-TEXMF = os.environ.get("TEXMFHOME", "")  # where noto and noto-sans are, if not in the TeX distribution
+TEXMF = os.environ.get("TEXMFHOME", "")  # extra TeX packages, if any are not in the TeX distribution
 
 W, H = 160.0, 76.4                       # regular slide; full page 160 x 90
 FONT = "Noto Sans"
-SZ = dict(key=3.0, body=2.33, label=2.08, small=1.85, cite=1.76, outline=10 * 0.352778)   # outline: 10 pt   # font sizes (mm)
+SZ = dict(key=2.8, body=2.33, label=2.08, small=1.85, cite=1.76, outline=10 * 0.352778)   # outline: 10 pt   # font sizes (mm)
 C = dict(navy="#011f5b", cite="#44aa00", slip="#b30000", period="#c0143c", ph="#9a9a9a",
-         top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#ececec", pink="#ffd5f6", green="#ccffaa")
+         top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa")
 ENERGY = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]       # stacking energy, min -> max (the poster's maps)
 BOX = 0.15                                                  # stroke width of boxes (mm), as in the decks
+KEYBOX = dict(sw=0.2, h=2.9, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)
 MARGIN = 8.0                                                # left and right margins of the content (mm)
 
 
@@ -59,6 +60,7 @@ def textwidth(runs, size):
     """width (mm) of text runs [(text, fmt)] at font size `size` (mm)"""
     w = 0.0
     for s, f in runs_of(runs):
+        f = f.replace("h", "")
         if f not in _fcache:                      # Noto Sans is one variable font here: set its weight
             font = ImageFont.truetype(_font_file(_FONTS[f]), 200)
             try:
@@ -153,20 +155,20 @@ def image(x, y, w, h, png, opacity=None):
 # Inkscape's PDF import (as in TexText), and the group transform maps pt to mm times the scale factor.
 TT_NS = "http://www.iki.fi/pav/software/textext/"
 TT_VERSION = "1.13.0"
-TT_PREAMBLE_FILE = ROOT / "textext_noto_sans.tex"
+TT_PREAMBLE_STORED = "/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex"   # CDB's preamble
+TT_PREAMBLE_FILE = ROOT / "textext_preamble.tex"            # the same packages, for compiling here
 TT_PREAMBLE = "\n".join([
-    r"% Noto Sans text and math for TexText (pdflatex). The equations in the slides use this preamble.",
-    r"\documentclass[10pt,border=0pt]{standalone}",
-    r"\usepackage[LGR,T1]{fontenc}",
-    r"\usepackage[sfdefault]{noto-sans}",
-    r"\usepackage{amsmath,amssymb}",
-    r"\usepackage[italic,LGRgreek,defaultmathsizes]{mathastext}",
+    r"% The packages of CDB's TexText preamble (default_packages.tex: TexText's defaults and bm), in the standalone",
+    r"% class: standard LaTeX math (Computer Modern). Each equation stores CDB's own preamble path.",
+    r"\documentclass[10pt,border=2pt]{standalone}",
+    r"\usepackage{amsmath,amsthm,amssymb,amsfonts}",
+    r"\usepackage{color}",
     r"\usepackage{bm}",
-    r"\usepackage{xcolor}",
 ]) + "\n"
-TT_PREAMBLE_FILE.parent.mkdir(parents=True, exist_ok=True)
 if not TT_PREAMBLE_FILE.exists() or TT_PREAMBLE_FILE.read_text() != TT_PREAMBLE:
     TT_PREAMBLE_FILE.write_text(TT_PREAMBLE)
+TT_BORDER = 2.0                                             # pt around the TeX box: glyph overshoots are kept, as in TexText
+MATH_SCALE = 1.15                                           # Computer Modern beside Noto Sans: the same visual size
 TT_ALIGN = {"c": "middle center", "w": "middle left", "e": "middle right",
             "bl": "middle left", "bc": "middle center", "br": "middle right"}
 PT = 25.4 / 72                                               # mm per pt (PDF points)
@@ -177,22 +179,23 @@ def _rgb(hexcolor):
 
 
 def tt_source(expr, color=None):
-    """the LaTeX that TexText stores: inline math in display style, standard macros only, so the equation
-    compiles with any preamble that loads amsmath and color"""
-    expr = re.sub(r"\\hb(?![A-Za-z])", r"\\bar h", expr)
-    expr = re.sub(r"\\bm(?![A-Za-z])", r"\\boldsymbol", expr)
+    """the LaTeX that TexText stores: inline math (display style where it has sums, integrals or fractions), standard
+    commands only (amsmath, bm, color), so it compiles with CDB's preamble"""
+    expr = re.sub(r"\\hb(?![A-Za-z])", r"\\bar{h}", expr)
     expr = expr.replace(r"\textcolor{slip}", rf"\textcolor[rgb]{{{_rgb(C['slip'])}}}")
     expr = expr.replace(r"\textcolor{navy}", rf"\textcolor[rgb]{{{_rgb(C['navy'])}}}")
+    expr = expr.replace(r"\textcolor{period}", rf"\textcolor[rgb]{{{_rgb(C['period'])}}}")
     if color and color.lower() != "#000000":
         expr = rf"\color[rgb]{{{_rgb(color)}}}" + expr
-    return r"$\displaystyle " + expr + "$"
+    display = any(k in expr for k in (r"\sum", r"\int", r"\frac", r"\prod", r"\oint"))
+    return "$" + (r"\displaystyle " if display else "") + expr + "$"
 
 
 def latex(src):
     r"""TexText source -> (SVG text, ascent/total height of the TeX box); cached on disk. The document is TexText's
     own (preamble, \pagestyle{empty}, the source in the body) and the PDF goes through Inkscape's poppler-cairo
     import, as in TexText (pdftocairo's SVG shrinks the glyphs by 5% and shifts them)."""
-    key = hashlib.md5((TT_PREAMBLE + src + "|inkscape").encode()).hexdigest()[:16]
+    key = hashlib.md5((TT_PREAMBLE + src + "|inkscape|cm").encode()).hexdigest()[:16]
     tex, pdf, svg, dim = (TMP / f"tt_{key}.{e}" for e in ("tex", "pdf", "svg", "dim"))
     if not svg.exists() or not dim.exists():
         tex.write_text(TT_PREAMBLE + "\\pagestyle{empty}\n\\begin{document}\n\\sbox0{" + src + "}"
@@ -206,7 +209,7 @@ def latex(src):
         dim.write_text(" ".join(m.groups()))
         pdf_to_svg(pdf, svg)
     ht, dp, wd = (float(v) for v in dim.read_text().split())
-    return svg.read_text(), ht / (ht + dp) if ht + dp > 0 else 1.0
+    return svg.read_text(), ht, dp, wd
 
 
 def pdf_to_svg(pdf, svg):
@@ -257,7 +260,7 @@ def _tt_body(svg_text):
 
 def _tt_attrs(src, scale, alignment, jac):
     meta = dict(version=TT_VERSION, texconverter="pdflatex", pdfconverter="inkscape",
-                text=src.encode("unicode_escape").decode("utf-8"), preamble=str(TT_PREAMBLE_FILE),
+                text=src.encode("unicode_escape").decode("utf-8"), preamble=TT_PREAMBLE_STORED,
                 scale=f"{scale:g}", alignment=alignment, jacobian_sqrt=repr(jac))
     return " ".join(f'textext:{k}="{html.escape(v, quote=True)}"' for k, v in meta.items())
 
@@ -266,16 +269,15 @@ def eq(expr, x, y, size=SZ["body"], anchor="c", color=None):
     """an equation (a TexText object) at font size `size` (mm). anchor: 'c' center of the box, 'w'/'e' left/right
     middle, 'bl'/'bc'/'br' left/center/right on the baseline y. Returns (group, width, height, ascent)"""
     src = tt_source(expr, color)
-    s, frac = latex(src)
-    vx, vy, vw, vh = _viewbox(s)
-    scale = round(size / 3.514, 3)                 # TexText scale factor: 10 pt LaTeX at scale 1 is 3.514 mm
+    s, ht, dp, wd = latex(src)
+    scale = round(size * MATH_SCALE / 3.514, 3)    # TexText scale factor: 10 pt LaTeX at scale 1 is 3.514 mm
     k = scale * PT                                 # pt -> mm
-    w, h = vw * k, vh * k
-    asc = frac * h
+    w, h, asc = wd * k, (ht + dp) * k, ht * k      # the TeX box, for the layout
     x0 = {"c": x - w / 2, "w": x, "e": x - w, "bl": x, "bc": x - w / 2, "br": x - w}[anchor]
     y0 = y - asc if anchor.startswith("b") else y - h / 2
+    b = TT_BORDER * k                              # the page has a border, so no glyph is clipped to the TeX box
     body = _prefix_ids(_tt_body(s))
-    g = (f'<g id="eq{_uid[0]}" transform="matrix({k!r},0,0,{k!r},{x0:.4f},{y0:.4f})" '
+    g = (f'<g id="eq{_uid[0]}" transform="matrix({k!r},0,0,{k!r},{x0 - b:.4f},{y0 - b:.4f})" '
          f'{_tt_attrs(src, scale, TT_ALIGN[anchor], k)}>{body}</g>')
     return g, w, h, asc
 
@@ -304,6 +306,12 @@ def mixed(x, y, parts, size=SZ["body"], anchor="start", color="#000000", gap=Non
             g += eq(p, cx, y, size, "bl", color=None if color == "#000000" else color)[0]
             cx += w + gap
         else:
+            rx = cx
+            for s_, f_ in runs_of(p):
+                rw = textwidth([(s_, f_)], size)
+                if "h" in f_:
+                    g = rect(rx - 0.35, y - 0.86 * size, rw + 0.7, 1.16 * size, stroke="none", fill=C["pink"]) + g
+                rx += rw
             g += text(cx, y, p, size, color=color)
             cx += w
     return g, wsum
@@ -321,16 +329,17 @@ def _parts(content):
     return content
 
 
-def keybox(cx, cy, content, size=SZ["key"], padx=1.8, width=None, fill="none", sw=BOX):
-    """a key message in a thin black box centered at (cx, cy); content: text, runs, or mixed() parts.
-    width: force the box width (to give several boxes on one slide the same size). Returns (group, w, h)"""
+def keybox(cx, cy, content, size=SZ["key"], padx=KEYBOX["padx"], width=None, fill="none", sw=KEYBOX["sw"]):
+    """a key message in CDB's style: a thin black box (0.2 mm), about 2.9 times the text height, centered at
+    (cx, cy); content: text, runs (fmt 'b' bold, 'h' pink highlight), or mixed() parts. width: force the box width
+    (several boxes on one slide of one size). Returns (group, w, h)"""
     g, w = mixed(cx, cy + 0.36 * size, _parts(content), size, "middle")
     bw = width or w + 2 * padx
-    bh = 1.9 * size
+    bh = KEYBOX["h"] * size
     return rect(cx - bw / 2, cy - bh / 2, bw, bh, fill=fill, sw=sw) + g, bw, bh
 
 
-def boxwidth(content, size=SZ["key"], padx=1.8):
+def boxwidth(content, size=SZ["key"], padx=KEYBOX["padx"]):
     """the width keybox() gives this content"""
     return mixed(0, 0, _parts(content), size)[1] + 2 * padx
 

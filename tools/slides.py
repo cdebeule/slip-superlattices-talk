@@ -4,20 +4,21 @@ Part 1 (title, acknowledgments, outline and dividers, introduction) and shared h
 Grid: content between x = 8 and 152 mm; boxes 0.15 mm; key messages at 3.0 mm in boxes of one height."""
 import pathlib
 
-from svgkit import (BOX, C, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, keybox, layer, line,
+from svgkit import (BOX, C, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
                     mixed, own, placeholder, rect, text, textwidth)
 from svgkit import cite as _cite
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SL, FG = ROOT / "slides", ROOT / "figures"
 SL.mkdir(parents=True, exist_ok=True)
-KEYH = 1.9 * SZ["key"]                       # height of every key-message box
+KEYH = 2.9 * SZ["key"]                       # height of every key-message box (CDB's style)
 
 
 # slides of a part go into a folder of their own (as in CDB's talks): slides/<folder>/<frame>-<k>.svg
 FOLDERS = {"introduction": ("moire", "flatbands", "phases", "relax", "relaxbands"),
-           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "suspended",
-                                "question")}
+           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled", "suspended"),
+           "bending-to-moire": ("question",),
+           "backup": ("stacking", "suspended-ghbn", "suspended-tbg")}
 
 
 def save(name, content, h=76.4, title=None):
@@ -138,7 +139,7 @@ def titleslide_3d():
     g += text(6, 86.0, "9 December 2026 @ CTCP, National Yang Ming Chiao Tung University", 2.8)
     g += placeholder(125, 78, 13, 10, ["NCKU", "logo"])
     g += placeholder(141, 78, 13, 10, ["QFort", "logo"])
-    save("titleslide", g, h=90)
+    save("titleslide-generated", g, h=90)                      # slides/titleslide.svg is CDB's edited version
 
 
 # ------------------------------------------------------------------ acknowledgments
@@ -152,11 +153,14 @@ def acknowledgments():
         for j, line in enumerate(lines):
             g += text(x, 34.0 + 3.0 * j, line, SZ["small"], anchor="middle")
     g += own(80, 44.5, ", L. Covaci, and T.-M. Chen, in preparation", anchor="middle")
+    from svgkit import image
     runs = [("Funding", "b"), (": NCKU start-up grant", "")]
     tw = textwidth(runs, SZ["body"])
-    x0 = 80 - (15 + 4 + tw) / 2
-    g += placeholder(x0, 55, 15, 15, ["NCKU", "logo"])
+    qw = 7.0 * 839 / 302                                      # the QFort logo, 7 mm high (figures/logos, from CDB)
+    x0 = 80 - (15 + 4 + tw + 6 + qw) / 2
+    g += image(x0, 55, 15, 15 * 958 / 960, FG / "logos" / "ncku.png")
     g += text(x0 + 19, 63.3, runs, SZ["body"])
+    g += image(x0 + 19 + tw + 6, 59.0, qw, 7.0, FG / "logos" / "qfort.png")
     save("acknowledgments", g)
 
 
@@ -219,8 +223,8 @@ def moire(n):
                    + caption(cx[1], yc, "lattice mismatch", [["lattice constants ", ("$", "a"), " and ", ("$", r"(1+\epsilon)\,a"), ""],
                                                              ["e.g. graphene on hBN, ", ("$", r"\epsilon\approx1.8\%")]]))
         box, bw, bh = keybox((cx[0] + cx[1]) / 2, 64.0,
-                             [("$", r"L\simeq a/\sqrt{\epsilon^2+\theta^2}"), "  ≈ 14 nm for ", ("$", r"\theta=1^\circ"),
-                              " or graphene on hBN"], SZ["key"])
+                             [("moiré period ", "b"), ("$", r"L\simeq a/\sqrt{\epsilon^2+\theta^2}"), ": ",
+                              ("$", r"\approx14"), " nm for ", ("$", r"\theta=1^\circ"), " or graphene on hBN"], SZ["key"])
         g += layer("moire period", box)
     if n >= 3:
         x = cx[2]
@@ -257,18 +261,36 @@ def flatbands(n):
 
 
 # ------------------------------------------------------------------ frame 2: quantum phases in moire materials
-COLS = [
-    ("twisted bilayer graphene", "correlated insulators and superconductivity",
-     ["panel from Cao et al. (2018):", "insulating and superconducting states", "in the magic-angle flat bands"],
-     [("Y. Cao et al.", "Nature", "556", "80 (2018)"), ("Y. Cao et al.", "Nature", "556", "43 (2018)")]),
-    ("TMD heterobilayers", "Hubbard physics, Mott and Wigner crystal states",
-     ["panel from Tang et al. or Regan et al. (2020):", "insulating states at integer and", "fractional fillings of WSe₂/WS₂"],
-     [("Y. Tang et al.", "Nature", "579", "353 (2020)"), ("E. C. Regan et al.", "Nature", "579", "359 (2020)")]),
-    ("topology", "quantum and fractional anomalous Hall effects",
-     ["panel: quantized Hall resistance", "(TBG on hBN, twisted MoTe₂,", "rhombohedral graphene on hBN)"],
-     [("M. Serlin et al.", "Science", "367", "900 (2020)"), ("J. Cai et al.", "Nature", "622", "63 (2023)"),
-      ("H. Park et al.", "Nature", "622", "74 (2023)"), ("Z. Lu et al.", "Nature", "626", "759 (2024)")]),
+COLS = [   # (heading, subheading, panel from figures/papers, citations: the panel's source first)
+    ("twisted bilayer graphene", "correlated insulators and superconductivity", "cao2018_sc.png",
+     [("Y. Cao et al.", "Nature", "556", "43 (2018)"), ("Y. Cao et al.", "Nature", "556", "80 (2018)")]),
+    ("TMD heterobilayers", "Hubbard physics, Mott and Wigner crystal states", "regan2020_odrc.png",
+     [("E. C. Regan et al.", "Nature", "579", "359 (2020)"), ("Y. Tang et al.", "Nature", "579", "353 (2020)")]),
+    ("topology", "quantum and fractional anomalous Hall effects", "lu2024_fqah.png",
+     [("Z. Lu et al.", "Nature", "626", "759 (2024)"), ("M. Serlin et al.", "Science", "367", "900 (2020)"),
+      ("J. Cai et al.", "Nature", "622", "63 (2023)"), ("H. Park et al.", "Nature", "622", "74 (2023)")]),
 ]
+
+
+def paper(name, cx, y, height=None, width=None):
+    """a panel cropped from a paper (figures/papers, tools/paper_panels.py), centered at cx with its top at y;
+    returns (group, width, height)"""
+    from PIL import Image
+    from svgkit import image
+    png = FG / "papers" / name
+    w0, h0 = Image.open(png).size
+    w, h = (width, width * h0 / w0) if width else (height * w0 / h0, height)
+    if png.suffix == ".jpg":
+        return jpeg(cx - w / 2, y, w, h, png), w, h
+    return image(cx - w / 2, y, w, h, png), w, h
+
+
+def jpeg(x, y, w, h, path):
+    import base64
+    raw = base64.b64encode(pathlib.Path(path).read_bytes()).decode()
+    data = "\n".join(raw[i:i + 76] for i in range(0, len(raw), 76))
+    return (f'<image x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" preserveAspectRatio="none" '
+            f'xlink:href="data:image/jpeg;base64,{data}"/>')
 
 
 def phases(n):
@@ -278,13 +300,13 @@ def phases(n):
     bw = max(boxwidth(top), boxwidth(bot))
     g = layer("message", keybox(80, 4.0 + KEYH / 2, top, width=bw)[0])
     cx, cw = columns(3)
-    for i, (head, sub, ph, refs) in enumerate(COLS[:n]):
-        x, left = cx[i], cx[i] - cw / 2
+    for i, (head, sub, png, refs) in enumerate(COLS[:n]):
+        x = cx[i]
         c = (text(x, 16.0, [(head, "b")], SZ["body"], anchor="middle")
              + text(x, 19.6, sub, SZ["small"], anchor="middle")
-             + placeholder(left, 22.0, cw, 25.0, ph))
+             + paper(png, x, 21.8, height=27.0)[0])
         for j, (au, jo, vo, rest) in enumerate(refs):
-            c += cite(x, 50.5 + 2.6 * j, au, jo, vo, rest, anchor="middle")
+            c += cite(x, 52.0 + 2.6 * j, au, jo, vo, rest, anchor="middle")
         g += layer(head, c)
     if n == 3:
         g += layer("structure matters", keybox(80, 69.0, bot, width=bw)[0])
@@ -293,68 +315,85 @@ def phases(n):
 
 # ------------------------------------------------------------------ frame 3: lattice relaxation
 def relax(n):
-    L0, L1, R0, R1 = MARGIN, 78.0, 82.0, W - MARGIN          # left and right columns
-    top = 4.0
-    ideas = rect(L0, top, L1 - L0, 18.5) + text(L0 + 3.0, top + 5.4, [("key ideas", "b"), (":", "")], SZ["body"])
-    for j, s in enumerate(("1. the moiré modulates the layer stacking", "2. some stackings are energetically favorable",
-                           "3. stacking deformations cost elastic energy")):
-        ideas += text(L0 + 17.0, top + 5.4 + 4.6 * j, s, SZ["body"])
-    xm, yb = (L0 + L1) / 2, 31.0
-    e, bounds, ew = terms([r"\bm\delta(\bm r)=", r"\bm\phi_0(\bm r)", r"+", r"\bm u_2(\bm r)-\bm u_1(\bm r)"], xm, yb)
-    box = rect(xm - ew / 2 - 2.2, yb - 0.70 * KEYH, ew + 4.4, KEYH) + e
-    lab = (text((bounds[1][0] + bounds[1][1]) / 2, yb + 4.6, "rigid moiré", SZ["small"], anchor="middle")
-           + text((bounds[3][0] + bounds[3][1]) / 2, yb + 4.6, "relaxation", SZ["small"], anchor="middle"))
-    g = layer("key ideas", ideas + box + lab)
-    xr = (R0 + R1) / 2
-    g += layer("stacking energy", text(xr, top + 2.4, [("bilayer graphene", "b")], SZ["label"], anchor="middle")
-               + fig("stacking_energy", xr, top + 4.0, 60))
-    ph_top, ph_h = 43.0, 18.0
+    """lattice relaxation, for twisted bilayer graphene: the rigid stacking phi0(r) = theta z x r visits every
+    stacking; AB and BA are lowest; the layers twist locally so that AB/BA domains grow, separated by partial shear
+    dislocations (Alden et al. 2013: dark-field TEM of AB/BA domains; Yoo et al. 2019: TEM of reconstructed TBG)"""
+    cx, cw = columns(3)
+    top, yc = 4.6, 36.4                                      # headings; first caption line
+    heads = [("rigid moiré", ""), ("stacking energy", "bilayer graphene"), ("relaxed", "")]
+    _, mh = figsize("twist_moire_stackings", 30)
+    rigid = (text(cx[0], top, [(heads[0][0], "b")], SZ["body"], anchor="middle")
+             + fig("twist_moire_stackings", cx[0], top + 2.0, 30)
+             + mixed(cx[0], yc, [("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r")], SZ["body"], "middle")[0]
+             + text(cx[0], yc + 3.8, "every stacking appears", SZ["label"], anchor="middle"))
+    energy = (text(cx[1], top, [(heads[1][0], "b"), (f" ({heads[1][1]})", "")], SZ["body"], anchor="middle")
+              + fig("stacking_energy", cx[1], top + 3.5, 42)
+              + mixed(cx[1], yc, [("$", r"V(\bm\phi)"), ": AB and BA lowest, AA highest"], SZ["label"], "middle")[0])
+    g = layer("rigid moiré", rigid) + layer("stacking energy", energy)
     if n >= 2:
-        wph = (L1 - L0 - 4.0) / 2
-        c = (placeholder(L0, ph_top, wph, ph_h, ["panel: dark-field TEM,", "AB/BA domains and", "domain walls in",
-                                                  "bilayer graphene"])
-             + cite(L0 + wph / 2, ph_top + ph_h + 3.0, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)", "middle")
-             + placeholder(L0 + wph + 4.0, ph_top, wph, ph_h, ["panel: TEM, twisted", "bilayer graphene",
-                                                                "reconstructed into", "AB/BA domains"])
-             + cite(L0 + 1.5 * wph + 4.0, ph_top + ph_h + 3.0, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
-        g += layer("experiment", c)
+        relaxed = (text(cx[2], top, [(heads[2][0], "b")], SZ["body"], anchor="middle")
+                   + placeholder(cx[2] - 15.0, top + 2.0, 30.0, mh, ["reuse: relaxed stacking", "map of TBG (soft-side",
+                                                                     "talk, triangular", "soliton network)"])
+                   + mixed(cx[2], yc, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)")],
+                           SZ["body"], "middle")[0]
+                   + text(cx[2], yc + 3.8, "the layers twist locally: AB and BA grow", SZ["label"], anchor="middle"))
+        g += layer("relaxed", relaxed)
     if n >= 3:
-        c = (placeholder(R0, ph_top, R1 - R0, ph_h, ["reuse: rigid vs relaxed stacking maps",
-                                                      "(soft-side talk, 'triangular soliton network')"])
-             + keybox(80, 71.6, [("relaxation: ", "b"), ("AB/BA domains separated by domain walls (partial dislocations)", "")])[0])
-        g += layer("rigid vs relaxed", c)
+        ph_top, ph_h = 44.0, 15.0
+        xa, xy = 36.0, 106.0
+        alden, wa, _ = paper("alden2013_df.jpg", xa, ph_top, height=ph_h)
+        yoo, wy, _ = paper("yoo2019_df.jpg", xy, ph_top, height=ph_h * 0.86)
+        c = (alden + text(xa, ph_top + ph_h + 2.4, "bilayer graphene: AB and BA domains (dark-field TEM)", SZ["small"],
+                          anchor="middle")
+             + cite(xa, ph_top + ph_h + 5.0, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)", "middle")
+             + yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, ph_top + ph_h * 0.86 + 2.4, lab, SZ["small"],
+                                  anchor="middle") for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
+             + text(xy, ph_top + ph_h + 2.4, "twisted bilayer graphene: triangles at small angles", SZ["small"],
+                    anchor="middle")
+             + cite(xy, ph_top + ph_h + 5.0, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle")
+             + keybox(80, 71.0, [("relaxation: ", ""), ("AB/BA domains", "b"),
+                                 (" separated by partial shear dislocations", "")])[0])
+        g += layer("experiment and message", c)
     save(f"relax-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 4: relaxation shapes the bands
 def relaxbands(n):
-    """why relaxation matters for electrons. Nam and Koshino (2017), in-plane relaxation of TBG: a gap of up to
-    ~20 meV opens between the lowest subband and the first excited one, on the electron and hole sides, for
-    roughly 1 deg < theta < 1.5 deg (Fig. 9: relaxed vs non-relaxed bands). Jung et al. (2015), aligned graphene on
+    """why relaxation matters for electrons. Nam and Koshino, PRB 96, 075311 (2017), corrected in PRB 101, 099901(E)
+    (2020): with in-plane relaxation a gap opens between the flat bands and the next ones, up to ~24-25 meV at 1.05 deg
+    (erratum Fig. 3(d)), nonzero from ~0.85 to ~1.45 deg (erratum Fig. 4(a)). Jung et al. (2015), aligned graphene on
     hBN: the gap at the Dirac point is ~1 meV with rigid lattices, ~7 meV with relaxation, ~20 meV with exchange
     (Fig. 1b)."""
     cx, cw = columns(2, gutter=8)
     top, ph_h = 13.0, 33.0
+    nk, wn, hn = paper("namkoshino2020_bands.png", cx[0], top, height=ph_h)
     g = layer("twisted bilayer graphene",
               text(cx[0], 6.5, [("twisted bilayer graphene", "b")], SZ["body"], anchor="middle")
               + text(cx[0], 10.2, "relaxation isolates the flat bands", SZ["label"], anchor="middle")
-              + placeholder(cx[0] - cw / 2, top, cw, ph_h, ["panel: rigid (dashed) and relaxed (solid) bands",
-                                                           "near the magic angle (Fig. 9)"])
-              + mixed(cx[0], top + ph_h + 5.0, ["gaps up to ~20 meV between the lowest subbands"], SZ["label"], "middle")[0]
-              + mixed(cx[0], top + ph_h + 8.6, ["and the next ones, for ", ("$", r"1^\circ\lesssim\theta\lesssim1.5^\circ")],
+              + nk + text(cx[0] + wn / 2 + 1.2, top + 6.0, "relaxed", SZ["small"])
+              + text(cx[0] + wn / 2 + 1.2, top + 9.0, "rigid", SZ["small"], color="#d40000")
+              + mixed(cx[0], top + ph_h + 4.6, ["gaps of ~25 meV between the flat bands and the next ones"],
                       SZ["label"], "middle")[0]
-              + cite(cx[0], top + ph_h + 13.0, "N. N. T. Nam and M. Koshino", "PRB", "96", "075311 (2017)", "middle"))
+              + mixed(cx[0], top + ph_h + 8.2, ["at ", ("$", r"\theta=1.05^\circ"), " (open for ",
+                                                ("$", r"0.9^\circ\lesssim\theta\lesssim1.4^\circ"), ")"],
+                      SZ["label"], "middle")[0]
+              + cite(cx[0], top + ph_h + 12.2, "N. N. T. Nam and M. Koshino", "PRB", "96", "075311 (2017)", "middle")
+              + text(cx[0], top + ph_h + 14.8, [("erratum: PRB ", ""), ("101", "b"), (", 099901 (2020)", "")], SZ["cite"],
+                     anchor="middle", color=C["cite"]))
     if n >= 2:
+        jg, wj, hj = paper("jung2015_gap.png", cx[1], top, height=ph_h)
         g += layer("graphene on hBN",
                    text(cx[1], 6.5, [("graphene on hBN", "b")], SZ["body"], anchor="middle")
                    + text(cx[1], 10.2, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
-                   + placeholder(cx[1] - cw / 2, top, cw, ph_h, ["panel: the gap against the lattice mismatch,",
-                                                                "rigid and relaxed (Fig. 1b)"])
-                   + mixed(cx[1], top + ph_h + 5.0, ["aligned: ~1 meV rigid, ~7 meV relaxed,"], SZ["label"], "middle")[0]
-                   + mixed(cx[1], top + ph_h + 8.6, ["~20 meV with exchange"], SZ["label"], "middle")[0]
-                   + cite(cx[1], top + ph_h + 13.0, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
-        g += layer("message", keybox(80, 70.0, [("the bands follow the relaxed stacking: ", ""), ("we need the structure", "b")])[0])
+                   + jg
+                   + mixed(cx[1], top + ph_h + 4.6, ["aligned: ~1 meV rigid, ~7 meV relaxed,"], SZ["label"], "middle")[0]
+                   + mixed(cx[1], top + ph_h + 8.2, ["~20 meV with exchange"], SZ["label"], "middle")[0]
+                   + cite(cx[1], top + ph_h + 12.2, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
+        g += layer("message", keybox(80, 65.6, [("structural relaxation", "b"), (" reshapes the moiré bands", "")])[0]
+                   + highlight(80, 73.0, [("different environments → different relaxation → ", ""),
+                                          ("different electronic properties", "b")], SZ["body"]))
     save(f"relaxbands-{n}", g)
+
 
 
 def make_all():

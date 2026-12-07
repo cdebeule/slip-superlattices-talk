@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image
 
 from svgkit import (BOX, C, DATA, ENERGY, ROOT, SZ, TEXMF, TMP, arrow, circle, document, energy_color, eq, image, line, pdf_to_svg,
+                    rect,
                     polyline, text)
 
 FIGS = ROOT / "figures"
@@ -290,8 +291,11 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     for xi in np.linspace(0, 1, npair):
         T, B = pair(xi)
         body += circle(Xs(T[0]), Ys(T[1]), 0.62, C["top"]) + circle(Xs(B[0]), Ys(B[1]), 0.62, C["bottom"])
-    body += text(Xs(0) - 1.8, Ys(A + d / 2) + 0.75, "2", SZ["label"], anchor="end")
-    body += text(Xs(0) - 1.8, Ys(A - d / 2) + 0.75, "1", SZ["label"], anchor="end")
+    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), 2.9, "e")[0]           # layer numbers (CDB: a bit bigger)
+    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), 2.9, "e")[0]
+    if kind != "flat":                                         # the mid-surface hbar, dashed
+        body += polyline(list(zip(Xs(x), Ys(hh))), color="#000000", sw=0.28, dash="1.0,0.8")
+        body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), 2.9, "w")[0]
     if kind == "flat":
         T, B = pair(0.375)
         xa = Xs(T[0]) + 3.2
@@ -311,24 +315,23 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += eq(r"\theta", Xs(T[0]) + (rr + 1.3) * math.cos(tm), Ys(T[1]) + (rr + 1.3) * math.sin(tm), SZ["label"])[0]
         ux, uy = Xs(T[0]) - Xs(B[0]), Ys(T[1]) - Ys(B[1])
         L_ = math.hypot(ux, uy)
-        px_, py_ = uy / L_, -ux / L_                     # perpendicular to the pair, pointing right
-        midp = ((Xs(T[0]) + Xs(B[0])) / 2 + 2.2 * px_, (Ys(T[1]) + Ys(B[1])) / 2 + 2.2 * py_)
-        body += eq(r"h_0", midp[0] + 0.3, midp[1] - 0.3, SZ["label"], "w")[0]
+        px_, py_ = -uy / L_, ux / L_                     # perpendicular to the pair, pointing up and to the right
+        midp = ((Xs(T[0]) + Xs(B[0])) / 2 + 1.4 * px_, (Ys(T[1]) + Ys(B[1])) / 2 + 1.4 * py_)
+        lab, lw, lh, _ = eq(r"h_0", midp[0], midp[1], SZ["label"], "w")
+        body += rect(midp[0] - 0.3, midp[1] - lh / 2 - 0.3, lw + 0.6, lh + 0.6, stroke="none", fill="#ffffff") + lab
         if label_delta:
             body += eq(r"h_0\sin\theta", (corner[0] + Xs(B[0])) / 2, corner[1] + 2.6, SZ["label"], "c",
                        color=C["slip"])[0]
     hmax = 2 * pad_t + (3.2 if kind == "bent" else 0.0)
-    return write(f"tilt_{kind}", body, pad_l + k + 2.0, hmax)
+    return write(f"tilt_{kind}", body, pad_l + k + (6.0 if kind != "flat" else 2.0), hmax)
 
 
-# ------------------------------------------------------------------ TikZ figures in Noto Sans
-NOTO_TIKZ = (r"\usepackage[LGR,T1]{fontenc}\usepackage[sfdefault]{noto-sans}\usepackage{amsmath,amssymb}"
-             r"\usepackage[italic,LGRgreek,defaultmathsizes]{mathastext}\usepackage{bm}")
+# ------------------------------------------------------------------ TikZ figures, in standard LaTeX
 
 
 def tikz_figure(name, source, drop_bottom=False):
-    """compile a TikZ standalone figure to SVG (text as paths), with all text in Noto Sans"""
-    src = source.replace(r"\usepackage{amsmath,bm}", NOTO_TIKZ)
+    """compile a TikZ standalone figure to SVG (text as paths), in CDB's fonts (standard LaTeX)"""
+    src = source                                               # standard LaTeX fonts, as CDB wrote it
     if drop_bottom:
         src = re.sub(r"%=+ stacking shift =+.*?\\end\{scope\}", "", src, flags=re.S)
     tex = TMP / f"{name}.tex"
