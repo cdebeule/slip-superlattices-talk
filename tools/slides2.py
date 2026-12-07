@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from slides import FG, KEYH, cite, fig, figsize, save, terms
-from svgkit import (BOX, C, MARGIN, SZ, TMP, W, arrow, circle, columns, energy_color, eq, keybox, layer, line,
+from svgkit import (BOX, C, DATA, MARGIN, SZ, TMP, W, arrow, circle, columns, energy_color, eq, keybox, layer, line,
                     mixed, placeholder, polyline, rect, text, textwidth)
 
 S3 = math.sqrt(3)
@@ -168,7 +168,7 @@ def domain_wall(x0, y0, w=64.0, h=16.0):
     """1D Peierls-Nabarro: the stacking goes from AB to BA across a wall of width ~ ell; the strip below is
     colored by the stacking energy along the path (the gamma_cut of bilayer graphene)"""
     import csv
-    rows = list(csv.DictReader(open(TMP / "gamma_cut.csv")))
+    rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
     s = np.array([float(r["s_A"]) for r in rows])
     gm = np.array([float(r["gamma_meV_per_cell"]) for r in rows])
     a0 = 2.46 / S3

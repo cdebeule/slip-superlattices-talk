@@ -2269,7 +2269,7 @@ M34.79 22.62L33.82 23.25M34.79 22.62L35.81 23.15M35.69 20.84L35.63 19.69M35.69 2
 </g>
 <text x="30.00" y="43.64" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
 <text x="18.47" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
-<g id="eq35" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,40.2695,45.7546)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq35" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,40.2695,45.7546)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u35-clip-0">
@@ -4396,7 +4396,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 </g>
 <text x="80.00" y="43.64" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">lattice mismatch</tspan></text>
 <text x="64.99" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">lattice constants </text>
-<g id="eq39" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,81.6022,46.2113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle a$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq39" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,81.6022,46.2113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle a$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(0,5.409)">
@@ -4407,7 +4407,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 
 </g>
 <text x="82.91" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> and </text>
-<g id="eq40" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,87.8467,45.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (1+\\epsilon)\\,a$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq40" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,87.8467,45.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (1+\\epsilon)\\,a$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u40-clip-0">
@@ -4489,7 +4489,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 </g>
 <text x="95.01" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"></text>
 <text x="66.15" y="50.64" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">e.g. graphene on hBN, </text>
-<g id="eq42" transform="matrix(0.1855611111111111,0,0,0.1855611111111111,86.2811,49.2971)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\epsilon\\approx1.8\\%$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.526" textext:alignment="middle left" textext:jacobian_sqrt="0.1855611111111111">
+<g id="eq42" transform="matrix(0.1855611111111111,0,0,0.1855611111111111,86.2811,49.2971)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\epsilon\\approx1.8\\%$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.526" textext:alignment="middle left" textext:jacobian_sqrt="0.1855611111111111">
 <defs>
 
     <clipPath id="u42-clip-0">
@@ -4554,7 +4554,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 </g>
 <g inkscape:groupmode="layer" inkscape:label="moire period">
 <rect x="14.90" y="61.15" width="80.20" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<g id="eq45" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,16.8797,61.9954)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle L\\simeq a/\\sqrt{\\epsilon^2+\\theta^2}$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq45" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,16.8797,61.9954)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle L\\simeq a/\\sqrt{\\epsilon^2+\\theta^2}$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u45-clip-0">
@@ -4713,7 +4713,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 
 </g>
 <text x="36.59" y="65.08" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve">  ≈ 14 nm for </text>
-<g id="eq46" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,55.4270,62.7914)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=1^\\circ$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq46" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,55.4270,62.7914)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=1^\\circ$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u46-clip-0">
@@ -4776,7 +4776,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 <g inkscape:groupmode="layer" inkscape:label="local stacking">
 <rect x="112.61" y="4.00" width="34.78" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 <text x="114.41" y="7.93" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-style="italic">locally a twist is a shift</tspan></text>
-<g transform="translate(110.000,14.200) scale(0.952381)">
+<g transform="translate(110.000,17.233) scale(0.952381)">
 <desc>
 figure: figures/stacking_icons.svg</desc>
 
@@ -4982,8 +4982,8 @@ stacking_icons</title>
 <text x="35.00" y="13.30" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">BA</tspan></text>
 
 </g>
-<text x="130.00" y="33.03" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">the moiré is a map of local stackings</text>
-<g id="eq50" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,120.0155,37.8346)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\phi_0(\\boldsymbol r)\\simeq\\theta\\,\\hat{\\boldsymbol z}\\times\\boldsymbol r+\\epsilon\\,\\boldsymbol r$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<text x="130.00" y="39.10" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">the moiré is a map of local stackings</text>
+<g id="eq50" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,120.0155,46.9350)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\phi_0(\\boldsymbol r)\\simeq\\theta\\,\\hat{\\boldsymbol z}\\times\\boldsymbol r+\\epsilon\\,\\boldsymbol r$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u50-clip-0">

@@ -9,7 +9,7 @@ Mock slides for "Slip superlattices: bending the rules of moiré" (CTCP, NYCU, W
 | `talk.tex`, `textext_noto_sans.tex` | the talk (svgbeamer) and the TexText preamble of its equations |
 | `slides/` | the slides, one Inkscape SVG per subslide, a folder per part |
 | `figures/` | the figures the slides embed |
-| `tools/` | the Python generators: `svgkit.py` (drawing helpers, TexText equations), `figures.py`, `slides.py` (opening and part 1), `slides2.py` (part 2); `slip_mechanism_figure.tex`, the TikZ source of the slip figure |
+| `tools/` | the Python generators: `svgkit.py` (drawing helpers, TexText equations), `figures.py`, `slides.py` (opening and part 1), `slides2.py` (part 2), `flat_bands_figure.py` (the flat-band figure from the output of `bm/bm_flat_bands.jl`); `slip_mechanism_figure.tex`, the TikZ source of the slip figure; `data/gamma_cut.csv`, the stacking energy of bilayer graphene along AA–AB–SP–BA–AA, from `gamma_cut.jl` (MoireRelaxBuckling) |
 | `bm/` | the Bistritzer–MacDonald continuum model in Julia (`BMContinuum.jl`) and the script that computes the flat-band figure's data with checks (`bm_flat_bands.jl`) |
 
 To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py` and `python3 tools/slides2.py`. They need Python 3 with Pillow, pdflatex with the `noto-sans` and `mathastext` packages (set `TEXMFHOME` if they are not in your TeX distribution), and Inkscape. A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy. The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.

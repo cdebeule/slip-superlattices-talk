@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>phases-1</title>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="25.94" y="4.00" width="108.12" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="25.62" y="4.00" width="108.75" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 <text x="27.74" y="7.93" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve">flat moiré bands: strong <tspan font-weight="bold">correlations</tspan>, <tspan font-weight="bold">topology</tspan>, and <tspan font-weight="bold">quantum geometry</tspan></text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="twisted bilayer graphene">

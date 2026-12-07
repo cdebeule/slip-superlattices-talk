@@ -136,7 +136,7 @@ tilt_flat</title>
 
 </g>
 <text x="26.00" y="54.39" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
-<g id="eq35" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,41.5256,52.5995)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol u_2-\\boldsymbol u_1$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq35" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,41.5256,52.5995)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol u_2-\\boldsymbol u_1$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u35-clip-0">
@@ -521,7 +521,7 @@ tilt_bent</title>
 
 </g>
 <text x="93.89" y="54.39" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms are offset by </text>
-<g id="eq38" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,123.0030,52.3065)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0\\sin\\theta\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq38" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,123.0030,52.3065)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0\\sin\\theta\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u38-clip-0">
@@ -654,7 +654,7 @@ tilt_bent</title>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="61.89" y="59.04" width="36.22" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<g id="eq39" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,64.2877,60.1042)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol u_2-\\boldsymbol u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq39" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,64.2877,60.1042)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol u_2-\\boldsymbol u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u39-clip-0">

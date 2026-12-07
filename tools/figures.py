@@ -20,7 +20,7 @@ import subprocess
 import numpy as np
 from PIL import Image
 
-from svgkit import (BOX, C, ENERGY, ROOT, SZ, TEXMF, TMP, arrow, circle, document, energy_color, eq, image, line, pdf_to_svg,
+from svgkit import (BOX, C, DATA, ENERGY, ROOT, SZ, TEXMF, TMP, arrow, circle, document, energy_color, eq, image, line, pdf_to_svg,
                     polyline, text)
 
 FIGS = ROOT / "figures"
@@ -228,7 +228,7 @@ def stacking_icons(a=3.4, dx=14.0):
 def stacking_energy(w=60.0, h=30.0):
     """stacking energy of bilayer graphene along the armchair line AA-AB-SP-BA-AA (the study's parameters),
     drawn directly in SVG: black curve; the markers are filled with the color of the stacking-energy maps"""
-    rows = list(csv.DictReader(open(TMP / "gamma_cut.csv")))
+    rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
     s = np.array([float(r["s_A"]) for r in rows])
     gm = np.array([float(r["gamma_meV_per_cell"]) for r in rows])
     a0 = 2.46 / S3

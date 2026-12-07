@@ -8,7 +8,7 @@
 <text x="25.00" y="14.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">2. some stackings are energetically favorable</text>
 <text x="25.00" y="18.60" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">3. stacking deformations cost elastic energy</text>
 <rect x="23.93" y="27.01" width="38.15" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<g id="eq5" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,26.1263,28.6874)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta(\\boldsymbol r)=\\boldsymbol\\phi_0(\\boldsymbol r)+\\boldsymbol u_2(\\boldsymbol r)-\\boldsymbol u_1(\\boldsymbol r)$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq5" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,26.1263,28.6874)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta(\\boldsymbol r)=\\boldsymbol\\phi_0(\\boldsymbol r)+\\boldsymbol u_2(\\boldsymbol r)-\\boldsymbol u_1(\\boldsymbol r)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u5-clip-0">

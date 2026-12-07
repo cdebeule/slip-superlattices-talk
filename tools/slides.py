@@ -102,8 +102,8 @@ def stacking_colorbar(x, y, h=26.0, w=2.2):
     armchair line: SP at 3.06, AA at 17.62 meV/cell)"""
     import csv
     import numpy as np
-    from svgkit import TMP, energy_color
-    rows = list(csv.DictReader(open(TMP / "gamma_cut.csv")))
+    from svgkit import DATA, energy_color
+    rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
     sc = np.array([float(r["s_A"]) for r in rows]); gc = np.array([float(r["gamma_meV_per_cell"]) for r in rows])
     e_aa, e_sp = float(gc[0]), float(np.interp(1.5 * 2.46 / np.sqrt(3), sc, gc))
     n = 60
@@ -143,13 +143,14 @@ def titleslide_3d():
 # ------------------------------------------------------------------ acknowledgments
 def acknowledgments():
     g = ""
-    for x, name, aff in ((56, "Lucian Covaci", "University of Antwerp, Belgium"), (104, "Tse-Ming Chen", "NCKU and QFort, Taiwan")):
+    people = ((56, "Lucian Covaci", ["University of Antwerp, Belgium"]),
+              (104, "Tse-Ming Chen", ["NCKU and QFort, Taiwan", "patterned hBN substrates and devices"]))
+    for x, name, lines in people:
         g += placeholder(x - 9, 5, 18, 21, ["photo"])
         g += text(x, 30.5, [(name, "b")], SZ["body"], anchor="middle")
-        g += text(x, 34.0, aff, SZ["small"], anchor="middle")
-    g += own(80, 42.5, ", L. Covaci, and T.-M. Chen, in preparation", anchor="middle")
-    g += text(80, 48.0, "patterned hBN substrates and devices: group of Prof. Tse-Ming Chen (NCKU and QFort)",
-              SZ["small"], anchor="middle")
+        for j, line in enumerate(lines):
+            g += text(x, 34.0 + 3.0 * j, line, SZ["small"], anchor="middle")
+    g += own(80, 44.5, ", L. Covaci, and T.-M. Chen, in preparation", anchor="middle")
     runs = [("Funding", "b"), (": NCKU start-up grant", "")]
     tw = textwidth(runs, SZ["body"])
     x0 = 80 - (15 + 4 + tw) / 2
@@ -225,14 +226,15 @@ def moire(n):
         kb, _, _ = keybox(x, top + KEYH / 2, [("locally a twist is a shift", "i")])
         _, ih = figsize("stacking_icons", 40)
         _, eh = figsize("energy_bar", 26)
-        gap = 1.5                                   # a little air in the right column, which ends at the captions
+        bar_top = 64.0 - eh / 2 - 1.0               # the colorbar on the row of the L box
+        gap = (bar_top - (yc - 3.0)) / 4            # the rest of the column spread evenly above it (full height)
         icons_top = top + KEYH + 3.0 + gap
         y1 = icons_top + ih + 4.0 + gap
         g += layer("local stacking", kb + fig("stacking_icons", x, icons_top, 40)
                    + text(x, y1, "the moiré is a map of local stackings", SZ["label"], anchor="middle")
                    + eq(r"\bm\phi_0(\bm r)\simeq\theta\,\hat{\bm z}\times\bm r+\epsilon\,\bm r", x, y1 + 5.2 + gap,
                         SZ["body"], "bc")[0])
-        g += layer("stacking energy colorbar", fig("energy_bar", x, 64.0 - eh / 2 - 1.0, 26))   # on the row of the L box
+        g += layer("stacking energy colorbar", fig("energy_bar", x, bar_top, 26))
     save(f"moire-{n}", g)
 
 
@@ -271,7 +273,7 @@ COLS = [
 def phases(n):
     top = [("flat moiré bands: strong ", ""), ("correlations", "b"), (", ", ""), ("topology", "b"), (", and ", ""),
            ("quantum geometry", "b")]
-    bot = [("the local stacking sets the moiré bands → ", ""), ("the structure matters", "b")]
+    bot = [("the local stacking sets the moiré potential, so ", ""), ("it depends on the structure", "b")]
     bw = max(boxwidth(top), boxwidth(bot))
     g = layer("message", keybox(80, 4.0 + KEYH / 2, top, width=bw)[0])
     cx, cw = columns(3)

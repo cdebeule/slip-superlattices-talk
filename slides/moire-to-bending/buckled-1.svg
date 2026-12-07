@@ -8,7 +8,7 @@
 <text x="42.00" y="30.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">reuse: height maps from the NCKU poster</tspan></text>
 <text x="42.00" y="32.68" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">(nearly flat, bending (C₃), nematic)</tspan></text>
 <text x="42.00" y="35.37" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">and the buckling amplitude against θ</tspan></text>
-<g id="eq130" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,13.9429,54.4135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=0$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq130" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,13.9429,54.4135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta=0$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u130-clip-0">
@@ -72,7 +72,7 @@
 <line x1="104.000" y1="15.000" x2="104.000" y2="29.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="98.03" y="36.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">linear response: bending gains 40× more</text>
 <text x="92.92" y="40.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">the tilt stretches the layers </text>
-<g id="eq132" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,119.4749,38.0822)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (\\propto|\\nabla h|^4)$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq132" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,119.4749,38.0822)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle (\\propto|\\nabla h|^4)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u132-clip-0">

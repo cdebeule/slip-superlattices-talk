@@ -23,7 +23,7 @@
 <polygon points="49.720,18.200 48.927,17.864 49.378,17.409" fill="#b30000"/>
 <line x1="10.000" y1="14.000" x2="50.000" y2="14.000" stroke="#8c8c8c" stroke-width="0.35" stroke-linecap="round"/>
 <line x1="9.280" y1="19.500" x2="50.720" y2="19.500" stroke="#000000" stroke-width="0.35" stroke-linecap="round"/>
-<g id="eq21" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,52.1200,16.4164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}\\boldsymbol u$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq21" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,52.1200,16.4164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}\\boldsymbol u$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u21-clip-0">
@@ -47,7 +47,7 @@
   </g>
 
 </g>
-<g id="eq23" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,21.2891,29.8967)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq23" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,21.2891,29.8967)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u23-clip-0">
@@ -237,7 +237,7 @@
   </g>
 
 </g>
-<g id="eq24" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,18.1263,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_\\parallel=\\tfrac12\\!\\int\\!\\big[\\lambda e_{ii}^2+2\\mu\\, e_{ij}e_{ij}\\big]$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq24" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,18.1263,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_\\parallel=\\tfrac12\\!\\int\\!\\big[\\lambda e_{ii}^2+2\\mu\\, e_{ij}e_{ij}\\big]$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u24-clip-0">
@@ -420,7 +420,7 @@
 
 </g>
 <text x="16.14" y="46.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">stretching: </text>
-<g id="eq26" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,27.2404,44.4134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\lambda+2\\mu\\approx21$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq26" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,27.2404,44.4134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\lambda+2\\mu\\approx21$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u26-clip-0">
@@ -496,7 +496,7 @@
 <path d="M60.000 21.400L60.336 21.396L60.672 21.382L61.008 21.360L61.345 21.329L61.681 21.289L62.017 21.241L62.353 21.184L62.689 21.119L63.025 21.045L63.361 20.964L63.697 20.875L64.034 20.779L64.370 20.675L64.706 20.565L65.042 20.448L65.378 20.324L65.714 20.195L66.050 20.060L66.387 19.920L66.723 19.776L67.059 19.626L67.395 19.473L67.731 19.316L68.067 19.157L68.403 18.994L68.739 18.829L69.076 18.663L69.412 18.495L69.748 18.327L70.084 18.158L70.420 17.989L70.756 17.821L71.092 17.654L71.429 17.488L71.765 17.324L72.101 17.163L72.437 17.005L72.773 16.850L73.109 16.699L73.445 16.551L73.782 16.409L74.118 16.272L74.454 16.139L74.790 16.013L75.126 15.893L75.462 15.779L75.798 15.672L76.134 15.572L76.471 15.479L76.807 15.394L77.143 15.317L77.479 15.248L77.815 15.187L78.151 15.134L78.487 15.090L78.824 15.054L79.160 15.028L79.496 15.010L79.832 15.001L80.168 15.001L80.504 15.010L80.840 15.028L81.176 15.054L81.513 15.090L81.849 15.134L82.185 15.187L82.521 15.248L82.857 15.317L83.193 15.394L83.529 15.479L83.866 15.572L84.202 15.672L84.538 15.779L84.874 15.893L85.210 16.013L85.546 16.139L85.882 16.272L86.218 16.409L86.555 16.551L86.891 16.699L87.227 16.850L87.563 17.005L87.899 17.163L88.235 17.324L88.571 17.488L88.908 17.654L89.244 17.821L89.580 17.989L89.916 18.158L90.252 18.327L90.588 18.495L90.924 18.663L91.261 18.829L91.597 18.994L91.933 19.157L92.269 19.316L92.605 19.473L92.941 19.626L93.277 19.776L93.613 19.920L93.950 20.060L94.286 20.195L94.622 20.324L94.958 20.448L95.294 20.565L95.630 20.675L95.966 20.779L96.303 20.875L96.639 20.964L96.975 21.045L97.311 21.119L97.647 21.184L97.983 21.241L98.319 21.289L98.655 21.329L98.992 21.360L99.328 21.382L99.664 21.396L100.000 21.400" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="80.000" y1="18.200" x2="80.000" y2="12.900" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
 <polygon points="80.000,12.100 80.320,12.900 79.680,12.900" fill="#b30000"/>
-<g id="eq22" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,81.0000,15.0104)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}h$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq22" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,81.0000,15.0104)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}h$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <g fill="rgb(70.199585%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(0,7.562)">
@@ -506,7 +506,7 @@
 </g>
 
 </g>
-<g id="eq27" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,78.0927,30.2313)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h(\\boldsymbol r)$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq27" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,78.0927,30.2313)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h(\\boldsymbol r)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u27-clip-0">
@@ -564,7 +564,7 @@
   </g>
 
 </g>
-<g id="eq28" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,64.5523,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_h=\\tfrac\\kappa2\\!\\int\\!(\\nabla^2h)^2+\\tfrac{\\lambda+2\\mu}8\\!\\int\\!|\\nabla h|^4$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq28" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,64.5523,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_h=\\tfrac\\kappa2\\!\\int\\!(\\nabla^2h)^2+\\tfrac{\\lambda+2\\mu}8\\!\\int\\!|\\nabla h|^4$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u28-clip-0">
@@ -783,7 +783,7 @@
 
 </g>
 <text x="67.69" y="46.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">bending: </text>
-<g id="eq30" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,77.0293,44.4874)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\kappa\\approx1.5$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq30" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,77.0293,44.4874)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\kappa\\approx1.5$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u30-clip-0">

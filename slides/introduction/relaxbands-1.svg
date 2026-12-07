@@ -9,7 +9,7 @@
 <text x="42.00" y="31.52" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">near the magic angle (Fig. 9)</tspan></text>
 <text x="17.44" y="51.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">gaps up to ~20 meV between the lowest subbands</text>
 <text x="24.50" y="54.60" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">and the next ones, for </text>
-<g id="eq59" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,46.6445,53.0135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle 1^\\circ\\lesssim\\theta\\lesssim1.5^\\circ$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq59" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,46.6445,53.0135)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle 1^\\circ\\lesssim\\theta\\lesssim1.5^\\circ$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u59-clip-0">

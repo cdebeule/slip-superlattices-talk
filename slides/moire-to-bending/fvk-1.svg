@@ -23,7 +23,7 @@
 <polygon points="49.720,18.200 48.927,17.864 49.378,17.409" fill="#b30000"/>
 <line x1="10.000" y1="14.000" x2="50.000" y2="14.000" stroke="#8c8c8c" stroke-width="0.35" stroke-linecap="round"/>
 <line x1="9.280" y1="19.500" x2="50.720" y2="19.500" stroke="#000000" stroke-width="0.35" stroke-linecap="round"/>
-<g id="eq1" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,52.1200,16.4164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}\\boldsymbol u$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq1" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,52.1200,16.4164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\color[rgb]{0.702,0,0}\\boldsymbol u$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u1-clip-0">
@@ -47,7 +47,7 @@
   </g>
 
 </g>
-<g id="eq3" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,21.2891,29.8967)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq3" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,21.2891,29.8967)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u3-clip-0">
@@ -237,7 +237,7 @@
   </g>
 
 </g>
-<g id="eq4" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,18.1263,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_\\parallel=\\tfrac12\\!\\int\\!\\big[\\lambda e_{ii}^2+2\\mu\\, e_{ij}e_{ij}\\big]$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq4" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,18.1263,36.8284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_\\parallel=\\tfrac12\\!\\int\\!\\big[\\lambda e_{ii}^2+2\\mu\\, e_{ij}e_{ij}\\big]$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u4-clip-0">
@@ -420,7 +420,7 @@
 
 </g>
 <text x="16.14" y="46.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">stretching: </text>
-<g id="eq6" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,27.2404,44.4134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\lambda+2\\mu\\approx21$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq6" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,27.2404,44.4134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\lambda+2\\mu\\approx21$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u6-clip-0">

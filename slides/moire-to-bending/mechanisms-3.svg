@@ -3,7 +3,7 @@
 <title>mechanisms-3</title>
 <g inkscape:groupmode="layer" inkscape:label="linear response">
 <text x="28.96" y="5.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">near the rigid stacking: </text>
-<g id="eq95" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,54.8957,4.0046)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol\\Delta$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq95" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,54.8957,4.0046)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\delta=\\boldsymbol\\phi_0+\\boldsymbol\\Delta$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u95-clip-0">
@@ -88,7 +88,7 @@
 
 </g>
 <text x="65.82" y="5.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">,  </text>
-<g id="eq96" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,67.7985,2.6284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\int V(\\boldsymbol\\delta)\\simeq\\int V(\\boldsymbol\\phi_0)+\\int\\boldsymbol f\\cdot\\boldsymbol\\Delta$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq96" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,67.7985,2.6284)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\int V(\\boldsymbol\\delta)\\simeq\\int V(\\boldsymbol\\phi_0)+\\int\\boldsymbol f\\cdot\\boldsymbol\\Delta$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u96-clip-0">
@@ -271,7 +271,7 @@
 
 </g>
 <text x="95.96" y="5.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">,  with the moiré force </text>
-<g id="eq97" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,120.6500,4.0046)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol f=\\partial V/\\partial\\boldsymbol\\delta$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq97" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,120.6500,4.0046)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol f=\\partial V/\\partial\\boldsymbol\\delta$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle left" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u97-clip-0">
@@ -400,7 +400,7 @@
 <polygon points="60.678,31.600 59.978,31.880 59.978,31.320" fill="#b30000"/>
 <circle cx="64.000" cy="23.000" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
 <circle cx="64.000" cy="30.000" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<g id="eq98" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,36.3473,35.5233)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta=\\boldsymbol u_2-\\boldsymbol u_1$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq98" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,36.3473,35.5233)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta=\\boldsymbol u_2-\\boldsymbol u_1$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u98-clip-0">
@@ -482,7 +482,7 @@
   </g>
 
 </g>
-<g id="eq99" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,29.6490,40.3529)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\boldsymbol g}\\frac{g^2}{K_\\parallel}|\\boldsymbol\\Delta_{\\boldsymbol g}|^2$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq99" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,29.6490,40.3529)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\boldsymbol g}\\frac{g^2}{K_\\parallel}|\\boldsymbol\\Delta_{\\boldsymbol g}|^2$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u99-clip-0">
@@ -622,7 +622,7 @@
   </g>
 
 </g>
-<g id="eq100" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,34.5590,49.6798)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\sum_l\\frac1{\\lambda_l+2\\mu_l}$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle center" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq100" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,34.5590,49.6798)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\sum_l\\frac1{\\lambda_l+2\\mu_l}$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle center" textext:jacobian_sqrt="0.20884444444444442">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(0,13.983)">
@@ -1000,7 +1000,7 @@ tilt_bent</title>
 </g>
 
 </g>
-<g id="eq103" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,113.0597,35.1116)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
+<g id="eq103" transform="matrix(0.23389166666666666,0,0,0.23389166666666666,113.0597,35.1116)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.663" textext:alignment="middle center" textext:jacobian_sqrt="0.23389166666666666">
 <defs>
 
     <clipPath id="u103-clip-0">
@@ -1072,7 +1072,7 @@ tilt_bent</title>
 </g>
 
 </g>
-<g id="eq104" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,103.9729,40.3529)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\boldsymbol g}\\frac{\\kappa_b\\,g^2}{h_0^2}|\\boldsymbol\\Delta_{\\boldsymbol g}|^2$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq104" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,103.9729,40.3529)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\boldsymbol g}\\frac{\\kappa_b\\,g^2}{h_0^2}|\\boldsymbol\\Delta_{\\boldsymbol g}|^2$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle center" textext:jacobian_sqrt="0.30127222222222216">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(0,15.425)">
@@ -1222,7 +1222,7 @@ tilt_bent</title>
 </g>
 
 </g>
-<g id="eq105" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,112.8140,51.3485)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\kappa_b=\\kappa_1+\\kappa_2$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle center" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq105" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,112.8140,51.3485)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\kappa_b=\\kappa_1+\\kappa_2$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle center" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u105-clip-0">
@@ -1325,7 +1325,7 @@ tilt_bent</title>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="ratio">
 <text x="52.99" y="56.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">for a longitudinal shift </text>
-<g id="eq107" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,75.2979,54.8395)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta_{\\boldsymbol g}\\parallel\\boldsymbol g$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq107" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,75.2979,54.8395)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\boldsymbol\\Delta_{\\boldsymbol g}\\parallel\\boldsymbol g$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u107-clip-0">
@@ -1386,7 +1386,7 @@ tilt_bent</title>
 <text x="81.22" y="56.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> (bending makes no other)</text>
 <rect x="32.59" y="59.45" width="94.82" height="5.70" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 <text x="34.39" y="63.38" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve">bending is cheaper by </text>
-<g id="eq109" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,66.3709,60.6132)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0^2/\\kappa_bK_\\parallel$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
+<g id="eq109" transform="matrix(0.30127222222222216,0,0,0.30127222222222216,66.3709,60.6132)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0^2/\\kappa_bK_\\parallel$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.854" textext:alignment="middle left" textext:jacobian_sqrt="0.30127222222222216">
 <defs>
 
     <clipPath id="u109-clip-0">
@@ -1469,7 +1469,7 @@ tilt_bent</title>
 <text x="76.68" y="63.38" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold"> ≈ 40</tspan></text>
 <text x="83.44" y="63.38" font-family="Noto Sans" font-size="3.0" fill="#000000" text-anchor="start" xml:space="preserve"> (G/hBN), for every twist angle</text>
 <text x="52.10" y="70.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">a monolayer is thin: </text>
-<g id="eq112" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,72.0436,67.8709)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\ell_b=\\sqrt{\\kappa_bK_\\parallel}\\approx0.5$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq112" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,72.0436,67.8709)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\ell_b=\\sqrt{\\kappa_bK_\\parallel}\\approx0.5$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u112-clip-0">
@@ -1586,7 +1586,7 @@ tilt_bent</title>
 
 </g>
 <text x="88.22" y="70.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> Å against </text>
-<g id="eq113" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,98.4828,68.8208)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0=3.4$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq113" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,98.4828,68.8208)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle h_0=3.4$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u113-clip-0">

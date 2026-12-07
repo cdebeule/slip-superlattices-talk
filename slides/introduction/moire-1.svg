@@ -66,7 +66,7 @@ M34.79 22.62L33.82 23.25M34.79 22.62L35.81 23.15M35.69 20.84L35.63 19.69M35.69 2
 </g>
 <text x="30.00" y="43.64" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
 <text x="18.47" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
-<g id="eq4" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,40.2695,45.7546)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta$" textext:preamble="/home/claude/slip_talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
+<g id="eq4" transform="matrix(0.20884444444444442,0,0,0.20884444444444442,40.2695,45.7546)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\theta$" textext:preamble="/home/claude/slip-superlattices-talk/textext_noto_sans.tex" textext:scale="0.592" textext:alignment="middle left" textext:jacobian_sqrt="0.20884444444444442">
 <defs>
 
     <clipPath id="u4-clip-0">

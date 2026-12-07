@@ -19,6 +19,7 @@ from PIL import ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent      # the repository: slides/, figures/, tools/
 TMP = pathlib.Path(tempfile.gettempdir()) / "slip_talk_build"
+DATA = ROOT / "tools" / "data"                            # inputs of the generators, e.g. gamma_cut.csv
 TMP.mkdir(parents=True, exist_ok=True)
 TEXMF = os.environ.get("TEXMFHOME", "")  # where noto and noto-sans are, if not in the TeX distribution
 
