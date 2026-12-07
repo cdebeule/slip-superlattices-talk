@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="24.0mm" height="7.8mm" viewBox="0 0 24.0 7.8">
+<title>energy_bar</title>
+<rect x="0.000" y="3.2" width="0.450" height="1.8" fill="#ffffff"/>
+<rect x="0.400" y="3.2" width="0.450" height="1.8" fill="#fefdfb"/>
+<rect x="0.800" y="3.2" width="0.450" height="1.8" fill="#fefcf7"/>
+<rect x="1.200" y="3.2" width="0.450" height="1.8" fill="#fdfaf4"/>
+<rect x="1.600" y="3.2" width="0.450" height="1.8" fill="#fdf9f0"/>
+<rect x="2.000" y="3.2" width="0.450" height="1.8" fill="#fcf7ec"/>
+<rect x="2.400" y="3.2" width="0.450" height="1.8" fill="#fcf6e8"/>
+<rect x="2.800" y="3.2" width="0.450" height="1.8" fill="#fbf4e5"/>
+<rect x="3.200" y="3.2" width="0.450" height="1.8" fill="#fbf2e1"/>
+<rect x="3.600" y="3.2" width="0.450" height="1.8" fill="#faf1dd"/>
+<rect x="4.000" y="3.2" width="0.450" height="1.8" fill="#f9efd9"/>
+<rect x="4.400" y="3.2" width="0.450" height="1.8" fill="#f9eed6"/>
+<rect x="4.800" y="3.2" width="0.450" height="1.8" fill="#f8ecd2"/>
+<rect x="5.200" y="3.2" width="0.450" height="1.8" fill="#f8ebce"/>
+<rect x="5.600" y="3.2" width="0.450" height="1.8" fill="#f7e9ca"/>
+<rect x="6.000" y="3.2" width="0.450" height="1.8" fill="#f7e7c7"/>
+<rect x="6.400" y="3.2" width="0.450" height="1.8" fill="#f6e6c3"/>
+<rect x="6.800" y="3.2" width="0.450" height="1.8" fill="#f5e4bf"/>
+<rect x="7.200" y="3.2" width="0.450" height="1.8" fill="#f5e3bb"/>
+<rect x="7.600" y="3.2" width="0.450" height="1.8" fill="#f4e1b8"/>
+<rect x="8.000" y="3.2" width="0.450" height="1.8" fill="#f4dfb4"/>
+<rect x="8.400" y="3.2" width="0.450" height="1.8" fill="#f3ddb0"/>
+<rect x="8.800" y="3.2" width="0.450" height="1.8" fill="#f2dbac"/>
+<rect x="9.200" y="3.2" width="0.450" height="1.8" fill="#f1d9a9"/>
+<rect x="9.600" y="3.2" width="0.450" height="1.8" fill="#f0d7a5"/>
+<rect x="10.000" y="3.2" width="0.450" height="1.8" fill="#efd5a1"/>
+<rect x="10.400" y="3.2" width="0.450" height="1.8" fill="#efd29d"/>
+<rect x="10.800" y="3.2" width="0.450" height="1.8" fill="#eed09a"/>
+<rect x="11.200" y="3.2" width="0.450" height="1.8" fill="#edce96"/>
+<rect x="11.600" y="3.2" width="0.450" height="1.8" fill="#eccc92"/>
+<rect x="12.000" y="3.2" width="0.450" height="1.8" fill="#ebca8f"/>
+<rect x="12.400" y="3.2" width="0.450" height="1.8" fill="#eac88b"/>
+<rect x="12.800" y="3.2" width="0.450" height="1.8" fill="#e9c687"/>
+<rect x="13.200" y="3.2" width="0.450" height="1.8" fill="#e8c484"/>
+<rect x="13.600" y="3.2" width="0.450" height="1.8" fill="#e8c180"/>
+<rect x="14.000" y="3.2" width="0.450" height="1.8" fill="#e7bf7c"/>
+<rect x="14.400" y="3.2" width="0.450" height="1.8" fill="#e6bd78"/>
+<rect x="14.800" y="3.2" width="0.450" height="1.8" fill="#e5bb75"/>
+<rect x="15.200" y="3.2" width="0.450" height="1.8" fill="#e4b971"/>
+<rect x="15.600" y="3.2" width="0.450" height="1.8" fill="#e3b76d"/>
+<rect x="16.000" y="3.2" width="0.450" height="1.8" fill="#e2b56a"/>
+<rect x="16.400" y="3.2" width="0.450" height="1.8" fill="#e1b368"/>
+<rect x="16.800" y="3.2" width="0.450" height="1.8" fill="#dfb166"/>
+<rect x="17.200" y="3.2" width="0.450" height="1.8" fill="#deaf64"/>
+<rect x="17.600" y="3.2" width="0.450" height="1.8" fill="#ddad61"/>
+<rect x="18.000" y="3.2" width="0.450" height="1.8" fill="#dbab5f"/>
+<rect x="18.400" y="3.2" width="0.450" height="1.8" fill="#daa95d"/>
+<rect x="18.800" y="3.2" width="0.450" height="1.8" fill="#d8a85a"/>
+<rect x="19.200" y="3.2" width="0.450" height="1.8" fill="#d7a658"/>
+<rect x="19.600" y="3.2" width="0.450" height="1.8" fill="#d6a456"/>
+<rect x="20.000" y="3.2" width="0.450" height="1.8" fill="#d4a254"/>
+<rect x="20.400" y="3.2" width="0.450" height="1.8" fill="#d3a051"/>
+<rect x="20.800" y="3.2" width="0.450" height="1.8" fill="#d29e4f"/>
+<rect x="21.200" y="3.2" width="0.450" height="1.8" fill="#d09c4d"/>
+<rect x="21.600" y="3.2" width="0.450" height="1.8" fill="#cf9a4a"/>
+<rect x="22.000" y="3.2" width="0.450" height="1.8" fill="#cd9948"/>
+<rect x="22.400" y="3.2" width="0.450" height="1.8" fill="#cc9746"/>
+<rect x="22.800" y="3.2" width="0.450" height="1.8" fill="#cb9544"/>
+<rect x="23.200" y="3.2" width="0.450" height="1.8" fill="#c99341"/>
+<rect x="23.600" y="3.2" width="0.450" height="1.8" fill="#c8913f"/>
+<rect x="0" y="3.2" width="24.0" height="1.8" fill="none" stroke="#000000" stroke-width="0.15"/>
+<text x="12.00" y="2.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">stacking energy</text>
+<text x="0.00" y="7.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">min</text>
+<text x="24.00" y="7.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">max</text>
+</svg>

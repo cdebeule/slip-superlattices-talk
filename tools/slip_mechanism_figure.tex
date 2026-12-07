@@ -1,0 +1,107 @@
+% Slip mechanism: a bilayer draped over a ridge of a patterned substrate.
+% Top: geometry. With free slip, each layer keeps its in-plane positions, so atoms that were
+%     stacked before bending stay on vertical lines (dashed). The stacking is set by the atoms
+%     that face each other along the normal n (solid). Relative to a locked bilayer, whose
+%     material lines follow the normal, the top and bottom layers are displaced in the plane
+%     (here along x) by +(h0/2) grad h and -(h0/2) grad h, so the stacking shifts by
+%     delta = h0 grad h. The red arrows are these in-plane displacements, to first order in the slope.
+% Bottom: the resulting stacking shift delta_x = h0 dh/dx along x, computed from the drawn profile
+%     with h0 = 3.4 A, for rigid slip (no in-plane relaxation). x is along an armchair
+%     direction, oriented so that a shift by +a/sqrt3 takes AB to BA.
+\documentclass[border=4pt,11pt]{standalone}
+\usepackage{amsmath,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,intersections,calc}
+
+% ---------------- parameters (lengths in cm) ----------------
+\def\ra{1.1}      % half-width of the ridge
+\def\rH{2.6}      % height of the ridge
+\def\rs{1.35}     % decay length of the drape (the inflection point is at |x| = ra + rs)
+\def\gap{0.12}    % gap between substrate and bottom layer
+\def\dz{1.15}     % interlayer distance h0 (exaggerated)
+\def\L{6.4}       % half-width of the drawing
+\def\dzb{2.394}   % h0/(a/sqrt3) = 3.4/1.42 (sets the vertical scale of the bottom plot)
+\def\ys{0.42}     % bottom plot: cm per unit of delta/(a/sqrt3)
+\def\yb{-2.45}    % bottom plot: vertical position of delta = 0
+
+% bottom layer y = hb(x) and its slope hp(x) = hb'(x)
+\pgfmathdeclarefunction{hb}{1}{%
+  \pgfmathparse{\gap+\rH*exp(-(max(abs(#1)-\ra,0))^2/(2*\rs*\rs))}}
+\pgfmathdeclarefunction{hp}{1}{%
+  \pgfmathparse{-((#1>0)-(#1<0))*\rH*max(abs(#1)-\ra,0)/(\rs*\rs)%
+    *exp(-(max(abs(#1)-\ra,0))^2/(2*\rs*\rs))}}
+
+\begin{document}
+\begin{tikzpicture}[
+    >={Stealth[length=8pt,width=6.5pt]},
+    layer/.style={line width=2.4pt,line cap=round},
+    accent/.style={red!70!black},
+    lbl/.style={font=\normalsize}]
+
+%======================= geometry =======================
+% substrate with a ridge
+\fill[gray!20] (-\L,-0.4) -- (-\L,0) -- (-\ra,0) -- (-\ra,\rH) -- (\ra,\rH) -- (\ra,0)
+  -- (\L,0) -- (\L,-0.4) -- cycle;
+\draw[line width=1.6pt,line join=round] (-\L,0) -- (-\ra,0) -- (-\ra,\rH) -- (\ra,\rH) -- (\ra,0) -- (\L,0);
+\node[lbl] at (0,1.2) {substrate};
+
+% bottom layer, top layer (offset by h0 along the normal) and midplane
+\draw[layer,name path=bot] plot[domain=-\L:\L,samples=301,variable=\x] (\x,{hb(\x)});
+\draw[layer,name path=top] plot[domain=-\L:\L,samples=301,variable=\x]
+  ({\x-\dz*hp(\x)/sqrt(1+hp(\x)*hp(\x))},{hb(\x)+\dz/sqrt(1+hp(\x)*hp(\x))});
+\draw[gray,line width=1.8pt,line cap=round,dash pattern=on 0pt off 4pt] plot[domain=-\L:\L,samples=301,variable=\x]
+  ({\x-0.5*\dz*hp(\x)/sqrt(1+hp(\x)*hp(\x))},{hb(\x)+0.5*\dz/sqrt(1+hp(\x)*hp(\x))});
+\node[lbl,gray!50!black,fill=white,inner sep=1pt] at (0,\gap+\rH+0.5*\dz) {$\bar h(x)$};
+
+\node[lbl,anchor=east] (bl) at (-3.55,3.6) {bilayer graphene};
+\pgfmathsetmacro{\xa}{-2.0}
+\pgfmathsetmacro{\pa}{hp(\xa)}
+\coordinate (Ta) at ({\xa-\dz*\pa/sqrt(1+\pa*\pa)},{hb(\xa)+\dz/sqrt(1+\pa*\pa)}); % on the top layer
+\draw[->,line width=1pt,shorten >=1.5pt] (bl.east) -- (Ta);
+
+% interlayer distance (exaggerated)
+\draw[<->,line width=1pt,shorten <=1.5pt,shorten >=1.5pt] (-5.4,{hb(-5.4)}) -- ++(0,\dz) node[pos=0.5,right,lbl,fill=white,inner sep=1pt] {$h_0$};
+
+% construction at the inflection point of the right flank, where the slope is largest
+\pgfmathsetmacro{\xo}{\ra+\rs}
+\pgfmathsetmacro{\yo}{hb(\xo)}
+\pgfmathsetmacro{\po}{hp(\xo)}
+\pgfmathsetmacro{\nx}{-\po/sqrt(1+\po*\po)}
+\pgfmathsetmacro{\ny}{1/sqrt(1+\po*\po)}
+\pgfmathsetmacro{\xp}{\xo+0.5*\dz*\nx}
+\coordinate (B0) at (\xo,\yo);                    % bottom atom on the normal
+\coordinate (T0) at ($(B0)+(\dz*\nx,\dz*\ny)$);   % top atom on the normal
+\coordinate (P)  at ($(B0)+(0.5*\dz*\nx,0.5*\dz*\ny)$);
+\coordinate (Bv) at (\xp,{hb(\xp)});              % bottom atom on the vertical
+\path[overlay,name path=vert] (\xp,0) -- (\xp,\rH+3);
+\path[name intersections={of=top and vert,by=Tv}]; % top atom on the vertical
+
+% normal (locked bilayer) and vertical (free slip)
+\draw[line width=1.6pt] ($(B0)-0.45*(\nx,\ny)$) -- ($(T0)+0.55*(\nx,\ny)$)
+  node[above right=-2pt,lbl] {$\hat{\bm n}$};
+\draw[line width=1.6pt,dash pattern=on 6pt off 4pt] ($(Bv)-(0,0.45)$) node[below,lbl] {$\hat{\bm z}$} -- ($(Tv)+(0,0.55)$);
+\fill (P) circle (2.6pt);
+
+% in-plane displacements of the layers relative to the locked bilayer (along x)
+\draw[accent,-{Stealth[length=6pt,width=7pt]},line width=2.4pt] (T0) -- (T0 -| Tv);
+\draw[accent,-{Stealth[length=6pt,width=7pt]},line width=2.4pt] (B0) -- (B0 -| Bv);
+\node[accent,lbl,anchor=south] at ($(Tv)+(0,0.58)$) {$+\tfrac{h_0}{2}\nabla\bar h$};
+\node[accent,lbl,anchor=north] at (1.95,1.3) {$-\tfrac{h_0}{2}\nabla\bar h$};
+\node[accent,lbl,anchor=west] at (3.95,2.2) {slip $\bm\delta=h_0\nabla\bar h$};
+
+
+%======================= stacking shift =======================
+\begin{scope}[yshift=\yb cm]
+  \foreach \k/\s in {-2/BA,-1/AA,1/BA,2/AA}{
+    \draw[gray!60,line width=0.9pt,dash pattern=on 5pt off 3pt] (-\L,\k*\ys) -- (\L,\k*\ys);
+    \node[lbl,anchor=west] at (\L+0.05,\k*\ys) {\s};
+  }
+  \draw[gray,line width=1pt] (-\L,0) -- (\L,0) node[lbl,black,anchor=west,xshift=0.05cm] {AB};
+  \draw[->,line width=1.2pt] (-\L,-3.2*\ys) -- (\L+0.7,-3.2*\ys) node[right,lbl] {$x$};
+  \draw[->,line width=1.2pt] (-\L,-3.2*\ys) -- (-\L,3.4*\ys);
+  \node[lbl,rotate=90,anchor=south] at (-\L-0.05,0) {$\delta_x\ \left(a/\sqrt{3}\,\right)$};
+  \draw[accent,line width=2.6pt] plot[domain=-\L:\L,samples=301,variable=\x]
+    (\x,{\dzb*hp(\x)*\ys});
+\end{scope}
+\end{tikzpicture}
+\end{document}

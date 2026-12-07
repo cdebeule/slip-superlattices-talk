@@ -1,0 +1,122 @@
+% talk.tex: the talk, one source for three versions with pages of 160 x 90 mm (svgbeamer -h):
+%   svgbeamer svg       talk-01.svg, ...   for the browser, with the slides as SVG
+%   svgbeamer pdf       talk-pdf.pdf       the same pages as a PDF
+%   svgbeamer handout   talk-handout.pdf   one page per frame, with its last subslide
+% Plain svgbeamer builds the browser version; svgbeamer all builds all three. Slides are
+% included by name, without extension: the browser version takes slides/name.svg, the PDFs
+% its export .build/slides/name.pdf, which svgbeamer makes.
+% Content in \mode<beamer>{...} is only in the talk (browser and PDF), content in
+% \mode<handout>{...} only in the handout.
+
+\RequirePackage{iftex} % \ifpdf: true for the PDFs (pdflatex), false for the browser (latex)
+\ifpdf
+  \documentclass[aspectratio=169]{beamer}
+\else
+  \documentclass[dvisvgm,hypertex,aspectratio=169]{beamer} % pictures and links for dvisvgm
+\fi
+\usepackage{pgffor} % \foreach, for \slides
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{noto-sans} % Noto Sans, as in the slides (TeX Live package noto)
+\ifpdf\else\input{navigation.tex}\fi % keyboard and mouse navigation in the browser
+\setbeamertemplate{navigation symbols}{}
+\ifpdf\graphicspath{{.build/slides/}}\else\graphicspath{{slides/}}\fi
+
+% Layout: the header (frame title) and the footer have fixed heights, so regular slides fill
+% the 160 x 76.4 mm between them; full-page slides are 160 x 90 mm.
+\newlength\headerheight \setlength\headerheight{10mm}
+\newlength\footerheight \setlength\footerheight{3.6mm}
+
+\definecolor{titlebg}{RGB}{226,219,227}
+\setbeamercolor{frametitle}{bg=titlebg,fg=black}
+\setbeamercolor{cbox1}{bg=titlebg,fg=black}
+\setbeamercolor{cbox2}{bg=lightgray,fg=black}
+
+% header: frame title on the left, frame number on the right
+\setbeamertemplate{frametitle}{\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=\dimexpr\headerheight-3.33mm\relax,dp=3.33mm]{frametitle}
+    \hspace*{1em} \insertframetitle \hfill{\scriptsize\insertframenumber} \hspace*{.5em}%
+  \end{beamercolorbox}}
+
+% footer: short author, short title and short date, in boxes 1/4, 1/2 and 1/4 of the page wide
+\newcommand\footbox[3]{% #1: width as a fraction of the page, #2: color, #3: text
+  \begin{beamercolorbox}[wd=#1\paperwidth,ht=\dimexpr\footerheight-1mm\relax,dp=1mm,center]{#2}%
+    #3%
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \footbox{.25}{cbox2}{\insertshortauthor}%
+    \footbox{.5}{cbox1}{\insertshorttitle}%
+    \footbox{.25}{cbox2}{\insertshortdate}}%
+  \vskip0pt}
+
+% Slides:
+%   \slide[frame options]{frame title}{file}        one slide
+%   \slides[frame options]{frame title}{base}{n}    subslides base-1, ..., base-n: one frame,
+%                                                   so one frame number, and n pages
+%   \fullslide{file}                                a full page: no header, footer or number
+% A slide is drawn as the page background, at a fixed height above the bottom of the page
+% (the footer height, or 0 for a full page), so it sits exactly in place whatever the fonts.
+% The frame itself holds just an empty box, which makes beamer draw the header. In \slides,
+% the frame body records which subslide the page shows (\subslide); the handout has one page
+% per frame with all overlays shown, so there \subslide ends at the last subslide.
+\newcommand\placeslide[2]{\vbox to\paperheight{\vfill\hbox{#2}\vskip#1}}
+\newcommand\slide[3][c]{{%
+  \setbeamertemplate{background}{\placeslide{\footerheight}{\includegraphics{#3}}}%
+  \begin{frame}[#1]{#2}\mbox{}\end{frame}}}
+\newcommand\slides[4][c]{{%
+  \setbeamertemplate{background}{\placeslide{\footerheight}{\includegraphics{#3-\subslide}}}%
+  \begin{frame}[#1]{#2}\mbox{}\foreach \k in {1,...,#4}{\only<\k>{\xdef\subslide{\k}}}\end{frame}}}
+\newcommand\fullslide[1]{{%
+  \setbeamertemplate{background}{\placeslide{0pt}{\includegraphics[width=\paperwidth]{#1}}}%
+  \begin{frame}[plain,noframenumbering]\end{frame}}}
+
+
+% For the footer and the PDF properties: the footer shows the short versions in [...] (the email
+% as author, the host and date as date, and the title).
+\title[Slip superlattices]{Slip superlattices: bending the rules of moiré}
+\author[cdebeule@phys.ncku.edu.tw]{Christophe De Beule}
+\date[NYCU, 9 Dec 2026]{}
+
+\begin{document}
+
+\fullslide{titleslide} % or titleslide-maps: the three slip-moiré maps of the NCKU poster
+
+\slide{acknowledgments}{acknowledgments}
+
+\slide{outline}{outline-0}
+
+% introduction
+\slide{introduction}{outline-1}
+\slides{moir\'e superlattices}{introduction/moire}{3}
+\slides{flat moir\'e bands}{introduction/flatbands}{2}
+\slides{quantum phases in moir\'e materials}{introduction/phases}{3}
+\slides{lattice relaxation}{introduction/relax}{3}
+\slides{relaxation shapes the bands}{introduction/relaxbands}{2}
+
+% moiré gives bending: a membrane Peierls-Nabarro theory
+\slide{moir\'e gives bending}{outline-2}
+\slides{graphene on hBN}{moire-to-bending/ghbn}{2}
+\slides{elastic energy of a membrane}{moire-to-bending/fvk}{3}
+\slides{the stacking is measured along the normal}{moire-to-bending/normal}{3}
+\slides{adding the moir\'e potential}{moire-to-bending/pn}{2}
+\slides{two ways to fix the stacking}{moire-to-bending/mechanisms}{3}
+\slides{buckled graphene on hBN}{moire-to-bending/buckled}{2}
+\slide{moir\'e and bending}{moire-to-bending/question}
+
+% bending gives moiré: slip superlattices (to do)
+\slide{bending gives moir\'e}{outline-3}
+% \slides{stretch or slip?}{bending-to-moire/slip}{2}
+% \slides{curvature as heterostrain}{bending-to-moire/heterostrain}{3}
+% \slides{when do the layers slip?}{bending-to-moire/onset}{2}
+% \slides{1D corrugation}{bending-to-moire/corrugation}{3}
+
+% outlook: electronic properties and experiments (to do); the talk ends on the experiments
+\slide{outlook}{outline-4}
+% \slides{what electrons see}{outlook/electrons}{3}
+% \slides{domain-wall channels}{outlook/channels}{2}
+% \slides{patterned substrates}{outlook/patterned}{3}
+
+% \slide{summary}{summary}
+% extras: research group, the summary again, backup frames
+
+\end{document}

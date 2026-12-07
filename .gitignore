@@ -1,0 +1,14 @@
+# build output of svgbeamer and LaTeX
+.build/
+*.aux
+*.log
+*.dvi
+*.nav
+*.out
+*.snm
+*.toc
+*.pdf
+talk-[0-9]*.svg
+# Python and Julia caches
+__pycache__/
+bm_output/
