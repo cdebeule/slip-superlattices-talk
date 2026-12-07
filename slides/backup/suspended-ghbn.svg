@@ -50736,11 +50736,11 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="pretension">
-<text x="80.00" y="60.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">fixed box with a 0.05 % pretension: bending up to 3.5°</text>
+<text x="80.00" y="59.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">fixed box with a 0.05 % pretension: bending up to 3.5°</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="box conditions">
-<text x="38.66" y="66.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">the average slope </text>
-<g id="eq112" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,54.2696,63.7981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar f=\\langle\\nabla h\\,\\nabla h\\rangle$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
+<text x="38.66" y="64.20" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">the average slope </text>
+<g id="eq112" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,54.2696,61.9981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar f=\\langle\\nabla h\\,\\nabla h\\rangle$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(4.137,7.649)">
@@ -50810,8 +50810,8 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 
 </g>
-<text x="66.96" y="66.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve"> costs </text>
-<g id="eq113" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,72.0537,62.6471)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\frac{H_0}A=\\frac{\\lambda+\\mu}8(\\mathrm{tr}\\,\\bar f)^2+\\frac\\mu8\\big|\\bar f_{xx}-\\bar f_{yy}+2i\\bar f_{xy}\\big|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
+<text x="66.96" y="64.20" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve"> costs </text>
+<g id="eq113" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,72.0537,60.8471)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\frac{H_0}A=\\frac{\\lambda+\\mu}8(\\mathrm{tr}\\,\\bar f)^2+\\frac\\mu8\\big|\\bar f_{xx}-\\bar f_{yy}+2i\\bar f_{xy}\\big|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(3.188,8.911)">
@@ -51115,9 +51115,9 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 
 </g>
-<text x="113.17" y="66.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve"> per layer</text>
-<text x="27.30" y="71.20" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">fixed box: both terms;  isotropic contraction: the second;  free contraction: neither;   maps: </text>
-<g id="eq115" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,105.5987,68.9981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
+<text x="113.17" y="64.20" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve"> per layer</text>
+<text x="27.30" y="68.40" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">fixed box: both terms;  isotropic contraction: the second;  free contraction: neither;   maps: </text>
+<g id="eq115" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,105.5987,66.1981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(2.095,7.649)">
@@ -51135,6 +51135,7 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 
 </g>
-<text x="107.37" y="71.20" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">, red up, blue down;  dots: AA</text>
+<text x="107.37" y="68.40" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">, red up, blue down;  dots: AA</text>
+<text x="80.00" y="71.80" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">isotropic and free contraction: the lowest state depends on the largest cell allowed, so it is not physical; the fixed box gives the same state in every cell</text>
 </g>
 </svg>

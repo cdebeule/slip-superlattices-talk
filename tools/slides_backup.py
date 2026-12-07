@@ -189,23 +189,75 @@ def suspended_backup(system):
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>')
     if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
-        g += layer("pretension", text(80, 60.6, PRETENSION[system], SZ["small"], anchor="middle"))
+        g += layer("pretension", text(80, 59.6, PRETENSION[system], SZ["small"], anchor="middle"))
     note = [["the average slope ", ("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs ",
              ("$", r"\frac{H_0}A=\frac{\lambda+\mu}8(\mathrm{tr}\,\bar f)^2+\frac\mu8\big|\bar f_{xx}-\bar f_{yy}+2i\bar f_{xy}\big|^2"),
              " per layer"],
             ["fixed box: both terms;  isotropic contraction: the second;  free contraction: neither;   maps: ",
              ("$", r"\bar h"), ", red up, blue down;  dots: AA"]]
-    g += layer("box conditions", mixed(80, 66.0, note[0], SZ["small"], "middle")[0]
-               + mixed(80, 71.2, note[1], SZ["small"], "middle")[0])
+    g += layer("box conditions", mixed(80, 64.2, note[0], SZ["small"], "middle")[0]
+               + mixed(80, 68.4, note[1], SZ["small"], "middle")[0]
+               + text(80, 71.8, "isotropic and free contraction: the lowest state depends on the largest cell allowed, so "
+                                "it is not physical; the fixed box gives the same state in every cell", SZ["small"],
+                      anchor="middle"))                    # CDB, Dec 8; tools/data/suspended/cells_check.txt
     save({"ghbnsc": "suspended-ghbn", "ghbn": "suspended-ghbn-moire"}.get(system, f"suspended-{system}"), g)
+
+
+# CDB, Dec 8: "large supercells give larger and larger buckling". G/hBN at 1.2 deg with free edges, the lowest state in
+# larger cells (/tmp/checks/free_cells.jl, output in tools/data/suspended/cells_check.txt): rms 2.47 A in 2x2 (C3
+# symmetric, 147 ueV/cell below the moiré cell, the lowest of all cells tried) and 8.07 A in 3x1 (stripes, -130 ueV/cell);
+# clamped: 0.73 A in every cell, no supercell gain
+FREE_CELLS = [("1×1", "rms_1x1"), ("√3×√3", "rms_sqrt3"), ("2×1", "rms_2x1"), ("2×2", 2.47), ("3×1", 8.07)]
+
+
+def free_edges():
+    """CDB, Dec 8: the nematic of graphene on hBN, kept as a backup (the draft of a slide after 17): G/hBN at 1.2 deg,
+    the lowest state with clamped edges (C3-symmetric bending), with free edges in the moiré cell (the poster's
+    nematic) and in the 2x1 cell (stripes with twice the period: a smectic, as it also breaks a moiré translation);
+    C_3 in LaTeX, the box higher, and the message that the free-edge state depends on the cell (not physical)"""
+    import csv
+    from slides2 import PHASE, map_meta, map_tile
+    meta = map_meta()
+    rows = {(r["theta"], r["box"]): r for r in csv.DictReader(open(FG.parent / "tools" / "data" / "suspended" /
+                                                                    "phases_ghbnsc.csv"))}
+    fixed, free = rows[("1.20", "fixed")], rows[("1.20", "free")]
+    e0 = float(fixed["E"])
+    dE = [0.0, float(free["E_1x1"]) - e0, float(free["E_2x1"]) - e0]
+    cx, cw = columns(3, gutter=8)
+    size, top = 31.0, 12.0
+    cols = [("clamped edges", "map_ghbnsc_1.20_fixed", ["bending (", ("$", "C_3"), ")"], "bending"),
+            ("free edges, moiré cell", "map_ghbn_1.20_free", ["nematic (as on the poster)"], "nematic"),
+            ("free edges, 2×1 cell", "map_ghbnsc_1.20_free", ["smectic: stripes, period doubled"], "2x1")]
+    g = layer("system", text(80, 5.2, "graphene on hBN, θ = 1.2°: the lowest state for each edge condition", SZ["body"],
+                             anchor="middle"))
+    for i, (head, name, phase, key) in enumerate(cols):
+        x = cx[i] - size / 2
+        s_ = text(cx[i], top - 2.0, [(head, "b")], SZ["body"], anchor="middle")
+        s_ += map_tile(x, top, size, name, meta)
+        s_ += rect(x, top + size + 0.6, size, 1.3, stroke="none", fill=PHASE[key][1])
+        s_ += mixed(cx[i], top + size + 5.4, phase + [f", ±{meta[name]['vmax']:.1f} Å"], SZ["label"], "middle")[0]
+        de = "ΔE = 0 (reference)" if i == 0 else f"ΔE = {dE[i]:+.2f} meV/cell".replace("-", "−")
+        s_ += text(cx[i], top + size + 9.0, de, SZ["small"], anchor="middle")
+        g += layer(head, s_)
+    g += layer("message", keybox(80, 59.0, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
+                                                                  "physical", "")])[0])
+    rms = ", ".join(f"{float(free[v]) if isinstance(v, str) else v:.1f}" for _, v in FREE_CELLS)
+    cells = ", ".join(c for c, _ in FREE_CELLS)
+    g += layer("notes", mixed(80, 66.2, [f"free edges: rms {rms} Å in the {cells} cells; the lowest, 2×2, keeps ",
+                                         ("$", "C_3")], SZ["label"], "middle")[0]
+               + text(80, 70.2, f"clamped: {float(fixed['rms_A']):.1f} Å in every cell, since an anisotropic average "
+                                "slope costs stretching energy", SZ["label"], anchor="middle"))
+    save("free-edges", g)
 
 
 def energetics():
     """the energetics of the free-standing moirés (CDB, Dec 7: is the 2x1 really much more stable?), in the style of
     the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py"""
     g = layer("energetics", fig("suspended/energetics", 80, 3.0, 144)
-              + mixed(80, 69.4, [("$", r"\Delta E"), ": lowest supercell state minus the moiré cell;   rms: lowest state "
-                                 "(solid), moiré cell alone (dotted)"], SZ["label"], "middle")[0])
+              + mixed(80, 67.2, [("$", r"\Delta E"), ": lowest supercell state minus the moiré cell;   rms: lowest state "
+                                 "(solid), moiré cell alone (dotted)"], SZ["label"], "middle")[0]
+              + text(80, 71.0, "isotropic and free contraction depend on the largest cell allowed (not physical); the "
+                               "fixed box does not", SZ["label"], anchor="middle"))
     save("energetics", g)
 
 
@@ -215,6 +267,7 @@ def make_all():
     interlayer()
     suspended_backup("ghbnsc")
     suspended_backup("ghbn")                                # the moiré cell alone, as on the poster: the nematic phase
+    free_edges()
     suspended_backup("tbg")
     energetics()
 
