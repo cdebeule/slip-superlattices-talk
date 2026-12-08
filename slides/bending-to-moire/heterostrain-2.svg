@@ -174,16 +174,14 @@
 </g>
 <g inkscape:groupmode="layer" inkscape:label="computed">
 <text x="112.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">relaxed AB bilayer</tspan> on a lattice of nanoholes</text>
-<g transform="translate(95.000,9.800) scale(0.352778)">
+<g transform="translate(95.000,9.800) scale(0.352778)" style="stroke-linejoin: round; stroke-linecap: butt">
 <desc>
 figure: figures/bending-to-moire/heterostrain_map.svg</desc>
 
  
  <defs>
 
-  <style type="text/css">
-*{stroke-linejoin: round; stroke-linecap: butt}</style>
-
+  
  </defs>
 
  <g id="u44-figure_1">

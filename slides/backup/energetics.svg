@@ -2,16 +2,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="80.0mm" viewBox="0 -1.8 160 80.0">
 <title>energetics</title>
 <g inkscape:groupmode="layer" inkscape:label="energetics">
-<g transform="translate(12.000,1.800) scale(0.352778)">
+<g transform="translate(12.000,1.800) scale(0.352778)" style="stroke-linejoin: round; stroke-linecap: butt">
 <desc>
 figure: figures/suspended/energetics.svg</desc>
 
  
  <defs>
 
-  <style type="text/css">
-*{stroke-linejoin: round; stroke-linecap: butt}</style>
-
+  
  </defs>
 
  <g id="u190-figure_1">

@@ -5,16 +5,14 @@
 <text x="80.00" y="5.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">AB bilayer graphene on a lattice of nanoholes (20 nm), relaxed</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="maps">
-<g transform="translate(9.800,11.200) scale(0.352778)">
+<g transform="translate(9.800,11.200) scale(0.352778)" style="stroke-linejoin: round; stroke-linecap: butt">
 <desc>
 figure: figures/outlook/tunneling_maps.svg</desc>
 
  
  <defs>
 
-  <style type="text/css">
-*{stroke-linejoin: round; stroke-linecap: butt}</style>
-
+  
  </defs>
 
  <g id="u73-figure_1">

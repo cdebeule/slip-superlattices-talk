@@ -192,13 +192,13 @@ def tunneling(n=2):
     # CDB, Dec 8 (21:08): the box closer to the maps (the maps stay where they are); "include"; the citation of the
     # many-body perturbation theory marked by a star; the key of the maps' marks in the top-right corner
     if n >= 2:                                                  # CDB, Dec 9 (01:05): the maps, then the message
-        g += layer("message", keybox(80, 59.4, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
+        g += layer("message", keybox(80, 60.2, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
                                                                  "set by the substrate", "")])[0]
-               + text(80, 66.0, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
+               + text(80, 67.6, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
                       anchor="middle")
-               + text(80, 69.6, "include electron–electron interactions with many-body perturbation theory*", SZ["label"],
+               + text(80, 71.6, "include electron–electron interactions with many-body perturbation theory*", SZ["label"],
                       anchor="middle")
-               + text(80, 72.8, [("*L. Peng, G. Vignale, and S. Adam, PRB ", ""), ("112", "b"), (", 075146 (2025)", "")],
+               + text(80, 75.2, [("*L. Peng, G. Vignale, and S. Adam, PRB ", ""), ("112", "b"), (", 075146 (2025)", "")],
                       SZ["cite"], anchor="middle", color=C["cite"]))
     g += layer("key", text(CORNER["x"], CORNER["top"], "dashed: hole rims;  labels: local stacking", SZ["small"],
                            anchor="end"))

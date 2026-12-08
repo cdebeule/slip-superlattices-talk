@@ -472,7 +472,12 @@ def embed(svgfile, x, y, width=None, height=None, anchor="nw", desc=None):
     x0 = x - {"w": 0, "c": w / 2, "e": w}[hz]
     y0 = y - {"n": 0, "c": h / 2, "s": h}[v]
     d = f"<desc>{esc(desc)}</desc>" if desc else ""
-    g = f'<g transform="translate({x0 - vx * k:.3f},{y0 - vy * k:.3f}) scale({k:.6f})">{d}{_prefix_ids(_svg_body(s))}</g>'
+    body, st = _svg_body(s), ""
+    m = re.search(r"<style[^>]*>\s*\*\s*\{([^}]*)\}\s*</style>", body)
+    if m:                       # CDB, Dec 9 (01:14): matplotlib's global rule *{stroke-linejoin: round; stroke-linecap:
+        body = body.replace(m.group(0), "")     # butt}, inlined, restyled every line of the slide (the red slip marks
+        st = f' style="{m.group(1).strip()}"'   # of slide 21 changed between its steps): scoped to the figure instead
+    g = f'<g transform="translate({x0 - vx * k:.3f},{y0 - vy * k:.3f}) scale({k:.6f})"{st}>{d}{_prefix_ids(body)}</g>'
     return g, w, h
 
 

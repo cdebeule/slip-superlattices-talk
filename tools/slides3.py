@@ -195,7 +195,7 @@ def heterostrain(n=3):
             ["so a curvature strains one layer against the other: ",
              ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h\sim h_0/R"), ", symmetric (no twist)"]]
     if n >= 3:
-        g += layer("argument", "".join(mixed(12.0, 62.0 + 6.4 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
+        g += layer("argument", "".join(mixed(12.0, 64.6 + 6.8 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
     # CDB, Dec 9 (00:26): no box, which only repeated the title
     save(f"heterostrain-{n}", g)
 

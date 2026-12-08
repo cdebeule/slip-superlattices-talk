@@ -174,16 +174,14 @@
 </g>
 <g inkscape:groupmode="layer" inkscape:label="computed">
 <text x="112.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">relaxed AB bilayer</tspan> on a lattice of nanoholes</text>
-<g transform="translate(95.000,9.800) scale(0.352778)">
+<g transform="translate(95.000,9.800) scale(0.352778)" style="stroke-linejoin: round; stroke-linecap: butt">
 <desc>
 figure: figures/bending-to-moire/heterostrain_map.svg</desc>
 
  
  <defs>
 
-  <style type="text/css">
-*{stroke-linejoin: round; stroke-linecap: butt}</style>
-
+  
  </defs>
 
  <g id="u70-figure_1">
@@ -844,10 +842,10 @@ z
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="argument">
-<circle cx="12.494" cy="61.111" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="62.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<text x="14.21" y="62.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">a slope shifts the stacking by </text>
-<g id="eq81" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,47.7136,59.0884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<circle cx="12.494" cy="63.711" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="64.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<text x="14.21" y="64.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">a slope shifts the stacking by </text>
+<g id="eq81" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,47.7136,61.6884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -889,8 +887,8 @@ z
 </g>
 
 </g>
-<text x="55.30" y="62.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, as a relative displacement </text>
-<g id="eq82" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,86.8439,59.7893)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<text x="55.30" y="64.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, as a relative displacement </text>
+<g id="eq82" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,86.8439,62.3893)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -932,11 +930,11 @@ z
 </g>
 
 </g>
-<text x="97.38" y="62.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> of the layers would</text>
-<circle cx="12.494" cy="67.511" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="68.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<text x="14.21" y="68.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">so a curvature strains one layer against the other: </text>
-<g id="eq84" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,71.9951,65.4884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\epsilon_{ij}=h_0\\,\\partial_i\\partial_j\\bar h\\sim h_0/R$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<text x="97.38" y="64.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> of the layers would</text>
+<circle cx="12.494" cy="70.511" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="71.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<text x="14.21" y="71.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">so a curvature strains one layer against the other: </text>
+<g id="eq84" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,71.9951,68.4884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\epsilon_{ij}=h_0\\,\\partial_i\\partial_j\\bar h\\sim h_0/R$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -1066,6 +1064,6 @@ z
 </g>
 
 </g>
-<text x="99.95" y="68.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, symmetric (no twist)</text>
+<text x="99.95" y="71.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, symmetric (no twist)</text>
 </g>
 </svg>
