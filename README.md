@@ -34,14 +34,16 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - Each one stores your preamble path, `/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex`, and uses only its packages (amsmath, amssymb, color, bm).
   - Here they are compiled with the same packages in the standalone class, with a 2 pt border so that no glyph is clipped to the TeX box (`textext_preamble.tex`).
   - Recompiling them with your TexText 1.13 (and that preamble) leaves each one where it is, to within 0.001 mm.
+- **Moiré patterns** (`introduction/patterns.svg`): your `introduction-1.svg`, redrawn by `slides.py` (`patterns()`) in Noto Sans on the column grid.
+- **Peierls–Nabarro:** the main talk has one slide, the moiré as a generalized Peierls–Nabarro problem (two elastic layers and the stacking energy of their relative displacement, the name of Dai, Xiang and Srolovitz, Nano Lett. 16, 5923 (2016)); the classical picture and the comparison with Frenkel–Kontorova are a backup (`backup/models.svg`).
 - **Part 3 opening slide** (`bending-to-moire/question.svg`, rebuilt Dec 8): the hinge, centered; the 1D and 2D results of Patterned-Bernal on top; below, the experiments of Tse-Ming Chen's group: Ho et al.'s 3D schematic of the corrugated substrate (2021) and the AFM of the nanohole lattice (Hsieh et al., arXiv:2609.31581).
 - **Free-standing moirés** (frame 17): the fixed box (clamped), with the moiré cell and the 2×1 and √3×√3 supercells for both systems. `moire-to-bending/suspended-free-*.svg` is the same frame with free contraction; it is kept but not in `talk.tex`.
 - **Outlook** (`outlook/`): your tight-binding model and its continuum limit, an extension of the continuum model of Vafek and Kang (in-plane deformations and the local interlayer distance: their Eq. (15) takes the heights at the center of mass, so the slope of the layers is not in it) to bent layers; the interlayer tunneling of the bilayer; the moiré potential of the slip superlattice (panel titles are slide text; the color bar has the height of the panels).
-- **Backup** (`backup/`): the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15, in two columns); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); graphene on hBN with free edges (the nematic of the poster and the 2×1 smectic, against the clamped state; free edges give a state that depends on the cell, `tools/data/suspended/cells_check.txt`); their energetics (all three boxes; the fixed box is the main slide's; isotropic and free contraction depend on the largest cell allowed); the tunneling of a bent bilayer with the corrected α₁ (no ½) and α₂ (opposite sign), the hopping at a + φ + dẑ, and the comparison with Vafek and Kang's Eq. (15).
+- **Backup** (`backup/`): Peierls–Nabarro or Frenkel–Kontorova (the name of the model); the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15, in two columns); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); graphene on hBN with free edges (the nematic of the poster and the 2×1 smectic, against the clamped state; free edges give a state that depends on the cell, `tools/data/suspended/cells_check.txt`); their energetics (all three boxes; the fixed box is the main slide's; isotropic and free contraction depend on the largest cell allowed); the tunneling of a bent bilayer with the corrected α₁ (no ½) and α₂ (opposite sign), the hopping at a + φ + dẑ, and the comparison with Vafek and Kang's Eq. (15).
 
 ## Figures
 
-- `twist_moire.svg`, `mismatch_moire.svg`: the two moiré lattices (top layer black, bottom gray) with the period L; the `_stackings` versions sit on the stacking-energy map with AA, AB and BA written on it, as on your NCKU poster. The twist (6°) and mismatch (10%) are exaggerated so the moiré shows.
+- `twist_moire.svg`, `mismatch_moire.svg`: the two moiré lattices (top layer black, bottom gray) with an AA site at the center of the hexagon and the period L from it to the AA site in the right corner; the `_stackings` versions sit on the stacking-energy map with AA (center), AB (above) and BA (below) written on it, as on your NCKU poster. Both have the period 16 mm: the twist (6°) and mismatch (11.7%) are exaggerated so the moiré shows, and the twisted lattices are turned by 90° so that the neighboring AA sites sit in the corners.
 - `energy_bar.svg`: the colorbar of the stacking-energy maps; `stacking_icons.svg`: AA, AB and BA; `stacking_energy.svg`: bilayer graphene along AA–AB–SP–BA–AA (AA 17.6, SP 3.06 meV/cell).
 - `tilt_flat.svg`, `tilt_bent.svg`: your tilt schematic in the talk's style: the atoms that face each other along the normal, the dashed mid-surface h̄ and the offset h₀ sin θ.
 - `slip_teaser.svg`, `slip_mechanism.svg`: your TikZ slip figure, in standard LaTeX fonts.
@@ -56,13 +58,13 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - `outlook/tunneling_maps.svg`: |T_BA|, |T_AB|, |T_AA| of the relaxed slip superlattice (bumps, 20 nm, 6 Å rms).
 - `papers/`: the literature panels (each one's source and figure number in `tools/paper_panels.py`); panel letters are removed.
 - `patterned/`: the substrate-height and stacking-energy maps of Patterned-Bernal, 1D (stripes) and 2D (bumps).
-- `logos/`: NCKU and QFort, from your title slide.
+- `logos/`: NCKU and QFort (from your title slide), UAntwerp (your acknowledgments file) and TSMC (rendered from your `tsmc.svg`).
+- `intro/`: the photos of the moiré-patterns slide, from your `introduction-1.svg` (the parrot and the textile from Wikipedia).
 - `poster_map_*.png`: the three slip-moiré maps cropped from your NCKU poster (`titleslide-maps`).
 
 ## To fill in
 
-- Photos of Lucian Covaci and Tse-Ming Chen (acknowledgments).
-- The height maps of the NCKU poster (frame 16, buckled graphene on hBN).
+- Nothing at the moment.
 
 ## Style
 

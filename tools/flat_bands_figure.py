@@ -70,7 +70,7 @@ def bz_panel(cx, cy, R):
     g += sk.eq(r"\mu", mu[0] + 1.0, mu[1], sk.SZ["label"], "w")[0]
     xl = P(150)[0] - 1.8
     g += sk.arrow(xl, P(150)[1], xl, P(210)[1], sw=0.25, head=0.9, both=True)
-    g += sk.eq(r"k_\theta", xl - 0.8, cy, sk.SZ["label"], "e")[0]
+    g += sk.eq(r"k_\theta\sim\theta/a", xl - 0.8, cy, sk.SZ["label"], "e")[0]     # CDB, Dec 8
     return g
 
 

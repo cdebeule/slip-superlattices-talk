@@ -16,12 +16,12 @@ BOTTOM = 72.0                                # the last baseline: 4 mm above the
 
 
 # slides of a part go into a folder of their own (as in CDB's talks): slides/<folder>/<frame>-<k>.svg
-FOLDERS = {"introduction": ("moire", "flatbands", "phases", "relax", "relaxbands"),
-           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "peierls", "pn", "mechanisms", "buckled",
+FOLDERS = {"introduction": ("patterns", "moire", "flatbands", "phases", "relax", "relaxbands"),
+           "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled",
                                  "suspended"),
            "bending-to-moire": ("question",),
            "outlook": ("electrons", "tunneling"),
-           "backup": ("stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "free-edges", "suspended-tbg",
+           "backup": ("models", "stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "free-edges", "suspended-tbg",
                       "energetics", "interlayer")}
 
 
@@ -149,30 +149,37 @@ def titleslide_3d():
 # ------------------------------------------------------------------ acknowledgments
 def acknowledgments():
     """CDB, Dec 8: the photos and the UAntwerp logo from CDB's acknowledgments_figs.svg (figures/people,
-    figures/logos/uantwerp.png), larger logos, the reference in the bottom-right corner"""
+    figures/logos/uantwerp.png), what each collaborator does (theory, experiment), the institutes' logos beside the
+    photos (UAntwerp left, QFort right, larger), and the funding: the NCKU start-up grant, from TSMC's endowment of
+    NCKU (figures/logos/tsmc.png, rendered from CDB's tsmc.svg); the reference in the bottom-right corner"""
     from PIL import Image
     from svgkit import image
-    ph, top = 27.0, 4.5
-    people = ((58.0, "covaci.png", "Lucian Covaci", ["University of Antwerp, Belgium"]),
-              (106.0, "chen.png", "Tse-Ming Chen", ["NCKU and QFort, Taiwan", "patterned hBN substrates and devices"]))
-    g = ""
+    ph, top = 27.0, 4.6
+    people = ((44.0, "covaci.png", "Lucian Covaci", ["University of Antwerp, Belgium",
+                                                     "theory: atomistic modeling, molecular dynamics"]),
+              (102.0, "chen.png", "Tse-Ming Chen", ["NCKU and QFort, Taiwan",
+                                                    "experiment: patterned hBN substrates and devices"]))
+    g, edges = "", []
     for x, png, name, lines in people:
         w0, h0 = Image.open(FG / "people" / png).size
         w = ph * w0 / h0
         g += image(x - w / 2, top, w, ph, FG / "people" / png)
         g += text(x, top + ph + 4.6, [(name, "b")], SZ["body"], anchor="middle")
         for j, line in enumerate(lines):
-            g += text(x, top + ph + 8.4 + 3.0 * j, line, SZ["small"], anchor="middle")
-    g += image(58.0 - ph / 2 - 4.0 - 14.0, top + ph / 2 - 7.0, 14.0, 14.0, FG / "logos" / "uantwerp.png")
-    runs = [("Funding", "b"), (": NCKU start-up grant", "")]
+            g += text(x, top + ph + 8.4 + 3.2 * j, line, SZ["small"], anchor="middle")
+        edges.append((x - w / 2, x + w / 2))
+    ua = 14.0                                                 # UAntwerp, left of Lucian
+    g += image(edges[0][0] - 4.0 - ua, top + ph / 2 - ua / 2, ua, ua, FG / "logos" / "uantwerp.png")
+    qh = 10.5                                                 # QFort, right of Tse-Ming
+    g += image(edges[1][1] + 4.0, top + ph / 2 - qh / 2, qh * 839 / 302, qh, FG / "logos" / "qfort.png")
+    runs = [("Funding", "b"), (": NCKU start-up grant (TSMC endowment)", "")]
     tw = textwidth(runs, SZ["body"])
-    sh, qh = 18.0, 8.5                                        # the NCKU seal and the QFort logo (figures/logos)
-    qw = qh * 839 / 302
-    x0 = 80 - (sh + 4 + tw + 6 + qw) / 2
-    y0 = 47.0
-    g += image(x0, y0, sh, sh * 958 / 960, FG / "logos" / "ncku.png")
-    g += text(x0 + sh + 4, y0 + sh / 2 + 0.8, runs, SZ["body"])
-    g += image(x0 + sh + 4 + tw + 6, y0 + sh / 2 - qh / 2, qw, qh, FG / "logos" / "qfort.png")
+    sh, th = 17.0, 14.0                                       # the NCKU seal and the TSMC logo
+    tsw = th * 1000 / 789
+    x0, yc = 80 - (sh + 5 + tw + 5 + tsw) / 2, 57.0
+    g += image(x0, yc - sh / 2, sh, sh * 958 / 960, FG / "logos" / "ncku.png")
+    g += text(x0 + sh + 5, yc + 0.8, runs, SZ["body"])
+    g += image(x0 + sh + 5 + tw + 5, yc - th / 2, tsw, th, FG / "logos" / "tsmc.png")
     g += own(152.0, 71.6, ", L. Covaci, and T.-M. Chen, in preparation", anchor="end")
     save("acknowledgments", g)
 
@@ -213,6 +220,49 @@ def outline(k):
     save(f"outline-{k}", g)
 
 
+# ------------------------------------------------------------------ frame 0: moire patterns (CDB's slide, redrawn)
+def grid(cx, cy, n=28, cell=0.8, angle=0.0, color="#12a1e7", sw=0.2):
+    """a square grid of n x n cells, centered at (cx, cy) and turned by angle (degrees, counterclockwise on the page)"""
+    h = n * cell / 2
+    d = "".join(f"M{cx - h:.3f} {cy - h + k * cell:.3f}H{cx + h:.3f}M{cx - h + k * cell:.3f} {cy - h:.3f}V{cy + h:.3f}"
+                for k in range(n + 1))
+    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" '
+            f'transform="rotate({-angle:.2f} {cx:.3f} {cy:.3f})"/>')
+
+
+def patterns():
+    """CDB's introduction-1.svg (Dec 8), redrawn in Noto Sans on the column grid: two square grids, the second turned
+    by 10 deg, and their moiré; below, moirés in daily life (CDB's photos; the parrot and the textile from Wikipedia)
+    and the word's origin. The photos are in figures/intro, taken from CDB's slide."""
+    from PIL import Image
+    cx, _ = columns(3)                                     # 30, 80, 130
+    yc = 23.0                                              # the centers of the grids
+    g = text(80, 7.4, [("a ", ""), ("moiré", "b"), (" is a visual interference pattern", "")], SZ["key"], anchor="middle")
+    g += grid(cx[0], yc) + grid(cx[1], yc, angle=10.0) + grid(cx[2], yc) + grid(cx[2], yc, angle=10.0)
+    xp, xe = (cx[0] + cx[1]) / 2, (cx[1] + cx[2]) / 2      # + and =
+    g += line(xp - 4.0, yc, xp + 4.0, yc, sw=0.4) + line(xp, yc - 4.0, xp, yc + 4.0, sw=0.4)
+    g += line(xe - 4.0, yc - 1.3, xe + 4.0, yc - 1.3, sw=0.4) + line(xe - 4.0, yc + 1.3, xe + 4.0, yc + 1.3, sw=0.4)
+    for x, lab in zip(cx, ("pattern 1", "pattern 2", "moiré")):
+        g += text(x, 41.0, lab, SZ["body"], anchor="middle")
+    ph, top, gap = 17.0, 45.0, 3.0                         # the photos
+    names = ("chair", "screen", "parrot")
+    ws = [ph * Image.open(FG / "intro" / f"{nm}.jpg").size[0] / Image.open(FG / "intro" / f"{nm}.jpg").size[1]
+          for nm in names]
+    xl = (cx[0] + cx[1]) / 2 - (sum(ws) + gap * (len(ws) - 1)) / 2
+    for nm, w in zip(names, ws):
+        g += jpeg(xl, top, w, ph, FG / "intro" / f"{nm}.jpg")
+        xl += w + gap
+    g += text(xl - gap, top + ph + 2.6, "from Wikipedia", SZ["cite"], anchor="end")
+    w0, h0 = Image.open(FG / "intro" / "textile.jpg").size
+    wt = ph * w0 / h0
+    g += jpeg(cx[2] - wt / 2, top + 0.0, wt, ph, FG / "intro" / "textile.jpg")
+    g += text(cx[2] + wt / 2, top + ph + 2.6, "from Wikipedia", SZ["cite"], anchor="end")
+    yl = 70.0
+    g += text((cx[0] + cx[1]) / 2, yl, "moirés in daily life", SZ["body"], anchor="middle")
+    g += text(cx[2], yl, [("from French ", ""), ("moire", "i"), (" “watered textile”", "")], SZ["body"], anchor="middle")
+    save("patterns", g)
+
+
 # ------------------------------------------------------------------ frame 1: moire superlattices
 def caption(x, y, head, rows):
     """a bold head and lines below it (black), centered at x; rows: mixed() parts per line"""
@@ -222,37 +272,69 @@ def caption(x, y, head, rows):
     return g
 
 
+def micro_cell(cx, cy, a, colors, dim, name, ya, ytext):
+    """CDB, Dec 8 (after his intro slide): three hexagons of a honeycomb, drawn as the stacking icons, with the atoms of
+    the two sublattices in colors[0] and colors[1]; the lattice constant as a double arrow at height ya between the
+    centers of the two top hexagons, with dim (parts for mixed) above it, and the material's name on the baseline ytext"""
+    import math
+    r = a / 3 ** 0.5
+    cs = [(-a / 2, -a * 3 ** 0.5 / 4), (a / 2, -a * 3 ** 0.5 / 4), (0.0, a * 3 ** 0.5 / 4)]
+    g, atoms = "", {}
+    for c in cs:
+        pts = []
+        for k, ang in enumerate((30, 90, 150, 210, 270, 330)):
+            q = (cx + c[0] + r * math.cos(math.radians(ang)), cy + c[1] - r * math.sin(math.radians(ang)))
+            pts.append(q)
+            atoms[(round(q[0], 3), round(q[1], 3))] = k % 2
+        g += f'<polygon points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in pts)}" fill="none" stroke="#000000" stroke-width="0.22"/>'
+    g += "".join(circle(x, y, 0.38, colors[sub]) for (x, y), sub in atoms.items())
+    g += arrow(cx - a / 2, ya, cx + a / 2, ya, sw=0.2, head=0.75, both=True)
+    g += mixed(cx, ya - 1.0, dim, SZ["label"], "middle")[0]
+    g += text(cx, ytext, name, SZ["label"], anchor="middle")
+    return g
+
+
 def moire(n):
+    """moiré superlattices: twist and mismatch, with an AA site at the center of each hexagon (CDB, Dec 8). Below: the
+    unit cells of graphene and hBN, and the moiré period (only the equation boxed, CDB, Dec 8); right (n = 3): locally a
+    twist is a shift, and the colorbar of the stacking-energy maps on the row of the period"""
     cx, _ = columns(3)                        # 30, 80, 130
     st = "_stackings" if n == 3 else ""
     top = 4.0
     _, fh = figsize("twist_moire", 40)
-    yc = top + fh + 5.0
+    yc = top + fh + 4.6                       # the captions
+    yb, yt = 62.8, 70.6                       # the bottom row: center of the period box; baseline of its last line
+    ag, ah = 4.2, 4.2 * 1.1                   # the unit cells: graphene and hBN (drawn 10 % larger)
+    ya = yb - 1.75 * ah / 3 ** 0.5 - 1.1      # their arrows, on one line
     g = layer("twist", fig(f"twist_moire{st}", cx[0], top, 40)
               + caption(cx[0], yc, "twist", [["identical layers, angle ", ("$", r"\theta")],
                                              ["e.g. twisted bilayer graphene"]]))
     if n >= 2:
+        g += layer("graphene", micro_cell(18.0, yb, ag, ("#000000", "#000000"), [("$", r"a\approx0.25"), " nm"],
+                                          "graphene", ya, yt))
         g += layer("mismatch", fig(f"mismatch_moire{st}", cx[1], top, 40)
                    + caption(cx[1], yc, "lattice mismatch", [["lattice constants ", ("$", "a"), " and ", ("$", r"(1+\epsilon)\,a"), ""],
                                                              ["e.g. graphene on hBN, ", ("$", r"\epsilon\approx1.8\%")]]))
-        box, bw, bh = keybox((cx[0] + cx[1]) / 2, 64.0,
-                             [("moiré period ", "b"), ("$", r"L\simeq a/\sqrt{\epsilon^2+\theta^2}"), ": ",
-                              ("$", r"\approx14"), " nm for ", ("$", r"\theta=1^\circ"), " or graphene on hBN"], SZ["key"])
-        g += layer("moire period", box)
+        g += layer("hBN", micro_cell(42.0, yb, ah, (C["boron"], C["nitrogen"]), [("$", r"(1+\epsilon)\,a")], "hBN",
+                                     ya, yt))
+        e, w, h, _ = eq(r"L\simeq\frac{a}{\sqrt{\epsilon^2+\theta^2}}", cx[1], yb, SZ["key"], "c")
+        hh, pw = h + 2.0, w + 2 * KEYBOX["padx"]
+        g += layer("moire period", text(cx[1], yb - hh / 2 - 1.7, [("moiré period", "b")], SZ["body"], anchor="middle")
+                   + rect(cx[1] - pw / 2, yb - hh / 2, pw, hh, sw=KEYBOX["sw"]) + e
+                   + mixed(cx[1], yt, [("$", r"\approx14"), " nm for ", ("$", r"\theta=1^\circ"), " or graphene on hBN"],
+                           SZ["label"], "middle")[0])
     if n >= 3:
         x = cx[2]
         kb, _, _ = keybox(x, top + KEYH / 2, [("locally a twist is a shift", "i")])
         _, ih = figsize("stacking_icons", 40)
         _, eh = figsize("energy_bar", 26)
-        bar_top = 64.0 - eh / 2 - 1.0               # the colorbar on the row of the L box
-        gap = (bar_top - (yc - 3.0)) / 4            # the rest of the column spread evenly above it (full height)
-        icons_top = top + KEYH + 3.0 + gap
-        y1 = icons_top + ih + 4.0 + gap
+        ye = yc                                   # the equation on the row of the captions
+        y1 = ye - 6.8                             # the line above it
+        icons_top = (top + KEYH + y1 - 2.0) / 2 - ih / 2
         g += layer("local stacking", kb + fig("stacking_icons", x, icons_top, 40)
                    + text(x, y1, "the moiré is a map of local stackings", SZ["label"], anchor="middle")
-                   + eq(r"\bm\phi_0(\bm r)\simeq\theta\,\hat{\bm z}\times\bm r+\epsilon\,\bm r", x, y1 + 5.2 + gap,
-                        SZ["body"], "bc")[0])
-        g += layer("stacking energy colorbar", fig("energy_bar", x, bar_top, 26))
+                   + eq(r"\bm\phi_0(\bm r)\simeq\theta\,\hat{\bm z}\times\bm r+\epsilon\,\bm r", x, ye, SZ["body"], "bc")[0])
+        g += layer("stacking energy colorbar", fig("energy_bar", x, yb - eh / 2, 26))
     save(f"moire-{n}", g)
 
 
@@ -304,7 +386,8 @@ def jpeg(x, y, w, h, path):
 
 def phases(n):
     """CDB, Dec 8: the spacing of the first mock (boxes of one width, panels of one height and aligned), the bottom
-    box lower, and a line that this is a very incomplete overview, with the review of Mak and Shan"""
+    box lower, and a line that this is a very incomplete overview, with both reviews of Mak and Shan: Nat. Nanotechnol.
+    17, 686 (2022) and Natl. Sci. Rev. 13, nwag069 (2026), "Simulating the Hubbard model with moiré semiconductors"."""
     from PIL import Image
     top = [("flat moiré bands", "b"), (": strong correlations, topology, and quantum geometry", "")]
     bot = [("the local stacking sets the moiré bands → ", ""), ("the structure matters", "b")]
@@ -322,10 +405,13 @@ def phases(n):
         for j, (au, jo, vo, rest) in enumerate(refs):
             c += cite(x, ptop + ph + 3.4 + 2.6 * j, au, jo, vo, rest, anchor="middle")
         g += layer(head, c)
-    if n == 3:
-        g += layer("review", text(80, 63.2, [("a very incomplete overview; for a review: ", "")], SZ["small"],
-                                  anchor="end")
-                   + cite(80.6, 63.2, "K. F. Mak and J. Shan", "Nat. Nanotechnol.", "17", "686 (2022)"))
+    if n == 3:                                # CDB, Dec 8: both reviews of Mak and Shan (2022, and NSR 2026)
+        lead = [("a very incomplete overview; for reviews: ", "")]
+        refs = [("K. F. Mak and J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022); Natl. Sci. Rev. ", ""),
+                ("13", "b"), (", nwag069 (2026)", "")]
+        wl, wr = textwidth(lead, SZ["small"]), textwidth(refs, SZ["cite"])
+        x0 = 80 - (wl + wr) / 2                 # the line centered as a whole
+        g += layer("reviews", text(x0, 63.2, lead, SZ["small"]) + text(x0 + wl, 63.2, refs, SZ["cite"], color=C["cite"]))
         g += layer("structure matters", keybox(80, 69.0, bot, width=bw)[0])
     save(f"phases-{n}", g)
 
@@ -407,6 +493,7 @@ def make_all():
     acknowledgments()                                       # the title slide is CDB's slides/titleslide.svg
     for k in range(len(PARTS) + 1):
         outline(k)
+    patterns()                                              # CDB's introduction-1.svg, redrawn in Noto Sans
     for n in (1, 2, 3):
         moire(n)
         phases(n)

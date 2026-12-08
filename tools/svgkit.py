@@ -27,7 +27,8 @@ W, H = 160.0, 76.4                       # regular slide; full page 160 x 90
 FONT = "Noto Sans"
 SZ = dict(key=2.8, body=2.33, label=2.08, small=1.85, cite=1.76, outline=10 * 0.352778)   # outline: 10 pt   # font sizes (mm)
 C = dict(navy="#011f5b", cite="#44aa00", slip="#b30000", period="#c0143c", ph="#9a9a9a",
-         top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa")
+         top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa",
+         boron="#e0789a", nitrogen="#2f6db5")                # the atoms of hBN in the unit cells of frame 1
 ENERGY = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]       # stacking energy, min -> max (the poster's maps)
 BOX = 0.15                                                  # stroke width of boxes (mm), as in the decks
 KEYBOX = dict(sw=0.2, h=2.0, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)

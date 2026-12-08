@@ -66,13 +66,22 @@ def honeycomb_path(a, R, theta=0.0, scale=1.0, c=(0.0, 0.0), o=(0.0, 0.0)):
     return "\n".join("".join(d[i:i + 40]) for i in range(0, len(d), 40))      # no long lines
 
 
-MOIRE = dict(R=20.0, a=2.0, theta=math.radians(6.0), eps=0.10)     # exaggerated, so that the moire shows
+# exaggerated, so that the moire shows. CDB, Dec 8: AA at the center of the hexagon. Both moirés have the period L = 16 mm
+# (twist 6 deg, mismatch 11.7 %), so the six neighboring AA sites sit inside the corners (circumradius R = 20 mm) and the
+# AB and BA sites around the center AA on a ring of radius L/sqrt3; the twist moiré is turned by 90 deg from its
+# lattices, so its lattices are turned by PHI0 = 90 deg to put its AA sites at the corners too (90 rather than 30 deg: AB above
+# and BA below the center in both moirés)
+MOIRE = dict(R=20.0, L=16.0, theta=math.radians(6.0))
+MOIRE["a"] = 2 * MOIRE["L"] * math.sin(MOIRE["theta"] / 2)            # 1.67 mm
+MOIRE["eps"] = MOIRE["a"] / (MOIRE["L"] - MOIRE["a"])                  # L = a (1 + eps)/eps
+PHI0 = {"twist": math.radians(90.0), "mismatch": 0.0}
+SW_LATTICE = 0.15                                                       # the bonds
 
 
 def moire_g(kind):
     """the moire reciprocal vectors g_n = G_n(top) - G_n(bottom) (1/mm, figure units)"""
     a, t, e = MOIRE["a"], MOIRE["theta"], MOIRE["eps"]
-    G = [rot((0.0, 4 * math.pi / (S3 * a)), k * 2 * math.pi / 3) for k in range(3)]   # first star
+    G = [rot((0.0, 4 * math.pi / (S3 * a)), k * 2 * math.pi / 3 + PHI0[kind]) for k in range(3)]   # first star
     if kind == "twist":
         top, bot = [rot(g, t / 2) for g in G], [rot(g, -t / 2) for g in G]
     else:
@@ -81,15 +90,15 @@ def moire_g(kind):
 
 
 def moire_lattice(kind):
-    """the moire lattice vectors (mm) dual to g_1, g_2, and the period vector L drawn on the figure
-    (upper right for twist, along x for mismatch)"""
+    """the moire lattice vectors (mm) dual to g_1, g_2, and the period vector L drawn on the figure (along x: from
+    the AA site at the center to the one in the right corner)"""
     g, _ = moire_g(kind)
     M = np.array([g[0], g[1]])
     Lm = 2 * np.pi * np.linalg.inv(M)                    # columns: L1, L2 with g_i . L_j = 2 pi delta_ij
     L1, L2 = Lm[:, 0], Lm[:, 1]
     cands = [L1, L2, L1 + L2, L1 - L2, -L1, -L2, -L1 - L2, L2 - L1]
     cands = [v for v in cands if abs(np.linalg.norm(v) - min(np.linalg.norm(L1), np.linalg.norm(L2))) < 1e-6]
-    target = math.radians(30.0 if kind == "twist" else 0.0)
+    target = 0.0
     Lv = min(cands, key=lambda v: abs(math.atan2(v[1], v[0]) - target))
     return L1, L2, Lv
 
@@ -103,6 +112,7 @@ def stacking_sites(kind, R, o):
     M = np.array([g[0], g[1]])
     out = {}
     for name, d in (("AA", (0.0, 0.0)), ("AB", (0.0, a / S3)), ("BA", (0.0, -a / S3))):
+        d = rot(d, PHI0[kind])                                       # the lattices are turned by PHI0
         ph = [-(Gn[0] * d[0] + Gn[1] * d[1]) for Gn in G]
         pts = []
         for m1 in range(-4, 5):
@@ -142,42 +152,46 @@ def _dist_to_segment(p, a, b):
     return float(np.linalg.norm(p - a - t * (b - a)))
 
 
+def label_sites(kind, R, o):
+    """where AA, AB and BA are written: AA at the center, AB and BA on the ring of radius L/sqrt3 around it, straight
+    above and below the center (which of the two is AB follows from stacking_sites)"""
+    sites = stacking_sites(kind, R, o)
+    r = MOIRE["L"] / S3
+    out = {"AA": min(sites["AA"], key=lambda q: math.hypot(q[0] - o[0], q[1] - o[1]))}
+    for name in ("AB", "BA"):
+        out[name] = next(q for q in sites[name]
+                         if abs(math.hypot(q[0] - o[0], q[1] - o[1]) - r) < 0.3 and abs(q[0] - o[0]) < 0.3)
+    return out
+
+
 def moire(kind, stackings=False):
-    """twisted (6 degrees) or mismatched (10 %) bilayer in a flat-top hexagon, 40 mm wide; with stackings, on
-    the stacking-energy map with AA, AB and BA written on it. The moire period L in red, between two AA sites."""
-    R, a = MOIRE["R"], MOIRE["a"]
+    """twisted (6 degrees) or mismatched (11.7 %) bilayer in a flat-top hexagon, 40 mm wide, with an AA site at the
+    center (CDB, Dec 8); with stackings, on the stacking-energy map with AA, AB and BA written on it. The moire period L
+    in red, from the AA site at the center to the one in the right corner."""
+    R, a, f = MOIRE["R"], MOIRE["a"], PHI0[kind]
     w, h = 2 * R, S3 * R
     c = (R, h / 2)
     L1, L2, Lv = moire_lattice(kind)
-    off = (0.0, 0.0) if kind == "twist" else (0.0, -5.5)  # mismatch: arrow below the center, AA above it
-    o = (-Lv[0] / 2 + off[0], -Lv[1] / 2 + off[1])       # AA sites at the two ends of the arrow
+    o = (0.0, 0.0)                                          # the AA site, at the center
     if kind == "twist":
         t = MOIRE["theta"]
-        pb, pt = honeycomb_path(a, R, -t / 2, c=c, o=o), honeycomb_path(a, R, t / 2, c=c, o=o)
+        pb, pt = honeycomb_path(a, R, f - t / 2, c=c, o=o), honeycomb_path(a, R, f + t / 2, c=c, o=o)
     else:
-        pb, pt = honeycomb_path(a, R, c=c, o=o), honeycomb_path(a, R, scale=1 + MOIRE["eps"], c=c, o=o)
+        pb, pt = honeycomb_path(a, R, f, c=c, o=o), honeycomb_path(a, R, f, scale=1 + MOIRE["eps"], c=c, o=o)
     body = ""
     if stackings:
         body += image(0, 0, w, h, energy_map_png(kind, R, o))
-    body += (f'<path d="{pb}" fill="none" stroke="{C["bottom"]}" stroke-width="0.17"/>'
-             f'<path d="{pt}" fill="none" stroke="{C["top"]}" stroke-width="0.17"/>')
+    body += (f'<path d="{pb}" fill="none" stroke="{C["bottom"]}" stroke-width="{SW_LATTICE}"/>'
+             f'<path d="{pt}" fill="none" stroke="{C["top"]}" stroke-width="{SW_LATTICE}"/>')
     hexpts = [(c[0] + R * math.cos(math.radians(60 * k)), c[1] - R * math.sin(math.radians(60 * k))) for k in range(6)]
     body += polyline(hexpts, color="#555555", sw=0.25, closed=True)
     p0, p1 = o, (o[0] + Lv[0], o[1] + Lv[1])
     q0, q1 = (c[0] + p0[0], c[1] - p0[1]), (c[0] + p1[0], c[1] - p1[1])
     body += arrow(*q0, *q1, color=C["period"], sw=0.55, head=1.6)
-    fr = 0.42 if kind == "twist" else 0.74
-    mx, my = q0[0] + fr * (q1[0] - q0[0]), q0[1] + fr * (q1[1] - q0[1])
-    nx_, ny_ = (q1[1] - q0[1]), -(q1[0] - q0[0])          # normal pointing up-left of the arrow
-    nn = math.hypot(nx_, ny_)
-    body += text(mx + 2.4 * nx_ / nn, my + 2.4 * ny_ / nn + 1.0, [("L", "bi")], 3.0, anchor="middle",
-                 color=C["period"], halo=0.6)
+    mx = q0[0] + 0.62 * (q1[0] - q0[0])
+    body += text(mx, q0[1] - 1.4, [("L", "bi")], 3.0, anchor="middle", color=C["period"], halo=0.6)
     if stackings:
-        sites = stacking_sites(kind, R, o)
-        ref = np.array([-0.45 * R, -0.25 * R])
-        for name in ("AA", "AB", "BA"):
-            cand = [p for p in sites[name] if in_hexagon(p, 0.9 * R) and _dist_to_segment(p, p0, p1) > 3.5]
-            p = min(cand, key=lambda q: np.linalg.norm(np.array(q) - ref))
+        for name, p in label_sites(kind, R, o).items():
             body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
     return write(f"{kind}_moire" + ("_stackings" if stackings else ""), body, w, h)
 
@@ -217,34 +231,42 @@ def relaxed_moire(px=480):
     """the relaxed counterpart of twist_moire_stackings, in the same frame: the stacking energy of the in-plane relaxed
     moiré (twisted bilayer graphene at 0.5 deg), and the two honeycombs of the rigid panel (exaggerated, 6 deg) moved by
     +u/2 (top) and -u/2 (bottom), so that their local stacking is the relaxed one: they lock into AB and BA domains and
-    twist at AA. AA, AB and BA are written where the rigid panel has them."""
+    twist at AA. AA (center), AB and BA are written where the rigid panel has them. The figure's lattices are turned by
+    PHI0 from those of the simulation: positions go to the simulation's frame by -PHI0, displacements come back by +PHI0."""
     from scipy.interpolate import RegularGridInterpolator
-    R, a, t = MOIRE["R"], MOIRE["a"], MOIRE["theta"]
+    R, a, t, f0 = MOIRE["R"], MOIRE["a"], MOIRE["theta"], PHI0["twist"]
     w, h = 2 * R, S3 * R
     c = (R, h / 2)
     L1, L2, Lv = moire_lattice("twist")
-    o = (-Lv[0] / 2, -Lv[1] / 2)                           # the AA site, as in the rigid panel
+    o = (0.0, 0.0)                                         # the AA site, at the center as in the rigid panel
     Lfig = float(np.linalg.norm(L1))
     F = relaxed_fields()
     interp = {k: RegularGridInterpolator((F["xs"], F["xs"]), F[k]) for k in ("V", "ux", "uy")}
     Lm = np.column_stack([L1, L2])
     shifts = np.array([(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], float)
+    cf, sf = math.cos(f0), math.sin(f0)
 
     def cell(P):
         """points P (N x 2, mm, y up, relative to the center) -> the nearest image in the Wigner-Seitz cell of AA, in
-        units of L"""
+        units of L, in the frame of the simulation"""
         q = P - np.array(o)
-        f = np.linalg.solve(Lm, q.T).T
-        f -= np.round(f)
-        cand = (f[:, None, :] + shifts[None]) @ Lm.T                  # the neighbors of the rounded image
+        fr_ = np.linalg.solve(Lm, q.T).T
+        fr_ -= np.round(fr_)
+        cand = (fr_[:, None, :] + shifts[None]) @ Lm.T                # the neighbors of the rounded image
         k = np.argmin(np.linalg.norm(cand, axis=2), axis=1)
-        return cand[np.arange(len(P)), k] / Lfig
+        sP = cand[np.arange(len(P)), k] / Lfig
+        return np.column_stack([cf * sP[:, 0] + sf * sP[:, 1], -sf * sP[:, 0] + cf * sP[:, 1]])
+
+    def u_fig(sP):
+        """the relative displacement u (units of a) at the simulation's points sP, in the figure's frame"""
+        ux, uy = interp["ux"](sP), interp["uy"](sP)
+        return np.column_stack([cf * ux - sf * uy, sf * ux + cf * uy])
 
     # the stacking energy on the hexagon
     nx, ny = px, int(px * h / w)
     X, Y = np.meshgrid(np.linspace(-R, R, nx), np.linspace(h / 2, -h / 2, ny))
-    s = cell(np.column_stack([X.ravel(), Y.ravel()]))
-    tval = ((interp["V"](s) - F["lo"]) / (F["hi"] - F["lo"])).reshape(ny, nx)
+    sg = cell(np.column_stack([X.ravel(), Y.ravel()]))
+    tval = ((interp["V"](sg) - F["lo"]) / (F["hi"] - F["lo"])).reshape(ny, nx)
     cols = np.array([[int(col[k:k + 2], 16) for k in (1, 3, 5)] for col in ENERGY], float)
     sc = np.clip(tval, 0, 1) * (len(ENERGY) - 1)
     i = np.minimum(sc.astype(int), len(ENERGY) - 2)
@@ -267,8 +289,7 @@ def relaxed_moire(px=480):
         A, P0 = A[keep], P0[keep]
 
         def moved(P):
-            sP = cell(P)
-            return P + sign * 0.5 * a * np.column_stack([interp["ux"](sP), interp["uy"](sP)])
+            return P + sign * 0.5 * a * u_fig(cell(P))
         PA = moved(P0)
         d = []
         for b in nb:
@@ -277,16 +298,11 @@ def relaxed_moire(px=480):
                 if in_hexagon(p, R) and in_hexagon(q, R):
                     d.append(f"M{c[0] + p[0]:.2f} {c[1] - p[1]:.2f}L{c[0] + q[0]:.2f} {c[1] - q[1]:.2f}")
         return "\n".join("".join(d[k:k + 40]) for k in range(0, len(d), 40))
-    body += (f'<path d="{bonds(-t / 2, -1)}" fill="none" stroke="{C["bottom"]}" stroke-width="0.17"/>'
-             f'<path d="{bonds(t / 2, +1)}" fill="none" stroke="{C["top"]}" stroke-width="0.17"/>')
+    body += (f'<path d="{bonds(f0 - t / 2, -1)}" fill="none" stroke="{C["bottom"]}" stroke-width="{SW_LATTICE}"/>'
+             f'<path d="{bonds(f0 + t / 2, +1)}" fill="none" stroke="{C["top"]}" stroke-width="{SW_LATTICE}"/>')
     hexpts = [(c[0] + R * math.cos(math.radians(60 * k)), c[1] - R * math.sin(math.radians(60 * k))) for k in range(6)]
     body += polyline(hexpts, color="#555555", sw=0.25, closed=True)
-    sites = stacking_sites("twist", R, o)
-    ref = np.array([-0.45 * R, -0.25 * R])
-    p0, p1 = o, (o[0] + Lv[0], o[1] + Lv[1])
-    for name in ("AA", "AB", "BA"):
-        cand = [p for p in sites[name] if in_hexagon(p, 0.9 * R) and _dist_to_segment(p, p0, p1) > 3.5]
-        p = min(cand, key=lambda q: np.linalg.norm(np.array(q) - ref))
+    for name, p in label_sites("twist", R, o).items():
         body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
         # the local rotation of the relaxed stacking (MoireRelax, 0.5 deg): the local twist is ~3.6 theta at AA
         # (counterclockwise, the sense of the twist) and ~0.24 theta in the AB and BA domains (they untwist)

@@ -274,62 +274,6 @@ def normal(n):
 
 
 # ------------------------------------------------------------------ the Peierls-Nabarro model (CDB, Dec 8: new)
-def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
-    """two half crystals across a slip plane: the top row is displaced by u(x) = (2a/pi) arctan exp(x/ell) relative to
-    the bottom row, in registry far left and far right (one spacing apart) and misfit in a core of width ~ell; the top
-    atoms are colored by the misfit energy (the stacking-energy colors), guides join each bottom atom to the top row"""
-    from figures import energy_color
-    n = int(w / s) + 1
-    xs = [x0 - w / 2 + k * s for k in range(n)]
-    yt, yb = y0, y0 + 6.0
-    g = line(x0 - w / 2 - 2.0, (yt + yb) / 2, x0 + w / 2 + 2.0, (yt + yb) / 2, color=C["bottom"], sw=0.2, dash="0.8,0.6")
-    for x in xs:
-        u = (2 / math.pi) * math.atan(math.exp((x - x0) / ell))            # units of the spacing s
-        xt = x + u * s
-        g += line(x, yb, x, yt, color="#d0d0d0", sw=0.18)
-        for dy in (-3.0, 0.0):                                             # two rows above the slip plane
-            g += circle(xt, yt + dy, 0.75, energy_color(math.sin(math.pi * u) ** 2) if dy == 0 else "#ffffff",
-                        stroke=C["top"], sw=0.18)
-        for dy in (0.0, 3.0):                                              # two rows below
-            g += circle(x, yb + dy, 0.75, "#ffffff", stroke=C["bottom"], sw=0.18)
-    g += arrow(x0 - 1.6 * ell, yt - 6.2, x0 + 1.6 * ell, yt - 6.2, sw=0.25, head=0.9, both=True)
-    g += eq(r"\sim\ell", x0 + 1.6 * ell + 1.2, yt - 6.2, SZ["label"], "w")[0]
-    g += text(x0 - w / 2 - 3.0, (yt + yb) / 2 + 0.7, "slip plane", SZ["small"], anchor="end")
-    g += text(x0 - w / 2, yt - 6.2 + 0.7, "registry", SZ["small"]) + text(x0 + w / 2, yt - 6.2 + 0.7, "registry", SZ["small"],
-                                                                         anchor="end")
-    return g
-
-
-def peierls(n):
-    """the classical Peierls-Nabarro model (CDB, Dec 8: 'I never explain what the Peierls-Nabarro theory is'): a misfit
-    between two half crystals; the elastic energy spreads it out, the misfit energy V(u), periodic in the lattice,
-    pulls the crystal into registry; the balance is a core (a soliton) of width ell = sqrt(K/V''). In a moiré the misfit
-    is the stacking: AB/BA domains and walls (~4 nm in graphene); a membrane can also bend."""
-    g = layer("schematic", pn_schematic(80, 15.6))
-    e, bounds, ew = terms([r"E[u]=\int\!dx\,\Big[", r"\tfrac K2\,(\partial_xu)^2", r"+", r"V(u)", r"\Big]"], 80, 33.0,
-                          SZ["key"])
-    xm = (bounds[2][0] + bounds[2][1]) / 2                  # the plus sign: the labels part there
-    lab = (text(xm - 2.0, 38.4, "elasticity spreads the misfit", SZ["label"], anchor="end")
-           + text(xm + 2.0, 38.4, "the misfit energy restores registry", SZ["label"]))
-    g += layer("energy", e + lab
-               + mixed(80, 46.0, [("$", r"V(u+a)=V(u)"), "   ⇒   ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
-                                  ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
-    g += layer("references", text(152.0, 3.8, [("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940)", "")],
-                                  SZ["cite"], anchor="end", color=C["cite"])
-               + text(152.0, 6.2, [("F. R. N. Nabarro, Proc. Phys. Soc. ", ""), ("59", "b"), (", 256 (1947)", "")],
-                      SZ["cite"], anchor="end", color=C["cite"]))
-    rows = [["•  ", ("moiré", "b"), ": the misfit is the stacking: AB/BA domains, walls of ", ("$", r"\ell\sim4"),
-             " nm in graphene"],
-            ["•  ", ("membranes", "b"), ": bending also shifts the stacking, by ", ("$", r"h_0\nabla\bar h")]]
-    xl = 80 - max(mixed(0, 0, r, SZ["body"])[1] for r in rows) / 2      # the bullets line up on the left
-    bullets_left = "".join(mixed(xl, y, r, SZ["body"])[0] for y, r in zip((65.4, 69.6), rows))
-    if n >= 2:
-        g += layer("moiré", keybox(80, 57.0, [("Peierls–Nabarro", "b"), (": registered regions, misfit in walls of width ", ""),
-                                             ("$", r"\ell")])[0]
-                   + bullets_left)
-    save(f"peierls-{n}", g)
-
-
 # ------------------------------------------------------------------ frame 7: adding the moire potential
 def domain_wall(x0, y0, w=64.0, h=16.0):
     """1D Peierls-Nabarro: the stacking goes from AB to BA across a wall of width ~ ell; the strip below is
@@ -363,7 +307,9 @@ def domain_wall(x0, y0, w=64.0, h=16.0):
 
 
 def pn(n):
-    """the moiré as a Peierls-Nabarro problem (CDB, Dec 8: after the classical model; no repeat of frame 7's stacking
+    """the moiré as a generalized Peierls-Nabarro problem (CDB, Dec 8: the name used for two elastic layers coupled by the
+    stacking energy of their relative displacement, Dai, Xiang and Srolovitz, Nano Lett. 16, 5923 (2016), who include
+    bending; no separate slide on the classical model, whose half-crystals give a different wall profile). No repeat of frame 7's stacking
     energy and rigid map): the energy, elastic energy of each layer and stacking energy V of the local stacking phi(r)
     (periodic in the monolayer lattice); a single wall from AB to BA, width l = sqrt((lambda + 2 mu)/2V''); in 2D the
     relaxed twisted bilayer (frame 7) is a network of such walls"""
@@ -388,6 +334,8 @@ def pn(n):
                                                         ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\sim4"), " nm"])[0]
                    + mixed(80, 70.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
                                       ");   ", ("$", r"L\lesssim\ell"), ": nearly rigid"], SZ["label"], "middle")[0])
+    g += layer("reference", cite(152.0, 3.6, "S. Dai, Y. Xiang, and D. J. Srolovitz", "Nano Lett.", "16", "5923 (2016)",
+                                  anchor="end"))
     save(f"pn-{n}", g)
 
 
@@ -659,18 +607,16 @@ def suspended(n, box=MAIN_BOX, name="suspended"):
 
 
 def make_all():
-    for k in (1, 2):
+    for k in (1, 2):                                        # only the builds of talk.tex
         environments(k)
         ghbn(k)
+        pn(k)
+        buckled(k)
+        suspended(k)                                        # CDB, Dec 8: only the slides of the talk (free box: git history)
     for k in (1, 2, 3):
         fvk(k)
         normal(k)
         mechanisms(k)
-    for k in (1, 2):
-        peierls(k)
-        pn(k)
-        buckled(k)
-        suspended(k)                                        # CDB, Dec 8: only the slides of the talk (free box: git history)
 
 
 if __name__ == "__main__":

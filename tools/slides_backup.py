@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from slides import FG, KEYH, fig, save
+from slides import FG, KEYH, cite, fig, save, terms
 from slides2 import (BOXNAME, PHASE, SYSNAME, TMAX, angle_axis, map_meta, map_tile, phase_rows, phase_strip)
 from svgkit import C, SZ, arrow, circle, columns, eq, keybox, layer, line, mixed, polyline, rect, text, textwidth
 
@@ -264,7 +264,67 @@ def energetics():
     save("energetics", g)
 
 
+# ------------------------------------------------------------------ Peierls-Nabarro or Frenkel-Kontorova
+def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
+    """two crystals across a slip plane: the top row is displaced by u(x) = (2a/pi) arctan exp(x/ell) relative to the
+    bottom row, in registry far left and far right (one spacing apart) and misfit in a wall of width ~ell; the top atoms
+    are colored by the misfit energy (the stacking-energy colors), guides join each bottom atom to the top row"""
+    from svgkit import energy_color
+    n = int(w / s) + 1
+    xs = [x0 - w / 2 + k * s for k in range(n)]
+    yt, yb = y0, y0 + 6.0
+    g = line(x0 - w / 2 - 2.0, (yt + yb) / 2, x0 + w / 2 + 2.0, (yt + yb) / 2, color=C["bottom"], sw=0.2, dash="0.8,0.6")
+    for x in xs:
+        u = (2 / math.pi) * math.atan(math.exp((x - x0) / ell))            # units of the spacing s
+        xt = x + u * s
+        g += line(x, yb, x, yt, color="#d0d0d0", sw=0.18)
+        for dy in (-3.0, 0.0):                                             # two rows above the slip plane
+            g += circle(xt, yt + dy, 0.75, energy_color(math.sin(math.pi * u) ** 2) if dy == 0 else "#ffffff",
+                        stroke=C["top"], sw=0.18)
+        for dy in (0.0, 3.0):                                              # two rows below
+            g += circle(x, yb + dy, 0.75, "#ffffff", stroke=C["bottom"], sw=0.18)
+    g += arrow(x0 - 1.6 * ell, yt - 6.2, x0 + 1.6 * ell, yt - 6.2, sw=0.25, head=0.9, both=True)
+    g += eq(r"\sim\ell", x0 + 1.6 * ell + 1.2, yt - 6.2, SZ["label"], "w")[0]
+    g += text(x0 - w / 2 - 3.0, (yt + yb) / 2 + 0.7, "slip plane", SZ["small"], anchor="end")
+    g += text(x0 - w / 2, yt - 6.2 + 0.7, "registry", SZ["small"]) + text(x0 + w / 2, yt - 6.2 + 0.7, "registry", SZ["small"],
+                                                                         anchor="end")
+    return g
+
+
+def models():
+    """CDB, Dec 8: the name of the model, as a backup (the main talk keeps one slide, the moiré as a generalized
+    Peierls-Nabarro problem). Peierls-Nabarro: two elastic bodies that both relax, coupled by the misfit energy of
+    their relative slip (for bilayers: two elastic layers and the stacking energy, the generalized Peierls-Nabarro model
+    of Dai, Xiang and Srolovitz). Frenkel-Kontorova: a discrete chain in a rigid periodic potential; its continuum limit
+    is the same sine-Gordon wall as for layers with local elasticity. Both fit, for different questions: the bilayer has
+    two relaxing layers (Peierls-Nabarro), its walls are much wider than a (continuum)."""
+    g = layer("schematic", pn_schematic(80, 20.0))
+    e, bounds, ew = terms([r"E[u]=\int\!dx\,\Big[", r"\tfrac K2\,(\partial_xu)^2", r"+", r"V(u)", r"\Big]"], 80, 37.0,
+                          SZ["key"])
+    xm = (bounds[2][0] + bounds[2][1]) / 2                  # the plus sign: the labels part there
+    g += layer("energy", e
+               + text(xm - 2.0, 42.0, "elasticity spreads the misfit", SZ["label"], anchor="end")
+               + text(xm + 2.0, 42.0, "the misfit energy restores registry", SZ["label"])
+               + mixed(80, 48.4, ["layers (local elasticity):  ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
+                                  ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
+    cx, _ = columns(2, gutter=8)
+    cols = [("Peierls–Nabarro", ["two elastic bodies, both relax,", "coupled by the misfit energy of their slip"]),
+            ("Frenkel–Kontorova", ["a discrete chain in a rigid periodic potential;", "continuum limit: the same wall"])]
+    for x, (head, rows) in zip(cx, cols):
+        g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"], anchor="middle")
+                   + "".join(text(x, 57.8 + 3.0 * j, r, SZ["label"], anchor="middle") for j, r in enumerate(rows)))
+    g += layer("message", keybox(80, 68.2, [("moiré bilayers", "b"), (": both layers relax → generalized Peierls–Nabarro;  ", ""),
+                                            ("$", r"\ell\sim4"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
+    refs = [("R. Peierls, Proc. Phys. Soc. ", "52", ", 34 (1940)"), ("F. R. N. Nabarro, Proc. Phys. Soc. ", "59", ", 256 (1947)"),
+            ("Ya. I. Frenkel and T. A. Kontorova, Zh. Eksp. Teor. Fiz. ", "8", ", 1340 (1938)"),
+            ("S. Dai, Y. Xiang, and D. J. Srolovitz, Nano Lett. ", "16", ", 5923 (2016)")]
+    g += layer("references", "".join(text(152.0, 3.6 + 2.4 * j, [(a, ""), (v, "b"), (r, "")], SZ["cite"], anchor="end",
+                                          color=C["cite"]) for j, (a, v, r) in enumerate(refs)))
+    save("models", g)
+
+
 def make_all():
+    models()                                                # CDB, Dec 8: the classic Peierls-Nabarro slide, as a backup
     stacking_derivation()
     cost_derivation()
     interlayer()
