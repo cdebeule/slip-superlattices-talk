@@ -11,9 +11,13 @@ from svgkit import C, CORNER, SZ, arrow, circle, columns, eq, keybox, layer, lin
 
 
 def fit(expr, x, y, size, maxw, anchor="bc"):
-    """an equation at font size `size`, smaller if it would be wider than maxw"""
-    w = eq(expr, 0, 0, size, anchor)[1]
-    return eq(expr, x, y, size * min(1.0, maxw / w), anchor)[0]
+    """an equation at font size `size`, a whole point smaller at a time if it would be wider than maxw (CDB, Dec 8,
+    23:16: whole points), but not below the label size"""
+    from svgkit import PT
+    n = round(size / PT)
+    while n > 6 and eq(expr, 0, 0, n * PT, anchor)[1] > maxw:
+        n -= 1
+    return eq(expr, x, y, n * PT, anchor)[0]
 
 
 def curved_arrow(x1, y1, x2, y2, bulge, color="#000000", sw=0.25, head=0.75):
@@ -58,7 +62,7 @@ def tb_sketch(xc=42.0, ytop=9.4, half=0.49, Rt=59.5, gap=7.0, k=9, ra=0.62):
     angs = [-half + 2 * half * i / (k - 1) for i in range(k)]
     g = polyline(arc(Rb, -half - 0.03, half + 0.03), color=C["bottom"], sw=0.4)
     g += polyline(arc(Rt, -half - 0.03, half + 0.03), color=C["top"], sw=0.4)
-    lab = SZ["label"] * 1.2
+    lab = SZ["body"]                                               # whole points (CDB, Dec 8, 23:16)
     i_s, i_p = k // 2, (k // 2 + 2, k // 2 + 3)                    # sigma: the top of the arch; pi: two atoms right of it
     orbit = [P(Rt, angs[i_s]), P(Rb, angs[i_s]), P(Rt, angs[i_p[0]]), P(Rt, angs[i_p[1]])]
     g += "".join(pz(x, y) for x, y in orbit)
@@ -100,7 +104,7 @@ def dirac_cones(cx, cy, r=7.0, sq=0.34, rc=1.3, hc=2.9):
     g = "".join(cone(*pts[i], 1, "#c8c8c8") for i in order)        # valence cones, below the plane
     g += polyline(pts, color="#000000", sw=0.2, fill="#f2f2f2", closed=True, opacity=0.9)
     g += "".join(cone(*pts[i], -1, "#e4e4e4") for i in order)      # conduction cones
-    lab = SZ["label"] * 1.15
+    lab = SZ["body"]
     g += eq(r"K", pts[0][0] + rc + 0.7, pts[0][1] + 0.5, lab, "w")[0]
     g += eq(r"K'", pts[3][0] - rc - 0.7, pts[3][1] + 0.5, lab, "e")[0]
     return g
@@ -120,7 +124,7 @@ def electrons(n):
     tunneling is Bernal's at the shifted stacking phi + h0 grad hbar, so T_AA ~ i alpha1 (d_x + i d_y) hbar with
     alpha1 ~ (3/2) w K h0 = gamma1 K h0 / 2 ~ 1 eV (w = gamma1/3 the tunneling of each of the three K points, K = 4 pi/3a)."""
     cx, cw = columns(2, gutter=8)
-    big, body = 2.8, SZ["body"]
+    big, body = SZ["key"], SZ["body"]
     bul = lambda x, y, parts: mixed(x, y, ["•  "] + parts, body)[0]
     g = layer("sketch", tb_sketch())
     g += layer("tight-binding model",
@@ -135,14 +139,14 @@ def electrons(n):
     # smaller than before), "Dirac Hamiltonian" under H_K; then the bullets on common rows, the T's of the Bernal and
     # slope rows aligned
     yh, ye, y1, dyr = 34.2, 44.6, 55.0, 5.8                         # headings; equations; first bullet row, spacing
-    ez = 2.5                                                        # the size of the two equations
+    ez = SZ["body"]                                                 # the size of the two equations (whole points)
     xb = cx[0] - cw / 2 + 1.0
     left = (text(cx[0], yh, [("intralayer", "b"), (": continuum limit", "")], body, anchor="middle")
             + dirac_cones(20.5, ye - 2.0)
-            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{aa}", 55.0, ye, ez, 40.0)
+            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{ii}", 55.0, ye, ez, 40.0)   # u_ii: slide 13
             + text(55.0, ye + 4.0, "Dirac Hamiltonian", SZ["small"], anchor="middle")
             + bul(xb, y1, ["pseudogauge field with internal strain:"])
-            + mixed(xb + textwidth("•  ", body), y1 + dyr, [("$", r"\bm A=(1-\zeta)\,\tfrac{\beta}{2a_0}(u_{yy}-u_{xx},2u_{xy})")], body)[0])
+            + mixed(xb + textwidth("•  ", body), y1 + dyr, [("$", r"\bm A=(1-\zeta)\,\tfrac{\sqrt3\beta}{2a}(u_{yy}-u_{xx},2u_{xy})")], body)[0])
     t3, w3 = mixed(xb, y1 + 2 * dyr, ["•  ", ("$", r"\zeta\approx0.4"), ": set by phonon band geometry"], body)
     left += t3 + text(xb + w3 + 1.6, y1 + 2 * dyr, [("CDB", "b"), (", in preparation", "")], SZ["cite"], color=C["cite"])
     g += layer("intralayer", left)
@@ -159,8 +163,8 @@ def electrons(n):
                  + bul(xr0, y1 + dyr, ["Bernal:"])
                  + mixed(xt, y1 + dyr, [("$", r"T_{\rm BA}\simeq\gamma_1\approx0.4"), " eV"], body)[0]
                  + bul(xr0, y1 + 2 * dyr, ["slope:"])
-                 + mixed(xt, y1 + 2 * dyr, [("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x+i\partial_y)\bar h"), ",  ",
-                                            ("$", r"\alpha_1\approx\gamma_1Kh_0/2\sim1"), " eV"], body)[0]
+                 + mixed(xt, y1 + 2 * dyr, [("$", r"T_{\rm AA}\simeq i\tau_1(\partial_x+i\partial_y)\bar h"), ",  ",
+                                            ("$", r"\tau_1\approx\gamma_1Kh_0/2\sim1"), " eV"], body)[0]
                  + bul(xr0, y1 + 3 * dyr, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")]))
         g += layer("interlayer", right)
     save(f"electrons-{n}", g)
@@ -203,8 +207,8 @@ def tunneling():
 def summary():
     """CDB, Dec 8: mostly figures with the take-home messages, around the hinge; and the papers: CDB's work on
     relaxation and buckling (Al Ezzi et al. 2024, CDB et al. 2025 x 2, the moiré-buckling preprint, the periodically
-    strained graphene network with Phong and Mele) and the work with Tse-Ming Chen's group (Ho et al. 2021, Hsieh et al.
-    2026, the graphene nanoslide), and the slip-superlattice paper in preparation. Second pass: the hinge named below its box ("local stacking depends on the
+    strained graphene network with Phong and Mele) and the straintronics papers (Ho et al. 2021, Tse-Ming
+    Chen's group; Hsieh et al. 2026; the graphene nanoslide), and the slip-superlattice paper in preparation. Second pass: the hinge named below its box ("local stacking depends on the
     average slope", the slope in the red of its term), "slip superlattices" in bold, the heterobilayer paper in press in
     PRB, everything spread down to the footer."""
     from PIL import Image
@@ -223,7 +227,8 @@ def summary():
     arr = ("$", r"\,\boldsymbol\rightarrow\,")                # the arrow in LaTeX: Noto Sans has none
     left = (mixed(xl, 19.4 + dy0, [("moiré", "b"), arr, ("bending", "b")], SZ["body"], "middle")[0] + gl
             + text(xl, 50.0 + dy0, "free-standing moirés buckle:", SZ["body"], anchor="middle")
-            + text(xl, 53.6 + dy0, "bending is ~40× cheaper than in-plane strain", SZ["body"], anchor="middle"))
+            + mixed(xl, 53.6 + dy0, ["bending is ", ("$", r"\sim40\times"), " cheaper than in-plane strain"], SZ["body"],
+                    "middle")[0])
     right = (mixed(xr, 19.4 + dy0, [("bending", "b"), arr, ("moiré", "b")], SZ["body"], "middle")[0] + gr
              + text(xr, 50.0 + dy0, "curvature acts as a heterostrain:", SZ["body"], anchor="middle")
              + text(xr, 53.6 + dy0, [("slip superlattices", "i"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
@@ -236,7 +241,8 @@ def summary():
               ("", "PRB", "107", "045405 (2023)", False)]
     notes_l = ["analytical theory, twisted moirés", "analytical theory, marginal twist", "analytical theory, heterobilayers",
                "elastic screening", "periodically strained graphene"]
-    y0, dy = 63.2, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount
+    y0, dy = 61.9, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount;
+                                                             # (23:32) back up halfway (60.6 before 22:29)
     col_l, col_r = 8.0, 88.0
     c = text(col_l, y0 - 3.6, [("relaxation and buckling", "b")], SZ["small"])
     for k, ((pre, jo, vo, rest, mid_cdb), note) in enumerate(zip(refs_l, notes_l)):
@@ -249,10 +255,14 @@ def summary():
             runs = [("CDB", "b"), (" et al., " + jo, "")]
         c += text(col_l, y, note + ": ", SZ["cite"]) + text(col_l + 29.0, y, runs, SZ["cite"], color=C["cite"])
     refs_r = [("corrugated bilayer", [("S.-C. Ho et al., Nat. Electron. ", ""), ("4", "b"), (", 116 (2021)", "")]),
-              ("frustrated magnetism", [("Y.-C. Hsieh, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")]),
+              ("frustrated magnetism", [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")]),
               ("graphene nanoslide", [("CDB", "b"), (", M.-H. Liu et al., PRB ", ""), ("113", "b"), (", L201403 (2026)", "")]),
               ("slip superlattices", [("CDB", "b"), (", L. Covaci, and T.-M. Chen, in preparation", "")])]
-    c += text(col_r, y0 - 3.6, [("with Tse-Ming Chen's group (NCKU)", "b")], SZ["small"])
+    c += text(col_r, y0 - 3.6, [("graphene straintronics", "b")], SZ["small"])
+    # CDB, Dec 8 (23:33): not "with Tse-Ming Chen's group": Ho et al. (2021) is Chen's group without CDB, and the
+    # nanoslide (CDB, M.-H. Liu, B. Partoens, L. Covaci) is not with Chen. What the four share is strain engineering of
+    # graphene: a corrugated bilayer, strain-patterned graphene, a pseudogauge barrier ("a fundamental device for graphene
+    # straintronics", the nanoslide's abstract) and slip superlattices; CDB is the third author of Hsieh et al.
     for k, (note, runs) in enumerate(refs_r):
         y = y0 + dy * k
         c += text(col_r, y, note + ": ", SZ["cite"]) + text(col_r + 20.0, y, runs, SZ["cite"], color=C["cite"])

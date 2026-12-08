@@ -79,12 +79,12 @@ M33.04 26.85L32.22 27.38M33.04 26.85L33.90 27.30M33.80 25.36L33.76 24.40M33.80 2
 
 <polygon points="20.000,-0.000 20.640,1.600 19.360,1.600" fill="#c0143c"/>
 
-<text x="21.30" y="7.63" font-family="Noto Sans" font-size="3.0" fill="#c0143c" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="0.6" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold" font-style="italic">L</tspan></text>
+<text x="21.30" y="7.63" font-family="Noto Sans" font-size="2.822222222222222" fill="#c0143c" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="0.6" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold" font-style="italic">L</tspan></text>
 
 </g>
 <text x="30.00" y="43.24" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
 <text x="16.28" y="47.14" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
-<g id="eq4" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,41.5892,44.5915)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq4" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,41.6019,44.6167)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -100,7 +100,7 @@ M33.04 26.85L32.22 27.38M33.04 26.85L33.90 27.30M33.80 25.36L33.76 24.40M33.80 2
 <polygon points="15.400,37.641 14.500,38.001 14.500,37.281" fill="#000000"/>
 <line x1="11.400" y1="37.641" x2="11.400" y2="34.541" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
 <polygon points="11.400,33.641 11.760,34.541 11.040,34.541" fill="#000000"/>
-<g id="eq5" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,15.3299,36.4573)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$x$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq5" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,15.3356,36.4690)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$x$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.282)">
@@ -110,7 +110,7 @@ M33.04 26.85L32.22 27.38M33.04 26.85L33.90 27.30M33.80 25.36L33.76 24.40M33.80 2
 </g>
 
 </g>
-<g id="eq6" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,11.4299,32.4802)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$y$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq6" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,11.4356,32.4946)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$y$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.282)">

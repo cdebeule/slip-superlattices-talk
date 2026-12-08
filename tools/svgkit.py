@@ -197,6 +197,17 @@ if not TT_PREAMBLE_FILE.exists() or TT_PREAMBLE_FILE.read_text() != TT_PREAMBLE:
     TT_PREAMBLE_FILE.write_text(TT_PREAMBLE)
 TT_BORDER = 2.0                                             # pt around the TeX box: glyph overshoots are kept, as in TexText
 MATH_SCALE = 1.15                                           # Computer Modern beside Noto Sans: the same visual size
+# CDB, Dec 8 (23:16): every font size a whole number of points. Math beside text of n pt is set at n + 1 pt (TeX points:
+# 9, 8, 7, 6 for the key, body, label and small sizes, about the 1.15 that matches Computer Modern to Noto Sans); a size
+# that is not a whole number of points keeps the factor (tools/fontsize_check.py flags it)
+
+
+def math_scale(size):
+    """TexText's scale for an equation beside text of `size` mm: 10 pt LaTeX at scale 1"""
+    n = size / (25.4 / 72)
+    if abs(n - round(n)) < 0.02:
+        return (round(n) + 1) / 10
+    return round(size * MATH_SCALE / 3.514, 3)
 TT_ALIGN = {"c": "middle center", "w": "middle left", "e": "middle right",
             "bl": "middle left", "bc": "middle center", "br": "middle right"}
 PT = 25.4 / 72                                               # mm per pt (PDF points)
@@ -293,13 +304,14 @@ def _tt_attrs(src, scale, alignment, jac):
     return " ".join(f'textext:{k}="{html.escape(v, quote=True)}"' for k, v in meta.items())
 
 
-def eq(expr, x, y, size=SZ["body"], anchor="c", color=None, halo=None):
+def eq(expr, x, y, size=SZ["body"], anchor="c", color=None, halo=None, tex_pt=None):
     """an equation (a TexText object) at font size `size` (mm). anchor: 'c' center of the box, 'w'/'e' left/right
     middle, 'bl'/'bc'/'br' left/center/right on the baseline y. halo: width (mm) of a white outline behind the
     glyphs, for labels on drawings. Returns (group, width, height, ascent)"""
     src = tt_source(expr, color)
     s, ht, dp, wd = latex(src)
-    scale = round(size * MATH_SCALE / 3.514, 3)    # TexText scale factor: 10 pt LaTeX at scale 1 is 3.514 mm
+    scale = tex_pt / 10 if tex_pt else math_scale(size)   # TexText scale factor: 10 pt LaTeX at scale 1; tex_pt: a
+                                                          # figure drawn at another scale sets its TeX size directly
     k = scale * PT                                 # pt -> mm
     w, h, asc = wd * k, (ht + dp) * k, ht * k      # the TeX box, for the layout
     x0 = {"c": x - w / 2, "w": x, "e": x - w, "bl": x, "bc": x - w / 2, "br": x - w}[anchor]

@@ -116,7 +116,7 @@ def make():
     for f in files:
         if pathlib.Path(f).name.startswith("NotoSans-"):
             font_manager.fontManager.addfont(f)
-    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 5.6, "svg.fonttype": "none", "axes.linewidth": 0.4,
+    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 6.0, "svg.fonttype": "none", "axes.linewidth": 0.4,
                          "savefig.bbox": "standard"})                     # the exact canvas, not a tight crop
     q = load()
     px, py = tb_stacking(q["s1"], q["s2"])
@@ -141,12 +141,12 @@ def make():
         Tk = np.abs(rel[key]) / norm
         near = np.hypot(*np.meshgrid(X, X, indexing="ij")) < 8.0          # the hole at the center
         i, k = np.unravel_index(np.argmax(np.where(near, Tk, -1.0)), Tk.shape)
-        ax.text(X[i], X[k], {"BA": "AB", "AB": "BA", "AA": "AA"}[key], fontsize=6.4, fontweight="bold",
+        ax.text(X[i], X[k], {"BA": "AB", "AB": "BA", "AA": "AA"}[key], fontsize=6.0, fontweight="bold",
                 ha="center", va="center", color="#000000",
                 path_effects=[patheffects.withStroke(linewidth=1.6, foreground="#ffffff")])
         if j == 0:
             ax.plot([X[0] + 2, X[0] + 12], [X[0] + 2] * 2, color="white", lw=1.6, solid_capstyle="butt")
-            ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold",
+            ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=6.0, ha="center", va="bottom", fontweight="bold",
                     path_effects=[patheffects.withStroke(linewidth=1.4, foreground="#2b0b3f")])   # over the rim
     cax = fig.add_axes([(3 * S + 2 * G + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
     cb = fig.colorbar(im, cax=cax)

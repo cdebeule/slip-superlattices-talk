@@ -52,12 +52,13 @@ def question():
               anchor="middle", color=C["cite"])
     rows = [["strain: a pseudomagnetic mosaic of ", ("$", r"\sim\pm5"), " T"],      # CDB, Dec 8 (17:23): the paper's
             ["exchange: localized spins, an emergent ruby lattice (proposed)"],     # hypothesis; the slip superlattice
-            ["new: bending also shifts the stacking, a ", ("slip superlattice", "i")]]  # is not in the paper
+            [("new", "b"), ": bending also shifts the stacking, a ", ("slip superlattice", "i")]]  # is not in the paper
     xb, fb = x0 + 2.0, SZ["body"]                              # CDB, Dec 8 (21:08): evenly spaced; the new one marked
     for k, r in enumerate(rows):                               # by a red star in place of the bullet, not by a gap
         y = yc + 6.4 + 5.2 * k
-        if k == 2:
-            c += star(xb + BULLET["x"] * fb + 0.1, y - BULLET["y"] * fb, 0.42 * fb, C["slip"])
+        if k == 2:                                             # CDB, Dec 8 (23:30): gold, the size of a capital, its
+            R = 0.36 * fb                                      # box centered where the bullets' disks are
+            c += star(xb + BULLET["x"] * fb, y - BULLET["y"] * fb + 0.095 * R, R, STAR, stroke=STAR_EDGE)
             c += mixed(xb + textwidth("•  ", fb), y, r, fb)[0]
         else:
             c += mixed(xb, y, ["•  "] + r, fb)[0]
@@ -69,35 +70,37 @@ def question():
     save("question", g)
 
 
-AFM = ["#eae1c7", "#e7dabf", "#dbd0aa", "#dac8a2", "#d5c190", "#d1b885", "#ccae7c", "#c8a86e", "#c3a360", "#c09954",
-       "#b99343", "#b08e3a", "#ab852d", "#a67d22", "#9e7522", "#9b6e23", "#956a22", "#915d23", "#8d5922", "#895123",
-       "#844822", "#7e451e", "#7b3a1b", "#76371c", "#732d1b", "#692515", "#672015", "#631711", "#5d100e", "#5c0c0e",
-       "#540a0d", "#50070b", "#4c050a", "#470308", "#410204", "#380200", "#360202", "#300102", "#320101", "#2a0203",
-       "#270005", "#240106", "#200106", "#170305", "#110306", "#0b0102", "#0c0004", "#060000"]
+AFM_STOPS = [(0.0, "#eae4cd"), (0.0625, "#dacca5"), (0.125, "#ceb380"), (0.1875, "#be9f58"), (0.25, "#aa8932"),
+             (0.3125, "#9d7125"), (0.375, "#915e24"), (0.4375, "#7f4721"), (0.5, "#73301c"), (0.5625, "#641d15"),
+             (0.625, "#560b0f"), (0.6875, "#480508"), (0.75, "#360103"), (0.8125, "#2c0205"), (0.875, "#210205"),
+             (0.9375, "#0e0205"), (1.0, "#040000")]
+# the AFM color scale of Hsieh et al. (arXiv:2609.31581, Fig. 4a), from CDB's figure (AFM.svg, Dec 8, 23:30: "there is a
+# major issue with the colorbar of the experiment"): offset 0 is the top of the bar, 9.5 nm; 1 the bottom, -20.5 nm
 
 
-def afm_colorbar(x, y, w, h, ylab, lo=-20.5, hi=9.5, ticks=(-10, 0)):
-    """the color bar of the AFM (Hsieh et al., arXiv:2609.31581, Fig. 4a: -20.5 to 9.5 nm), horizontal under the image
-    at the height of the maps' own color bars (CDB, Dec 8: "can we put a colorbar in the experimental AFM image"); the
-    colors sampled from the paper's bar, low (dark) on the left. CDB, Dec 8 (21:08): as the maps' bars, ticks at round
-    values under it and the unit in the title"""
-    cols = AFM[::-1]
-    n = len(cols)
-    g = "".join(f'<rect x="{x + w * i / n:.3f}" y="{y:.3f}" width="{w / n + 0.03:.3f}" height="{h:.3f}" fill="{c}"/>'
-                for i, c in enumerate(cols))
-    g += f'<rect x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" fill="none" stroke="#000000" stroke-width="0.12"/>'
-    for v in ticks:
-        xv = x + w * (v - lo) / (hi - lo)
-        g += line(xv, y + h, xv, y + h + 0.6, sw=0.12)
-        g += text(xv, ylab, f"{v:g}".replace("-", "−"), 0.92 * SZ["label"], anchor="middle")   # as the maps' ticks
+def afm_colorbar(x, y, w, h, ylab, lo=-20.5, hi=9.5):
+    """the color bar of the AFM, horizontal under the image at the height of the maps' own color bars, low (dark) on
+    the left: one linear gradient with the stops of CDB's figure (it replaces colors sampled from the paper's bar, which
+    came out banded and off); its ends labeled as in CDB's figure (-20.5 and 9.5 nm), as the stacking-energy bar's
+    min and max"""
+    stops = "".join(f'<stop offset="{1 - o:.4f}" stop-color="{c}"/>' for o, c in reversed(AFM_STOPS))
+    g = (f'<defs><linearGradient id="afm-scale" x1="0" y1="0" x2="1" y2="0">{stops}</linearGradient></defs>'
+         f'<rect x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" fill="url(#afm-scale)" stroke="#000000" '
+         f'stroke-width="0.12"/>')
+    g += text(x, ylab, f"{lo:g}".replace("-", "−"), SZ["small"])                   # whole points (CDB, 23:16)
+    g += text(x + w, ylab, f"{hi:g}".replace("-", "−"), SZ["small"], anchor="end")
     return g
 
 
-def star(cx, cy, r, color, inner=0.42):
-    """a five-pointed star centered at (cx, cy), outer radius r"""
+STAR, STAR_EDGE = "#f2a900", "#b97a00"                      # CDB, Dec 8 (23:30): a gold star
+
+
+def star(cx, cy, r, color, inner=0.42, stroke=None, sw=0.1):
+    """a five-pointed star centered at (cx, cy), outer radius r (its box: from cy - r to cy + 0.81 r)"""
     pts = [(cx + (r if k % 2 == 0 else inner * r) * math.sin(math.pi * k / 5),
             cy - (r if k % 2 == 0 else inner * r) * math.cos(math.pi * k / 5)) for k in range(10)]
-    return f'<polygon points="{" ".join(f"{a:.3f},{b:.3f}" for a, b in pts)}" fill="{color}"/>'
+    edge = f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"' if stroke else ""
+    return f'<polygon points="{" ".join(f"{a:.3f},{b:.3f}" for a, b in pts)}" fill="{color}"{edge}/>'
 
 
 def bent_bilayer(x, y, R=28.0, half=0.6, k=7, ra=0.62, sw=0.55):
@@ -115,7 +118,7 @@ def bent_bilayer(x, y, R=28.0, half=0.6, k=7, ra=0.62, sw=0.55):
     a = 2 * half * R / (k - 1)                                  # the atom spacing (mm), the same in both layers
     inner = [-half + i * a / R for i in range(k)]
     outer = [-half + j * a / (R + gap) for j in range(k + 1)]  # the last one on the right radius
-    lab = SZ["label"] * 1.2
+    lab = SZ["body"]                                            # whole points (CDB, Dec 8, 23:16)
     g = "".join(line(*P(R, t), *P(R + gap, t), color="#a0a0a0", sw=0.2, dash="0.6,0.45") for t in inner)   # the normals
     g += polyline(arc(R, -half, half), color=C["bottom"], sw=sw)
     g += polyline(arc(R + gap, -half, half), color=C["top"], sw=sw)
@@ -133,6 +136,18 @@ def bent_bilayer(x, y, R=28.0, half=0.6, k=7, ra=0.62, sw=0.55):
         g += line(*P(rm - 0.6, t1), *P(rm + 0.6, t1), color=C["slip"], sw=0.35)       # a tick on the normal
     xs, ys = P(rm + 1.6, (outer[k - 1] + inner[k - 1]) / 2)
     g += eq(r"h_0\,\Delta\alpha", xs + 0.8, ys - 0.8, lab, "w", color=C["slip"])[0]
+    # CDB, Dec 8 (23:10): the period on the picture. The slip grows by a over the drawn arc, so the arc is one local
+    # moiré period L = a/eps = aR/h0 (the stacking runs from AB back to AB): a double arrow under the inner layer
+    from svgkit import arrowhead
+    rl = R - 2.4
+    pts = arc(rl, -half, half)
+    ang0 = math.atan2(pts[1][1] - pts[0][1], pts[1][0] - pts[0][0])        # the tangents at the ends
+    ang1 = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
+    h0_, (b0x, b0y) = arrowhead(*pts[0], ang0 + math.pi, "#000000", 1.0)
+    h1_, (b1x, b1y) = arrowhead(*pts[-1], ang1, "#000000", 1.0)
+    inner_pts = [(b0x, b0y)] + pts[2:-2] + [(b1x, b1y)]
+    g += polyline(inner_pts, sw=0.3) + h0_ + h1_
+    g += eq("L", x, cy - (rl - 2.6), lab, "c")[0]
     return g
 
 
@@ -140,19 +155,19 @@ def heterostrain():
     """CDB, Dec 8: the abstract's claim on a slide ("the arc of the outer layer is longer than that of the inner one by
     the interlayer distance times the bending angle. If the layers slip rather than stretch, this difference becomes a
     change of stacking. The curvature therefore acts as an effective heterostrain and produces a moiré pattern whose
-    period scales with the local radius of curvature"). Left, a bent bilayer whose layers keep their spacing (one full
-    period of the slip, bent_bilayer); right, the heterostrain eps_ij = h0 d_i d_j hbar of the relaxed AB bilayer on the
-    lattice of nanoholes (|eps|: the largest principal value, max(|eps_1|, |eps_2|), not the trace;
-    tools/heterostrain_map.py: 2.3 % median, 3.4 % at most: local moiré periods a/|eps| of 11 and 7 nm, those of 1.3 and
-    1.9 deg twists). CDB, Dec 8 (22:29): the period. On a patterned substrate the superlattice has the substrate's period
-    (20 nm here); the curvature varies within it, so a/|eps| is a local moiré period, the length over which the stacking
-    would run through one period at that curvature; the stacking goes from AB to BA where the slope changes by
-    a/(sqrt3 h0) ~ 0.4 across the pattern. Captions on two lines; 2-3 % in one font (LaTeX); epsilon (the talk's)."""
+    period scales with the local radius of curvature"). Left, a bent bilayer whose layers keep their spacing (one local
+    moiré period of the slip, bent_bilayer); right, the heterostrain eps_ij = h0 d_i d_j hbar of the relaxed AB bilayer
+    on the lattice of nanoholes (|eps|: the largest principal value, max(|eps_1|, |eps_2|), not the trace;
+    tools/heterostrain_map.py: 2.3 % median, 3.4 % at most: local moiré periods a/|eps| of 11 and 7 nm, those of 1.3
+    and 1.9 deg twists). CDB, Dec 8 (22:29 and 23:10): on a patterned substrate the superlattice has the substrate's
+    period (20 nm here); the curvature varies within it, so L ~ a/|eps| is a local moiré period, about 10 nm, shorter
+    than the substrate's period: the stacking runs through AB, BA and AA within each period (the stacking map of the
+    question slide). The period L marked on the sketch; the headings and bullets plain; the box: the claim and L."""
     import heterostrain_map as hm
     xf = 40.0
     g = layer("bent bilayer", text(xf, 5.6, [("bent bilayer", "b"), (" (exaggerated)", "")], SZ["body"], anchor="middle")
               + bent_bilayer(xf, 16.0)
-              + mixed(xf, 49.8, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha"), ":"], SZ["body"], "middle")[0]
+              + mixed(xf, 49.8, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha")], SZ["body"], "middle")[0]
               + text(xf, 53.6, "the slip grows along the bend", SZ["body"], anchor="middle"))
     x0, top = 95.0, 9.8                                        # the map (its frame at x0 + 0 .. S, top + M .. + S)
     xm = x0 + hm.S / 2
@@ -161,7 +176,7 @@ def heterostrain():
     yk = top + hm.M - 1.3                                      # the line above the map: the key and the bar's label
     bar = "".join(eq(f"{v:g}", xb + hm.CBW + 1.0, yv(v), SZ["label"], "w")[0] for v in hm.TICKS)
     bar += eq(r"|\epsilon|\;(\%)", xb + hm.CBW / 2 + 1.2, yk, SZ["label"], "bc")[0]
-    g += layer("computed", text(xm, 5.6, [("computed", "b"), (": AB bilayer on a lattice of nanoholes", "")], SZ["body"],
+    g += layer("computed", text(xm, 5.6, [("relaxed AB bilayer", "b"), (" on a lattice of nanoholes", "")], SZ["body"],
                                 anchor="middle")
                + fig("bending-to-moire/heterostrain_map", x0, top, hm.WIDTH, anchor="nw") + bar
                + text(xm, yk, "dashed: hole rims", SZ["small"], anchor="middle")
@@ -169,12 +184,12 @@ def heterostrain():
                                   ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h")], SZ["body"], "middle")[0]
                + mixed(xm, 53.6, [("$", r"\sim2\text{--}3\,\%"), ", like a twist of ", ("$", r"1\text{--}2^\circ")],
                        SZ["body"], "middle")[0])
-    rows = [["the substrate sets the superlattice period; curvature, a local moiré period ", ("$", r"a/|\epsilon|\sim10"),
-             " nm"],
-            ["AB to BA where the slope changes by ", ("$", r"a/(\sqrt{3}\,h_0)\sim0.4")]]
+    rows = [["the substrate sets the superlattice period, here 20 nm"],
+            ["the curvature sets a local moiré period ", ("$", r"L\sim a/|\epsilon|\sim10"),
+             " nm: AB, BA and AA in every period"]]
     g += layer("argument", "".join(mixed(12.0, 59.8 + 5.2 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
     g += layer("message", keybox(80, 70.8, [("curvature = local heterostrain", "b"), (": ", ""), ("$", r"\epsilon\sim h_0/R"),
-                                            (", local moiré period ", ""), ("$", r"a/\epsilon\sim aR/h_0")])[0])
+                                            (", so ", ""), ("$", r"L\sim aR/h_0")])[0])
     save("heterostrain", g)
 
 

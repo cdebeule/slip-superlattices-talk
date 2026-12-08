@@ -72,8 +72,8 @@ def make(width_mm=SIZES["width_mm"], height_mm=SIZES["height_mm"]):
         ax_e.axhline(0, color="#888888", lw=0.4)
         ax_e.set_title(title, fontsize=6.0, loc="center", pad=3)              # backups: no bold (CDB, Dec 7)
         ax_e.set_ylabel("supercell − moiré cell\n(μeV/cell)")               # CDB, Dec 8: what the notes said
-        ax_r.set_ylabel("rms of h\u0304 (Å)")                                  # hbar, in Noto Sans
-        ax_r.set_xlabel("twist angle θ (°)")
+        ax_r.set_ylabel(r"rms of $\bar h$ (Å)")                              # hbar and theta in LaTeX (CM)
+        ax_r.set_xlabel(r"twist angle $\theta$ (°)")
         ax_r.set_xlim(0, 4)
         ax_r.set_ylim(bottom=0)
         ax_e.margins(x=0.0, y=0.04)

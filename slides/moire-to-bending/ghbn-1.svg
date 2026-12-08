@@ -3,7 +3,7 @@
 <title>ghbn-1</title>
 <g inkscape:groupmode="layer" inkscape:label="on a substrate">
 <text x="40.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">on thick hBN</tspan></text>
-<text x="40.00" y="9.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">commensurate domains: graphene stretches to match hBN</text>
+<text x="40.00" y="9.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">graphene stretches to match hBN (AFM stiffness map)</text>
 <image x="21.639" y="13.400" width="36.722" height="37.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4M
 DQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgY
 GBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAGQAY0DASIA
@@ -922,11 +922,9 @@ vDuv614G1lbDxBBL5JP8WeldN4p8V6O88d3gPBKMj2r2LVf2afF+soFv/iZob46H/hGJMj/ydrMP
 qV54ahvLjzL28KyD3617Xa/sz+KbO0W3t/iNoKqoxn/hGps/+l1Vbr9lvxddTeY3xX0xO2E8NyAf
 re1zx4ZzKNRuLSXTU0jxngXJtyf3H//Z"/>
 <text x="27.79" y="46.54" font-family="Noto Sans" font-size="1.76389" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">10 nm</tspan></text>
-<text x="59.56" y="15.80" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">Young's modulus</text>
-<text x="59.56" y="18.20" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">(PeakForce AFM)</text>
 <text x="40.00" y="54.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">C. R. Woods et al., Nat. Phys. <tspan font-weight="bold">10</tspan>, 451 (2014)</text>
-<text x="20.98" y="59.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">flat (</text>
-<g id="eq2" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,25.7022,57.3930)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$&lt;0.5$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<text x="21.01" y="59.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">flat (</text>
+<g id="eq2" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,25.7408,57.4168)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$&lt;0.5$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.413)">
@@ -960,6 +958,6 @@ re1zx4ZzKNRuLSXTU0jxngXJtyf3H//Z"/>
 </g>
 
 </g>
-<text x="33.07" y="59.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> Å): in-plane relaxation</text>
+<text x="33.04" y="59.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> Å): in-plane relaxation</text>
 </g>
 </svg>

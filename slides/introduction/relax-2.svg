@@ -8,10 +8,10 @@
 <text x="26.00" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">rigid</tspan></text>
 <g transform="translate(12.000,14.600) scale(0.700000)">
 <desc>
-figure: figures/twist_moire_stackings.svg</desc>
+figure: figures/twist_moire_stackings_28.svg</desc>
 
 <title>
-twist_moire_stackings</title>
+twist_moire_stackings_28</title>
 
 <image x="0.000" y="0.000" width="40.000" height="34.641" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAGfCAYAAACHoAGBAAEAAElEQVR4Xuy9DZvlOMokmpXd//8X
 b2feRxABAUKys7pmdvfuq5nqPMf28YdABAFI/vX19fVxbt/Y9f0RH+0Dtn/r/m9sxf62T3/jR65z
@@ -2587,16 +2587,16 @@ M33.04 26.85L32.22 27.38M33.04 26.85L33.90 27.30M33.80 25.36L33.76 24.40M33.80 2
 
 <polygon points="20.000,-0.000 20.640,1.600 19.360,1.600" fill="#c0143c"/>
 
-<text x="21.30" y="7.63" font-family="Noto Sans" font-size="3.0" fill="#c0143c" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="0.6" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold" font-style="italic">L</tspan></text>
+<text x="21.30" y="7.63" font-family="Noto Sans" font-size="3.0238095238095233" fill="#c0143c" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="0.6" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold" font-style="italic">L</tspan></text>
 
-<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
+<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
 
-<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
+<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
 
-<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
+<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
 
 </g>
-<g id="eq37" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,15.6289,40.5408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq39" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,15.7316,40.5676)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -2689,79 +2689,131 @@ M33.04 26.85L32.22 27.38M33.04 26.85L33.90 27.30M33.80 25.36L33.76 24.40M33.80 2
 </g>
 <g inkscape:groupmode="layer" inkscape:label="stacking energy">
 <text x="122.00" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">stacking energy</tspan> (bilayer graphene)</text>
-<g transform="translate(97.500,14.600) scale(0.844828)">
+<g transform="translate(97.500,14.600) scale(1.000000)">
 <desc>
 figure: figures/stacking_energy.svg</desc>
 
 <title>
 stacking_energy</title>
 
-<line x1="13.000" y1="28.600" x2="56.000" y2="28.600" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="13.000" y1="23.600" x2="47.000" y2="23.600" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<line x1="12.400" y1="28.600" x2="12.400" y2="2.500" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="12.400" y1="23.600" x2="12.400" y2="2.500" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<line x1="11.600" y1="26.725" x2="12.400" y2="26.725" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="11.600" y1="21.975" x2="12.400" y2="21.975" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="11.00" y="27.38" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">0</text>
+<text x="11.00" y="22.62" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">0</text>
 
-<line x1="11.600" y1="20.350" x2="12.400" y2="20.350" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="11.600" y1="16.850" x2="12.400" y2="16.850" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="11.00" y="21.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">5</text>
+<text x="11.00" y="17.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">5</text>
 
-<line x1="11.600" y1="13.975" x2="12.400" y2="13.975" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="11.600" y1="11.725" x2="12.400" y2="11.725" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="11.00" y="14.62" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">10</text>
+<text x="11.00" y="12.38" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">10</text>
 
-<line x1="11.600" y1="7.600" x2="12.400" y2="7.600" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="11.600" y1="6.600" x2="12.400" y2="6.600" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="11.00" y="8.25" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">15</text>
+<text x="11.00" y="7.25" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">15</text>
 
-<text transform="translate(2.9,15.25) rotate(-90)" font-family="Noto Sans" font-size="2.1166679999999998" text-anchor="middle" xml:space="preserve">energy (meV/cell)</text>
+<text transform="translate(2.9,12.75) rotate(-90)" font-family="Noto Sans" font-size="2.1166679999999998" text-anchor="middle" xml:space="preserve">energy (meV/cell)</text>
 
-<path d="M13.000 4.264L13.143 4.268L13.287 4.281L13.430 4.302L13.573 4.332L13.717 4.370L13.860 4.417L14.003 4.472L14.147 4.536L14.290 4.608L14.433 4.689L14.577 4.779L14.720 4.877L14.863 4.984L15.007 5.100L15.150 5.224L15.293 5.357L15.437 5.499L15.580 5.650L15.723 5.809L15.867 5.978L16.010 6.155L16.153 6.340L16.297 6.535L16.440 6.738L16.583 6.949L16.727 7.170L16.870 7.398L17.013 7.636L17.157 7.881L17.300 8.135L17.443 8.397L17.587 8.667L17.730 8.944L17.873 9.229L18.017 9.522L18.160 9.822L18.303 10.129L18.447 10.442L18.590 10.763L18.733 11.089L18.877 11.421L19.020 11.759L19.163 12.102L19.307 12.451L19.450 12.803L19.593 13.160L19.737 13.521L19.880 13.885L20.023 14.252L20.167 14.622L20.310 14.994L20.453 15.367L20.597 15.742L20.740 16.117L20.883 16.492L21.027 16.868L21.170 17.242L21.313 17.615L21.457 17.987L21.600 18.356L21.743 18.722L21.887 19.085L22.030 19.444L22.173 19.799L22.317 20.150L22.460 20.494L22.603 20.834L22.747 21.167L22.890 21.493L23.033 21.812L23.177 22.124L23.320 22.428L23.463 22.724L23.607 23.011L23.750 23.288L23.893 23.557L24.037 23.816L24.180 24.064L24.323 24.303L24.467 24.531L24.610 24.748L24.753 24.954L24.897 25.149L25.040 25.333L25.183 25.506L25.327 25.667L25.470 25.816L25.613 25.954L25.757 26.081L25.900 26.195L26.043 26.298L26.187 26.390L26.330 26.470L26.473 26.539L26.617 26.597L26.760 26.644L26.903 26.680L27.047 26.705L27.190 26.720L27.333 26.725L27.477 26.720L27.620 26.706L27.763 26.682L27.907 26.650L28.050 26.609L28.193 26.560L28.337 26.503L28.480 26.439L28.623 26.368L28.767 26.290L28.910 26.207L29.053 26.117L29.197 26.023L29.340 25.924L29.483 25.820L29.627 25.713L29.770 25.602L29.913 25.489L30.057 25.373L30.200 25.255L30.343 25.136L30.487 25.015L30.630 24.895L30.773 24.774L30.917 24.653L31.060 24.534L31.203 24.415L31.347 24.298L31.490 24.184L31.633 24.071L31.777 23.962L31.920 23.856L32.063 23.753L32.207 23.655L32.350 23.560L32.493 23.470L32.637 23.386L32.780 23.306L32.923 23.231L33.067 23.163L33.210 23.100L33.353 23.043L33.497 22.993L33.640 22.948L33.783 22.911L33.927 22.880L34.070 22.856L34.213 22.839L34.357 22.828L34.500 22.825L34.643 22.828L34.787 22.839L34.930 22.856L35.073 22.880L35.217 22.911L35.360 22.948L35.503 22.993L35.647 23.043L35.790 23.100L35.933 23.163L36.077 23.231L36.220 23.306L36.363 23.386L36.507 23.470L36.650 23.560L36.793 23.655L36.937 23.753L37.080 23.856L37.223 23.962L37.367 24.071L37.510 24.184L37.653 24.298L37.797 24.415L37.940 24.534L38.083 24.653L38.227 24.774L38.370 24.895L38.513 25.015L38.657 25.136L38.800 25.255L38.943 25.373L39.087 25.489L39.230 25.602L39.373 25.713L39.517 25.820L39.660 25.924L39.803 26.023L39.947 26.117L40.090 26.207L40.233 26.290L40.377 26.368L40.520 26.439L40.663 26.503L40.807 26.560L40.950 26.609L41.093 26.650L41.237 26.682L41.380 26.706L41.523 26.720L41.667 26.725L41.810 26.720L41.953 26.705L42.097 26.680L42.240 26.644L42.383 26.597L42.527 26.539L42.670 26.470L42.813 26.390L42.957 26.298L43.100 26.195L43.243 26.081L43.387 25.954L43.530 25.816L43.673 25.667L43.817 25.506L43.960 25.333L44.103 25.149L44.247 24.954L44.390 24.748L44.533 24.531L44.677 24.303L44.820 24.064L44.963 23.816L45.107 23.557L45.250 23.288L45.393 23.011L45.537 22.724L45.680 22.428L45.823 22.124L45.967 21.812L46.110 21.493L46.253 21.167L46.397 20.834L46.540 20.494L46.683 20.150L46.827 19.799L46.970 19.444L47.113 19.085L47.257 18.722L47.400 18.356L47.543 17.987L47.687 17.615L47.830 17.242L47.973 16.868L48.117 16.492L48.260 16.117L48.403 15.742L48.547 15.367L48.690 14.994L48.833 14.622L48.977 14.252L49.120 13.885L49.263 13.521L49.407 13.160L49.550 12.803L49.693 12.451L49.837 12.102L49.980 11.759L50.123 11.421L50.267 11.089L50.410 10.763L50.553 10.442L50.697 10.129L50.840 9.822L50.983 9.522L51.127 9.229L51.270 8.944L51.413 8.667L51.557 8.397L51.700 8.135L51.843 7.881L51.987 7.636L52.130 7.398L52.273 7.170L52.417 6.949L52.560 6.738L52.703 6.535L52.847 6.340L52.990 6.155L53.133 5.978L53.277 5.809L53.420 5.650L53.563 5.499L53.707 5.357L53.850 5.224L53.993 5.100L54.137 4.984L54.280 4.877L54.423 4.779L54.567 4.689L54.710 4.608L54.853 4.536L54.997 4.472L55.140 4.417L55.283 4.370L55.427 4.332L55.570 4.302L55.713 4.281L55.857 4.268L56.000 4.264" fill="none" stroke="#000000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.000 3.918L13.113 3.921L13.227 3.932L13.340 3.949L13.453 3.972L13.567 4.003L13.680 4.041L13.793 4.085L13.907 4.137L14.020 4.195L14.133 4.260L14.247 4.332L14.360 4.411L14.473 4.497L14.587 4.590L14.700 4.690L14.813 4.797L14.927 4.911L15.040 5.032L15.153 5.160L15.267 5.296L15.380 5.438L15.493 5.587L15.607 5.743L15.720 5.907L15.833 6.077L15.947 6.254L16.060 6.438L16.173 6.629L16.287 6.826L16.400 7.030L16.513 7.241L16.627 7.457L16.740 7.681L16.853 7.910L16.967 8.145L17.080 8.386L17.193 8.633L17.307 8.885L17.420 9.143L17.533 9.405L17.647 9.672L17.760 9.944L17.873 10.220L17.987 10.499L18.100 10.783L18.213 11.070L18.327 11.360L18.440 11.653L18.553 11.948L18.667 12.245L18.780 12.544L18.893 12.844L19.007 13.145L19.120 13.447L19.233 13.749L19.347 14.050L19.460 14.351L19.573 14.651L19.687 14.950L19.800 15.247L19.913 15.541L20.027 15.833L20.140 16.122L20.253 16.407L20.367 16.689L20.480 16.966L20.593 17.239L20.707 17.507L20.820 17.769L20.933 18.026L21.047 18.276L21.160 18.521L21.273 18.758L21.387 18.989L21.500 19.212L21.613 19.428L21.727 19.636L21.840 19.836L21.953 20.028L22.067 20.211L22.180 20.386L22.293 20.552L22.407 20.708L22.520 20.856L22.633 20.995L22.747 21.124L22.860 21.245L22.973 21.355L23.087 21.457L23.200 21.549L23.313 21.632L23.427 21.706L23.540 21.770L23.653 21.826L23.767 21.872L23.880 21.910L23.993 21.939L24.107 21.959L24.220 21.971L24.333 21.975L24.447 21.971L24.560 21.960L24.673 21.941L24.787 21.915L24.900 21.882L25.013 21.842L25.127 21.797L25.240 21.745L25.353 21.688L25.467 21.625L25.580 21.558L25.693 21.486L25.807 21.410L25.920 21.331L26.033 21.247L26.147 21.161L26.260 21.072L26.373 20.981L26.487 20.888L26.600 20.793L26.713 20.697L26.827 20.601L26.940 20.504L27.053 20.406L27.167 20.309L27.280 20.213L27.393 20.118L27.507 20.024L27.620 19.932L27.733 19.842L27.847 19.754L27.960 19.668L28.073 19.586L28.187 19.507L28.300 19.431L28.413 19.359L28.527 19.290L28.640 19.226L28.753 19.166L28.867 19.111L28.980 19.061L29.093 19.015L29.207 18.974L29.320 18.939L29.433 18.909L29.547 18.884L29.660 18.864L29.773 18.851L29.887 18.842L30.000 18.839L30.113 18.842L30.227 18.851L30.340 18.864L30.453 18.884L30.567 18.909L30.680 18.939L30.793 18.974L30.907 19.015L31.020 19.061L31.133 19.111L31.247 19.166L31.360 19.226L31.473 19.290L31.587 19.359L31.700 19.431L31.813 19.507L31.927 19.586L32.040 19.668L32.153 19.754L32.267 19.842L32.380 19.932L32.493 20.024L32.607 20.118L32.720 20.213L32.833 20.309L32.947 20.406L33.060 20.504L33.173 20.601L33.287 20.697L33.400 20.793L33.513 20.888L33.627 20.981L33.740 21.072L33.853 21.161L33.967 21.247L34.080 21.331L34.193 21.410L34.307 21.486L34.420 21.558L34.533 21.625L34.647 21.688L34.760 21.745L34.873 21.797L34.987 21.842L35.100 21.882L35.213 21.915L35.327 21.941L35.440 21.960L35.553 21.971L35.667 21.975L35.780 21.971L35.893 21.959L36.007 21.939L36.120 21.910L36.233 21.872L36.347 21.826L36.460 21.770L36.573 21.706L36.687 21.632L36.800 21.549L36.913 21.457L37.027 21.355L37.140 21.245L37.253 21.124L37.367 20.995L37.480 20.856L37.593 20.708L37.707 20.552L37.820 20.386L37.933 20.211L38.047 20.028L38.160 19.836L38.273 19.636L38.387 19.428L38.500 19.212L38.613 18.989L38.727 18.758L38.840 18.521L38.953 18.276L39.067 18.026L39.180 17.769L39.293 17.507L39.407 17.239L39.520 16.966L39.633 16.689L39.747 16.407L39.860 16.122L39.973 15.833L40.087 15.541L40.200 15.247L40.313 14.950L40.427 14.651L40.540 14.351L40.653 14.050L40.767 13.749L40.880 13.447L40.993 13.145L41.107 12.844L41.220 12.544L41.333 12.245L41.447 11.948L41.560 11.653L41.673 11.360L41.787 11.070L41.900 10.783L42.013 10.499L42.127 10.220L42.240 9.944L42.353 9.672L42.467 9.405L42.580 9.143L42.693 8.885L42.807 8.633L42.920 8.386L43.033 8.145L43.147 7.910L43.260 7.681L43.373 7.457L43.487 7.241L43.600 7.030L43.713 6.826L43.827 6.629L43.940 6.438L44.053 6.254L44.167 6.077L44.280 5.907L44.393 5.743L44.507 5.587L44.620 5.438L44.733 5.296L44.847 5.160L44.960 5.032L45.073 4.911L45.187 4.797L45.300 4.690L45.413 4.590L45.527 4.497L45.640 4.411L45.753 4.332L45.867 4.260L45.980 4.195L46.093 4.137L46.207 4.085L46.320 4.041L46.433 4.003L46.547 3.972L46.660 3.949L46.773 3.932L46.887 3.921L47.000 3.918" fill="none" stroke="#000000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
 
-<circle cx="13.000" cy="4.264" r="0.950" fill="#a8691a" stroke="#000000" stroke-width="0.18"/>
+<circle cx="13.000" cy="3.918" r="0.950" fill="#a8691a" stroke="#000000" stroke-width="0.18"/>
 
-<line x1="13.000" y1="28.600" x2="13.000" y2="29.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="13.000" y1="23.600" x2="13.000" y2="24.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="13.00" y="31.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AA</text>
+<text x="13.00" y="26.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AA</text>
 
-<circle cx="27.333" cy="26.725" r="0.950" fill="#ffffff" stroke="#000000" stroke-width="0.18"/>
+<circle cx="24.333" cy="21.975" r="0.950" fill="#ffffff" stroke="#000000" stroke-width="0.18"/>
 
-<line x1="27.333" y1="28.600" x2="27.333" y2="29.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="24.333" y1="23.600" x2="24.333" y2="24.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="27.33" y="31.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AB</text>
+<text x="24.33" y="26.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AB</text>
 
-<circle cx="34.500" cy="22.825" r="0.950" fill="#f9ebd0" stroke="#000000" stroke-width="0.18"/>
+<circle cx="30.000" cy="18.839" r="0.950" fill="#f9ebd0" stroke="#000000" stroke-width="0.18"/>
 
-<line x1="34.500" y1="28.600" x2="34.500" y2="29.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="30.000" y1="23.600" x2="30.000" y2="24.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="34.50" y="31.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">SP</text>
+<text x="30.00" y="26.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">SP</text>
 
-<circle cx="41.667" cy="26.725" r="0.950" fill="#ffffff" stroke="#000000" stroke-width="0.18"/>
+<circle cx="35.667" cy="21.975" r="0.950" fill="#ffffff" stroke="#000000" stroke-width="0.18"/>
 
-<line x1="41.667" y1="28.600" x2="41.667" y2="29.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="35.667" y1="23.600" x2="35.667" y2="24.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="41.67" y="31.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">BA</text>
+<text x="35.67" y="26.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">BA</text>
 
-<circle cx="56.000" cy="4.264" r="0.950" fill="#a8691a" stroke="#000000" stroke-width="0.18"/>
+<circle cx="47.000" cy="3.918" r="0.950" fill="#a8691a" stroke="#000000" stroke-width="0.18"/>
 
-<line x1="56.000" y1="28.600" x2="56.000" y2="29.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
+<line x1="47.000" y1="23.600" x2="47.000" y2="24.400" stroke="#000000" stroke-width="0.195" stroke-linecap="round"/>
 
-<text x="56.00" y="31.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AA</text>
+<text x="47.00" y="26.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">AA</text>
 
-<text x="34.50" y="35.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">stacking along the armchair line</text>
+<text x="30.00" y="30.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">stacking along the armchair line</text>
 
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="relaxed">
-<text x="67.00" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">relaxed</tspan> (θ = 0.5°)</text>
+<text x="56.18" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">relaxed</tspan></text>
+<text x="65.33" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> (</text>
+<g id="eq42" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,66.2996,9.4757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=0.5^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(1.993,8.911)">
+<path d="M 4.53125 -4.984375 C 4.53125 -5.640625 4.359375 -7.03125 3.34375 -7.03125 C 1.953125 -7.03125 0.421875 -4.21875 0.421875 -1.9375 C 0.421875 -1 0.703125 0.109375 1.609375 0.109375 C 3.015625 0.109375 4.53125 -2.75 4.53125 -4.984375 Z M 1.46875 -3.625 C 1.640625 -4.25 1.84375 -5.046875 2.25 -5.765625 C 2.515625 -6.25 2.875 -6.8125 3.328125 -6.8125 C 3.8125 -6.8125 3.875 -6.171875 3.875 -5.609375 C 3.875 -5.109375 3.796875 -4.609375 3.5625 -3.625 Z M 3.46875 -3.296875 C 3.359375 -2.84375 3.15625 -2 2.765625 -1.28125 C 2.421875 -0.59375 2.046875 -0.109375 1.609375 -0.109375 C 1.28125 -0.109375 1.078125 -0.40625 1.078125 -1.328125 C 1.078125 -1.75 1.140625 -2.328125 1.390625 -3.296875 Z M 3.46875 -3.296875 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(9.713,8.911)">
+<path d="M 6.84375 -3.265625 C 7 -3.265625 7.1875 -3.265625 7.1875 -3.453125 C 7.1875 -3.65625 7 -3.65625 6.859375 -3.65625 L 0.890625 -3.65625 C 0.75 -3.65625 0.5625 -3.65625 0.5625 -3.453125 C 0.5625 -3.265625 0.75 -3.265625 0.890625 -3.265625 Z M 6.859375 -1.328125 C 7 -1.328125 7.1875 -1.328125 7.1875 -1.53125 C 7.1875 -1.71875 7 -1.71875 6.84375 -1.71875 L 0.890625 -1.71875 C 0.75 -1.71875 0.5625 -1.71875 0.5625 -1.53125 C 0.5625 -1.328125 0.75 -1.328125 0.890625 -1.328125 Z M 6.859375 -1.328125 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(20.231513,8.911)">
+<path d="M 4.578125 -3.1875 C 4.578125 -3.984375 4.53125 -4.78125 4.1875 -5.515625 C 3.734375 -6.484375 2.90625 -6.640625 2.5 -6.640625 C 1.890625 -6.640625 1.171875 -6.375 0.75 -5.453125 C 0.4375 -4.765625 0.390625 -3.984375 0.390625 -3.1875 C 0.390625 -2.4375 0.421875 -1.546875 0.84375 -0.78125 C 1.265625 0.015625 2 0.21875 2.484375 0.21875 C 3.015625 0.21875 3.78125 0.015625 4.21875 -0.9375 C 4.53125 -1.625 4.578125 -2.40625 4.578125 -3.1875 Z M 2.484375 0 C 2.09375 0 1.5 -0.25 1.328125 -1.203125 C 1.21875 -1.796875 1.21875 -2.71875 1.21875 -3.3125 C 1.21875 -3.953125 1.21875 -4.609375 1.296875 -5.140625 C 1.484375 -6.328125 2.234375 -6.421875 2.484375 -6.421875 C 2.8125 -6.421875 3.46875 -6.234375 3.65625 -5.25 C 3.765625 -4.6875 3.765625 -3.9375 3.765625 -3.3125 C 3.765625 -2.5625 3.765625 -1.890625 3.65625 -1.25 C 3.5 -0.296875 2.9375 0 2.484375 0 Z M 2.484375 0 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(25.211,8.911)">
+<path d="M 1.90625 -0.53125 C 1.90625 -0.8125 1.671875 -1.0625 1.390625 -1.0625 C 1.09375 -1.0625 0.859375 -0.8125 0.859375 -0.53125 C 0.859375 -0.234375 1.09375 0 1.390625 0 C 1.671875 0 1.90625 -0.234375 1.90625 -0.53125 Z M 1.90625 -0.53125 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(27.978,8.911)">
+<path d="M 4.46875 -2 C 4.46875 -3.1875 3.65625 -4.1875 2.578125 -4.1875 C 2.109375 -4.1875 1.671875 -4.03125 1.3125 -3.671875 L 1.3125 -5.625 C 1.515625 -5.5625 1.84375 -5.5 2.15625 -5.5 C 3.390625 -5.5 4.09375 -6.40625 4.09375 -6.53125 C 4.09375 -6.59375 4.0625 -6.640625 3.984375 -6.640625 C 3.984375 -6.640625 3.953125 -6.640625 3.90625 -6.609375 C 3.703125 -6.515625 3.21875 -6.3125 2.546875 -6.3125 C 2.15625 -6.3125 1.6875 -6.390625 1.21875 -6.59375 C 1.140625 -6.625 1.125 -6.625 1.109375 -6.625 C 1 -6.625 1 -6.546875 1 -6.390625 L 1 -3.4375 C 1 -3.265625 1 -3.1875 1.140625 -3.1875 C 1.21875 -3.1875 1.234375 -3.203125 1.28125 -3.265625 C 1.390625 -3.421875 1.75 -3.96875 2.5625 -3.96875 C 3.078125 -3.96875 3.328125 -3.515625 3.40625 -3.328125 C 3.5625 -2.953125 3.59375 -2.578125 3.59375 -2.078125 C 3.59375 -1.71875 3.59375 -1.125 3.34375 -0.703125 C 3.109375 -0.3125 2.734375 -0.0625 2.28125 -0.0625 C 1.5625 -0.0625 0.984375 -0.59375 0.8125 -1.171875 C 0.84375 -1.171875 0.875 -1.15625 0.984375 -1.15625 C 1.3125 -1.15625 1.484375 -1.40625 1.484375 -1.640625 C 1.484375 -1.890625 1.3125 -2.140625 0.984375 -2.140625 C 0.84375 -2.140625 0.5 -2.0625 0.5 -1.609375 C 0.5 -0.75 1.1875 0.21875 2.296875 0.21875 C 3.453125 0.21875 4.46875 -0.734375 4.46875 -2 Z M 4.46875 -2 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(32.96,5.296)">
+<path d="M 3.53125 -1.734375 C 3.53125 -2.578125 2.859375 -3.234375 2.03125 -3.234375 C 1.203125 -3.234375 0.53125 -2.5625 0.53125 -1.75 C 0.53125 -0.90625 1.21875 -0.25 2.03125 -0.25 C 2.875 -0.25 3.53125 -0.921875 3.53125 -1.734375 Z M 2.03125 -0.59375 C 1.375 -0.59375 0.875 -1.125 0.875 -1.734375 C 0.875 -2.390625 1.390625 -2.90625 2.03125 -2.90625 C 2.6875 -2.90625 3.1875 -2.375 3.1875 -1.75 C 3.1875 -1.09375 2.671875 -0.59375 2.03125 -0.59375 Z M 2.03125 -0.59375 " />
+
+      </g>
+</g>
+
+</g>
+<text x="77.08" y="12.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">)</text>
 <g transform="translate(53.000,14.600) scale(0.700000)">
 <desc>
-figure: figures/twist_moire_relaxed.svg</desc>
+figure: figures/twist_moire_relaxed_28.svg</desc>
 
 <title>
-twist_moire_relaxed</title>
+twist_moire_relaxed_28</title>
 
 <image x="0.000" y="0.000" width="40.000" height="34.641" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAGfCAYAAACHoAGBAAEAAElEQVR4Xuz9i3Yjua4tiMqya5/u
 +//ferv3qrTUgwAmMAGC8ZBlpzOXMSrLUiiCQRIkJl4kX+73+2UQ/p4nfT7Ivssf/u0+XmK3jb93
@@ -4782,14 +4834,14 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 
 <polygon points="8.773,14.273 8.015,15.545 7.318,14.550" fill="#2f6db5"/>
 
-<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
+<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
 
-<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
+<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
 
-<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
+<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.5198412698412698" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
 
 </g>
-<g id="eq41" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,47.5253,40.5408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq45" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,47.7181,40.5676)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">

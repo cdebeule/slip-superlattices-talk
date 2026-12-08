@@ -80,6 +80,7 @@ MOIRE["L_twist"] = S3 / 2 * MOIRE["R"]                                 # the AA 
 MOIRE["theta"] = 2 * math.asin(MOIRE["a"] / (2 * MOIRE["L_twist"]))    # 5.5 deg
 PHI0 = {"twist": 0.0, "mismatch": 0.0}                                  # both lattices with x along zigzag
 L_DIR = {"twist": math.pi / 2, "mismatch": 0.0}                         # the direction of the period arrow
+PT_MM = 25.4 / 72                                                       # mm per point
 SW_LATTICE = 0.15                                                       # the bonds
 TWIST_MORE, UNTWIST = C["slip"], C["nitrogen"]                          # the rotation arrows of the relaxed moiré
 
@@ -174,7 +175,17 @@ def label_sites(kind, R, o):
     return out
 
 
-def moire(kind, stackings=False):
+def label_pt(width, big, small):
+    """the size (figure mm) of a label that is `big` pt on the slide when the 40 mm figure is drawn 35 mm wide or more,
+    and `small` pt in the smaller copies (CDB, Dec 8, 23:16: whole points on the slide)"""
+    return (big if width >= 35 else small) * PT_MM * 40.0 / width
+
+
+def fig_name(base, width):
+    return base if abs(width - 40.0) < 1e-9 else f"{base}_{width:g}"
+
+
+def moire(kind, stackings=False, width=40.0):
     """twisted (6 degrees) or mismatched (11.7 %) bilayer in a flat-top hexagon, 40 mm wide, with an AA site at the
     center (CDB, Dec 8); with stackings, on the stacking-energy map with AA, AB and BA written on it. The moire period L
     in red, from the AA site at the center to the one in the right corner."""
@@ -200,14 +211,16 @@ def moire(kind, stackings=False):
     body += arrow(*q0, *q1, color=C["period"], sw=0.55, head=1.6)
     if abs(q1[1] - q0[1]) < 1e-6:                          # along x: the label above the arrow
         mx = q0[0] + 0.62 * (q1[0] - q0[0])
-        body += text(mx, q0[1] - 1.4, [("L", "bi")], 3.0, anchor="middle", color=C["period"], halo=0.6)
+        body += text(mx, q0[1] - 1.4, [("L", "bi")], label_pt(width, 8, 6), anchor="middle", color=C["period"], halo=0.6)
     else:                                                  # along y: the label to the right of it
         my = q0[1] + 0.62 * (q1[1] - q0[1])
-        body += text(q0[0] + 1.3, my + 1.05, [("L", "bi")], 3.0, anchor="start", color=C["period"], halo=0.6)
+        body += text(q0[0] + 1.3, my + 1.05, [("L", "bi")], label_pt(width, 8, 6), anchor="start", color=C["period"],
+                     halo=0.6)
     if stackings:
         for name, p in label_sites(kind, R, o).items():
-            body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
-    return write(f"{kind}_moire" + ("_stackings" if stackings else ""), body, w, h)
+            body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], label_pt(width, 7, 5), anchor="middle",
+                         halo=0.55)
+    return write(fig_name(f"{kind}_moire" + ("_stackings" if stackings else ""), width), body, w, h)
 
 
 def relaxed_fields(path=None):
@@ -247,7 +260,7 @@ def rot_arrow(cx, cy, r, ccw, color, sw=0.32, gap=70.0, head=1.0, halo=0.0):
     return out + polyline(pts, color=color, sw=sw) + f'<polygon points="{pp}" fill="{color}"/>'
 
 
-def relaxed_moire(px=480):
+def relaxed_moire(px=480, width=40.0):
     """the relaxed counterpart of twist_moire_stackings, in the same frame: the stacking energy of the in-plane relaxed
     moiré (twisted bilayer graphene at 0.5 deg), and the two honeycombs of the rigid panel (exaggerated, 6 deg) moved by
     +u/2 (top) and -u/2 (bottom), so that their local stacking is the relaxed one: they lock into AB and BA domains and
@@ -334,8 +347,8 @@ def relaxed_moire(px=480):
                 body += rot_arrow(c[0] + p[0], c[1] - p[1], ra, name == "AA", TWIST_MORE if name == "AA" else UNTWIST,
                                   sw=0.42, head=1.35, halo=0.22)
     for name, p in label_sites("twist", R, o).items():
-        body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
-    return write("twist_moire_relaxed", body, w, h)
+        body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], label_pt(width, 7, 5), anchor="middle", halo=0.55)
+    return write(fig_name("twist_moire_relaxed", width), body, w, h)
 
 
 def energy_bar(w=24.0, h=1.8, palette=None, name="energy_bar"):
@@ -371,7 +384,7 @@ def stacking_icon(shift, a=3.4, cx=0.0, cy=0.0):
     return g
 
 
-def stacking_icons(a=3.4, dx=14.0):
+def stacking_icons(a=3.4, dx=40.0 / 3):                     # 40 mm wide: shown at its own size (whole points)
     """AA, AB and BA side by side with their names below; AB: top A over bottom B (shift a/sqrt3 along the bond)"""
     shifts = {"AA": (0.0, 0.0), "AB": (0.0, -a / S3), "BA": (0.0, a / S3)}
     body = ""
@@ -383,7 +396,7 @@ def stacking_icons(a=3.4, dx=14.0):
 
 
 # ------------------------------------------------------------------ stacking energy of bilayer graphene
-def stacking_energy(w=58.0, h=36.0):
+def stacking_energy(w=49.0, h=31.0):                        # shown at its own size on slide 8 (whole points)
     """stacking energy of bilayer graphene along the armchair line AA-AB-SP-BA-AA (the study's parameters),
     drawn directly in SVG: black curve; the markers are filled with the color of the stacking-energy maps"""
     rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
@@ -448,7 +461,10 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     for xi in np.linspace(0, 1, npair):
         T, B = pair(xi)
         body += circle(Xs(T[0]), Ys(T[1]), 0.62, C["top"]) + circle(Xs(B[0]), Ys(B[1]), 0.62, C["bottom"])
-    LS, HA = 4.0, 0.9                                          # CDB, Dec 8: larger symbols, on white halos
+    # CDB, Dec 8: larger symbols, on white halos; (23:16) at 8 pt (math 9 pt) on slide 14, where the schematics are drawn
+    # 50/67 of their size (normal(): the bent one 50 mm wide, the flat one at its scale)
+    LS, HA = 8 * PT_MM / (50.0 / 67.0), 0.9
+    TEX = 9 / (50.0 / 67.0)                                    # the math at 9 pt on the slide (8 pt text + 1)
     if kind != "flat":                                         # the mid-surface hbar, dashed
         body += polyline(list(zip(Xs(x), Ys(hh))), color="#000000", sw=0.28, dash="1.0,0.8")
     if plain:
@@ -456,15 +472,15 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += line(Xs(T[0]), Ys(T[1]), Xs(T[0]), Ys(B[1]), sw=0.3, dash="0.5,0.6")
         body += arrow(Xs(T[0]), Ys(B[1]), Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.5, head=1.6, both=True)
         return write(f"tilt_{kind}_plain", body, pad_l + k + 2.0, 2 * pad_t + 0.6)
-    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), LS, "e")[0]
-    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), LS, "e")[0]
+    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), LS, "e", tex_pt=TEX)[0]
+    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), LS, "e", tex_pt=TEX)[0]
     if kind != "flat":
-        body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), LS, "w")[0]
+        body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), LS, "w", tex_pt=TEX)[0]
     if kind == "flat":
         T, B = pair(0.375)
         xa = Xs(T[0]) + 3.2
         body += arrow(xa, Ys(B[1]) - 0.8, xa, Ys(T[1]) + 0.8, sw=0.4, head=1.5, both=True)   # CDB, Dec 8 (21:08)
-        body += eq(r"h_0", xa + 1.0, (Ys(T[1]) + Ys(B[1])) / 2, LS, "w")[0]
+        body += eq(r"h_0", xa + 1.0, (Ys(T[1]) + Ys(B[1])) / 2, LS, "w", tex_pt=TEX)[0]
     else:
         T, B = pair(XK)
         corner = (Xs(T[0]), Ys(B[1]))
@@ -477,13 +493,13 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += polyline(arc, sw=0.22)
         tm = (ang_v + ang_p) / 2
         body += eq(r"\alpha", Xs(T[0]) + (rr + 1.9) * math.cos(tm), Ys(T[1]) + (rr + 1.9) * math.sin(tm), LS,
-                   halo=HA)[0]
+                   halo=HA, tex_pt=TEX)[0]
         ux, uy = Xs(T[0]) - Xs(B[0]), Ys(T[1]) - Ys(B[1])
         L_ = math.hypot(ux, uy)
         px_, py_ = -uy / L_, ux / L_                     # perpendicular to the pair, pointing up and to the right
         # h0 beside the upper half of the pair, clear of the slope mark below it
         hx, hy = Xs(B[0]) + 0.75 * ux + 2.9 * px_, Ys(B[1]) + 0.75 * uy + 2.9 * py_
-        body += eq(r"h_0", hx, hy, LS, "c", halo=HA)[0]
+        body += eq(r"h_0", hx, hy, LS, "c", halo=HA, tex_pt=TEX)[0]
         # the slope of the mid-surface: the same angle theta between the horizontal and hbar, at the pair's center
         P = (Xs(XK), Ys(A * math.cos(2 * math.pi * XK)))
         phi = math.atan(-2 * math.pi * A * math.sin(2 * math.pi * XK))
@@ -491,10 +507,10 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         r2 = 5.0
         body += polyline([(P[0] + r2 * math.cos(t), P[1] - r2 * math.sin(t)) for t in np.linspace(0.0, phi, 20)], sw=0.22)
         body += eq(r"\alpha", P[0] + (r2 + 2.0) * math.cos(phi / 2), P[1] - (r2 + 2.0) * math.sin(phi / 2), LS,
-                   halo=HA)[0]
+                   halo=HA, tex_pt=TEX)[0]
         if label_delta:                                        # the offset, red, in the open space under the
             body += eq(r"h_0\sin\alpha", Xs(B[0]) - 1.3, Ys(B[1]) + 3.7, LS, "w", color=C["slip"],  # rising layer
-                       halo=HA)[0]
+                       halo=HA, tex_pt=TEX)[0]
     hmax = 2 * pad_t + (0.6 if kind == "bent" else 0.0)
     return write(f"tilt_{kind}", body, pad_l + k + (6.0 if kind != "flat" else 2.0), hmax)
 
@@ -521,8 +537,11 @@ def make_all():
     for kind in ("twist", "mismatch"):
         moire(kind)
         moire(kind, stackings=True)
-    relaxed_moire()
-    energy_bar()
+    moire("twist", stackings=True, width=28.0)               # slide 8
+    for wd in (40.0, 28.0, 30.0, 26.0):                     # slides 8, 15 and 16
+        relaxed_moire(width=wd)
+    energy_bar(w=26.0)                                      # slide 5; each bar at the width it is shown at
+    energy_bar(w=22.0, name="energy_bar_22")                # slide 18
     energy_bar(palette=ENERGY_POSTER, name="energy_bar_poster")   # the poster's scale (figures/suspended/poster_palette)
     stacking_icons()
     stacking_energy()

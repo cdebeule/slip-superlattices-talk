@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="80.0mm" viewBox="0 -1.8 160 80.0">
 <title>pn-1</title>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<g id="eq3" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,53.3483,2.9113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq3" transform="matrix(0.3175,0,0,0.3175,54.0406,3.0434)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle center" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,15.552)">
@@ -204,9 +204,9 @@
 </g>
 
 </g>
-<text x="70.98" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">elastic energy of each layer</text>
-<text x="95.50" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">stacking energy</text>
-<g id="eq15" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,27.7758,17.4593)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<text x="71.21" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">elastic energy of each layer</text>
+<text x="95.10" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">stacking energy</text>
+<g id="eq15" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,28.0634,17.4884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -336,7 +336,7 @@
 </g>
 
 </g>
-<g id="eq17" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,75.0435,17.6921)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq17" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,75.0046,17.7189)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -426,7 +426,7 @@
 </g>
 
 </g>
-<g id="eq19" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,99.9164,18.5630)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq19" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,99.6580,18.5812)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.42)">
@@ -436,7 +436,7 @@
 </g>
 
 </g>
-<text x="102.44" y="20.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: monolayer lattice vector</text>
+<text x="102.16" y="20.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: monolayer lattice vector</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="walls">
 <text x="42.00" y="29.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">stacking soliton</tspan> from AB to BA</text>
@@ -531,7 +531,7 @@
 <line x1="34.780" y1="58.200" x2="49.220" y2="58.200" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
 <polygon points="50.120,58.200 49.220,58.560 49.220,57.840" fill="#000000"/>
 <polygon points="33.880,58.200 34.780,57.840 34.780,58.560" fill="#000000"/>
-<g id="eq20" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,50.8311,56.8622)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g id="eq20" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,50.8261,56.8487)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -551,7 +551,7 @@
 </g>
 <line x1="13.000" y1="41.850" x2="71.000" y2="41.850" stroke="#bf8330" stroke-width="0.3" stroke-linecap="round" stroke-dasharray="1.0,0.7"/>
 <text x="14.00" y="40.85" font-family="Noto Sans" font-size="2.1166679999999998" fill="#bf8330" text-anchor="start" xml:space="preserve">SP: barrier </text>
-<g id="eq22" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,24.5999,38.6905)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.749,0.514,0.188}V_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g id="eq22" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,24.5950,38.6687)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.749,0.514,0.188}V_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 <g fill="rgb(74.899292%, 51.399231%, 18.798828%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.8)">
@@ -572,10 +572,10 @@
 <text x="118.00" y="29.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a soliton network</tspan>: relaxed twisted bilayer</text>
 <g transform="translate(103.000,31.400) scale(0.750000)">
 <desc>
-figure: figures/twist_moire_relaxed.svg</desc>
+figure: figures/twist_moire_relaxed_30.svg</desc>
 
 <title>
-twist_moire_relaxed</title>
+twist_moire_relaxed_30</title>
 
 <image x="0.000" y="0.000" width="40.000" height="34.641" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAGfCAYAAACHoAGBAAEAAElEQVR4Xuz9i3Yjua4tiMqya5/u
 +//ferv3qrTUgwAmMAGC8ZBlpzOXMSrLUiiCQRIkJl4kX+73+2UQ/p4nfT7Ivssf/u0+XmK3jb93
@@ -2596,11 +2596,11 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 
 <polygon points="8.773,14.273 8.015,15.545 7.318,14.550" fill="#2f6db5"/>
 
-<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
+<text x="20.00" y="18.17" font-family="Noto Sans" font-size="2.351851851851852" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AA</tspan></text>
 
-<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
+<text x="30.00" y="18.17" font-family="Noto Sans" font-size="2.351851851851852" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">AB</tspan></text>
 
-<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
+<text x="10.00" y="18.17" font-family="Noto Sans" font-size="2.351851851851852" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
 
 </g>
 </g>
@@ -2608,5 +2608,10 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 <text x="156.50" y="2.20" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">S. Dai, Y. Xiang, and D. J. Srolovitz,</text>
 <text x="156.50" y="4.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">PRB <tspan font-weight="bold">93</tspan>, 085410 (2016)</text>
 <text x="156.50" y="6.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">Nano Lett. <tspan font-weight="bold">16</tspan>, 5923 (2016)</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="in-plane models">
+<text x="3.50" y="2.20" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">the same model, in plane:</text>
+<text x="3.50" y="4.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">N. N. T. Nam and M. Koshino, PRB <tspan font-weight="bold">96</tspan>, 075311 (2017)</text>
+<text x="3.50" y="6.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">S. Carr et al., PRB <tspan font-weight="bold">98</tspan>, 224102 (2018)</text>
 </g>
 </svg>

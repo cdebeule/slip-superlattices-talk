@@ -54,7 +54,7 @@ def make():
     for f in files:
         if pathlib.Path(f).name.startswith("NotoSans-"):
             font_manager.fontManager.addfont(f)
-    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 5.6, "svg.fonttype": "none", "axes.linewidth": 0.4,
+    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 6.0, "svg.fonttype": "none", "axes.linewidth": 0.4,
                          "savefig.bbox": "standard"})
     q = fields()
     X = q["X"]
@@ -66,7 +66,7 @@ def make():
     ax.contour(X, X, q["hsub"].T, levels=[lev], colors="#555555", linewidths=0.35, linestyles=[(0, (2.2, 1.6))])
     ax.set_xticks([]), ax.set_yticks([])
     ax.plot([X[0] + 2, X[0] + 12], [X[0] + 2] * 2, color="black", lw=1.6, solid_capstyle="butt")
-    ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="black", fontsize=5.6, ha="center", va="bottom", fontweight="bold")
+    ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="black", fontsize=6.0, ha="center", va="bottom", fontweight="bold")
     cax = fig.add_axes([(S + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
     cb = fig.colorbar(im, cax=cax)
     cb.set_ticks(TICKS)                                 # the numbers and label: on the slide, in LaTeX

@@ -98,6 +98,7 @@ def hbar_map(system, theta, box, w=1.5, px=520):
         c, s_ = np.cos(-moire_turn(system, theta) - extra), np.sin(-moire_turn(system, theta) - extra)
         return f(np.column_stack([(c * X - s_ * Y).ravel(), (s_ * X + c * Y).ravel()])).reshape(X.shape)
     hb = sample()
+    extra = 0.0                                              # the turn that shows a chosen domain (nematic, below)
     if system == "ghbn":
         # a nematic state breaks C3: of its three equivalent domains (120 degree turns about AA, an exact symmetry of the
         # model) show the one whose strongest first-shell component lies along b1 = (4 pi/sqrt3, 0)/L, for every angle
@@ -109,7 +110,8 @@ def hbar_map(system, theta, box, w=1.5, px=520):
             amps.append(abs((win * (hb - hb.mean()) * np.exp(-1j * (bx * X + by * Y))).sum()))
         k = int(np.argmax(amps))
         if max(amps) > 1.2 * min(amps) and k:
-            hb = sample(-2 * np.pi * k / 3)
+            extra = -2 * np.pi * k / 3
+            hb = sample(extra)
     hb = hb - hb.mean()
     if system.startswith("ghbn"):
         hb = -hb                                             # seen from the graphene side (graphene on top)
@@ -119,8 +121,29 @@ def hbar_map(system, theta, box, w=1.5, px=520):
     OUT.mkdir(parents=True, exist_ok=True)
     name = f"map_{system}_{theta:.2f}_{box}"
     im.save(OUT / f"{name}.png", optimize=True)
+    rigid = aa_sites(system, theta, w)
     return dict(name=name, theta=theta, box=box, cell=q["cell"], L=q["L"], vmax=vmax, w=w,
-                rms=float(np.sqrt((hb ** 2).mean())), aa=aa_sites(system, theta, w))
+                rms=float(np.sqrt((hb ** 2).mean())), aa=relaxed_aa(system, theta, box, w, extra, rigid),
+                aa_rigid=rigid)
+
+
+AA_RELAXED = ROOT / "tools" / "data" / "suspended" / "aa_relaxed.json"
+
+
+def relaxed_aa(system, theta, box, w, extra, rigid):
+    """the dots of a map: the AA points of the relaxed state (CDB, Dec 8, 23:10), where the local stacking is exactly
+    AA (tools/aa_registry.jl and tools/aa_points.py; one per moiré cell, none added by folds), turned into the map's
+    frame like the map itself (moire_turn and the turn that shows a chosen nematic domain); the rigid moiré's AA
+    sites where they have not been computed"""
+    if not AA_RELAXED.exists():
+        return rigid
+    pts = json.loads(AA_RELAXED.read_text()).get(f"{system}_{theta:.2f}_{box}")
+    if pts is None:
+        return rigid
+    a = moire_turn(system, theta) + extra
+    c, s_ = np.cos(a), np.sin(a)
+    out = [(float(c * x - s_ * y), float(s_ * x + c * y)) for x, y, _ in pts]
+    return [(x, y) for x, y in out if abs(x) <= w + 0.02 and abs(y) <= w + 0.02]   # those on the frame too
 
 
 def view_3d(system, theta, box, R=1.4, zx=4.0, elev=36, azim=-60, ntex=22, power=0.5, fname=None):
