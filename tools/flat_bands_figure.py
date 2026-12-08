@@ -45,13 +45,32 @@ def band_panel(x0, y0, w, h, xs, ticks, E, label, ylabels=True, central_color="#
             grey += sk.polyline(pts, color="#9a9a9a", sw=0.25)
     g += f'<g clip-path="url(#{cid})">{grey}{central}</g>'
     g += sk.rect(x0, y0, w, h, sw=0.2)
-    for t, name in zip(ticks, ("K", "Γ", "M", "K′")):
-        g += sk.text(X(t), y0 + h + 3.0, name, sk.SZ["label"], anchor="middle")
+    for t, name in zip(ticks, (r"\kappa", r"\gamma", r"\mu", r"\kappa'")):     # moiré BZ (CDB, Dec 8: Greek)
+        g += sk.eq(name, X(t), y0 + h + 3.2, sk.SZ["label"], "bc")[0]
     for e in (-200, -100, 0, 100, 200):
         g += sk.line(x0 - 0.8, Y(e), x0, Y(e), sw=0.2)
         if ylabels:
             g += sk.text(x0 - 1.4, Y(e) + 0.65, str(e).replace("-", "−"), sk.SZ["small"], anchor="end")
     g += sk.text(x0 + w / 2, y0 - 1.6, label, sk.SZ["label"], anchor="middle")
+    return g
+
+
+def bz_panel(cx, cy, R):
+    """the moiré Brillouin zone: gamma at the center, kappa and kappa' at the ends of the right edge (their distance is
+    k_theta), mu at its middle; the path of the band panels kappa - gamma - mu - kappa' in red"""
+    import math
+    P = lambda a: (cx + R * math.cos(math.radians(a)), cy - R * math.sin(math.radians(a)))
+    g = sk.polyline([P(90 + 60 * k) for k in range(6)], sw=0.3, closed=True)
+    kap, kapp, mu, gam = P(-30), P(30), (cx + R * math.sqrt(3) / 2, cy), (cx, cy)
+    g += sk.polyline([kap, gam, mu, kapp], color=sk.C["slip"], sw=0.4)
+    g += "".join(sk.circle(x, y, 0.38, "#000000") for x, y in (kap, kapp, mu, gam))
+    g += sk.eq(r"\gamma", gam[0] - 1.0, gam[1], sk.SZ["label"], "e")[0]
+    g += sk.eq(r"\kappa", kap[0] + 1.0, kap[1] + 0.6, sk.SZ["label"], "w")[0]
+    g += sk.eq(r"\kappa'", kapp[0] + 1.0, kapp[1] - 0.6, sk.SZ["label"], "w")[0]
+    g += sk.eq(r"\mu", mu[0] + 1.0, mu[1], sk.SZ["label"], "w")[0]
+    xl = P(150)[0] - 1.8
+    g += sk.arrow(xl, P(150)[1], xl, P(210)[1], sw=0.25, head=0.9, both=True)
+    g += sk.eq(r"k_\theta", xl - 0.8, cy, sk.SZ["label"], "e")[0]
     return g
 
 
@@ -75,14 +94,17 @@ def width_panel(x0, y0, w, h):
     return g
 
 
-bw, bh, gap = 34.0, 36.0, 5.0
-Wtot, Htot = 9.0 + 2 * bw + gap + 17.0 + 44.0 + 2.0, 4.0 + bh + 8.5
+bw, bh, gap = 34.0, 40.0, 5.0                     # CDB, Dec 8: the moiré BZ on top of the right column
+xr = 9.0 + 2 * bw + gap + 17.0
+Wtot, Htot = xr + 44.0 + 2.0, 4.0 + bh + 8.5
 body = band_panel(9.0, 4.0, bw, bh, *res[2.0], "θ = 2°")
 body += band_panel(9.0 + bw + gap, 4.0, bw, bh, *res[tm], "magic angle: flat bands", ylabels=False,
                    central_color=sk.C["period"])
 body += (f'<text transform="translate(2.2,{4.0 + bh / 2:.2f}) rotate(-90)" font-family="Noto Sans" '
          f'font-size="{sk.SZ["label"]}" text-anchor="middle">energy (meV)</text>')
-body += width_panel(9.0 + 2 * bw + gap + 17.0, 4.0, 44.0, bh)
+body += bz_panel(xr + 14.0, 12.0, 7.4)
+body += sk.text(xr + 26.0, 11.4, "moiré", sk.SZ["label"]) + sk.text(xr + 26.0, 14.3, "Brillouin zone", sk.SZ["label"])
+body += width_panel(xr, 26.0, 44.0, 4.0 + bh - 26.0)
 out = sk.ROOT / "figures" / "tbg_flat_bands.svg"
 out.write_text(sk.document(body, round(Wtot, 2), round(Htot, 2), "tbg_flat_bands"))
 print("wrote", out, f"(magic angle {tm:.4f}°, bandwidth {1000 * Wf.min():.2f} meV)")

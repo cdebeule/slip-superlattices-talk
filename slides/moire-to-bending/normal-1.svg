@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>normal-1</title>
-<g inkscape:groupmode="layer" inkscape:label="statement">
-<text x="35.99" y="5.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">the interlayer energy depends on which atoms face each other along the normal</text>
-</g>
 <g inkscape:groupmode="layer" inkscape:label="flat">
-<text x="42.00" y="9.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
-<g transform="translate(24.000,16.088) scale(0.571429)">
+<text x="42.00" y="4.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
+<g transform="translate(23.000,11.727) scale(0.603175)">
 <desc>
 figure: figures/tilt_flat.svg</desc>
 
@@ -142,8 +139,8 @@ tilt_flat</title>
 </g>
 
 </g>
-<text x="23.52" y="35.27" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
-<g id="eq11" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,32.8665)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="23.52" y="31.99" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
+<g id="eq11" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,29.5817)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">

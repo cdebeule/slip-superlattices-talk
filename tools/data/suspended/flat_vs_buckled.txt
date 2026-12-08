@@ -1,0 +1,6 @@
+θ 0.0 buckled  E = -4.0374 meV/cell  (E_el 1.7953, E_b 0.2322, E_V -6.0650)  rms 1.435 Å  conv true
+θ 0.0 flat     E = -0.4113 meV/cell  (E_el 0.6744, E_b 0.1486, E_V -1.2343)  rms 0.003 Å  conv true
+θ 1.2 buckled  E = -2.0421 meV/cell  (E_el 1.0881, E_b 0.1885, E_V -3.3187)  rms 0.733 Å  conv true
+θ 1.2 flat     E = -0.0812 meV/cell  (E_el 0.5151, E_b 0.0926, E_V -0.6888)  rms 0.001 Å  conv true
+θ 2.0 buckled  E = -0.9851 meV/cell  (E_el 0.5130, E_b 0.1821, E_V -1.6802)  rms 0.388 Å  conv true
+θ 2.0 flat     E = +0.2014 meV/cell  (E_el 0.2998, E_b 0.0312, E_V -0.1297)  rms 0.000 Å  conv true

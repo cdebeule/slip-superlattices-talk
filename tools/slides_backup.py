@@ -75,11 +75,11 @@ def stacking_derivation():
                 ("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
     ]
     g += layer("derivation", "".join(mixed(x0, y, parts, SZ["body"])[0] for y, parts in rows))
+    from slides2 import eqbox_mixed                            # CDB, Dec 8: key equations boxed
     g += layer("second order",
-               mixed(80, 64.0, ["to second order in the slope:   ",
-                                ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
-                                ("$", r"D\simeq\Delta h-\bm w\cdot\nabla h-\tfrac12h_0|\nabla h|^2")],
-                     SZ["key"], "middle")[0])
+               eqbox_mixed(80, 63.6, ["to second order in the slope:   ",
+                                      ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
+                                      ("$", r"D\simeq\Delta h-\bm w\cdot\nabla h-\tfrac12h_0|\nabla h|^2")])[0])
     save("stacking", g)
 
 
@@ -105,44 +105,48 @@ def cost_derivation():
              (43.0, [("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")])]
     g += layer("in-plane", "".join(mixed(cx[0], y, parts, fs, "middle")[0] for y, parts in left))
     g += layer("bending", "".join(mixed(cx[1], y, parts, fs, "middle")[0] for y, parts in right))
-    g += layer("ratio", mixed(80, 55.0, ["ratio, the same for every ", ("$", r"\bm g"), ":   ",
-                                         ("$", r"h_0^2/\kappa_bK_\parallel\approx40"), "   for graphene on hBN"],
-                              SZ["key"], "middle")[0]
-               + mixed(80, 59.6, ["(", ("$", r"\lambda+2\mu=21.5"), " and ", ("$", "17.4"), " eV/Å², ",
-                                  ("$", r"\kappa_b=2.75"), " eV, ", ("$", r"h_0=3.4"), " Å)"], SZ["label"], "middle")[0])
-    g += layer("twisted bilayer", mixed(80, 68.0, ["twisted bilayer graphene: ", ("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"),
-                                                   " relaxes by local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"), "; ",
-                                                   ("$", r"h_0\nabla\bar h"), " is curl free and cannot supply them"],
+    from slides2 import eqbox_mixed
+    g += layer("ratio", eqbox_mixed(80, 54.6, ["ratio, the same for every ", ("$", r"\bm g"), ":   ",
+                                               ("$", r"h_0^2/\kappa_bK_\parallel\sim40"), "   (graphene on hBN)"])[0]
+               + mixed(80, 61.0, [("$", r"\lambda+2\mu\sim20"), " eV/Å² per layer,  ", ("$", r"\kappa_b\sim3"), " eV,  ",
+                                  ("$", r"h_0\sim0.3"), " nm"], SZ["label"], "middle")[0])
+    g += layer("twisted bilayer", mixed(80, 68.4, ["twisted bilayer graphene: ", ("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"),
+                                                   " relaxes by local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"),
+                                                   ", which the curl-free ", ("$", r"h_0\nabla\bar h"), " cannot give"],
                                         fs, "middle")[0])
     save("cost", g)
 
 
 def interlayer():
     """CDB, Dec 8: the interlayer tunneling of a bent bilayer with the corrected coefficients (checked against the
-    lattice sums, Dec 7): alpha_1 without the 1/2, alpha_2 with the opposite sign, the hopping at a + phi + d z. The
-    slope enters through y . grad h; Vafek and Kang [PRB 107, 075123, Eq. (15)] take the heights at the center of mass,
-    which keeps the interlayer distance but not the slope."""
+    lattice sums, Dec 7): alpha_1 without the 1/2, alpha_2 with the opposite sign, the hopping at a + phi + d z. Key
+    equations boxed; spread over the slide; Vafek and Kang cited in the corner, without an equation number."""
+    from slides2 import eqbox_mixed
     fs = 2.5
-    rows = [
-        (8.0, ["pure out-of-plane, layers at ", ("$", r"h\pm d/2"), ", in-plane separation ",
-               ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"]),
-        (16.0, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
-                      r"t\big(\bm y+[d+h(\bm r+\tfrac{\bm y}2)-h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)"), ",   ",
-                ("$", r"t\simeq t_0+(\bm y\cdot\nabla h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla h)^2\,\partial_z^2t_0")]),
-        (25.0, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), ", ", ("$", r"T_{\rm BA}"),
-                " the dimer):   ", ("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla h|^2"), ",   ",
-                ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_xh+i\partial_yh)+\alpha_2(\partial_xh-i\partial_yh)^2")]),
-        (34.5, [("$", r"\alpha_1=-\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+d\hat{\bm z})"),
-                ",   ", ("$", r"\alpha_2=-\frac12\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
-                             r"\partial_z^2t(\bm a+\bm\phi+d\hat{\bm z})")]),
-        (44.0, [("$", r"\alpha_3=\frac14\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,a^2\,\partial_z^2t(\bm a+d\hat{\bm z})")]),
-        (53.5, ["isotropic hopping: ", ("$", r"(\bm y\cdot\nabla h)\,\partial_zt=d\,(\nabla h\cdot\nabla_{\bm y})\,t"),
-                ",  so to first order ", ("$", r"T(\bm\phi)\to T(\bm\phi+d\nabla h)"), ": the stacking along the normal"]),
-        (63.0, ["Vafek and Kang [Eq. (15)]: the heights at the center of mass, ",
-                ("$", r"t\big(\bm y+[h_1(\bm r)-h_2(\bm r)]\hat{\bm z}\big)"),
-                ": the interlayer distance, not the slope"]),
-    ]
-    g = layer("tunneling", "".join(mixed(80, y, parts, fs, "middle")[0] for y, parts in rows))
+    g = layer("setup", mixed(80, 7.4, ["pure out-of-plane: layers at ", ("$", r"h\pm d/2"), ", in-plane separation ",
+                                       ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi")], fs, "middle")[0]
+              + mixed(80, 15.6, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
+                                        r"t\big(\bm y+[d+h(\bm r+\tfrac{\bm y}2)-h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
+                      fs, "middle")[0]
+              + mixed(80, 23.6, ["expand: ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla h)^2\,"
+                                                     r"\partial_z^2t_0"), ",  ", ("$", r"t_0=t(\bm y+d\hat{\bm z})")],
+                      fs, "middle")[0])
+    g += layer("Bernal", mixed(80, 31.6, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), ", ",
+                                          ("$", r"T_{\rm BA}"), " the dimer), to second order:"], fs, "middle")[0]
+               + eqbox_mixed(80, 38.6, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla h|^2"), ",    ",
+                                        ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_xh+i\partial_yh)+\alpha_2(\partial_xh-i\partial_yh)^2")])[0])
+    g += layer("coefficients",
+               mixed(80, 48.0, [("$", r"\alpha_1=-\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+d\hat{\bm z})"),
+                                ",    ", ("$", r"\alpha_2=-\frac12\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+                                               r"\partial_z^2t(\bm a+\bm\phi+d\hat{\bm z})")], fs, "middle")[0]
+               + mixed(80, 56.0, [("$", r"\alpha_3=\frac14\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,a^2\,"
+                                        r"\partial_z^2t(\bm a+d\hat{\bm z})")], fs, "middle")[0])
+    g += layer("first order",
+               eqbox_mixed(80, 64.4, ["isotropic hopping, first order:  ",
+                                      ("$", r"(\bm y\cdot\nabla h)\,\partial_zt=d\,(\nabla h\cdot\nabla_{\bm y})\,t"), "  ⇒  ",
+                                      ("$", r"T(\bm\phi)\to T(\bm\phi+d\nabla h)")])[0]
+               + text(152.0, 71.8, [("O. Vafek and J. Kang, PRB ", ""), ("107", "b"), (", 075123 (2023)", "")], SZ["cite"],
+                      anchor="end", color=C["cite"]))
     save("interlayer", g)
 
 
@@ -150,8 +154,8 @@ def interlayer():
 ANGLES = {"ghbnsc": [0.0, 0.6, 1.2, 2.0, 3.0], "ghbn": [0.0, 1.2, 2.0, 3.0], "tbg": [0.6, 1.0, 2.0, 3.0, 3.5]}
 
 
-PRETENSION = {"tbg": "fixed box with a 0.05 % pretension: 2×1 up to 2.0°, √3×√3 up to 2.35°, flat above",
-              "ghbnsc": "fixed box with a 0.05 % pretension: bending up to 3.5°"}
+PRETENSION = {"tbg": "0.05 % pretension (fixed box): 2×1 to 2.0°, √3×√3 to 2.35°, flat above",
+              "ghbnsc": "0.05 % pretension (fixed box): bending to 3.5°"}
 
 
 def suspended_backup(system):
@@ -189,17 +193,16 @@ def suspended_backup(system):
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>')
     if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
-        g += layer("pretension", text(80, 59.6, PRETENSION[system], SZ["small"], anchor="middle"))
-    note = [["the average slope ", ("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs ",
-             ("$", r"\frac{H_0}A=\frac{\lambda+\mu}8(\mathrm{tr}\,\bar f)^2+\frac\mu8\big|\bar f_{xx}-\bar f_{yy}+2i\bar f_{xy}\big|^2"),
-             " per layer"],
-            ["fixed box: both terms;  isotropic contraction: the second;  free contraction: neither;   maps: ",
-             ("$", r"\bar h"), ", red up, blue down;  dots: AA"]]
-    g += layer("box conditions", mixed(80, 64.2, note[0], SZ["small"], "middle")[0]
-               + mixed(80, 68.4, note[1], SZ["small"], "middle")[0]
-               + text(80, 71.8, "isotropic and free contraction: the lowest state depends on the largest cell allowed, so "
-                                "it is not physical; the fixed box gives the same state in every cell", SZ["small"],
-                      anchor="middle"))                    # CDB, Dec 8; tools/data/suspended/cells_check.txt
+        g += layer("pretension", text(sx0 + sw / 2, y0 + 2 * pitch + size / 2 - 3.4, PRETENSION[system], SZ["small"],
+                                      anchor="middle"))         # just above the fixed-box strip
+    from slides2 import eqbox_mixed                            # CDB, Dec 8: key equation boxed, tighter wording
+    g += layer("box conditions",
+               eqbox_mixed(80, 63.0, [("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs  ",
+                                      ("$", r"\frac{H_0}A=\frac{\lambda+\mu}8(\mathrm{tr}\,\bar f)^2+\frac\mu8\big|\bar f_{xx}"
+                                            r"-\bar f_{yy}+2i\bar f_{xy}\big|^2"), "  per layer"], SZ["body"])[0]
+               + text(80, 68.8, "fixed box: both terms, the same state in every cell;  isotropic: the second;  free: neither "
+                                "(these two depend on the cell: not physical)", SZ["small"], anchor="middle")
+               + mixed(80, 71.6, ["maps: ", ("$", r"\bar h"), ", red up, blue down;  dots: AA"], SZ["small"], "middle")[0])
     save({"ghbnsc": "suspended-ghbn", "ghbn": "suspended-ghbn-moire"}.get(system, f"suspended-{system}"), g)
 
 
@@ -226,7 +229,7 @@ def free_edges():
     cx, cw = columns(3, gutter=8)
     size, top = 31.0, 12.0
     cols = [("clamped edges", "map_ghbnsc_1.20_fixed", ["bending (", ("$", "C_3"), ")"], "bending"),
-            ("free edges, moiré cell", "map_ghbn_1.20_free", ["nematic (as on the poster)"], "nematic"),
+            ("free edges, moiré cell", "map_ghbn_1.20_free", ["nematic"], "nematic"),
             ("free edges, 2×1 cell", "map_ghbnsc_1.20_free", ["smectic: stripes, period doubled"], "2x1")]
     g = layer("system", text(80, 5.2, "graphene on hBN, θ = 1.2°: the lowest state for each edge condition", SZ["body"],
                              anchor="middle"))

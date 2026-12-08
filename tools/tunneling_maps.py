@@ -3,8 +3,11 @@
 The interlayer tunneling of the valley-K continuum model, T_ss'(r) = sum_a exp(-i K.(a + d_ss')) t(a + d_ss' + phi(r) +
 d(r) z), at the local stacking phi(r) and interlayer distance d(r) (to first order in the gradients, this is the full
 tunneling of a smoothly bent bilayer: the out-of-plane part enters through phi -> phi + d grad h). The hopping is that of
-the monolayer model, isotropic, t(x) = -t0 exp[-beta(|x|/a0 - 1)] with beta = 3, used between the layers too, and the
-maps are normalized to the Bernal dimer tunneling (gamma1 of this hopping), so t0 drops out.
+the monolayer model, isotropic, t(x) = -t0 exp[-beta(|x|/a0 - 1)] with beta = 3 (decay length a0/beta = 0.47 A, close
+to the usual interlayer 0.45 A), used between the layers too, and the maps are |T|/gamma1, gamma1 the tunneling of
+perfect Bernal stacking at the AB distance of the relaxed bilayer (median d near AB, 3.39 A), so the prefactor drops out
+and gamma1 ~ 0.4 eV sets the scale (CDB, Dec 8). Where the layers come closer (the bump tops, d down to 3.2 A),
+|T_BA| exceeds gamma1 (up to 1.6).
 
 Fields: the relaxed AB bilayer on the lattice of bumps of studies/Patterned-Bernal (period 20 nm, substrate 6 A rms),
 exported by bumps_fields.jl to tools/data/tunneling/bumps_fields.bin; the maps are normalized to the largest |T_BA|
@@ -93,14 +96,17 @@ def make():
     plt.rcParams.update({"font.family": "Noto Sans", "font.size": 5.6, "svg.fonttype": "none", "axes.linewidth": 0.4,
                          "savefig.bbox": "standard"})                     # the exact canvas, not a tight crop
     q = load()
-    rel = tunneling(*tb_stacking(q["s1"], q["s2"]), q["dist"])
-    norm = float(np.abs(rel["BA"]).max())                             # the AB dimer, where the layers are closest
+    px, py = tb_stacking(q["s1"], q["s2"])
+    rel = tunneling(px, py, q["dist"])
+    nearAB = np.hypot(px, py - A0) < 0.15                              # Bernal: phi = a0 y
+    d0 = float(np.median(q["dist"][nearAB]))                          # the AB distance of the relaxed bilayer
+    norm = float(abs(tunneling(np.array(0.0), np.array(A0), np.array(d0))["BA"]))    # gamma1
     X = q["xs"] * q["nm"]
     ext = (X[0], X[-1], X[0], X[-1])
     fig = plt.figure(figsize=(WIDTH * MM, HEIGHT * MM))
     for j, key in enumerate(("BA", "AB", "AA")):
         ax = fig.add_axes([j * (S + G) / WIDTH, M / HEIGHT, S / WIDTH, S / HEIGHT])
-        im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=1,
+        im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=1.6,
                        interpolation="bilinear")
         ax.set_xticks([]), ax.set_yticks([])
         if j == 0:
@@ -108,12 +114,13 @@ def make():
             ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold")
     cax = fig.add_axes([(3 * S + 2 * G + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
     cb = fig.colorbar(im, cax=cax)
-    cb.set_label(r"$|T|$ / its AB value", fontsize=5.6)
+    cb.set_label(r"$|T|\,/\,\gamma_1$", fontsize=5.6)
+    cb.set_ticks([0, 0.4, 0.8, 1.2, 1.6])
     cb.ax.tick_params(labelsize=5.2, width=0.4, length=1.5)
     cb.outline.set_linewidth(0.4)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, transparent=True)                                  # the exact canvas: the slide places the titles
-    return fig, dict(rel={k: float(np.abs(v).max() / norm) for k, v in rel.items()}, nm=q["nm"], amp=q["amp"],
+    return fig, dict(rel={k: float(np.abs(v).max() / norm) for k, v in rel.items()}, nm=q["nm"], amp=q["amp"], d0=d0,
                      dist=(float(q["dist"].min()), float(q["dist"].max())))
 
 

@@ -2,9 +2,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>mechanisms-2</title>
 <g inkscape:groupmode="layer" inkscape:label="heterobilayer">
-<text x="25.62" y="5.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">heterobilayer</tspan></text>
-<text x="41.40" y="5.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"> (graphene on hBN): the mismatch </text>
-<g id="eq45" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,79.2070,2.9924)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="25.62" y="5.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">heterobilayer</tspan></text>
+<text x="41.40" y="5.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"> (graphene on hBN): the mismatch </text>
+<g id="eq45" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,79.2070,2.5924)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -46,8 +46,8 @@
 </g>
 
 </g>
-<text x="89.65" y="5.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"> is undone by longitudinal shifts, </text>
-<g id="eq46" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,125.3417,2.8429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="89.65" y="5.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"> is undone by longitudinal shifts, </text>
+<g id="eq46" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,125.3417,2.4429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.464)">
@@ -83,53 +83,53 @@
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="in-plane">
-<text x="42.00" y="13.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">in-plane</tspan>: the layers slide</text>
-<line x1="25.000" y1="20.400" x2="59.000" y2="20.400" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<line x1="25.000" y1="27.400" x2="59.000" y2="27.400" stroke="#8c8c8c" stroke-width="0.5" stroke-linecap="round"/>
-<circle cx="25.000" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="25.000" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="30.240" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="28.260" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="29.250" y1="18.800" x2="30.728" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="31.428,18.800 30.728,19.080 30.728,18.520" fill="#b30000"/>
-<line x1="29.250" y1="29.000" x2="27.772" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="27.072,29.000 27.772,28.720 27.772,29.280" fill="#b30000"/>
-<circle cx="34.900" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.100" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="33.500" y1="18.800" x2="35.880" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="36.580,18.800 35.880,19.080 35.880,18.520" fill="#b30000"/>
-<line x1="33.500" y1="29.000" x2="31.120" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="30.420,29.000 31.120,28.720 31.120,29.280" fill="#b30000"/>
-<circle cx="38.740" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="36.760" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="37.750" y1="18.800" x2="39.228" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="39.928,18.800 39.228,19.080 39.228,18.520" fill="#b30000"/>
-<line x1="37.750" y1="29.000" x2="36.272" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="35.572,29.000 36.272,28.720 36.272,29.280" fill="#b30000"/>
-<circle cx="42.000" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="42.000" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="45.260" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="47.240" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="46.250" y1="18.800" x2="44.772" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="44.072,18.800 44.772,18.520 44.772,19.080" fill="#b30000"/>
-<line x1="46.250" y1="29.000" x2="47.728" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="48.428,29.000 47.728,29.280 47.728,28.720" fill="#b30000"/>
-<circle cx="49.100" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.900" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="50.500" y1="18.800" x2="48.120" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="47.420,18.800 48.120,18.520 48.120,19.080" fill="#b30000"/>
-<line x1="50.500" y1="29.000" x2="52.880" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="53.580,29.000 52.880,29.280 52.880,28.720" fill="#b30000"/>
-<circle cx="53.760" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="55.740" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="54.750" y1="18.800" x2="53.272" y2="18.800" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="52.572,18.800 53.272,18.520 53.272,19.080" fill="#b30000"/>
-<line x1="54.750" y1="29.000" x2="56.228" y2="29.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="56.928,29.000 56.228,29.280 56.228,28.720" fill="#b30000"/>
-<circle cx="59.000" cy="20.400" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="59.000" cy="27.400" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<text x="13.14" y="37.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">the two layers are springs in series: </text>
-<g id="eq48" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,47.7217,34.5639)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\textstyle K_\\parallel=\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="42.00" y="11.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">in-plane</tspan>: the layers slide</text>
+<line x1="22.000" y1="19.800" x2="62.000" y2="19.800" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="22.000" y1="26.800" x2="62.000" y2="26.800" stroke="#8c8c8c" stroke-width="0.5" stroke-linecap="round"/>
+<circle cx="22.000" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="22.000" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="27.990" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="26.010" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="27.000" y1="18.200" x2="28.478" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="29.178,18.200 28.478,18.480 28.478,17.920" fill="#b30000"/>
+<line x1="27.000" y1="28.400" x2="25.522" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="24.822,28.400 25.522,28.120 25.522,28.680" fill="#b30000"/>
+<circle cx="33.400" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="30.600" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="32.000" y1="18.200" x2="34.380" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="35.080,18.200 34.380,18.480 34.380,17.920" fill="#b30000"/>
+<line x1="32.000" y1="28.400" x2="29.620" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="28.920,28.400 29.620,28.120 29.620,28.680" fill="#b30000"/>
+<circle cx="37.990" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="36.010" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="37.000" y1="18.200" x2="38.478" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="39.178,18.200 38.478,18.480 38.478,17.920" fill="#b30000"/>
+<line x1="37.000" y1="28.400" x2="35.522" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="34.822,28.400 35.522,28.120 35.522,28.680" fill="#b30000"/>
+<circle cx="42.000" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="42.000" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="46.010" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="47.990" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="47.000" y1="18.200" x2="45.522" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="44.822,18.200 45.522,17.920 45.522,18.480" fill="#b30000"/>
+<line x1="47.000" y1="28.400" x2="48.478" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="49.178,28.400 48.478,28.680 48.478,28.120" fill="#b30000"/>
+<circle cx="50.600" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="53.400" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="52.000" y1="18.200" x2="49.620" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="48.920,18.200 49.620,17.920 49.620,18.480" fill="#b30000"/>
+<line x1="52.000" y1="28.400" x2="54.380" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="55.080,28.400 54.380,28.680 54.380,28.120" fill="#b30000"/>
+<circle cx="56.010" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="57.990" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="57.000" y1="18.200" x2="55.522" y2="18.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="54.822,18.200 55.522,17.920 55.522,18.480" fill="#b30000"/>
+<line x1="57.000" y1="28.400" x2="58.478" y2="28.400" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="59.178,28.400 58.478,28.680 58.478,28.120" fill="#b30000"/>
+<circle cx="62.000" cy="19.800" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="62.000" cy="26.800" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<text x="22.13" y="34.60" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">springs in series: </text>
+<g id="eq48" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,38.7383,32.1639)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\textstyle K_\\parallel=\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">
@@ -251,7 +251,7 @@
 </g>
 
 </g>
-<g id="eq50" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,29.7964,41.0497)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\bm g}\\frac{g^2}{K_\\parallel}|\\bm\\Delta_{\\bm g}|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<g id="eq50" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,29.7964,38.8497)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\bm g}\\frac{g^2}{K_\\parallel}|\\bm\\Delta_{\\bm g}|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,16.842)">
@@ -379,8 +379,8 @@
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="bending">
-<text x="118.00" y="13.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bending</tspan>: the bilayer tilts</text>
-<g transform="translate(106.500,15.600) scale(0.343284)">
+<text x="118.00" y="11.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bending</tspan>: the bilayer tilts</text>
+<g transform="translate(98.000,13.800) scale(0.597015)">
 <desc>
 figure: figures/tilt_bent.svg</desc>
 
@@ -445,7 +445,7 @@ tilt_bent</title>
 
 <circle cx="61.000" cy="17.620" r="0.620" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
 
-<g id="u51-eq4" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,0.7517)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
+<g id="u52-eq4" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,0.7517)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -462,7 +462,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u51-eq5" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,15.8717)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
+<g id="u52-eq5" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,15.8717)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -481,7 +481,7 @@ tilt_bent</title>
 
 <path d="M7.000 10.060L7.135 10.061L7.271 10.063L7.406 10.068L7.541 10.074L7.677 10.082L7.812 10.091L7.947 10.103L8.083 10.116L8.218 10.130L8.353 10.147L8.489 10.165L8.624 10.185L8.759 10.207L8.895 10.230L9.030 10.255L9.165 10.282L9.301 10.310L9.436 10.340L9.571 10.372L9.707 10.405L9.842 10.440L9.977 10.477L10.113 10.515L10.248 10.555L10.383 10.597L10.519 10.640L10.654 10.685L10.789 10.731L10.925 10.779L11.060 10.829L11.195 10.880L11.331 10.933L11.466 10.987L11.602 11.042L11.737 11.100L11.872 11.158L12.008 11.218L12.143 11.280L12.278 11.343L12.414 11.407L12.549 11.473L12.684 11.540L12.820 11.609L12.955 11.679L13.090 11.750L13.226 11.823L13.361 11.897L13.496 11.972L13.632 12.048L13.767 12.126L13.902 12.205L14.038 12.285L14.173 12.366L14.308 12.449L14.444 12.532L14.579 12.617L14.714 12.703L14.850 12.790L14.985 12.878L15.120 12.967L15.256 13.057L15.391 13.148L15.526 13.240L15.662 13.333L15.797 13.427L15.932 13.522L16.068 13.618L16.203 13.715L16.338 13.812L16.474 13.910L16.609 14.009L16.744 14.109L16.880 14.210L17.015 14.311L17.150 14.413L17.286 14.515L17.421 14.619L17.556 14.722L17.692 14.827L17.827 14.932L17.962 15.037L18.098 15.143L18.233 15.250L18.368 15.357L18.504 15.464L18.639 15.572L18.774 15.680L18.910 15.788L19.045 15.897L19.180 16.006L19.316 16.116L19.451 16.225L19.586 16.335L19.722 16.445L19.857 16.555L19.992 16.666L20.128 16.776L20.263 16.887L20.398 16.997L20.534 17.108L20.669 17.218L20.805 17.329L20.940 17.439L21.075 17.549L21.211 17.660L21.346 17.770L21.481 17.880L21.617 17.989L21.752 18.099L21.887 18.208L22.023 18.317L22.158 18.426L22.293 18.534L22.429 18.642L22.564 18.750L22.699 18.857L22.835 18.964L22.970 19.070L23.105 19.176L23.241 19.281L23.376 19.386L23.511 19.490L23.647 19.593L23.782 19.696L23.917 19.798L24.053 19.900L24.188 20.001L24.323 20.101L24.459 20.200L24.594 20.299L24.729 20.397L24.865 20.494L25.000 20.590L25.135 20.685L25.271 20.780L25.406 20.873L25.541 20.966L25.677 21.057L25.812 21.148L25.947 21.237L26.083 21.326L26.218 21.414L26.353 21.500L26.489 21.585L26.624 21.670L26.759 21.753L26.895 21.835L27.030 21.915L27.165 21.995L27.301 22.073L27.436 22.150L27.571 22.226L27.707 22.301L27.842 22.374L27.977 22.446L28.113 22.516L28.248 22.586L28.383 22.654L28.519 22.720L28.654 22.785L28.789 22.849L28.925 22.911L29.060 22.972L29.195 23.031L29.331 23.089L29.466 23.146L29.602 23.201L29.737 23.254L29.872 23.306L30.008 23.356L30.143 23.405L30.278 23.452L30.414 23.498L30.549 23.542L30.684 23.584L30.820 23.625L30.955 23.664L31.090 23.701L31.226 23.737L31.361 23.772L31.496 23.804L31.632 23.835L31.767 23.864L31.902 23.892L32.038 23.918L32.173 23.942L32.308 23.964L32.444 23.985L32.579 24.004L32.714 24.022L32.850 24.037L32.985 24.051L33.120 24.063L33.256 24.074L33.391 24.082L33.526 24.089L33.662 24.095L33.797 24.098L33.932 24.100L34.068 24.100L34.203 24.098L34.338 24.095L34.474 24.089L34.609 24.082L34.744 24.074L34.880 24.063L35.015 24.051L35.150 24.037L35.286 24.022L35.421 24.004L35.556 23.985L35.692 23.964L35.827 23.942L35.962 23.918L36.098 23.892L36.233 23.864L36.368 23.835L36.504 23.804L36.639 23.772L36.774 23.737L36.910 23.701L37.045 23.664L37.180 23.625L37.316 23.584L37.451 23.542L37.586 23.498L37.722 23.452L37.857 23.405L37.992 23.356L38.128 23.306L38.263 23.254L38.398 23.201L38.534 23.146L38.669 23.089L38.805 23.031L38.940 22.972L39.075 22.911L39.211 22.849L39.346 22.785L39.481 22.720L39.617 22.654L39.752 22.586L39.887 22.516L40.023 22.446L40.158 22.374L40.293 22.301L40.429 22.226L40.564 22.150L40.699 22.073L40.835 21.995L40.970 21.915L41.105 21.835L41.241 21.753L41.376 21.670L41.511 21.585L41.647 21.500L41.782 21.414L41.917 21.326L42.053 21.237L42.188 21.148L42.323 21.057L42.459 20.966L42.594 20.873L42.729 20.780L42.865 20.685L43.000 20.590L43.135 20.494L43.271 20.397L43.406 20.299L43.541 20.200L43.677 20.101L43.812 20.001L43.947 19.900L44.083 19.798L44.218 19.696L44.353 19.593L44.489 19.490L44.624 19.386L44.759 19.281L44.895 19.176L45.030 19.070L45.165 18.964L45.301 18.857L45.436 18.750L45.571 18.642L45.707 18.534L45.842 18.426L45.977 18.317L46.113 18.208L46.248 18.099L46.383 17.989L46.519 17.880L46.654 17.770L46.789 17.660L46.925 17.549L47.060 17.439L47.195 17.329L47.331 17.218L47.466 17.108L47.602 16.997L47.737 16.887L47.872 16.776L48.008 16.666L48.143 16.555L48.278 16.445L48.414 16.335L48.549 16.225L48.684 16.116L48.820 16.006L48.955 15.897L49.090 15.788L49.226 15.680L49.361 15.572L49.496 15.464L49.632 15.357L49.767 15.250L49.902 15.143L50.038 15.037L50.173 14.932L50.308 14.827L50.444 14.722L50.579 14.619L50.714 14.515L50.850 14.413L50.985 14.311L51.120 14.210L51.256 14.109L51.391 14.009L51.526 13.910L51.662 13.812L51.797 13.715L51.932 13.618L52.068 13.522L52.203 13.427L52.338 13.333L52.474 13.240L52.609 13.148L52.744 13.057L52.880 12.967L53.015 12.878L53.150 12.790L53.286 12.703L53.421 12.617L53.556 12.532L53.692 12.449L53.827 12.366L53.962 12.285L54.098 12.205L54.233 12.126L54.368 12.048L54.504 11.972L54.639 11.897L54.774 11.823L54.910 11.750L55.045 11.679L55.180 11.609L55.316 11.540L55.451 11.473L55.586 11.407L55.722 11.343L55.857 11.280L55.992 11.218L56.128 11.158L56.263 11.100L56.398 11.042L56.534 10.987L56.669 10.933L56.805 10.880L56.940 10.829L57.075 10.779L57.211 10.731L57.346 10.685L57.481 10.640L57.617 10.597L57.752 10.555L57.887 10.515L58.023 10.477L58.158 10.440L58.293 10.405L58.429 10.372L58.564 10.340L58.699 10.310L58.835 10.282L58.970 10.255L59.105 10.230L59.241 10.207L59.376 10.185L59.511 10.165L59.647 10.147L59.782 10.130L59.917 10.116L60.053 10.103L60.188 10.091L60.323 10.082L60.459 10.074L60.594 10.068L60.729 10.063L60.865 10.061L61.000 10.060" fill="none" stroke="#000000" stroke-width="0.28" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.0,0.8"/>
 
-<g id="u51-eq6" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,61.3304,7.9983)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle left" textext:jacobian_sqrt="0.33478611111111106">
+<g id="u52-eq6" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,61.3304,7.9983)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle left" textext:jacobian_sqrt="0.33478611111111106">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -521,7 +521,7 @@ tilt_bent</title>
 
 <path d="M42.718 14.825L42.847 14.823L42.977 14.816L43.106 14.804L43.235 14.788L43.363 14.767L43.490 14.741L43.616 14.711L43.741 14.676L43.865 14.637L43.987 14.594L44.108 14.546L44.227 14.493L44.343 14.437L44.458 14.376L44.571 14.311L44.681 14.243L44.788 14.170L44.893 14.093L44.995 14.013" fill="none" stroke="#000000" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round"/>
 
-<g id="u51-eq7" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,43.2852,14.5258)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle center" textext:jacobian_sqrt="0.24024166666666666">
+<g id="u52-eq7" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,43.2852,14.5258)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle center" textext:jacobian_sqrt="0.24024166666666666">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -540,7 +540,7 @@ tilt_bent</title>
 
 <rect x="48.28" y="14.88" width="3.06" height="2.63" rx="0" fill="#ffffff" stroke="none" stroke-width="0.15"/>
 
-<g id="u51-eq8" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,48.1038,14.6995)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="u52-eq8" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,48.1038,14.6995)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -570,7 +570,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u51-eq9" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,43.3161,24.0402)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.702,0,0}h_0\\sin\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle center" textext:jacobian_sqrt="0.24024166666666666">
+<g id="u52-eq9" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,43.3161,24.0402)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.702,0,0}h_0\\sin\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle center" textext:jacobian_sqrt="0.24024166666666666">
 
 <g fill="rgb(70.199585%, 0%, 0%)" fill-opacity="1">
 
@@ -641,7 +641,7 @@ tilt_bent</title>
 </g>
 
 </g>
-<g id="eq54" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,95.7456,34.5215)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq55" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,95.7456,32.1215)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -699,8 +699,8 @@ tilt_bent</title>
 </g>
 
 </g>
-<text x="107.70" y="37.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">: longitudinal only, </text>
-<g id="eq55" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,125.8810,35.1181)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa_b=\\kappa_1+\\kappa_2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="107.70" y="34.60" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">: longitudinal only, </text>
+<g id="eq56" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,125.8810,32.7181)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa_b=\\kappa_1+\\kappa_2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -766,7 +766,7 @@ tilt_bent</title>
 </g>
 
 </g>
-<g id="eq57" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,104.7238,41.0497)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\bm g}\\frac{\\kappa_b\\,g^2}{h_0^2}|\\bm\\Delta_{\\bm g}|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<g id="eq58" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,104.7238,38.8497)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\frac12\\sum_{\\bm g}\\frac{\\kappa_b\\,g^2}{h_0^2}|\\bm\\Delta_{\\bm g}|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,16.842)">

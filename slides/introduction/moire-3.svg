@@ -2269,7 +2269,7 @@ M34.79 22.62L33.82 23.25M34.79 22.62L35.81 23.15M35.69 20.84L35.63 19.69M35.69 2
 </g>
 <text x="30.00" y="43.64" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
 <text x="18.44" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
-<g id="eq42" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,39.7608,45.1922)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq40" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,39.7608,45.1922)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -4382,7 +4382,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 </g>
 <text x="80.00" y="43.64" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">lattice mismatch</tspan></text>
 <text x="64.14" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">lattice constants </text>
-<g id="eq46" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,80.2694,45.8262)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq44" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,80.2694,45.8262)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.282)">
@@ -4393,7 +4393,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 
 </g>
 <text x="82.14" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"> and </text>
-<g id="eq47" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,86.6020,45.0587)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$(1+\\epsilon)\\,a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="eq45" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,86.6020,45.0587)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$(1+\\epsilon)\\,a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -4441,7 +4441,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 </g>
 <text x="95.86" y="47.34" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve"></text>
 <text x="65.77" y="50.64" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">e.g. graphene on hBN, </text>
-<g id="eq49" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,85.4743,48.6134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\epsilon\\approx1.8\\%$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
+<g id="eq47" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,85.4743,48.6134)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\epsilon\\approx1.8\\%$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -4491,7 +4491,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 <g inkscape:groupmode="layer" inkscape:label="moire period">
 <rect x="3.97" y="61.20" width="102.07" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 <text x="6.47" y="65.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">moiré period </tspan></text>
-<g id="eq53" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,24.6745,61.4103)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$L\\simeq a/\\sqrt{\\epsilon^2+\\theta^2}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
+<g id="eq51" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,24.6745,61.4103)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$L\\simeq a/\\sqrt{\\epsilon^2+\\theta^2}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,11.092)">
@@ -4572,7 +4572,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 
 </g>
 <text x="47.78" y="65.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve">: </text>
-<g id="eq54" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,48.7805,62.2792)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\approx14$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
+<g id="eq52" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,48.7805,62.2792)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\approx14$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -4595,7 +4595,7 @@ M32.10 28.54L31.00 29.17M33.20 26.63L33.20 25.36M33.20 26.63L32.10 27.27M34.30 2
 
 </g>
 <text x="56.24" y="65.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve"> nm for </text>
-<g id="eq55" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,66.1047,62.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
+<g id="eq53" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,66.1047,62.1177)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle left" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -4841,7 +4841,7 @@ stacking_icons</title>
 
 </g>
 <text x="130.00" y="39.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">the moiré is a map of local stackings</text>
-<g id="eq59" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,117.0365,46.1767)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)\\simeq\\theta\\,\\hat{\\bm z}\\times\\bm r+\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle center" textext:jacobian_sqrt="0.2691694444444444">
+<g id="eq57" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,117.0365,46.1767)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)\\simeq\\theta\\,\\hat{\\bm z}\\times\\bm r+\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle center" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">

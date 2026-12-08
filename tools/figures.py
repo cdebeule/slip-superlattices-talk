@@ -196,6 +196,23 @@ def relaxed_fields(path=None):
     return dict(theta=th, xs=xs, V=V, ux=ux, uy=uy, lo=lo, hi=hi)
 
 
+def rot_arrow(cx, cy, r, ccw, color, sw=0.32, gap=70.0, head=1.0):
+    """a circular arrow around (cx, cy), SVG coordinates (y down); ccw: counterclockwise on the page"""
+    a0 = 90.0 + gap / 2 if ccw else 90.0 - gap / 2
+    a1 = a0 + (360.0 - gap) * (1 if ccw else -1)
+    P = lambda a: (cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a)))
+    pts = [P(a0 + (a1 - a0) * k / 48) for k in range(49)]
+    ae = math.radians(a1)
+    d = (-math.sin(ae), -math.cos(ae)) if ccw else (math.sin(ae), math.cos(ae))   # the tangent at the end
+    tip = (pts[-1][0] + 0.55 * head * d[0], pts[-1][1] + 0.55 * head * d[1])
+    base = (pts[-1][0] - 0.45 * head * d[0], pts[-1][1] - 0.45 * head * d[1])
+    nrm = (-d[1], d[0])
+    tri = [tip, (base[0] + 0.45 * head * nrm[0], base[1] + 0.45 * head * nrm[1]),
+           (base[0] - 0.45 * head * nrm[0], base[1] - 0.45 * head * nrm[1])]
+    return (polyline(pts, color=color, sw=sw)
+            + f'<polygon points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in tri)}" fill="{color}"/>')
+
+
 def relaxed_moire(px=480):
     """the relaxed counterpart of twist_moire_stackings, in the same frame: the stacking energy of the in-plane relaxed
     moiré (twisted bilayer graphene at 0.5 deg), and the two honeycombs of the rigid panel (exaggerated, 6 deg) moved by
@@ -271,6 +288,9 @@ def relaxed_moire(px=480):
         cand = [p for p in sites[name] if in_hexagon(p, 0.9 * R) and _dist_to_segment(p, p0, p1) > 3.5]
         p = min(cand, key=lambda q: np.linalg.norm(np.array(q) - ref))
         body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
+        # the local rotation of the relaxed stacking (MoireRelax, 0.5 deg): the local twist is ~3.6 theta at AA
+        # (counterclockwise, the sense of the twist) and ~0.24 theta in the AB and BA domains (they untwist)
+        body += rot_arrow(c[0] + p[0], c[1] - p[1], 3.2, name == "AA", C["slip"], sw=0.36, head=1.2)
     return write("twist_moire_relaxed", body, w, h)
 
 
@@ -318,7 +338,7 @@ def stacking_icons(a=3.4, dx=14.0):
 
 
 # ------------------------------------------------------------------ stacking energy of bilayer graphene
-def stacking_energy(w=60.0, h=30.0):
+def stacking_energy(w=58.0, h=36.0):
     """stacking energy of bilayer graphene along the armchair line AA-AB-SP-BA-AA (the study's parameters),
     drawn directly in SVG: black curve; the markers are filled with the color of the stacking-energy maps"""
     rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
@@ -342,8 +362,6 @@ def stacking_energy(w=60.0, h=30.0):
         body += circle(X(v), Y(e), 0.95, energy_color(e / 17.62), stroke="#000000", sw=0.18)
         body += line(X(v), y0 + 0.6, X(v), y0 + 1.4, sw=BOX * 1.3)
         body += text(X(v), y0 + 3.6, lab, SZ["label"], anchor="middle")
-    body += text(X(0) + 2.0, Y(17.62) + 0.7, "17.6", SZ["small"])
-    body += text(X(1.5 * a0), Y(3.06) - 1.7, "3.1", SZ["small"], anchor="middle")
     body += text((x0 + x1) / 2, h - 0.6, "stacking along the armchair line", SZ["label"], anchor="middle")
     return write("stacking_energy", body, w, h)
 

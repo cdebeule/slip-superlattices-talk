@@ -66,11 +66,11 @@ def environments(n):
         if i == 0:
             s_ += slab(x0, yb - 11.5, w, 10.0, "hBN") + bilayer(x0, x1, yb) + slab(x0, yb + 1.5, w, 10.0, "hBN")
         elif i == 1:
-            s_ += slab(x0, yb + 0.55, 5.5, 10.5) + slab(x1 - 5.5, yb + 0.55, 5.5, 10.5)
+            s_ += slab(x0, yb + 0.55, 5.5, 10.95) + slab(x1 - 5.5, yb + 0.55, 5.5, 10.95)   # bottoms at yb + 11.5
             s_ += bilayer(x0, x1, yb, amp=1.6, periods=3, flat=5.5)
         else:
             s_ += polyline([(x0, yb - 0.45), (x1, yb - 0.45)], color=C["top"], sw=0.35)       # monolayer graphene
-            s_ += slab(x0, yb + 0.2, w, 14.0, "hBN")
+            s_ += slab(x0, yb + 0.2, w, 11.3, "hBN")
         for j, row in enumerate(rows):
             s_ += text(x, 48.0 + 4.0 * j, row, SZ["body"], anchor="middle")
         g += layer(head, s_)
@@ -85,28 +85,31 @@ def ghbn(n):
     """Woods et al. (2014): graphene on thick hBN; commensurate domains in the Young's-modulus map of a 14 nm
     moire (Fig. 2d), walls ~2 nm wide; no moire in the AFM topography (precision ~50 pm).
     Argentero et al. (2017): suspended monolayer graphene on monolayer hBN (aligned to ~1 deg); STEM data match a
-    relaxed model that ripples with the moire period (Fig. 6a,b: rigid and relaxed models)."""
+    relaxed model that ripples with the moire period (Fig. 6a,b: rigid and relaxed models).
+    CDB, Dec 8: the two panels in one band of height ph, their citations and statements on common lines"""
+    from PIL import Image
     from slides import paper
     cx, cw = columns(2, gutter=8)
-    top, ph_h = 13.0, 34.0
-    wd, ww, hw = paper("woods2014_modulus.jpg", cx[0], top, height=ph_h)
+    top, ph = 13.2, 36.0
+    w0, h0 = Image.open(FG / "papers" / "argentero2017_relaxed.png").size
+    wa = min(cw - 4.0, ph * w0 / h0)
+    ha = wa * h0 / w0
+    wd, ww, hw = paper("woods2014_modulus.jpg", cx[0], top, height=ph)
     g = layer("on a substrate",
-              heads(cx[0], 6.5, "on thick hBN", "graphene stretches to match the hBN: commensurate domains")
+              heads(cx[0], 6.4, "on thick hBN", "graphene stretches to match the hBN: commensurate domains")
               + wd + text(cx[0] + ww / 2 + 1.2, top + 3.0, "Young's", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 5.6, "modulus", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 8.2, "(14 nm moiré)", SZ["small"])
-              + cite(cx[0], top + ph_h + 3.0, "C. R. Woods et al.", "Nat. Phys.", "10", "451 (2014)", "middle")
-              + mixed(cx[0], top + ph_h + 8.4, ["no moiré in the topography (< 50 pm): flat, in-plane relaxation"],
-                      SZ["label"], "middle")[0])
+              + cite(cx[0], top + ph + 3.2, "C. R. Woods et al.", "Nat. Phys.", "10", "451 (2014)", "middle")
+              + text(cx[0], top + ph + 8.2, "flat (< 50 pm): in-plane relaxation", SZ["body"], anchor="middle"))
     if n >= 2:
-        ag, wa, ha = paper("argentero2017_relaxed.png", cx[1], top + 4.0, width=56.0)
+        ag = paper("argentero2017_relaxed.png", cx[1], top + (ph - ha) / 2, width=wa)[0]
         g += layer("suspended",
-                   heads(cx[1], 6.5, "suspended", "monolayer graphene on monolayer hBN")
-                   + ag + text(cx[1] + wa / 2, top + 4.0 + ha + 2.6, "(a) rigid and (b) relaxed models that fit the STEM data",
-                               SZ["small"], anchor="end")
-                   + cite(cx[1], top + ph_h + 3.0, "G. Argentero et al.", "Nano Lett.", "17", "1409 (2017)", "middle")
-                   + mixed(cx[1], top + ph_h + 8.4, ["the bilayer bends with the moiré period"], SZ["label"], "middle")[0])
-        g += layer("question", keybox(80, 63.4, [("why does the moiré ", ""), ("bend", "b"), (" the bilayer?", "")])[0])
+                   heads(cx[1], 6.4, "suspended", "graphene on monolayer hBN: (a) rigid and (b) relaxed model of STEM data")
+                   + ag
+                   + cite(cx[1], top + ph + 3.2, "G. Argentero et al.", "Nano Lett.", "17", "1409 (2017)", "middle")
+                   + text(cx[1], top + ph + 8.2, "bends with the moiré period", SZ["body"], anchor="middle"))
+        g += layer("question", keybox(80, 66.0, [("why does the moiré ", ""), ("bend", "b"), (" the bilayer?", "")])[0])
     save(f"ghbn-{n}", g)
 
 
@@ -147,18 +150,28 @@ def icon_tilt(x, y, w=30.0, t=0.5):
     return g
 
 
+def eqbox_mixed(cx, cy, parts, size=SZ["key"], padx=KEYBOX["padx"], pady=1.0):
+    """a key box whose height fits its content (an equation taller than the text): parts as in mixed()"""
+    g, w = mixed(cx, cy + 0.36 * size, parts, size, "middle")
+    hh = max(KEYBOX["h"] * size, max((eq(p[1], 0, 0, size)[2] for p in parts if isinstance(p, tuple) and p[0] == "$"),
+                                     default=0.0) + 2 * pady)
+    return rect(cx - w / 2 - padx, cy - hh / 2, w + 2 * padx, hh, sw=KEYBOX["sw"]) + g, w + 2 * padx, hh
+
+
 def fvk(n):
+    """CDB, Dec 8: orders of magnitude (kappa ~ 1 eV, lambda + 2 mu ~ 20 eV/A^2), a box that fits the equation, more
+    room, and one reference in the corner: Landau and Lifshitz (the numbers need none)"""
     cx, cw = columns(3)
-    yh, yi, ye1, ye2, yc = 6.5, 12.0, 32.0, 40.0, 46.0
+    yh, yi, ye1, ye2, yc = 5.6, 11.0, 31.6, 39.8, 46.4
     cols = [
         ("in-plane", icon_inplane(cx[0], yi + 2.0),
          r"e_{ij}=\tfrac12(\partial_iu_j+\partial_ju_i)",
          r"E_\parallel=\tfrac12\!\int\!\big[\lambda e_{ii}^2+2\mu\, e_{ij}e_{ij}\big]",
-         [["stretching: ", ("$", r"\lambda+2\mu\approx21"), " eV/Å²"]]),
+         [["stretching: ", ("$", r"\lambda+2\mu\sim20"), " eV/Å²"]]),
         ("out-of-plane", icon_bend(cx[1], yi + 3.0),
          r"h(\bm r)",
          r"E_h=\tfrac\kappa2\!\int\!(\nabla^2h)^2+\tfrac{\lambda+2\mu}8\!\int\!|\nabla h|^4",
-         [["bending: ", ("$", r"\kappa\approx1.5"), " eV, easy"], ["and stretching by the tilt"]]),
+         [["bending: ", ("$", r"\kappa\sim1"), " eV, easy"], ["and stretching by the tilt"]]),
         ("coupling", icon_tilt(cx[2], yi + 3.5),
          r"u_{ij}=e_{ij}+\tfrac12\partial_ih\,\partial_jh",
          r"E_c=\tfrac12\!\int\!\sigma_{ij}\,\partial_ih\,\partial_jh",
@@ -170,21 +183,20 @@ def fvk(n):
         c = text(x, yh, [(head, "b")], SZ["body"], anchor="middle") + icon
         c += eq(e1, x, ye1, SZ["body"], "bc")[0] + eq(e2, x, ye2, SZ["body"], "bc")[0]
         for j, r in enumerate(cm):
-            c += mixed(x, yc + 3.2 * j, r, SZ["label"], "middle")[0]
+            c += mixed(x, yc + 3.4 * j, r, SZ["label"], "middle")[0]
         g += layer(head, c)
     if n >= 3:
-        box = keybox(80, 56.2, [("Föppl–von Kármán", "b"), (": ", ""),
-                                ("$", r"E=\tfrac12\!\int\!\big[\lambda u_{ii}^2+2\mu\,u_{ij}u_{ij}+\kappa(\nabla^2h)^2\big]"
-                                      r"=E_\parallel+E_c+E_h")])[0]
-        bil = mixed(80, 64.2, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]"),
+        box = eqbox_mixed(80, 58.0, [("Föppl–von Kármán", "b"), (": ", ""),
+                                     ("$", r"E=\tfrac12\!\int\!\big[\lambda u_{ii}^2+2\mu\,u_{ij}u_{ij}+\kappa(\nabla^2h)^2\big]"
+                                           r"=E_\parallel+E_c+E_h")])[0]
+        bil = mixed(80, 67.6, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]"),
                                ", each layer with its own fields"], SZ["body"], "middle")[0]
-        refs = (cite(80 - 2.0, 69.4, "H. Şahin et al.", "PRB", "80", "155453 (2009)", "end")
-                + cite(80 + 2.0, 69.4, "K. N. Kudin et al.", "PRB", "64", "235406 (2001)"))
-        g += layer("energy per layer", box + bil + refs)
+        ref = text(152.0, 71.8, "L. D. Landau and E. M. Lifshitz, Theory of Elasticity (1986)", SZ["cite"], anchor="end",
+                   color=C["cite"])
+        g += layer("energy per layer", box + bil + ref)
     save(f"fvk-{n}", g)
 
 
-# ------------------------------------------------------------------ frame 6: the stacking is measured along the normal
 def icon_rigid_tilt(x, y, w=15.0, t=0.38, gap=2.6, k=5):
     """a flat bilayer tilted as a whole: the facing atoms (joined along the normal) do not change"""
     c, s_ = math.cos(t), math.sin(t)
@@ -223,43 +235,99 @@ def normal(n):
     """flat: facing atoms give phi = phi0 + u2 - u1. Bent: the atoms that face each other along the normal are offset
     by h0 sin(theta), with tan(theta) = |grad hbar|, which adds h0 grad hbar (the hinge). A rigid tilt gives
     u2 - u1 = -h0 grad hbar in projection, so it keeps the stacking; a bend by dtheta makes the outer layer longer by
-    h0 dtheta: it stretches, or the layers slip. The full derivation is a backup slide."""
+    h0 dtheta: it stretches, or the layers slip. The full derivation is a backup slide. CDB, Dec 8: no opening
+    sentence (the title says it), the two bottom rows spaced, the icons further from their text."""
     cx, cw = columns(2, gutter=8)
-    g = layer("statement", mixed(80, 5.0, ["the interlayer energy depends on which atoms face each other along the normal"],
-                                 SZ["body"], "middle")[0])
-    top, fw = 9.4, 36.0
+    top, fw = 4.8, 38.0
     _, fh_flat = figsize("tilt_flat", fw)
     _, fh_bent = figsize("tilt_bent", fw)
     ybot = top + 2.4 + fh_bent
     left = (text(cx[0], top, [("flat", "b")], SZ["body"], anchor="middle")
             + fig("tilt_flat", cx[0], top + 2.4 + (fh_bent - fh_flat) / 2, fw)
-            + mixed(cx[0], ybot + 3.4, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
+            + mixed(cx[0], ybot + 3.6, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
                     SZ["body"], "middle")[0])
-    g += layer("flat", left)
+    g = layer("flat", left)
     if n >= 2:
         right = (text(cx[1], top, [("bent", "b")], SZ["body"], anchor="middle")
                  + fig("tilt_bent", cx[1], top + 2.4, fw)
-                 + mixed(cx[1], ybot + 3.4, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
+                 + mixed(cx[1], ybot + 3.6, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
                          SZ["body"], "middle")[0]
-                 + mixed(cx[1], ybot + 7.4, ["the slope of the mid-surface ", ("$", r"\bar h"), ": ",
+                 + mixed(cx[1], ybot + 7.6, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
                                              ("$", r"\tan\theta=|\nabla\bar h|")], SZ["label"], "middle")[0])
         g += layer("bent", right)
-        g += layer("hinge", boxed(80, ybot + 12.6, HINGE))
+        g += layer("hinge", boxed(80, ybot + 13.6, HINGE))
     if n >= 3:
-        y1, y2 = ybot + 21.2, ybot + 30.6
-        rows = [(y1 - 1.6, [[("a rigid tilt", "b"), (" does not change the stacking", "")]], SZ["body"]),
+        y1, y2 = ybot + 24.0, ybot + 35.0
+        rows = [(y1 - 1.8, [[("a rigid tilt", "b"), (" does not change the stacking", "")]], SZ["body"]),
                 (y1 + 2.6, ["in projection the layers shift by ", ("$", r"\bm u_2-\bm u_1=-h_0\nabla\bar h"),
-                            ", which cancels the new term: ", ("$", r"\bm\phi=\bm\phi_0")], SZ["label"]),
-                (y2 - 1.6, [[("a bend", "b"), (" does: the outer layer is longer by ", "")], ("$", r"h_0\,\Delta\theta"),
-                            " over a bend by ", ("$", r"\Delta\theta")], SZ["body"]),
-                (y2 + 2.6, ["so it stretches, or the layers slip: the stacking changes (red)"], SZ["label"])]
+                            ", which cancels the new term"], SZ["label"]),
+                (y2 - 1.8, [[("a bend", "b"), (" does: the outer layer is longer by ", "")], ("$", r"h_0\,\Delta\theta")],
+                 SZ["body"]),
+                (y2 + 2.6, ["it stretches, or the layers slip (red)"], SZ["label"])]
         wmax = max(mixed(0, 0, parts, size)[1] for _, parts, size in rows)
-        xt = 80 - (wmax + 16.0) / 2 + 16.0                     # the block of icons and text is centered
-        xi = xt - 9.5
+        xt = 80 - (wmax + 22.0) / 2 + 22.0                     # the block of icons and text is centered
+        xi = xt - 13.0
         tilt = icon_rigid_tilt(xi, y1 + 0.4) + "".join(mixed(xt, y, parts, size)[0] for y, parts, size in rows[:2])
-        bend = icon_bend_slip(xi, y2 + 1.2) + "".join(mixed(xt, y, parts, size)[0] for y, parts, size in rows[2:])
+        bend = icon_bend_slip(xi, y2 + 1.4) + "".join(mixed(xt, y, parts, size)[0] for y, parts, size in rows[2:])
         g += layer("rigid tilt", tilt) + layer("bend", bend)
     save(f"normal-{n}", g)
+
+
+# ------------------------------------------------------------------ the Peierls-Nabarro model (CDB, Dec 8: new)
+def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
+    """two half crystals across a slip plane: the top row is displaced by u(x) = (2a/pi) arctan exp(x/ell) relative to
+    the bottom row, in registry far left and far right (one spacing apart) and misfit in a core of width ~ell; the top
+    atoms are colored by the misfit energy (the stacking-energy colors), guides join each bottom atom to the top row"""
+    from figures import energy_color
+    n = int(w / s) + 1
+    xs = [x0 - w / 2 + k * s for k in range(n)]
+    yt, yb = y0, y0 + 6.0
+    g = line(x0 - w / 2 - 2.0, (yt + yb) / 2, x0 + w / 2 + 2.0, (yt + yb) / 2, color=C["bottom"], sw=0.2, dash="0.8,0.6")
+    for x in xs:
+        u = (2 / math.pi) * math.atan(math.exp((x - x0) / ell))            # units of the spacing s
+        xt = x + u * s
+        g += line(x, yb, x, yt, color="#d0d0d0", sw=0.18)
+        for dy in (-3.0, 0.0):                                             # two rows above the slip plane
+            g += circle(xt, yt + dy, 0.75, energy_color(math.sin(math.pi * u) ** 2) if dy == 0 else "#ffffff",
+                        stroke=C["top"], sw=0.18)
+        for dy in (0.0, 3.0):                                              # two rows below
+            g += circle(x, yb + dy, 0.75, "#ffffff", stroke=C["bottom"], sw=0.18)
+    g += arrow(x0 - 1.6 * ell, yt - 6.2, x0 + 1.6 * ell, yt - 6.2, sw=0.25, head=0.9, both=True)
+    g += eq(r"\sim\ell", x0 + 1.6 * ell + 1.2, yt - 6.2, SZ["label"], "w")[0]
+    g += text(x0 - w / 2 - 3.0, (yt + yb) / 2 + 0.7, "slip plane", SZ["small"], anchor="end")
+    g += text(x0 - w / 2, yt - 6.2 + 0.7, "registry", SZ["small"]) + text(x0 + w / 2, yt - 6.2 + 0.7, "registry", SZ["small"],
+                                                                         anchor="end")
+    return g
+
+
+def peierls(n):
+    """the classical Peierls-Nabarro model (CDB, Dec 8: 'I never explain what the Peierls-Nabarro theory is'): a misfit
+    between two half crystals; the elastic energy spreads it out, the misfit energy V(u), periodic in the lattice,
+    pulls the crystal into registry; the balance is a core (a soliton) of width ell = sqrt(K/V''). In a moiré the misfit
+    is the stacking: AB/BA domains and walls (~4 nm in graphene); a membrane can also bend."""
+    g = layer("schematic", pn_schematic(80, 15.6))
+    e, bounds, ew = terms([r"E[u]=\int\!dx\,\Big[", r"\tfrac K2\,(\partial_xu)^2", r"+", r"V(u)", r"\Big]"], 80, 33.0,
+                          SZ["key"])
+    xm = (bounds[2][0] + bounds[2][1]) / 2                  # the plus sign: the labels part there
+    lab = (text(xm - 2.0, 38.4, "elasticity spreads the misfit", SZ["label"], anchor="end")
+           + text(xm + 2.0, 38.4, "the misfit energy restores registry", SZ["label"]))
+    g += layer("energy", e + lab
+               + mixed(80, 46.0, [("$", r"V(u+a)=V(u)"), "   ⇒   ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
+                                  ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
+    g += layer("references", text(152.0, 3.8, [("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940)", "")],
+                                  SZ["cite"], anchor="end", color=C["cite"])
+               + text(152.0, 6.2, [("F. R. N. Nabarro, Proc. Phys. Soc. ", ""), ("59", "b"), (", 256 (1947)", "")],
+                      SZ["cite"], anchor="end", color=C["cite"]))
+    rows = [["•  ", ("moiré", "b"), ": the misfit is the stacking: AB/BA domains, walls of ", ("$", r"\ell\sim4"),
+             " nm in graphene"],
+            ["•  ", ("membranes", "b"), ": bending also shifts the stacking, by ", ("$", r"h_0\nabla\bar h")]]
+    xl = 80 - max(mixed(0, 0, r, SZ["body"])[1] for r in rows) / 2      # the bullets line up on the left
+    bullets_left = "".join(mixed(xl, y, r, SZ["body"])[0] for y, r in zip((65.4, 69.6), rows))
+    if n >= 2:
+        g += layer("moiré", keybox(80, 57.0, [("Peierls–Nabarro", "b"), (": registered regions, misfit in walls of width ", ""),
+                                             ("$", r"\ell")])[0]
+                   + bullets_left)
+    save(f"peierls-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 7: adding the moire potential
@@ -295,34 +363,30 @@ def domain_wall(x0, y0, w=64.0, h=16.0):
 
 
 def pn(n):
-    """the energy: the elastic energy of each layer, and the stacking energy V of the local stacking phi(r), which is
-    periodic in the monolayer lattice, V(phi + a) = V(phi), and lowest at AB and BA. The rigid moire visits every
-    stacking; Peierls-Nabarro: domains and walls of width l = sqrt((lambda + 2 mu)/2V'')"""
-    e, bounds, ew = terms([r"E=", r"\sum\nolimits_lE_{\rm el}[\bm u_l,h_l]", r"+", r"\int\!d^2\bm r\;V(\bm\phi(\bm r))"], 80, 8.4)
-    c1, c3 = (bounds[1][0] + bounds[1][1]) / 2, (bounds[3][0] + bounds[3][1]) / 2
-    xm = (bounds[1][1] + bounds[3][0]) / 2                   # the plus sign: the labels part there
-    lab = (text(min(c1 + 11.0, xm - 1.5), 13.6, "elastic energy of each layer", SZ["small"], anchor="end")
-           + text(max(c3 - 13.0, xm + 1.5), 13.6, "stacking energy: favors AB and BA", SZ["small"], anchor="start")
-           + mixed(80, 18.6, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)+h_0\nabla\bar h(\bm r)")],
-                   SZ["label"], "middle")[0])
+    """the moiré as a Peierls-Nabarro problem (CDB, Dec 8: after the classical model; no repeat of frame 7's stacking
+    energy and rigid map): the energy, elastic energy of each layer and stacking energy V of the local stacking phi(r)
+    (periodic in the monolayer lattice); a single wall from AB to BA, width l = sqrt((lambda + 2 mu)/2V''); in 2D the
+    relaxed twisted bilayer (frame 7) is a network of such walls"""
+    e, bounds, ew = terms([r"E=", r"\sum\nolimits_lE_{\rm el}[\bm u_l,h_l]", r"+", r"\int\!d^2\bm r\;V(\bm\phi(\bm r))"], 80, 8.0)
+    xm = (bounds[2][0] + bounds[2][1]) / 2
+    lab = (text(xm - 2.0, 13.4, "elastic energy of each layer", SZ["small"], anchor="end")
+           + text(xm + 2.0, 13.4, "stacking energy", SZ["small"], anchor="start")
+           + mixed(80, 19.4, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)+"
+                                    r"\textcolor{slip}{h_0\nabla\bar h(\bm r)}"), ",   ", ("$", r"V(\bm\phi+\bm a)=V(\bm\phi)")],
+                   SZ["body"], "middle")[0])
     g = layer("energy", e + lab)
     cx, cw = columns(2, gutter=8)
-    yh, yf, ycap = 24.6, 26.4, 56.4
-    left = (text(cx[0], yh, [("stacking energy", "b"), (" (bilayer graphene)", "")], SZ["label"], anchor="middle")
-            + fig("stacking_energy", cx[0], yf, 52)
-            + mixed(cx[0], ycap, [("$", r"V(\bm\phi+\bm a)=V(\bm\phi)"), " for any lattice vector ", ("$", r"\bm a"),
-                                  " of the monolayer"], SZ["label"], "middle")[0])
-    right = (text(cx[1], yh, [("the rigid moiré", "b"), (" visits every stacking", "")], SZ["label"], anchor="middle")
-             + fig("twist_moire_stackings", cx[1] - 8.0, yf + 0.4, 25)
-             + fig("energy_bar", cx[1] + 19.0, yf + 8.0, 18)
-             + mixed(cx[1], ycap, [("$", r"V(\bm\phi_0(\bm r))"), ", with ",
-                                   ("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r+\epsilon\,\bm r")],
-                     SZ["label"], "middle")[0])
-    g += layer("stacking energy", left + right)
+    yh = 27.4
+    left = (text(cx[0], yh, [("one wall", "b"), (": from AB to BA", "")], SZ["body"], anchor="middle")
+            + domain_wall(cx[0], yh + 3.4, w=56.0, h=17.0))
+    _, mh = figsize("twist_moire_relaxed", 27.0)
+    right = (text(cx[1], yh, [("a network of walls", "b"), (": relaxed twisted bilayer", "")], SZ["body"], anchor="middle")
+             + fig("twist_moire_relaxed", cx[1], yh + 2.2, 27.0))
+    g += layer("walls", left + right)
     if n >= 2:
-        g += layer("Peierls-Nabarro", keybox(80, 62.6, [("Peierls–Nabarro", "b"), (": domains, with walls of width ", ""),
-                                                        ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\approx4"), " nm"])[0]
-                   + mixed(80, 70.2, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
+        g += layer("Peierls-Nabarro", keybox(80, 63.4, [("Peierls–Nabarro", "b"), (": domains, with walls of width ", ""),
+                                                        ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\sim4"), " nm"])[0]
+                   + mixed(80, 70.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
                                       ");   ", ("$", r"L\lesssim\ell"), ": nearly rigid"], SZ["label"], "middle")[0])
     save(f"pn-{n}", g)
 
@@ -345,36 +409,46 @@ def mechanisms(n):
     """a heterobilayer (graphene on hBN): the mismatch phi0 = eps r is undone by longitudinal shifts Delta_g || g. In
     plane, the two layers are springs in series: E = 1/2 sum g^2 |Delta_g|^2 / K_par, K_par = sum_l 1/(lambda_l + 2 mu_l).
     Bending gives Delta = h0 grad hbar (curl free, so longitudinal only): Delta_g = i h0 g hbar_g and
-    E_b = 1/2 kappa_b sum g^4 |hbar_g|^2 = 1/2 sum kappa_b g^2 |Delta_g|^2 / h0^2. Ratio h0^2/(kappa_b K_par) = 40,
-    the same for every g. Homobilayers (twist) relax by local twists, Delta_g perp g, which bending cannot supply.
-    The steps are a backup slide (slides_backup.cost_derivation)."""
+    E_b = 1/2 kappa_b sum g^4 |hbar_g|^2 = 1/2 sum kappa_b g^2 |Delta_g|^2 / h0^2. Ratio h0^2/(kappa_b K_par) ~ 40,
+    the same for every g, i.e. for any moiré period. Homobilayers (twist) relax by local twists, Delta_g perp g, which
+    bending cannot supply: encapsulated or free, twisted bilayers relax in plane. The steps are a backup slide.
+    CDB, Dec 8: descriptive title ('why graphene on hBN bends'), the bending sketch as large as the in-plane one,
+    orders of magnitude (h0 ~ 0.3 nm)."""
+    from figures import rot_arrow
     g = layer("heterobilayer",
-              mixed(80, 5.4, [("heterobilayer", "b"), " (graphene on hBN): the mismatch ", ("$", r"\bm\phi_0=\epsilon\,\bm r"),
+              mixed(80, 5.0, [("heterobilayer", "b"), " (graphene on hBN): the mismatch ", ("$", r"\bm\phi_0=\epsilon\,\bm r"),
                               " is undone by longitudinal shifts, ", ("$", r"\bm\Delta_{\bm g}\parallel\bm g")],
                     SZ["body"], "middle")[0])
     cx, cw = columns(2, gutter=8)
-    yh, y1, y2 = 13.4, 37.0, 45.6
+    yh, y1, y2 = 11.8, 34.6, 43.4
     left = (text(cx[0], yh, [("in-plane", "b"), (": the layers slide", "")], SZ["body"], anchor="middle")
-            + icon_shear(cx[0], yh + 7.0, w=34.0)
-            + mixed(cx[0], y1, ["the two layers are springs in series: ",
-                                ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")], SZ["label"], "middle")[0]
+            + icon_shear(cx[0], yh + 8.0, w=40.0)
+            + mixed(cx[0], y1, ["springs in series: ", ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")],
+                    SZ["label"], "middle")[0]
             + mixed(cx[0], y2, [("$", r"E=\frac12\sum_{\bm g}\frac{g^2}{K_\parallel}|\bm\Delta_{\bm g}|^2")], SZ["body"],
                     "middle")[0])
     g += layer("in-plane", left)
     if n >= 2:
+        _, fh = figsize("tilt_bent", 40.0)
         right = (text(cx[1], yh, [("bending", "b"), (": the bilayer tilts", "")], SZ["body"], anchor="middle")
-                 + fig("tilt_bent", cx[1], yh + 2.2, 23)
+                 + fig("tilt_bent", cx[1], yh + 2.0 + max(0.0, (19.0 - fh) / 2), 40.0)
                  + mixed(cx[1], y1, [("$", r"\bm\Delta=h_0\nabla\bar h"), ": longitudinal only, ",
                                      ("$", r"\kappa_b=\kappa_1+\kappa_2")], SZ["label"], "middle")[0]
                  + mixed(cx[1], y2, [("$", r"E=\frac12\sum_{\bm g}\frac{\kappa_b\,g^2}{h_0^2}|\bm\Delta_{\bm g}|^2")],
                          SZ["body"], "middle")[0])
         g += layer("bending", right)
     if n >= 3:
-        g += layer("ratio", keybox(80, 56.4, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\approx40"),
-                                              (", at every moiré period", "")])[0]
-                   + mixed(80, 65.4, [("homobilayers", "b"), ": twisted bilayer graphene relaxes by local twists, ",
-                                      ("$", r"\bm\Delta_{\bm g}\perp\bm g"), ", which bending cannot supply"],
-                           SZ["label"], "middle")[0])
+        g += layer("ratio", keybox(80, 54.0, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\sim40"),
+                                              (" for any moiré period", "")])[0]
+                   + mixed(80, 59.6, [("$", r"h_0\sim0.3"), " nm,  ", ("$", r"\kappa\sim1"), " eV,  ",
+                                      ("$", r"\lambda+2\mu\sim20"), " eV/Å² per layer"], SZ["small"], "middle")[0])
+        hb = [[("homobilayers", "b"), " (twist): local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"),
+               ", which bending (curl free) cannot give"],
+              ["so encapsulated or not, twisted bilayers relax in plane, into AB/BA domains"]]
+        wmax = max(mixed(0, 0, r, SZ["body"] if i == 0 else SZ["label"])[1] for i, r in enumerate(hb))
+        xt = 80 - wmax / 2 + 3.0
+        g += layer("homobilayers", rot_arrow(xt - 4.2, 66.0, 1.6, False, C["slip"], sw=0.3, head=0.9)
+                   + mixed(xt, 66.0, hb[0], SZ["body"])[0] + mixed(xt, 69.8, hb[1], SZ["label"])[0])
     save(f"mechanisms-{n}", g)
 
 
@@ -382,38 +456,70 @@ def mechanisms(n):
 def bars(x0, y0, w, h, items, vmax, unit):
     """a small horizontal bar chart: items = [(label, value, color)], values negative (energy gains)"""
     g, bh = "", h / (2 * len(items))
-    for i, (lab, v, col) in enumerate(items):
+    for i, item in enumerate(items):
+        lab, v, col = item[:3]
+        vlab = item[3] if len(item) > 3 else f"{v:+.2f}".replace("-", "−") + " " + unit
         y = y0 + (2 * i + 0.5) * bh
         L = w * abs(v) / vmax
         g += rect(x0, y, L, bh, stroke="none", fill=col)
         g += text(x0 - 1.5, y + bh / 2 + 0.75, lab, SZ["label"], anchor="end")
-        g += text(x0 + L + 1.2, y + bh / 2 + 0.75, f"{v:+.2f}".replace("-", "−") + " " + unit, SZ["label"])
+        g += text(x0 + L + 1.2, y + bh / 2 + 0.75, vlab, SZ["label"])
     g += line(x0, y0, x0, y0 + h, sw=0.25)
     return g
 
 
+def rms_plot(x0, y0, w, h):
+    """the rms buckling of the lowest state against the twist angle, fixed box (Suspended-TBG, 18 shells): graphene
+    on hBN bends at every angle (the mismatch drives it linearly); twisted bilayer graphene buckles only below ~3.5 deg"""
+    import csv
+    series = []
+    for system, col, lab in (("ghbnsc", "#000000", "graphene on hBN"), ("tbg", C["slip"], "twisted bilayer graphene")):
+        rows = [r for r in csv.DictReader(open(DATA / "suspended" / f"phases_{system}.csv")) if r["box"] == "fixed"]
+        pts = sorted((float(r["theta"]), float(r["rms_A"])) for r in rows)
+        series.append((pts, col, lab))
+    ymax = 1.6
+    X = lambda t: x0 + w * t / 4.0
+    Y = lambda v: y0 + h - h * v / ymax
+    g = line(x0, y0 + h, x0 + w, y0 + h, sw=0.25) + line(x0, y0, x0, y0 + h, sw=0.25)
+    for t in range(5):
+        g += line(X(t), y0 + h, X(t), y0 + h + 0.8, sw=0.25) + text(X(t), y0 + h + 3.0, f"{t}°", SZ["small"], anchor="middle")
+    for v in (0.0, 0.5, 1.0, 1.5):
+        g += line(x0 - 0.8, Y(v), x0, Y(v), sw=0.25) + text(x0 - 1.3, Y(v) + 0.65, f"{v:g}", SZ["small"], anchor="end")
+    g += (f'<text transform="translate({x0 - 6.4:.2f},{y0 + h / 2:.2f}) rotate(-90)" font-family="Noto Sans" '
+          f'font-size="{SZ["label"]}" text-anchor="middle">rms (Å)</text>')
+    g += text(x0 + w / 2, y0 + h + 6.4, "twist angle", SZ["label"], anchor="middle")
+    for k, (pts, col, lab) in enumerate(series):
+        g += polyline([(X(t), Y(v)) for t, v in pts], color=col, sw=0.45)
+        yl = Y(1.5 - 0.28 * k)                                        # a legend in the empty upper right
+        g += line(X(2.0), yl, X(2.35), yl, color=col, sw=0.45) + text(X(2.45), yl + 0.6, lab, SZ["small"])
+    return g
+
+
 def buckled(n):
+    """CDB, Dec 8: finished with the study's own data (Suspended-TBG, fixed box, the condition of the next slide):
+    the mid-surface of graphene on hBN at theta = 0 (~5 A peak to peak); the energy against the rigid flat bilayer,
+    in-plane relaxation only (bending suppressed, kappa x 1e4: -0.93 meV/cell) and with bending (-4.56 meV/cell),
+    from tools/data/suspended/flat_vs_buckled.txt (about 5x at 0, 1.2 and 2 deg); the rms against the twist for both
+    systems. Orders of magnitude on the slide."""
+    from svgkit import image
     cx, cw = columns(2, gutter=8)
-    left = (heads(cx[0], 6.5, "full model", ["suspended graphene on hBN"])
-            + placeholder(cx[0] - cw / 2, 13.0, cw, 38.0, ["reuse: height maps from the NCKU poster",
-                                                           "(nearly flat, bending (C₃), nematic)",
-                                                           "and the buckling amplitude against θ"])
-            + mixed(cx[0], 56.0, [("$", r"\theta=0"), ": ≈ 5 Å peak to peak, bent toward the graphene at AA"], SZ["label"],
-                    "middle")[0])
-    g = layer("maps", left)
-    right = (heads(cx[1], 6.5, "energy gain", ["graphene on hBN, θ = 0 (meV/cell)"])
-             + bars(cx[1] - 14.0, 15.0, 38.0, 14.0, [("flat", -0.78, "#bdbdbd"), ("buckled", -3.13, C["slip"])], 3.13, "")
-             + mixed(cx[1], 36.0, ["linear response: bending gains 40× more"], SZ["label"], "middle")[0]
-             + mixed(cx[1], 40.0, ["the tilt stretches the layers ", ("$", r"(\propto|\nabla h|^4)"), ": 4× in the end"],
-                     SZ["label"], "middle")[0])
+    meta = map_meta()
+    size, top = 36.0, 13.0
+    name = "map_ghbnsc_0.00_fixed"
+    left = (heads(cx[0], 6.4, "graphene on hBN, θ = 0", "suspended, clamped edges")
+            + map_tile(cx[0] - size / 2, top, size, name, meta)
+            + text(cx[0], top + size + 4.2, "mid-surface: ~5 Å peak to peak", SZ["body"], anchor="middle")
+            + text(cx[0], top + size + 7.8, "red up, blue down; dots: AA", SZ["small"], anchor="middle"))
+    g = layer("map", left)
+    right = (heads(cx[1], 6.4, "energy gain", "against the rigid flat bilayer (meV/cell)")
+             + bars(cx[1] - 12.0, 12.6, 30.0, 12.0, [("in-plane only", -0.93, "#bdbdbd", "~1"),
+                                                     ("with bending", -4.56, C["slip"], "~5")], 4.56, "")
+             + text(cx[1], 30.6, "bending gains ~5× more", SZ["body"], anchor="middle"))
     g += layer("energy", right)
     if n >= 2:
-        y = 47.0
-        c = (mixed(cx[1], y + 4.0, [("only longitudinal shifts: ", "b"), ("$", r"h_0\nabla\hb"), " is a gradient"],
-                   SZ["label"], "middle")[0]
-             + mixed(cx[1], y + 8.5, ["mismatch: corrugated at every angle"], SZ["label"], "middle")[0]
-             + mixed(cx[1], y + 12.5, ["twist: buckles only below ", ("$", r"\theta_c\approx2.8^\circ"), " (TBG)"], SZ["label"], "middle")[0])
-        g += layer("longitudinal", c)
+        g += layer("amplitude", rms_plot(cx[1] - 18.0, 36.0, 40.0, 15.0))
+        g += layer("message", keybox(80, 66.0, [("mismatch", "b"), (": bends at every angle;  ", ""), ("twist", "b"),
+                                                (": buckles only below ~3.5°", "")])[0])
     save(f"buckled-{n}", g)
 
 
@@ -561,10 +667,10 @@ def make_all():
         normal(k)
         mechanisms(k)
     for k in (1, 2):
+        peierls(k)
         pn(k)
         buckled(k)
-        suspended(k)
-        suspended(k, box="free", name="suspended-free")       # kept, not in talk.tex (CDB, Dec 7: in case we go back)
+        suspended(k)                                        # CDB, Dec 8: only the slides of the talk (free box: git history)
 
 
 if __name__ == "__main__":

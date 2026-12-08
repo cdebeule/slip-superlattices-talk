@@ -29672,7 +29672,7 @@ energy_bar</title>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="key">
 <text x="43.49" y="71.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">fixed box (clamped);  maps: </text>
-<g id="eq148" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,67.3639,68.7981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
+<g id="eq162" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,67.3639,68.7981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(2.095,7.649)">

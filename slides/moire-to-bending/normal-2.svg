@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>normal-2</title>
-<g inkscape:groupmode="layer" inkscape:label="statement">
-<text x="35.99" y="5.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">the interlayer energy depends on which atoms face each other along the normal</text>
-</g>
 <g inkscape:groupmode="layer" inkscape:label="flat">
-<text x="42.00" y="9.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
-<g transform="translate(24.000,16.088) scale(0.571429)">
+<text x="42.00" y="4.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
+<g transform="translate(23.000,11.727) scale(0.603175)">
 <desc>
 figure: figures/tilt_flat.svg</desc>
 
@@ -142,8 +139,8 @@ tilt_flat</title>
 </g>
 
 </g>
-<text x="23.52" y="35.27" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
-<g id="eq34" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,32.8665)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="23.52" y="31.99" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
+<g id="eq34" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,29.5817)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -227,8 +224,8 @@ tilt_flat</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="bent">
-<text x="118.00" y="9.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bent</tspan></text>
-<g transform="translate(100.000,11.800) scale(0.537313)">
+<text x="118.00" y="4.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bent</tspan></text>
+<g transform="translate(99.000,7.200) scale(0.567164)">
 <desc>
 figure: figures/tilt_bent.svg</desc>
 
@@ -489,8 +486,8 @@ tilt_bent</title>
 </g>
 
 </g>
-<text x="93.40" y="35.27" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms are offset by </text>
-<g id="eq37" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,121.9829,32.4971)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sin\\theta\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="93.40" y="31.99" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms are offset by </text>
+<g id="eq37" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,121.9829,29.2123)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sin\\theta\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -592,8 +589,8 @@ tilt_bent</title>
 </g>
 
 </g>
-<text x="96.03" y="39.27" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">the slope of the mid-surface </text>
-<g id="eq40" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,123.6415,36.7955)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="97.91" y="35.99" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">slope of the mid-surface </text>
+<g id="eq40" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,121.7664,33.5108)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(2.095,7.649)">
@@ -611,8 +608,8 @@ tilt_bent</title>
 </g>
 
 </g>
-<text x="125.63" y="39.27" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">: </text>
-<g id="eq41" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,126.3735,36.7955)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\tan\\theta=|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="123.76" y="35.99" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">: </text>
+<g id="eq41" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,124.4984,33.5108)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\tan\\theta=|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -684,8 +681,8 @@ tilt_bent</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
-<rect x="58.81" y="41.67" width="42.38" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq42" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,60.6645,42.1698)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
+<rect x="58.81" y="39.19" width="42.38" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<g id="eq42" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,60.6645,39.6851)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
