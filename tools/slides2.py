@@ -468,7 +468,9 @@ def mechanisms(n, name="mechanisms"):
                    + fig("tilt_bent_plain", cB, yi + (18.6 - fh) / 2, 31.0)
                    + bul(xb, yb, [("$", r"\bm\Delta=h_0\nabla\bar h")])
                    + text(xb + row + 3.0, yb, "(curl free)", fb)              # CDB, Dec 8 (21:08): apart, in parentheses
-                   + bul(xb, yb + dy, [("$", r"E_h=\tfrac12\textstyle\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")]))
+                   + bul(xb, yb + dy, [("$", r"E_h=\tfrac12\textstyle\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")])
+                   + mixed(xb + textwidth("•  ", fb), yb + dy + 4.6,                  # CDB, Dec 9: h0 under E_h, as
+                           [("$", r"h_0\sim3"), " Å: interlayer distance"], fb)[0])       # K_par under E_u
         g += layer("ratio", keybox(xL, yk2, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\sim40")])[0]
                    + text(xL, yk2 + 6.3, "independent of the moiré period", SZ["label"], anchor="middle"))
     if n >= 3:
