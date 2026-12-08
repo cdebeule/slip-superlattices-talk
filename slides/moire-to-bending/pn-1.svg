@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>pn-1</title>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<g id="eq1" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,53.5791,2.9553)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
+<g id="eq36" transform="matrix(0.3231444444444444,0,0,0.3231444444444444,53.5791,2.9553)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.916" textext:alignment="middle center" textext:jacobian_sqrt="0.3231444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,15.552)">
@@ -206,7 +206,7 @@
 </g>
 <text x="80.98" y="13.40" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">elastic energy of each layer</text>
 <text x="84.98" y="13.40" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">stacking energy</text>
-<g id="eq8" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,43.0561,16.6231)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h(\\bm r)}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<g id="eq43" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,43.0561,16.6231)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h(\\bm r)}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -457,7 +457,7 @@
 
 </g>
 <text x="92.88" y="19.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">,   </text>
-<g id="eq9" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,94.9257,16.8429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<g id="eq44" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,94.9257,16.8429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -549,99 +549,99 @@
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="walls">
-<text x="42.00" y="27.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">one wall</tspan>: from AB to BA</text>
-<line x1="14.000" y1="46.300" x2="70.000" y2="46.300" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
-<line x1="14.000" y1="32.300" x2="70.000" y2="32.300" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
-<path d="M14.000 46.271L14.281 46.269L14.563 46.267L14.844 46.265L15.126 46.263L15.407 46.261L15.688 46.259L15.970 46.256L16.251 46.253L16.533 46.251L16.814 46.248L17.095 46.245L17.377 46.241L17.658 46.238L17.940 46.234L18.221 46.230L18.503 46.226L18.784 46.222L19.065 46.217L19.347 46.212L19.628 46.207L19.910 46.202L20.191 46.196L20.472 46.190L20.754 46.183L21.035 46.176L21.317 46.169L21.598 46.161L21.879 46.153L22.161 46.145L22.442 46.135L22.724 46.126L23.005 46.115L23.286 46.104L23.568 46.093L23.849 46.081L24.131 46.068L24.412 46.054L24.693 46.039L24.975 46.024L25.256 46.008L25.538 45.990L25.819 45.972L26.101 45.953L26.382 45.932L26.663 45.911L26.945 45.888L27.226 45.863L27.508 45.837L27.789 45.810L28.070 45.781L28.352 45.751L28.633 45.718L28.915 45.684L29.196 45.648L29.477 45.609L29.759 45.569L30.040 45.526L30.322 45.480L30.603 45.432L30.884 45.381L31.166 45.327L31.447 45.270L31.729 45.210L32.010 45.146L32.291 45.079L32.573 45.008L32.854 44.932L33.136 44.853L33.417 44.769L33.698 44.680L33.980 44.587L34.261 44.488L34.543 44.384L34.824 44.275L35.106 44.160L35.387 44.038L35.668 43.911L35.950 43.777L36.231 43.636L36.513 43.489L36.794 43.334L37.075 43.173L37.357 43.004L37.638 42.828L37.920 42.644L38.201 42.453L38.482 42.255L38.764 42.050L39.045 41.838L39.327 41.619L39.608 41.394L39.889 41.163L40.171 40.926L40.452 40.685L40.734 40.439L41.015 40.190L41.296 39.938L41.578 39.683L41.859 39.428L42.141 39.172L42.422 38.917L42.704 38.662L42.985 38.410L43.266 38.161L43.548 37.915L43.829 37.674L44.111 37.437L44.392 37.206L44.673 36.981L44.955 36.762L45.236 36.550L45.518 36.345L45.799 36.147L46.080 35.956L46.362 35.772L46.643 35.596L46.925 35.427L47.206 35.266L47.487 35.111L47.769 34.964L48.050 34.823L48.332 34.689L48.613 34.562L48.894 34.440L49.176 34.325L49.457 34.216L49.739 34.112L50.020 34.013L50.302 33.920L50.583 33.831L50.864 33.747L51.146 33.668L51.427 33.592L51.709 33.521L51.990 33.454L52.271 33.390L52.553 33.330L52.834 33.273L53.116 33.219L53.397 33.168L53.678 33.120L53.960 33.074L54.241 33.031L54.523 32.991L54.804 32.952L55.085 32.916L55.367 32.882L55.648 32.849L55.930 32.819L56.211 32.790L56.492 32.763L56.774 32.737L57.055 32.712L57.337 32.689L57.618 32.668L57.899 32.647L58.181 32.628L58.462 32.610L58.744 32.592L59.025 32.576L59.307 32.561L59.588 32.546L59.869 32.532L60.151 32.519L60.432 32.507L60.714 32.496L60.995 32.485L61.276 32.474L61.558 32.465L61.839 32.455L62.121 32.447L62.402 32.439L62.683 32.431L62.965 32.424L63.246 32.417L63.528 32.410L63.809 32.404L64.090 32.398L64.372 32.393L64.653 32.388L64.935 32.383L65.216 32.378L65.497 32.374L65.779 32.370L66.060 32.366L66.342 32.362L66.623 32.359L66.905 32.355L67.186 32.352L67.467 32.349L67.749 32.347L68.030 32.344L68.312 32.341L68.593 32.339L68.874 32.337L69.156 32.335L69.437 32.333L69.719 32.331L70.000 32.329" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="71.50" y="47.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">AB</text>
-<text x="71.50" y="33.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">BA</text>
-<rect x="14.000" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="14.700" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="15.400" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="16.100" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="16.800" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="17.500" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="18.200" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="18.900" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="19.600" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="20.300" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="21.000" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="21.700" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="22.400" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="23.100" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="23.800" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="24.500" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="25.200" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="25.900" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="26.600" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="27.300" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="28.000" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="28.700" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="29.400" y="49.300" width="0.740" height="3.2" fill="#fffefe"/>
-<rect x="30.100" y="49.300" width="0.740" height="3.2" fill="#fffefd"/>
-<rect x="30.800" y="49.300" width="0.740" height="3.2" fill="#fffefd"/>
-<rect x="31.500" y="49.300" width="0.740" height="3.2" fill="#fffefc"/>
-<rect x="32.200" y="49.300" width="0.740" height="3.2" fill="#fefdfb"/>
-<rect x="32.900" y="49.300" width="0.740" height="3.2" fill="#fefdfa"/>
-<rect x="33.600" y="49.300" width="0.740" height="3.2" fill="#fefcf9"/>
-<rect x="34.300" y="49.300" width="0.740" height="3.2" fill="#fefcf7"/>
-<rect x="35.000" y="49.300" width="0.740" height="3.2" fill="#fefbf5"/>
-<rect x="35.700" y="49.300" width="0.740" height="3.2" fill="#fdfaf2"/>
-<rect x="36.400" y="49.300" width="0.740" height="3.2" fill="#fdf8ef"/>
-<rect x="37.100" y="49.300" width="0.740" height="3.2" fill="#fcf7ec"/>
-<rect x="37.800" y="49.300" width="0.740" height="3.2" fill="#fcf5e8"/>
-<rect x="38.500" y="49.300" width="0.740" height="3.2" fill="#fbf4e4"/>
-<rect x="39.200" y="49.300" width="0.740" height="3.2" fill="#faf2e0"/>
-<rect x="39.900" y="49.300" width="0.740" height="3.2" fill="#faf1dd"/>
-<rect x="40.600" y="49.300" width="0.740" height="3.2" fill="#faf0da"/>
-<rect x="41.300" y="49.300" width="0.740" height="3.2" fill="#f9efd9"/>
-<rect x="42.000" y="49.300" width="0.740" height="3.2" fill="#f9efd9"/>
-<rect x="42.700" y="49.300" width="0.740" height="3.2" fill="#faf0da"/>
-<rect x="43.400" y="49.300" width="0.740" height="3.2" fill="#faf1dd"/>
-<rect x="44.100" y="49.300" width="0.740" height="3.2" fill="#faf2e0"/>
-<rect x="44.800" y="49.300" width="0.740" height="3.2" fill="#fbf4e4"/>
-<rect x="45.500" y="49.300" width="0.740" height="3.2" fill="#fcf5e8"/>
-<rect x="46.200" y="49.300" width="0.740" height="3.2" fill="#fcf7ec"/>
-<rect x="46.900" y="49.300" width="0.740" height="3.2" fill="#fdf8ef"/>
-<rect x="47.600" y="49.300" width="0.740" height="3.2" fill="#fdfaf2"/>
-<rect x="48.300" y="49.300" width="0.740" height="3.2" fill="#fefbf5"/>
-<rect x="49.000" y="49.300" width="0.740" height="3.2" fill="#fefcf7"/>
-<rect x="49.700" y="49.300" width="0.740" height="3.2" fill="#fefcf9"/>
-<rect x="50.400" y="49.300" width="0.740" height="3.2" fill="#fefdfa"/>
-<rect x="51.100" y="49.300" width="0.740" height="3.2" fill="#fefdfb"/>
-<rect x="51.800" y="49.300" width="0.740" height="3.2" fill="#fffefc"/>
-<rect x="52.500" y="49.300" width="0.740" height="3.2" fill="#fffefd"/>
-<rect x="53.200" y="49.300" width="0.740" height="3.2" fill="#fffefd"/>
-<rect x="53.900" y="49.300" width="0.740" height="3.2" fill="#fffefe"/>
-<rect x="54.600" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="55.300" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="56.000" y="49.300" width="0.740" height="3.2" fill="#fffffe"/>
-<rect x="56.700" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="57.400" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="58.100" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="58.800" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="59.500" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="60.200" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="60.900" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="61.600" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="62.300" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="63.000" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="63.700" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="64.400" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="65.100" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="65.800" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="66.500" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="67.200" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="67.900" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="68.600" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="69.300" y="49.300" width="0.740" height="3.2" fill="#ffffff"/>
-<rect x="14.00" y="49.30" width="56.00" height="3.20" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<text x="28.00" y="51.70" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">AB</tspan></text>
-<text x="56.00" y="51.70" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">BA</tspan></text>
-<line x1="35.060" y1="54.900" x2="48.940" y2="54.900" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="49.840,54.900 48.940,55.260 48.940,54.540" fill="#000000"/>
-<polygon points="34.160,54.900 35.060,54.540 35.060,55.260" fill="#000000"/>
-<g id="eq10" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,50.5595,53.5853)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="42.00" y="28.60" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">one wall</tspan>: from AB to BA</text>
+<line x1="13.000" y1="49.200" x2="71.000" y2="49.200" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
+<line x1="13.000" y1="33.700" x2="71.000" y2="33.700" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
+<path d="M13.000 49.167L13.291 49.166L13.583 49.163L13.874 49.161L14.166 49.159L14.457 49.157L14.749 49.154L15.040 49.151L15.332 49.148L15.623 49.145L15.915 49.142L16.206 49.139L16.497 49.135L16.789 49.131L17.080 49.127L17.372 49.123L17.663 49.118L17.955 49.114L18.246 49.108L18.538 49.103L18.829 49.097L19.121 49.091L19.412 49.085L19.704 49.078L19.995 49.071L20.286 49.063L20.578 49.055L20.869 49.047L21.161 49.038L21.452 49.028L21.744 49.018L22.035 49.007L22.327 48.996L22.618 48.983L22.910 48.971L23.201 48.957L23.492 48.943L23.784 48.928L24.075 48.911L24.367 48.894L24.658 48.876L24.950 48.857L25.241 48.837L25.533 48.816L25.824 48.793L26.116 48.769L26.407 48.743L26.698 48.716L26.990 48.688L27.281 48.658L27.573 48.626L27.864 48.592L28.156 48.556L28.447 48.518L28.739 48.478L29.030 48.435L29.322 48.390L29.613 48.343L29.905 48.292L30.196 48.239L30.487 48.183L30.779 48.123L31.070 48.060L31.362 47.993L31.653 47.923L31.945 47.848L32.236 47.769L32.528 47.686L32.819 47.598L33.111 47.505L33.402 47.407L33.693 47.303L33.985 47.194L34.276 47.079L34.568 46.958L34.859 46.830L35.151 46.696L35.442 46.555L35.734 46.407L36.025 46.251L36.317 46.088L36.608 45.917L36.899 45.738L37.191 45.551L37.482 45.356L37.774 45.152L38.065 44.941L38.357 44.722L38.648 44.495L38.940 44.260L39.231 44.017L39.523 43.768L39.814 43.512L40.106 43.250L40.397 42.983L40.688 42.711L40.980 42.435L41.271 42.156L41.563 41.874L41.854 41.592L42.146 41.308L42.437 41.026L42.729 40.744L43.020 40.465L43.312 40.189L43.603 39.917L43.894 39.650L44.186 39.388L44.477 39.132L44.769 38.883L45.060 38.640L45.352 38.405L45.643 38.178L45.935 37.959L46.226 37.748L46.518 37.544L46.809 37.349L47.101 37.162L47.392 36.983L47.683 36.812L47.975 36.649L48.266 36.493L48.558 36.345L48.849 36.204L49.141 36.070L49.432 35.942L49.724 35.821L50.015 35.706L50.307 35.597L50.598 35.493L50.889 35.395L51.181 35.302L51.472 35.214L51.764 35.131L52.055 35.052L52.347 34.977L52.638 34.907L52.930 34.840L53.221 34.777L53.513 34.717L53.804 34.661L54.095 34.608L54.387 34.557L54.678 34.510L54.970 34.465L55.261 34.422L55.553 34.382L55.844 34.344L56.136 34.308L56.427 34.274L56.719 34.242L57.010 34.212L57.302 34.184L57.593 34.157L57.884 34.131L58.176 34.107L58.467 34.084L58.759 34.063L59.050 34.043L59.342 34.024L59.633 34.006L59.925 33.989L60.216 33.972L60.508 33.957L60.799 33.943L61.090 33.929L61.382 33.917L61.673 33.904L61.965 33.893L62.256 33.882L62.548 33.872L62.839 33.862L63.131 33.853L63.422 33.845L63.714 33.837L64.005 33.829L64.296 33.822L64.588 33.815L64.879 33.809L65.171 33.803L65.462 33.797L65.754 33.792L66.045 33.786L66.337 33.782L66.628 33.777L66.920 33.773L67.211 33.769L67.503 33.765L67.794 33.761L68.085 33.758L68.377 33.755L68.668 33.752L68.960 33.749L69.251 33.746L69.543 33.743L69.834 33.741L70.126 33.739L70.417 33.737L70.709 33.734L71.000 33.733" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.50" y="49.90" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">AB</text>
+<text x="72.50" y="34.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">BA</text>
+<rect x="13.000" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="13.725" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="14.450" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="15.175" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="15.900" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="16.625" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="17.350" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="18.075" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="18.800" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="19.525" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="20.250" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="20.975" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="21.700" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="22.425" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="23.150" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="23.875" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="24.600" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="25.325" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="26.050" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="26.775" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="27.500" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="28.225" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="28.950" y="52.200" width="0.765" height="3.2" fill="#fffefe"/>
+<rect x="29.675" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="30.400" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="31.125" y="52.200" width="0.765" height="3.2" fill="#fffefc"/>
+<rect x="31.850" y="52.200" width="0.765" height="3.2" fill="#fefdfb"/>
+<rect x="32.575" y="52.200" width="0.765" height="3.2" fill="#fefdfa"/>
+<rect x="33.300" y="52.200" width="0.765" height="3.2" fill="#fefcf9"/>
+<rect x="34.025" y="52.200" width="0.765" height="3.2" fill="#fefcf7"/>
+<rect x="34.750" y="52.200" width="0.765" height="3.2" fill="#fefbf5"/>
+<rect x="35.475" y="52.200" width="0.765" height="3.2" fill="#fdfaf2"/>
+<rect x="36.200" y="52.200" width="0.765" height="3.2" fill="#fdf8ef"/>
+<rect x="36.925" y="52.200" width="0.765" height="3.2" fill="#fcf7ec"/>
+<rect x="37.650" y="52.200" width="0.765" height="3.2" fill="#fcf5e8"/>
+<rect x="38.375" y="52.200" width="0.765" height="3.2" fill="#fbf4e4"/>
+<rect x="39.100" y="52.200" width="0.765" height="3.2" fill="#faf2e0"/>
+<rect x="39.825" y="52.200" width="0.765" height="3.2" fill="#faf1dd"/>
+<rect x="40.550" y="52.200" width="0.765" height="3.2" fill="#faf0da"/>
+<rect x="41.275" y="52.200" width="0.765" height="3.2" fill="#f9efd9"/>
+<rect x="42.000" y="52.200" width="0.765" height="3.2" fill="#f9efd9"/>
+<rect x="42.725" y="52.200" width="0.765" height="3.2" fill="#faf0da"/>
+<rect x="43.450" y="52.200" width="0.765" height="3.2" fill="#faf1dd"/>
+<rect x="44.175" y="52.200" width="0.765" height="3.2" fill="#faf2e0"/>
+<rect x="44.900" y="52.200" width="0.765" height="3.2" fill="#fbf4e4"/>
+<rect x="45.625" y="52.200" width="0.765" height="3.2" fill="#fcf5e8"/>
+<rect x="46.350" y="52.200" width="0.765" height="3.2" fill="#fcf7ec"/>
+<rect x="47.075" y="52.200" width="0.765" height="3.2" fill="#fdf8ef"/>
+<rect x="47.800" y="52.200" width="0.765" height="3.2" fill="#fdfaf2"/>
+<rect x="48.525" y="52.200" width="0.765" height="3.2" fill="#fefbf5"/>
+<rect x="49.250" y="52.200" width="0.765" height="3.2" fill="#fefcf7"/>
+<rect x="49.975" y="52.200" width="0.765" height="3.2" fill="#fefcf9"/>
+<rect x="50.700" y="52.200" width="0.765" height="3.2" fill="#fefdfa"/>
+<rect x="51.425" y="52.200" width="0.765" height="3.2" fill="#fefdfb"/>
+<rect x="52.150" y="52.200" width="0.765" height="3.2" fill="#fffefc"/>
+<rect x="52.875" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="53.600" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="54.325" y="52.200" width="0.765" height="3.2" fill="#fffefe"/>
+<rect x="55.050" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="55.775" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="56.500" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="57.225" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="57.950" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="58.675" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="59.400" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="60.125" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="60.850" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="61.575" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="62.300" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="63.025" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="63.750" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="64.475" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="65.200" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="65.925" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="66.650" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="67.375" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="68.100" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="68.825" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="69.550" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="70.275" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="13.00" y="52.20" width="58.00" height="3.20" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<text x="27.50" y="54.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">AB</tspan></text>
+<text x="56.50" y="54.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">BA</tspan></text>
+<line x1="34.780" y1="57.800" x2="49.220" y2="57.800" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="50.120,57.800 49.220,58.160 49.220,57.440" fill="#000000"/>
+<polygon points="33.880,57.800 34.780,57.440 34.780,58.160" fill="#000000"/>
+<g id="eq45" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,50.8395,56.4853)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -659,9 +659,9 @@
 </g>
 
 </g>
-<text x="12.50" y="40.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">stacking</text>
-<text x="118.00" y="27.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a network of walls</tspan>: relaxed twisted bilayer</text>
-<g transform="translate(104.500,29.600) scale(0.675000)">
+<text x="11.50" y="42.15" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">stacking</text>
+<text x="118.00" y="28.60" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a network of walls</tspan>: relaxed twisted bilayer</text>
+<g transform="translate(103.000,31.000) scale(0.750000)">
 <desc>
 figure: figures/twist_moire_relaxed.svg</desc>
 
@@ -2450,7 +2450,8 @@ M25.39 7.10L25.85 6.26M23.86 6.37L24.31 5.53M22.35 5.57L22.78 4.73M20.85 4.74L21
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="references">
-<text x="152.00" y="3.60" font-family="Noto Sans" font-size="1.76" fill="#44aa00" text-anchor="end" xml:space="preserve">S. Dai, Y. Xiang, and D. J. Srolovitz, PRB <tspan font-weight="bold">93</tspan>, 085410 (2016)</text>
-<text x="152.00" y="6.00" font-family="Noto Sans" font-size="1.76" fill="#44aa00" text-anchor="end" xml:space="preserve">Nano Lett. <tspan font-weight="bold">16</tspan>, 5923 (2016)</text>
+<text x="152.00" y="3.60" font-family="Noto Sans" font-size="1.76" fill="#44aa00" text-anchor="end" xml:space="preserve">S. Dai, Y. Xiang, and D. J. Srolovitz,</text>
+<text x="152.00" y="6.20" font-family="Noto Sans" font-size="1.76" fill="#44aa00" text-anchor="end" xml:space="preserve">PRB <tspan font-weight="bold">93</tspan>, 085410 (2016)</text>
+<text x="152.00" y="8.80" font-family="Noto Sans" font-size="1.76" fill="#44aa00" text-anchor="end" xml:space="preserve">Nano Lett. <tspan font-weight="bold">16</tspan>, 5923 (2016)</text>
 </g>
 </svg>

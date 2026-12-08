@@ -417,16 +417,17 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     for xi in np.linspace(0, 1, npair):
         T, B = pair(xi)
         body += circle(Xs(T[0]), Ys(T[1]), 0.62, C["top"]) + circle(Xs(B[0]), Ys(B[1]), 0.62, C["bottom"])
-    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), 2.9, "e")[0]           # layer numbers (CDB: a bit bigger)
-    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), 2.9, "e")[0]
+    LS = 3.4                                                   # CDB, Dec 8: larger symbols (the slide shows the
+    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), 3.6, "e")[0]           # figure at ~0.7 of its size)
+    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), 3.6, "e")[0]
     if kind != "flat":                                         # the mid-surface hbar, dashed
         body += polyline(list(zip(Xs(x), Ys(hh))), color="#000000", sw=0.28, dash="1.0,0.8")
-        body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), 2.9, "w")[0]
+        body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), LS, "w")[0]
     if kind == "flat":
         T, B = pair(0.375)
         xa = Xs(T[0]) + 3.2
         body += arrow(xa, Ys(B[1]) - 1.0, xa, Ys(T[1]) + 1.0, sw=0.25, head=0.9, both=True)
-        body += eq(r"h_0", xa + 1.0, (Ys(T[1]) + Ys(B[1])) / 2, SZ["label"], "w")[0]
+        body += eq(r"h_0", xa + 1.0, (Ys(T[1]) + Ys(B[1])) / 2, LS, "w")[0]
     else:
         T, B = pair(XK)
         corner = (Xs(T[0]), Ys(B[1]))
@@ -434,21 +435,30 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += arrow(*corner, Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.4, head=1.2, both=True)
         # the tilt angle between the vertical and the pair, at the top atom
         ang_v, ang_p = math.atan2(1, 0), math.atan2(Ys(B[1]) - Ys(T[1]), Xs(B[0]) - Xs(T[0]))
-        rr = 3.6
+        rr = 4.0
         arc = [(Xs(T[0]) + rr * math.cos(t), Ys(T[1]) + rr * math.sin(t)) for t in np.linspace(ang_v, ang_p, 20)]
         body += polyline(arc, sw=0.22)
         tm = (ang_v + ang_p) / 2
-        body += eq(r"\theta", Xs(T[0]) + (rr + 1.3) * math.cos(tm), Ys(T[1]) + (rr + 1.3) * math.sin(tm), SZ["label"])[0]
+        body += eq(r"\theta", Xs(T[0]) + (rr + 1.6) * math.cos(tm), Ys(T[1]) + (rr + 1.6) * math.sin(tm), LS)[0]
         ux, uy = Xs(T[0]) - Xs(B[0]), Ys(T[1]) - Ys(B[1])
         L_ = math.hypot(ux, uy)
         px_, py_ = -uy / L_, ux / L_                     # perpendicular to the pair, pointing up and to the right
-        midp = ((Xs(T[0]) + Xs(B[0])) / 2 + 1.4 * px_, (Ys(T[1]) + Ys(B[1])) / 2 + 1.4 * py_)
-        lab, lw, lh, _ = eq(r"h_0", midp[0], midp[1], SZ["label"], "w")
-        body += rect(midp[0] - 0.3, midp[1] - lh / 2 - 0.3, lw + 0.6, lh + 0.6, stroke="none", fill="#ffffff") + lab
+        # h0 along the upper part of the pair, so that the slope angle below has room
+        hx = Xs(B[0]) + 0.72 * ux + 1.6 * px_
+        hy = Ys(B[1]) + 0.72 * uy + 1.6 * py_
+        lab, lw, lh, _ = eq(r"h_0", hx, hy, LS, "w")
+        body += rect(hx - 0.3, hy - lh / 2 - 0.3, lw + 0.6, lh + 0.6, stroke="none", fill="#ffffff") + lab
+        # the slope of the mid-surface: the same angle theta between the horizontal and hbar, at the pair's center
+        P = (Xs(XK), Ys(A * math.cos(2 * math.pi * XK)))
+        phi = math.atan(-2 * math.pi * A * math.sin(2 * math.pi * XK))
+        body += line(P[0], P[1], P[0] + 8.0, P[1], sw=0.25, dash="0.6,0.5")
+        r2 = 5.0
+        body += polyline([(P[0] + r2 * math.cos(t), P[1] - r2 * math.sin(t)) for t in np.linspace(0.0, phi, 20)], sw=0.22)
+        body += eq(r"\theta", P[0] + (r2 + 1.6) * math.cos(phi / 2), P[1] - (r2 + 1.6) * math.sin(phi / 2), LS)[0]
         if label_delta:
-            body += eq(r"h_0\sin\theta", (corner[0] + Xs(B[0])) / 2, corner[1] + 2.6, SZ["label"], "c",
+            body += eq(r"h_0\sin\theta", (corner[0] + Xs(B[0])) / 2, corner[1] + 3.2, LS, "c",
                        color=C["slip"])[0]
-    hmax = 2 * pad_t + (3.2 if kind == "bent" else 0.0)
+    hmax = 2 * pad_t + (4.2 if kind == "bent" else 0.0)
     return write(f"tilt_{kind}", body, pad_l + k + (6.0 if kind != "flat" else 2.0), hmax)
 
 

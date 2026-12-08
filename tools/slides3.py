@@ -27,21 +27,21 @@ def question():
     cx, cw = columns(2, gutter=8)
     heads = [[("1D", "b"), (": a corrugated substrate", "")], [("2D", "b"), (": a lattice of bumps", "")]]
     theory = ["stripes_maps.png", "bumps_maps.png"]
-    top, hmap = 17.0, 27.0
+    top, hmap = 17.8, 28.0                                     # CDB, Dec 8: more room, larger captions
     for i in range(2):
-        t = text(cx[i], 14.2, heads[i], SZ["body"], anchor="middle")
+        t = text(cx[i], 14.8, heads[i], SZ["body"], anchor="middle")
         pic, w, h = picture(FG / "patterned" / theory[i], cx[i], top, height=hmap)
         g += layer(f"theory {i + 1}", t + pic)
-    yb = 61.0                                                  # the bottoms of the experiment pictures
-    exp = [("ho2021_schematic.png", 14.6, ["bilayer graphene on corrugated hBN"],
+    yb = 62.8                                                  # the bottoms of the experiment pictures
+    exp = [("ho2021_schematic.png", 14.4, ["bilayer graphene on corrugated hBN"],
             lambda x, y: cite(x, y, "S.-C. Ho et al.", "Nat. Electron.", "4", "116 (2021)", anchor="middle")),
-           ("hsieh2026_afm.png", 16.8, ["graphene on hBN with nanoholes (AFM):", "frustrated magnetism from pseudo-Landau levels"],
+           ("hsieh2026_afm.png", 15.6, ["graphene on hBN with nanoholes (AFM):", "frustrated magnetism from pseudo-Landau levels"],
             lambda x, y: text(x, y, [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")],
                               SZ["cite"], anchor="middle", color=C["cite"]))]
     for i, (png, hp, cap, ref) in enumerate(exp):
         pic, w, h = picture(FG / "papers" / png, cx[i], yb - hp, height=hp)
-        c = pic + "".join(text(cx[i], yb + 2.8 + 2.6 * k, line, SZ["small"], anchor="middle") for k, line in enumerate(cap))
-        g += layer(f"experiment {i + 1}", c + ref(cx[i], yb + 2.8 + 2.6 * len(cap)))
+        c = pic + "".join(text(cx[i], yb + 3.2 + 2.9 * k, line, SZ["label"], anchor="middle") for k, line in enumerate(cap))
+        g += layer(f"experiment {i + 1}", c + ref(cx[i], yb + 3.2 + 2.9 * len(cap)))
     save("question", g)
 
 

@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>normal-1</title>
 <g inkscape:groupmode="layer" inkscape:label="flat">
-<text x="42.00" y="4.80" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
-<g transform="translate(23.000,11.727) scale(0.603175)">
+<text x="42.00" y="6.20" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">flat</tspan></text>
+<g transform="translate(19.000,14.423) scale(0.730159)">
 <desc>
 figure: figures/tilt_flat.svg</desc>
 
@@ -68,7 +68,7 @@ tilt_flat</title>
 
 <circle cx="61.000" cy="17.620" r="0.620" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
 
-<g id="u9-eq1" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,0.7517)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
+<g id="u3-eq1" transform="matrix(0.4155722222222222,0,0,0.4155722222222222,2.4910,0.3298)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.178" textext:alignment="middle right" textext:jacobian_sqrt="0.4155722222222222">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -85,7 +85,7 @@ tilt_flat</title>
 
 </g>
 
-<g id="u9-eq2" transform="matrix(0.33478611111111106,0,0,0.33478611111111106,3.0565,15.8717)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.949" textext:alignment="middle right" textext:jacobian_sqrt="0.33478611111111106">
+<g id="u3-eq2" transform="matrix(0.4155722222222222,0,0,0.4155722222222222,2.4910,15.4498)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.178" textext:alignment="middle right" textext:jacobian_sqrt="0.4155722222222222">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -108,7 +108,7 @@ tilt_flat</title>
 
 <polygon points="30.450,16.620 30.090,15.720 30.810,15.720" fill="#000000"/>
 
-<g id="u9-eq3" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,30.9695,8.5652)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<g id="u3-eq3" transform="matrix(0.3926416666666666,0,0,0.3926416666666666,30.6647,7.6169)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.113" textext:alignment="middle left" textext:jacobian_sqrt="0.3926416666666666">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -139,8 +139,8 @@ tilt_flat</title>
 </g>
 
 </g>
-<text x="23.52" y="31.99" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
-<g id="eq11" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,29.5817)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="23.52" y="38.74" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">facing atoms: </text>
+<g id="eq5" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,38.5099,36.3291)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">

@@ -160,10 +160,12 @@ def eqbox_mixed(cx, cy, parts, size=SZ["key"], padx=KEYBOX["padx"], pady=1.0):
 
 
 def fvk(n):
-    """CDB, Dec 8: orders of magnitude (kappa ~ 1 eV, lambda + 2 mu ~ 20 eV/A^2), a box that fits the equation, more
-    room, and one reference in the corner: Landau and Lifshitz (the numbers need none)"""
+    """CDB, Dec 8: orders of magnitude (kappa ~ 1 eV, lambda + 2 mu ~ 20 eV/A^2), a box that fits the equation, all
+    lower (less white space at the bottom); three books stacked in the bottom-right corner (Landau and Lifshitz;
+    Timoshenko and Woinowsky-Krieger, CDB's suggestion; Nelson, Piran and Weinberg, cited in CDB's heterobilayer
+    preprint); the bilayer line under the box's left edge, without the words the equation already says"""
     cx, cw = columns(3)
-    yh, yi, ye1, ye2, yc = 5.6, 11.0, 31.6, 39.8, 46.4
+    yh, yi, ye1, ye2, yc = 5.8, 11.4, 32.2, 40.4, 47.0
     cols = [
         ("in-plane", icon_inplane(cx[0], yi + 2.0),
          r"e_{ij}=\tfrac12(\partial_iu_j+\partial_ju_i)",
@@ -186,14 +188,16 @@ def fvk(n):
         for j, r in enumerate(cm):
             c += mixed(x, yc + 3.4 * j, r, SZ["label"], "middle")[0]
         g += layer(head, c)
-    if n >= 3:
-        box = eqbox_mixed(80, 58.0, [("Föppl–von Kármán", "b"), (": ", ""),
-                                     ("$", r"E=\tfrac12\!\int\!\big[\lambda u_{ii}^2+2\mu\,u_{ij}u_{ij}+\kappa(\nabla^2h)^2\big]"
-                                           r"=E_\parallel+E_c+E_h")])[0]
-        bil = mixed(80, 67.6, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]"),
-                               ", each layer with its own fields"], SZ["body"], "middle")[0]
-        ref = text(152.0, 71.8, "L. D. Landau and E. M. Lifshitz, Theory of Elasticity (1986)", SZ["cite"], anchor="end",
-                   color=C["cite"])
+    if n >= 3:                                # CDB, Dec 8: all lower; three books stacked in the corner
+        box, bw_, bh_ = eqbox_mixed(80, 60.0, [("Föppl–von Kármán", "b"), (": ", ""),
+                                               ("$", r"E=\tfrac12\!\int\!\big[\lambda u_{ii}^2+2\mu\,u_{ij}u_{ij}+\kappa(\nabla^2h)^2\big]"
+                                                     r"=E_\parallel+E_c+E_h")])
+        bil = mixed(80 - bw_ / 2, 69.9, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]")],
+                    SZ["body"])[0]
+        books = ["L. D. Landau and E. M. Lifshitz, Theory of Elasticity (1986)",
+                 "S. P. Timoshenko and S. Woinowsky-Krieger, Theory of Plates and Shells (1959)",
+                 "D. R. Nelson, T. Piran, and S. Weinberg, Statistical Mechanics of Membranes and Surfaces (2004)"]
+        ref = "".join(text(152.0, 67.6 + 2.3 * j, b, SZ["cite"], anchor="end", color=C["cite"]) for j, b in enumerate(books))
         g += layer("energy per layer", box + bil + ref)
     save(f"fvk-{n}", g)
 
@@ -239,26 +243,26 @@ def normal(n):
     h0 dtheta: it stretches, or the layers slip. The full derivation is a backup slide. CDB, Dec 8: no opening
     sentence (the title says it), the two bottom rows spaced, the icons further from their text."""
     cx, cw = columns(2, gutter=8)
-    top, fw = 4.8, 38.0
+    top, fw = 8.6, 46.0                                      # CDB, Dec 8: larger headings and schematics, all lower
     _, fh_flat = figsize("tilt_flat", fw)
     _, fh_bent = figsize("tilt_bent", fw)
-    ybot = top + 2.4 + fh_bent
-    left = (text(cx[0], top, [("flat", "b")], SZ["body"], anchor="middle")
-            + fig("tilt_flat", cx[0], top + 2.4 + (fh_bent - fh_flat) / 2, fw)
-            + mixed(cx[0], ybot + 3.6, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
+    ybot = top + fh_bent
+    left = (text(cx[0], 6.2, [("flat", "b")], SZ["key"], anchor="middle")
+            + fig("tilt_flat", cx[0], top + (fh_bent - fh_flat) / 2, fw)
+            + mixed(cx[0], ybot + 3.8, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
                     SZ["body"], "middle")[0])
     g = layer("flat", left)
     if n >= 2:
-        right = (text(cx[1], top, [("bent", "b")], SZ["body"], anchor="middle")
-                 + fig("tilt_bent", cx[1], top + 2.4, fw)
-                 + mixed(cx[1], ybot + 3.6, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
+        right = (text(cx[1], 6.2, [("bent", "b")], SZ["key"], anchor="middle")
+                 + fig("tilt_bent", cx[1], top, fw)
+                 + mixed(cx[1], ybot + 3.8, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
                          SZ["body"], "middle")[0]
-                 + mixed(cx[1], ybot + 7.6, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
+                 + mixed(cx[1], ybot + 7.8, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
                                              ("$", r"\tan\theta=|\nabla\bar h|")], SZ["label"], "middle")[0])
         g += layer("bent", right)
-        g += layer("hinge", boxed(80, ybot + 13.6, HINGE))
+        g += layer("hinge", boxed(80, ybot + 13.8, HINGE))
     if n >= 3:
-        y1, y2 = ybot + 24.0, ybot + 35.0
+        y1, y2 = ybot + 24.0, ybot + 34.2
         rows = [(y1 - 1.8, [[("a rigid tilt", "b"), (" does not change the stacking", "")]], SZ["body"]),
                 (y1 + 2.6, ["in projection the layers shift by ", ("$", r"\bm u_2-\bm u_1=-h_0\nabla\bar h"),
                             ", which cancels the new term"], SZ["label"]),
@@ -324,22 +328,22 @@ def pn(n):
                    SZ["body"], "middle")[0])
     g = layer("energy", e + lab)
     cx, cw = columns(2, gutter=8)
-    yh = 27.4
+    yh = 28.6                                                 # CDB, Dec 8: the walls lower and larger
     left = (text(cx[0], yh, [("one wall", "b"), (": from AB to BA", "")], SZ["body"], anchor="middle")
-            + domain_wall(cx[0], yh + 3.4, w=56.0, h=17.0))
-    _, mh = figsize("twist_moire_relaxed", 27.0)
+            + domain_wall(cx[0], yh + 3.6, w=58.0, h=18.5))
+    _, mh = figsize("twist_moire_relaxed", 30.0)
     right = (text(cx[1], yh, [("a network of walls", "b"), (": relaxed twisted bilayer", "")], SZ["body"], anchor="middle")
-             + fig("twist_moire_relaxed", cx[1], yh + 2.2, 27.0))
+             + fig("twist_moire_relaxed", cx[1], yh + 2.4, 30.0))
     g += layer("walls", left + right)
     if n >= 2:
-        g += layer("Peierls-Nabarro", keybox(80, 63.4, [("Peierls–Nabarro", "b"), (": domains, with walls of width ", ""),
+        g += layer("Peierls-Nabarro", keybox(80, 64.8, [("Peierls–Nabarro", "b"), (": domains, with walls of width ", ""),
                                                         ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\sim4"), " nm"])[0]
-                   + mixed(80, 70.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
+                   + mixed(80, 71.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
                                       ");   ", ("$", r"L\lesssim\ell"), ": nearly rigid"], SZ["label"], "middle")[0])
-    g += layer("references", cite(152.0, 3.6, "S. Dai, Y. Xiang, and D. J. Srolovitz", "PRB", "93", "085410 (2016)",
-                                   anchor="end")
-               + text(152.0, 6.0, [("Nano Lett. ", ""), ("16", "b"), (", 5923 (2016)", "")], SZ["cite"], anchor="end",
-                      color=C["cite"]))
+    refs = [[("S. Dai, Y. Xiang, and D. J. Srolovitz,", "")], [("PRB ", ""), ("93", "b"), (", 085410 (2016)", "")],
+            [("Nano Lett. ", ""), ("16", "b"), (", 5923 (2016)", "")]]       # CDB, Dec 8: a narrow block, spaced
+    g += layer("references", "".join(text(152.0, 3.6 + 2.6 * j, r, SZ["cite"], anchor="end", color=C["cite"])
+                                     for j, r in enumerate(refs)))
     save(f"pn-{n}", g)
 
 
