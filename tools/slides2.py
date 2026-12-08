@@ -57,7 +57,7 @@ def slab(x, y, w, h, label=None):
 
 ENVIRONMENTS = [("encapsulated", ["twisted bilayer graphene in hBN", "relaxes in plane only"]),     # CDB, Dec 8:
                 ("free-standing", ["homo- or heterobilayer", "free to bend: it can buckle"]),         # two lines each,
-                ("on a thick substrate", ["graphene on thick hBN", "held flat: almost no buckling"])]  # no repeats
+                ("on a thick substrate", ["graphene on thick hBN", "held flat, no buckling"])]  # no repeats (CDB, 23:56)
 
 
 def environments(n):
