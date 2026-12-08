@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# svgbeamer: build a beamer talk whose slides are Inkscape SVGs; svgbeamer -h for the options.
+# Needs latex and dvisvgm for the browser version, and pdflatex and Inkscape for the PDFs, which
+# pdfshrink (next to this script or on the PATH, with Ghostscript) makes smaller. Run it in the
+# folder of the talk.
+set -euo pipefail
+
+# Defaults, for what the command line leaves open.
+default=(svg)             # versions that plain svgbeamer builds, e.g. (svg handout)
+dpi=300                   # image resolution in the PDFs (pdfshrink); empty leaves the images as they are
+
+usage() {
+  cat <<'EOF'
+usage: svgbeamer [svg] [pdf] [handout] [all] [dpi=N] [talk[.tex]]
+
+Builds the talk in talk.tex (or the file named) from its Inkscape slides in slides/:
+  svg       talk-01.svg, ...   the talk for the browser (what plain svgbeamer builds)
+  pdf       talk-pdf.pdf       the same pages as a PDF, to present from if needed
+  handout   talk-handout.pdf   one page per frame, with its last subslide, to share
+  all       all three
+  dpi=N     image resolution in the PDFs (default 300); dpi= leaves the images as they are
+For example: svgbeamer handout, or svgbeamer svg pdf. Without a version, it builds the
+default set at the top of this script (svg).
+
+For the PDFs, Inkscape first exports every new or edited slide SVG to a PDF in .build/slides/.
+pdfshrink then shrinks each PDF with Ghostscript: it downsamples images finer than N dpi and
+stores images that repeat (on subslides, say) only once; the same tool shrinks any other PDF,
+e.g. pdfshrink dpi=150 paper.pdf. The slide SVGs themselves are never changed.
+.build/ holds these exports and the auxiliary files of the PDFs. It is safe to delete; the
+next PDF build then exports every slide again.
+EOF
+}
+
+# Read the command line: versions, dpi=N and the .tex file of the talk.
+job=talk want=()
+for arg in "$@"; do
+  case $arg in
+    svg | pdf | handout) want+=("$arg") ;;
+    all) want+=(svg pdf handout) ;;
+    dpi=*) dpi=${arg#dpi=} ;;
+    -h | --help) usage; exit 0 ;;
+    *) if [[ -f ${arg%.tex}.tex ]]; then job=${arg%.tex}; else usage >&2; exit 2; fi ;;
+  esac
+done
+if (( ${#want[@]} == 0 )); then want=("${default[@]}"); fi
+wants() { [[ " ${want[*]} " == *" $1 "* ]]; } # wants V: was version V asked for?
+
+# tex ENGINE FOLDER JOBNAME INPUT: compile, writing all files to FOLDER. On an error, show
+# the error message (or else the end of the log) and stop.
+tex() {
+  if ! "$1" -interaction=nonstopmode -halt-on-error -output-directory="$2" -jobname="$3" "$4" \
+    > /dev/null; then
+    grep -A 4 '^!' "$2/$3.log" >&2 || tail -n 20 "$2/$3.log" >&2
+    exit 1
+  fi
+}
+
+# The talk for the browser: latex (pdfTeX in DVI mode), then dvisvgm, one SVG file per page.
+# The navigation takes the number of pages and the first page of each frame (to jump to a slide
+# by its number, navigation.tex) from the previous run, so latex runs a second time whenever
+# they changed (and on the first build).
+if wants svg; then
+  pages() { grep -o -e 'abspage@last{[0-9]*}' -e 'navframe{[^}]*}{[0-9]*}' "$job.aux" 2> /dev/null || true; }
+  before=$(pages)
+  tex latex . "$job" "$job.tex"
+  if [[ -z $before || $(pages) != "$before" ]]; then tex latex . "$job" "$job.tex"; fi
+  rm -f -- "$job"-[0-9]*.svg # pages left over from a longer version
+  dvisvgm --zoom=-1 --font-format=woff2 --bbox=papersize --page=1- --linkmark=none \
+    --verbosity=3 "$job.dvi"
+  svgs=("$job"-[0-9]*.svg)
+  echo "wrote ${svgs[0]} ... ${svgs[${#svgs[@]}-1]}"
+fi
+
+wants pdf || wants handout || exit 0
+
+# The PDFs include the slides as PDF, exported by Inkscape into .build/slides/, which works as
+# a cache: only slide SVGs that are new or edited since their export are exported again, all
+# in one Inkscape run, since starting Inkscape is the slow part. (Slide names must not
+# contain ";", which separates Inkscape's commands.)
+todo=()
+while IFS= read -r -d '' svg; do
+  [[ .build/${svg%.svg}.pdf -nt $svg ]] || todo+=("$svg")
+done < <(find slides -type f -name '*.svg' -print0)
+if (( ${#todo[@]} )); then
+  echo "exporting ${#todo[@]} slide(s) to PDF"
+  for svg in "${todo[@]}"; do
+    pdf=.build/${svg%.svg}.pdf
+    mkdir -p "${pdf%/*}"
+    rm -f -- "$pdf"
+  done
+  err=$(for svg in "${todo[@]}"; do
+          printf 'file-open:%s;export-filename:.build/%s;export-do;file-close\n' "$svg" "${svg%.svg}.pdf"
+        done | inkscape --shell 2>&1 > /dev/null) || true
+  for svg in "${todo[@]}"; do
+    if [[ ! -f .build/${svg%.svg}.pdf ]]; then
+      echo "Inkscape could not export $svg" >&2
+      echo "$err" >&2 # Inkscape's messages, shown only when an export is missing
+      exit 1
+    fi
+  done
+fi
+
+# pdfshrink: next to this script, else on the PATH; without it (or Ghostscript) the PDFs keep
+# their full-size images
+shrink=$(dirname -- "$(readlink -f -- "$0")")/pdfshrink
+[[ -x $shrink ]] || shrink=$(command -v pdfshrink || true)
+if [[ -n $dpi && ( -z $shrink || -z $(command -v gs) ) ]]; then
+  echo "pdfshrink or Ghostscript (gs) not found: the PDFs keep their full-size images" >&2
+  dpi=
+fi
+bytes() { wc -c < "$1"; }
+mb() { awk -v b="$(bytes "$1")" 'BEGIN { b /= 1e6; printf (b < 1 ? "%.2f MB" : "%.1f MB"), b }'; }
+
+# makepdf JOBNAME INPUT: compile with pdflatex in .build/, then let pdfshrink write the PDF to
+# the talk folder, with images downsampled to $dpi and repeated images stored once. If it cannot
+# make the PDF smaller (it then writes nothing), the PDF from pdflatex is used as it is.
+makepdf() {
+  mkdir -p .build
+  tex pdflatex .build "$1" "$2"
+  local full=.build/$1.pdf size
+  size=$(mb "$full")
+  rm -f -- "$1.pdf"
+  if [[ -n $dpi ]]; then "$shrink" -q dpi="$dpi" -o "$1.pdf" "$full" || true; fi
+  if [[ -f $1.pdf ]]; then
+    size+=" -> $(mb "$1.pdf") at $dpi dpi"
+  else
+    mv -- "$full" "$1.pdf"
+  fi
+  echo "wrote $1.pdf ($size)"
+}
+
+if wants pdf; then makepdf "$job-pdf" "$job.tex"; fi
+
+# The handout is the talk with beamer's handout option: one page per frame with all overlays
+# shown, so each frame shows its last subslide.
+if wants handout; then
+  makepdf "$job-handout" "\\PassOptionsToClass{handout}{beamer}\\input{$job}"
+fi

@@ -1,0 +1,155 @@
+% navigation.tex: keyboard and mouse navigation for the browser version of the talk, where
+% dvisvgm writes one SVG file per page (\jobname-01.svg, ...). Each page gets a small script
+% that knows the files of the previous, next, first and last page:
+%   next page:      click, wheel down, Right, Down, PageDown, Space
+%   previous page:  shift-click, right-click, wheel up, Left, Up, PageUp, Backspace
+%   first, last:    Home, End
+%   a slide by its number: type it and press Enter, e.g. 1 7 Enter for slide 17, or B 3 Enter
+%                   (shift-b, 3) for backup slide B3 when talk.tex numbers its backups B1, B2, ...
+%                   (\framenum); Escape cancels; the number typed shows in the bottom-right corner
+%   blank screen:   b or . for black, w or , for white (as on presenter remotes); the same
+%                   key again brings the page back
+% The mouse cursor hides after 3 s without movement. Links and videos keep their own clicks.
+%
+% The page numbers in the file names are zero-padded like dvisvgm's (talk-07.svg if the talk
+% has 10 to 99 pages). The number of pages and the first page of each frame come from the
+% previous LaTeX run (\PreviousTotalPages, and \navframe lines in the .aux file), so svgbeamer
+% runs LaTeX a second time whenever they change.
+%
+% Editing the script: TeX writes it as one line, so every statement must end with ; and the
+% script cannot contain %, #, ~ or \, nor // comments. Lines that start with % are TeX
+% comments and do not reach the script.
+
+\usepackage{xfp} % \inteval, for LaTeX older than 2022 (newer versions have it built in)
+
+% \navpage{n}: the file name of page n, e.g. talk-07.svg
+\newcommand\navpage[1]{\jobname-\zeroPad{\PreviousTotalPages}{#1}.svg}
+
+% the number of the page being shipped out (\ReadonlyShipoutCounter counts the pages before it)
+\AddToHook{shipout/before}{\xdef\currentPageNumber{\inteval{\ReadonlyShipoutCounter+1}}}
+
+% jumping to a slide by its number: the first page of each frame, with the frame's label as the
+% header shows it (\framenum of talk.tex if defined: 17 or B3; else beamer's frame number),
+% written to the .aux file as \navframe{label}{page} and read back by the next run into \navmap,
+% the entries 'label':page, of a JavaScript object. Frames without a number (the title) are left out.
+\makeatletter
+\newcommand\navmap{}
+\newcommand\navframe[2]{\xdef\navmap{\navmap'#1':#2,}}
+\newcommand\navlast{}
+\AddToHook{shipout/before}{%
+  \ifnum\c@framenumber>0
+    \edef\navlabel{\ifdefined\framenum\framenum\else\the\c@framenumber\fi}%
+    \ifx\navlabel\navlast\else
+      \immediate\write\@auxout{\string\navframe{\navlabel}{\currentPageNumber}}%
+      \global\let\navlast\navlabel
+    \fi
+  \fi}
+\AtEndDocument{\let\navframe\@gobbletwo}  % the .aux is read again at the end: no second map
+\makeatother
+
+% the script, added to every page as raw SVG
+\AddToHook{shipout/foreground}{%
+  \special{dvisvgm:raw
+    <style>svg{cursor:none}</style>%
+    <defs><script type="text/javascript"><![CDATA[%
+    (function(){%
+      % the pages to go to (prev and next are null on the first and last page)
+      var prev=\ifnum\currentPageNumber>1 '\navpage{\inteval{\currentPageNumber-1}}'\else null\fi;%
+      var next=\ifnum\currentPageNumber<\PreviousTotalPages\space'\navpage{\inteval{\currentPageNumber+1}}'\else null\fi;%
+      var first='\navpage{1}', last='\navpage{\PreviousTotalPages}';%
+      var loaded=Date.now(), leaving=false, cursorTimer, downOnLink=false, downOnPage=false;%
+      % go to another page, only once; replace() keeps the browser history short
+      function go(url){if(url&&!leaving){leaving=true;document.location.replace(url);}}%
+      % is el inside a link, or inside a video or audio element?
+      function within(el,test){for(;el;el=el.parentNode){if(el.tagName&&test(el.tagName.toLowerCase()))return true;}return false;}%
+      function isLink(el){return within(el,function(t){return t=='a';});}%
+      function isMedia(el){return within(el,function(t){return t=='video'||t=='audio';});}%
+      % blank screen: a black or white rectangle over everything; the same color again removes it
+      var cover=null;%
+      function blank(color){%
+        var off=cover&&cover.getAttribute('fill')==color;%
+        if(cover){cover.remove();cover=null;}%
+        if(off)return;%
+        cover=document.createElementNS('http://www.w3.org/2000/svg','rect');%
+        cover.setAttribute('x',-1e5);cover.setAttribute('y',-1e5);%
+        cover.setAttribute('width',2e5);cover.setAttribute('height',2e5);%
+        cover.setAttribute('fill',color);%
+        document.documentElement.appendChild(cover);%
+      }%
+      % mouse cursor: shown while the mouse moves (a hand over links and videos), hidden after 3 s
+      document.addEventListener('mousemove',function(e){%
+        var t=e.target;%
+        if(t.style)t.style.cursor=(isLink(t)||isMedia(t)||(t.getAttribute&&t.getAttribute('class')=='annot'))?'pointer':'default';%
+        clearTimeout(cursorTimer);%
+        cursorTimer=setTimeout(function(){if(t.style)t.style.cursor='none';},3000);%
+      });%
+      % clicks: left for next, shift or right for previous, unless pressed on a link or video
+      window.addEventListener('contextmenu',function(e){if(!isLink(e.target)&&!isMedia(e.target))e.preventDefault();});%
+      document.addEventListener('mousedown',function(e){if(isLink(e.target)||isMedia(e.target))downOnLink=true;else downOnPage=true;});%
+      document.addEventListener('mouseup',function(e){%
+        var onPage=downOnPage&&!downOnLink;downOnLink=false;downOnPage=false;%
+        if(!onPage)return;%
+        if(e.button==0&&!e.shiftKey)go(next);else if(e.button==2||e.shiftKey)go(prev);%
+      });%
+      % wheel: ignored for 0.5 s after a page loads, so that one flick turns one page
+      document.addEventListener('wheel',function(e){%
+        if(Date.now()-loaded<500)return;%
+        if(e.deltaY>0)go(next);else if(e.deltaY<0)go(prev);%
+      },{passive:true});%
+      % slides by number: the first page of each frame, and the file of page n (zero-padded)
+      var frames={\navmap}, total=\PreviousTotalPages;%
+      function file(n){var s=String(n);while(s.length<String(total).length)s='0'+s;return '\jobname-'+s+'.svg';}%
+      var typed='', typedTimer, badge=null;%
+      function showTyped(){%
+        var svg=document.documentElement;%
+        if(!badge){%
+          var vb=svg.viewBox&&svg.viewBox.baseVal;%
+          var w=vb&&vb.width?vb.width:svg.width.baseVal.value, h=vb&&vb.height?vb.height:svg.height.baseVal.value;%
+          var x0=vb&&vb.width?vb.x:0, y0=vb&&vb.height?vb.y:0;%
+          badge=document.createElementNS('http://www.w3.org/2000/svg','text');%
+          badge.setAttribute('x',x0+0.97*w);badge.setAttribute('y',y0+0.965*h);%
+          badge.setAttribute('text-anchor','end');badge.setAttribute('font-size',0.035*h);%
+          badge.setAttribute('font-family','sans-serif');badge.setAttribute('fill','rgb(1,31,91)');%
+          svg.appendChild(badge);%
+        }%
+        badge.textContent=typed?'go to '+typed:'';%
+      }%
+      function clearTyped(){typed='';clearTimeout(typedTimer);showTyped();}%
+      % keys
+      document.addEventListener('keydown',function(e){%
+        var k=e.key;%
+        if((k.length==1&&k>='0'&&k<='9')||(k=='B'&&typed=='')){%
+          e.preventDefault();typed+=k;showTyped();clearTimeout(typedTimer);typedTimer=setTimeout(clearTyped,4000);return;%
+        }%
+        if(typed&&k=='Enter'){e.preventDefault();var p=frames[typed];clearTyped();if(p)go(file(p));return;}%
+        if(typed&&k=='Escape'){clearTyped();return;}%
+        if(k=='ArrowRight'||k=='ArrowDown'||k=='PageDown'||k==' '){e.preventDefault();go(next);}%
+        else if(k=='ArrowLeft'||k=='ArrowUp'||k=='PageUp'||k=='Backspace'){e.preventDefault();go(prev);}%
+        else if(k=='Home'){e.preventDefault();go(first);}%
+        else if(k=='End'){e.preventDefault();go(last);}%
+        else if(k=='b'||k=='.')blank('black');%
+        else if(k=='w'||k=='W'||k==',')blank('white');%
+      });%
+    })();%
+    ]]></script></defs>%
+  }%
+}
+
+% \zeroPad{N}{n}: n with leading zeros, to as many digits as N; \zeroPad{32}{7} gives 07
+\def\zeroPad#1#2{\zeroPadI{\zeroTemplate{0}{#1}}{#2}}
+% \zeroPadI{zeros}{n}: put 0 in front of n until it has as many digits as the string of zeros
+\def\zeroPadI#1#2{%
+  \ifnum1#2<1#1
+    \zeroPadI{#1}{0#2}%
+  \else%
+    #2%
+  \fi%
+}%
+% \zeroTemplate{0}{N}: a string of zeros with as many digits as N
+\def\zeroTemplate#1#2{%
+  \ifnum10#1>1#2
+    #1%
+  \else%
+    \zeroTemplate{0#1}{#2}%
+  \fi%
+}%

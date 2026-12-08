@@ -11,6 +11,8 @@ Mock slides for "Slip superlattices: bending the rules of moiré" (CTCP, NYCU, W
 | `slides/` | the slides, one Inkscape SVG per subslide, a folder per part (`introduction/`, `moire-to-bending/`, `bending-to-moire/`, `backup/`) |
 | `figures/` | the figures the slides embed (below) |
 | `tools/` | the Python generators (below) and `data/`: `gamma_cut.csv` (the stacking energy of bilayer graphene along AA–AB–SP–BA–AA, from `gamma_cut.jl`) and `suspended/phases_{tbg,ghbn}.csv` (the free-standing sweeps of MoireRelaxBuckling's `studies/Suspended-TBG`, 18 shells) |
+| `bin/` | `svgbeamer` (the talk for the browser, the PDF and the handout; `svgbeamer -h`) and `pdfshrink` (smaller PDFs: images downsampled with Ghostscript; svgbeamer's `dpi=N` uses it, and it shrinks any other PDF, e.g. `pdfshrink dpi=150 paper.pdf`) |
+| `navigation.tex` | keyboard and mouse navigation of the browser version (`talk.tex` inputs it): next and previous, Home and End, blank screen (b or . black, w or , white), and a slide by its number: type 17 or B3 (shift-b, 3) and press Enter |
 | `bm/` | the Bistritzer–MacDonald continuum model in Julia (`BMContinuum.jl`) and the script that computes the flat-band figure's data with checks (`bm_flat_bands.jl`) |
 
 The generators in `tools/`:
@@ -72,6 +74,8 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - **Math.** Keep the LaTeX (Computer Modern) style everywhere; its strokes are thinner than Noto Sans, so never set math below the body size: a line with math is at least body size (7 pt now, 8 pt next time), and a 5–6 pt label that needs math is raised or loses the math.
 - **Density.** One figure, one box, about 25 words of other text per main slide; derivations go to the backups.
 - **Positions.** One baseline for the first line under the header and two or three heights for the key boxes; `tools/layout_check.py` flags the slides whose top and bottom white space break the rules.
+- **Backup index** (idea, not for this talk). Links to B1, B2, ... so that a backup is one click away during questions: either one index slide of clickable thumbnails right after the summary, or a small row of numbered links in the header or a corner of every backup slide (to jump from one backup to another without going back). In the browser version, typing B3 and Enter already does it.
+- **Style check** (idea). A check in `tools/build.sh` for any talk: font sizes only the four of the style, colors only those of the palette, no gray text, math never below the body size, and the first line and the boxes at their fixed heights.
 
 ## To fill in
 

@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# pdfshrink: smaller PDFs, by downsampling their images with Ghostscript (papers, talks, theses).
+# Fonts, text and vector graphics stay as they are; the originals are kept unless -i is given.
+# svgbeamer uses it for the PDFs of a talk (its option dpi=N). pdfshrink -h for the options.
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+usage: pdfshrink [dpi=N] [-o OUT] [-i] [-q] file.pdf ...
+
+Writes a smaller copy of each PDF next to it, e.g. paper-150dpi.pdf for paper.pdf at dpi=150:
+images finer than N dpi are downsampled to N dpi and images that repeat are stored once. A copy
+that is not smaller is deleted, and the original stays the one to use.
+  dpi=N    image resolution: 150 (the default) for reading on screen, 300 for printing or
+           projecting (svgbeamer's default for talks), 72 for the smallest files
+  -o OUT   the name of the copy (one input only)
+  -i       replace each original by its copy, when the copy is smaller
+  -q       quiet: no line per file
+Needs Ghostscript (gs). For example: pdfshrink *.pdf, or pdfshrink dpi=300 -i thesis.pdf
+USAGE
+}
+
+dpi=150 out= inplace=0 quiet=0 files=()
+while (( $# )); do
+  case $1 in
+    dpi=*) dpi=${1#dpi=} ;;
+    -o) [[ $# -ge 2 ]] || { usage >&2; exit 2; }; out=$2; shift ;;
+    -i) inplace=1 ;;
+    -q) quiet=1 ;;
+    -h | --help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+    *) files+=("$1") ;;
+  esac
+  shift
+done
+(( ${#files[@]} )) || { usage >&2; exit 2; }
+[[ $dpi =~ ^[1-9][0-9]*$ ]] || { echo "pdfshrink: dpi=N needs a whole number, not '$dpi'" >&2; exit 2; }
+[[ -z $out || ${#files[@]} -eq 1 ]] || { echo "pdfshrink: -o needs exactly one input" >&2; exit 2; }
+command -v gs > /dev/null || { echo "pdfshrink: Ghostscript (gs) not found" >&2; exit 1; }
+
+bytes() { wc -c < "$1"; }
+mb() { awk -v b="$1" 'BEGIN { b /= 1e6; printf (b < 1 ? "%.2f MB" : "%.1f MB"), b }'; }
+say() { (( quiet )) || echo "$@"; }
+
+status=0
+for f in "${files[@]}"; do
+  if [[ ! -f $f ]]; then echo "pdfshrink: $f: no such file" >&2; status=1; continue; fi
+  copy=${out:-${f%.[pP][dD][fF]}-${dpi}dpi.pdf}
+  dir=$(dirname -- "$copy")
+  tmp=$(mktemp "$dir/.pdfshrink.XXXXXX")       # in the target folder, so that mv is a rename
+  # /prepress keeps colors and uses high-quality JPEG where Ghostscript chooses JPEG; images are
+  # downsampled (bicubic) when finer than 1.5 times the target, line art kept at 4 times it
+  if ! gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress \
+       -dDownsampleColorImages=true -dDownsampleGrayImages=true -dDownsampleMonoImages=true \
+       -dColorImageResolution="$dpi" -dGrayImageResolution="$dpi" -dMonoImageResolution=$(( 4 * dpi )) \
+       -dDetectDuplicateImages=true -sOutputFile="$tmp" -- "$f" 2> "$tmp.log"; then
+    echo "pdfshrink: Ghostscript could not rewrite $f:" >&2
+    tail -n 5 "$tmp.log" >&2
+    rm -f -- "$tmp" "$tmp.log"
+    status=1
+    continue
+  fi
+  rm -f -- "$tmp.log"
+  before=$(bytes "$f") after=$(bytes "$tmp")
+  if (( after >= before )); then
+    rm -f -- "$tmp"
+    say "$f: $(mb "$before"), no smaller at $dpi dpi: kept as it is"
+    continue
+  fi
+  if (( inplace )); then
+    cat -- "$tmp" > "$f" && rm -f -- "$tmp"        # the original's file keeps its permissions
+    copy=$f
+  else
+    mv -- "$tmp" "$copy"
+    chmod "$(printf '%o' $(( 0666 & ~0$(umask) )))" "$copy"   # mktemp made it private
+  fi
+  say "$f: $(mb "$before") -> $(mb "$after") at $dpi dpi$( (( inplace )) || echo ", in $copy")"
+done
+exit $status
