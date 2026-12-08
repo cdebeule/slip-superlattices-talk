@@ -519,7 +519,8 @@ TBG_COLOR = C["nitrogen"]                                   # CDB, Dec 8 (21:08)
 
 def rms_plot(x0, y0, w, h):
     """the rms buckling of the lowest state against the twist angle, fixed box (Suspended-TBG, 18 shells): graphene
-    on hBN bends at every angle (the mismatch drives it linearly); twisted bilayer graphene buckles only below ~3.5 deg"""
+    on hBN bends at every angle (the mismatch drives it linearly); twisted bilayer graphene buckles only below
+    theta_c ~ 3.6 deg, where its rms vanishes (as sqrt(theta_c - theta))"""
     import csv
     series = []
     for system, col, lab in (("ghbnsc", "#000000", "graphene on hBN"), ("tbg", TBG_COLOR, "twisted bilayer graphene")):
@@ -538,8 +539,8 @@ def rms_plot(x0, y0, w, h):
           f'font-size="{SZ["label"]}" text-anchor="middle">rms height (Å)</text>')        # CDB: rms of what
     g += text(x0 + w / 2, y0 + h + 6.4, "twist angle", SZ["label"], anchor="middle")
     rows = [r for r in csv.DictReader(open(DATA / "suspended" / "phases_tbg.csv")) if r["box"] == "fixed"]
-    flat = min(float(r["theta"]) for r in rows if r["phase"] == "flat")
-    tc = (flat + max(float(r["theta"]) for r in rows if float(r["theta"]) < flat)) / 2    # ~3.5 deg
+    flat = min(float(r["theta"]) for r in rows if phase_of(r) == "flat")                 # where the rms vanishes:
+    tc = (flat + max(float(r["theta"]) for r in rows if float(r["theta"]) < flat)) / 2    # ~3.6 deg (CDB, Dec 9)
     g += line(X(tc), Y(0.0), X(tc), Y(0.6), color=TBG_COLOR, sw=0.25, dash="0.7,0.5")     # CDB, Dec 8 (21:08): shorter,
     g += eq(r"\theta_c", X(tc), Y(0.6) - 1.3, SZ["label"], "bc", color=TBG_COLOR)[0]       # its label apart
     for k, (pts, col, lab) in enumerate(series):
@@ -590,10 +591,15 @@ PHASE = {"flat": ("flat", "#f0f0f0"), "bending": ("bending", "#c4c4c4"), "nemati
 # at the label size inside the strips and legends; the patterns in Noto Sans
 
 
-def phase_label(ph, x, y, size=SZ["small"], anchor="middle"):
-    """the name of a phase at baseline y: a cell in LaTeX (at the label size), a pattern in text; returns (svg, width)"""
+def phase_label(ph, x, y, size=SZ["small"], anchor="middle", yc=None):
+    """the name of a phase at baseline y: a cell in LaTeX (at the label size), a pattern in text; returns (svg, width).
+    yc: inside a strip, the cell one point smaller and its TeX box centered on yc (CDB, Dec 9: the square roots of
+    sqrt3 x sqrt3 crowded the strip's top edge)"""
     lab = PHASE[ph]
     if len(lab) > 2:
+        if yc is not None:
+            g, w, _, _ = eq(lab[2], x, yc, SZ["small"], "c")
+            return g, w
         return mixed(x, y, [("$", lab[2])], SZ["label"], anchor)
     return text(x, y, lab[0], size, anchor=anchor), textwidth(lab[0], size)
 SYSNAME = {"ghbn": "graphene on hBN", "ghbnsc": "graphene on hBN", "tbg": "twisted bilayer graphene"}
@@ -601,13 +607,27 @@ BOXNAME = {"free": "free contraction", "iso": "isotropic contraction", "fixed": 
 TMAX = 4.0
 
 
+FLAT_A = 0.01      # A: a state is flat only where its buckling vanishes (CDB, Dec 9, 01:04: the study's own label uses
+# rms < 0.1 A, which put theta_c at 3.475 deg, 0.13 deg below the angle where the TBG rms vanishes, and called graphene
+# on hBN flat above 3.8 deg although it bends at every angle; the rms grows as sqrt(theta_c - theta), zero at 3.61 deg)
+
+
+def phase_of(r):
+    """the phase of one row of a phases_*.csv by the rule of Suspended-TBG.jl (classify), with flat = no buckling"""
+    if float(r["rms_A"]) < FLAT_A:
+        return "flat"
+    if r["cell"] != "1x1":
+        return r["cell"]
+    return "nematic" if float(r["asym"]) > 0.05 else "bending"
+
+
 def phase_rows(system):
     """the phases of studies/Suspended-TBG (tools/data/suspended), named by pattern rather than by cell: a state of the
     sqrt3 x sqrt3 cell whose largest K mode carries more than 80 % of the K-mode power (k_<system>.csv, from the saved
-    states) is a stripe of period 1.5 L, not a sqrt3 x sqrt3 superlattice"""
+    states) is a stripe of period 1.5 L, not a sqrt3 x sqrt3 superlattice; flat only where the buckling vanishes"""
     import csv
     rows = list(csv.DictReader(open(DATA / "suspended" / f"phases_{system}.csv")))
-    out = {(round(float(r["theta"]), 2), r["box"]): r for r in rows}
+    out = {(round(float(r["theta"]), 2), r["box"]): dict(r, phase=phase_of(r)) for r in rows}
     kfile = DATA / "suspended" / f"k_{system}.csv"
     if kfile.exists():
         for k in csv.DictReader(open(kfile)):
@@ -654,7 +674,7 @@ def phase_strip(x0, y0, w, system, box, h=3.4, labels=True, data=None, tmin=0.0)
         g += hatch(X(0), y0, X(thetas[0] - 0.025) - X(0), h)  # 21:08: not white, which reads as flat)
     for ph, a, b in runs:
         g += rect(X(a), y0, X(b) - X(a), h, stroke="none", fill=PHASE[ph][1])
-        lab, wl = phase_label(ph, (X(a) + X(b)) / 2, y0 + h / 2 + 0.36 * SZ["small"])
+        lab, wl = phase_label(ph, (X(a) + X(b)) / 2, y0 + h / 2 + 0.36 * SZ["small"], yc=y0 + h / 2)
         if labels and X(b) - X(a) > wl + 2.0:
             g += lab
     return g + rect(x0, y0, w, h, sw=0.15)

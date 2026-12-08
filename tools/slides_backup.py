@@ -193,8 +193,9 @@ ANGLES = {"ghbnsc": [0.0, 0.6, 1.2, 2.0, 3.0], "ghbn": [0.0, 1.2, 2.0, 3.0], "tb
 
 
 PRETENSION = {"tbg": ["0.05 % pretension: ", ("$", r"2{\times}1"), " to 2.0°, ", ("$", r"\sqrt3{\times}\sqrt3"),
-                      " to 2.35°, flat above"],
-              "ghbnsc": ["0.05 % pretension: bending to 3.5°"]}    # the fixed box's row (its label says so)
+                      " to 2.4°, flat above"],
+              "ghbnsc": ["0.05 % pretension: bending at every angle"]}    # the fixed box's row (its label says so);
+# CDB, Dec 9: flat only where the buckling vanishes (slides2.FLAT_A), from tools/data/suspended/pretension
 
 
 def suspended_backup(system):

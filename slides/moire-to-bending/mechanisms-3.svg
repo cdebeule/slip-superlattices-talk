@@ -3,7 +3,7 @@
 <title>mechanisms-3</title>
 <g inkscape:groupmode="layer" inkscape:label="graphene on hBN">
 <text x="51.00" y="6.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN</tspan>: mismatch</text>
-<g id="eq210" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,29.0599,8.0757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq208" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,29.0599,8.0757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -46,7 +46,7 @@
 
 </g>
 <text x="40.01" y="10.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: longitudinal shifts, </text>
-<g id="eq211" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,63.0482,7.9189)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq209" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,63.0482,7.9189)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.464)">
@@ -129,7 +129,7 @@
 <circle cx="47.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
 <circle cx="9.494" cy="45.111" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="9.93" y="46.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq213" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,43.1042)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\bm\\Delta=\\bm u_2-\\bm u_1=\\textstyle\\sum_{\\bm g}\\bm\\Delta_{\\bm g}\\,e^{i\\bm g\\cdot\\bm r}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq211" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,43.1042)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\bm\\Delta=\\bm u_2-\\bm u_1=\\textstyle\\sum_{\\bm g}\\bm\\Delta_{\\bm g}\\,e^{i\\bm g\\cdot\\bm r}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.223)">
@@ -269,7 +269,7 @@
 </g>
 <circle cx="9.494" cy="51.711" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="9.93" y="52.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq215" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,49.6512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_u=\\tfrac12\\textstyle\\sum_{\\bm g}g^2|\\bm\\Delta_{\\bm g}|^2/K_\\parallel$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq213" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,49.6512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_u=\\tfrac12\\textstyle\\sum_{\\bm g}g^2|\\bm\\Delta_{\\bm g}|^2/K_\\parallel$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.41)">
@@ -405,7 +405,7 @@
 </g>
 
 </g>
-<g id="eq217" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,54.3383)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\textstyle\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq215" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,10.7964,54.3383)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\textstyle\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">
@@ -608,7 +608,7 @@ tilt_bent_plain</title>
 </g>
 <circle cx="55.494" cy="45.111" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="55.93" y="46.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq223" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,43.0884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq221" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,43.0884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -669,7 +669,7 @@ tilt_bent_plain</title>
 <text x="73.85" y="46.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">(curl free)</text>
 <circle cx="55.494" cy="51.711" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="55.93" y="52.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq225" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,49.6512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_h=\\tfrac12\\textstyle\\sum_{\\bm g}\\kappa_b\\,g^2|\\bm\\Delta_{\\bm g}|^2/h_0^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq223" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,49.6512)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E_h=\\tfrac12\\textstyle\\sum_{\\bm g}\\kappa_b\\,g^2|\\bm\\Delta_{\\bm g}|^2/h_0^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.41)">
@@ -829,7 +829,7 @@ tilt_bent_plain</title>
 </g>
 
 </g>
-<g id="eq227" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,54.6757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sim3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq225" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,56.7964,54.6757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sim3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -869,7 +869,7 @@ tilt_bent_plain</title>
 <rect x="23.35" y="63.18" width="55.30" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 <text x="25.85" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">bending</tspan></text>
 <text x="37.40" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"> is cheaper by </text>
-<g id="eq229" transform="matrix(0.3175,0,0,0.3175,55.8336,63.7965)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0^2/\\kappa_bK_\\parallel\\sim40$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
+<g id="eq227" transform="matrix(0.3175,0,0,0.3175,55.8336,63.7965)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0^2/\\kappa_bK_\\parallel\\sim40$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">
@@ -955,7 +955,7 @@ tilt_bent_plain</title>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="twisted bilayer">
 <text x="127.00" y="6.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twisted bilayer graphene</tspan>: twist</text>
-<g id="eq234" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,102.8396,8.0365)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq232" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,102.8396,8.0365)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.049)">
@@ -1022,7 +1022,7 @@ tilt_bent_plain</title>
 
 </g>
 <text x="119.18" y="10.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: transverse shifts, </text>
-<g id="eq235" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,140.4846,8.0757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\perp\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq233" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,140.4846,8.0757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\perp\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -3093,7 +3093,7 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 <circle cx="108.007" cy="51.711" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="108.44" y="52.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
 <text x="109.73" y="52.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">bending gives only </text>
-<g id="eq238" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,131.7754,49.6884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq236" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,131.7754,49.6884)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta=h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">

@@ -17,7 +17,7 @@ def picture(png, cx, y, width=None, height=None):
     return image(cx - w / 2, y, w, h, png), w, h
 
 
-def question():
+def question(n=3):
     """CDB, Dec 8: the hinge, centered; theory on top, with only the maps' own titles (substrate height and stacking
     energy). 1D: a corrugated substrate, with Ho et al.'s 3D schematic of bilayer graphene on corrugated hBN below
     (Nat. Electron. 4, 116 (2021), Fig. 1a), well apart from the maps. 2D (CDB, Dec 8, second pass): a lattice of
@@ -53,21 +53,25 @@ def question():
     rows = [["strain: a pseudomagnetic mosaic of ", ("$", r"\sim\pm5"), " T"],      # CDB, Dec 8 (17:23): the paper's
             ["exchange: localized spins, an emergent ruby lattice (proposed)"],     # hypothesis; the slip superlattice
             [("new", "b"), ": bending also shifts the stacking, a ", ("slip superlattice", "i")]]  # is not in the paper
+    b = ""                                                     # CDB, Dec 9 (01:05): steps: 1D; 2D; the findings
     xb, fb = x0 + 2.0, SZ["body"]                              # CDB, Dec 8 (21:08): evenly spaced; the new one marked
     for k, r in enumerate(rows):                               # by a red star in place of the bullet, not by a gap
         y = yc + 6.4 + 5.2 * k
         if k == 2:                                             # CDB, Dec 8 (23:30): gold, the size of a capital, its
             R = 0.36 * fb                                      # box centered where the bullets' disks are
-            c += star(xb + BULLET["x"] * fb, y - BULLET["y"] * fb + 0.095 * R, R, STAR, stroke=STAR_EDGE)
-            c += mixed(xb + textwidth("•  ", fb), y, r, fb)[0]
+            b += star(xb + BULLET["x"] * fb, y - BULLET["y"] * fb + 0.095 * R, R, STAR, stroke=STAR_EDGE)
+            b += mixed(xb + textwidth("•  ", fb), y, r, fb)[0]
         else:
-            c += mixed(xb, y, ["•  "] + r, fb)[0]
+            b += mixed(xb, y, ["•  "] + r, fb)[0]
         assert xb + mixed(0, 0, ["•  "] + r, fb)[1] < 153.0, r
-    g += layer("2D", c)
+    if n >= 2:
+        g += layer("2D", c)
+    if n >= 3:
+        g += layer("findings", b)
     g += layer("credit", text(CORNER["x"], CORNER["top"], [("experiments", "b"), (": Tse-Ming Chen and Yi-Chun Chen", "")],
                               SZ["small"], anchor="end")
                + text(CORNER["x"], CORNER["top"] + CORNER["dy"], "NCKU and QFort", SZ["small"], anchor="end"))
-    save("question", g)
+    save(f"question-{n}", g)
 
 
 AFM_STOPS = [(0.0, "#eae4cd"), (0.0625, "#dacca5"), (0.125, "#ceb380"), (0.1875, "#be9f58"), (0.25, "#aa8932"),
@@ -151,7 +155,7 @@ def bent_bilayer(x, y, R=28.0, half=0.6, k=7, ra=0.62, sw=0.55):
     return g
 
 
-def heterostrain():
+def heterostrain(n=3):
     """CDB, Dec 8: the abstract's claim on a slide ("the arc of the outer layer is longer than that of the inner one by
     the interlayer distance times the bending angle. If the layers slip rather than stretch, this difference becomes a
     change of stacking. The curvature therefore acts as an effective heterostrain and produces a moiré pattern whose
@@ -176,7 +180,7 @@ def heterostrain():
     yk = top + hm.M - 1.3                                      # the line above the map: the key and the bar's label
     bar = "".join(eq(f"{v:g}", xb + hm.CBW + 1.0, yv(v), SZ["label"], "w")[0] for v in hm.TICKS)
     bar += eq(r"|\epsilon|\;(\%)", xb + hm.CBW / 2 + 1.2, yk, SZ["label"], "bc")[0]
-    g += layer("computed", text(xm, 5.6, [("relaxed AB bilayer", "b"), (" on a lattice of nanoholes", "")], SZ["body"],
+    comp = layer("computed", text(xm, 5.6, [("relaxed AB bilayer", "b"), (" on a lattice of nanoholes", "")], SZ["body"],
                                 anchor="middle")
                + fig("bending-to-moire/heterostrain_map", x0, top, hm.WIDTH, anchor="nw") + bar
                + text(xm, yk, "dashed: hole rims", SZ["small"], anchor="middle")
@@ -184,18 +188,22 @@ def heterostrain():
                                   ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h")], SZ["body"], "middle")[0]
                + mixed(xm, 53.6, [("$", r"\sim2\text{--}3\,\%"), ", like a twist of ", ("$", r"1\text{--}2^\circ")],
                        SZ["body"], "middle")[0])
+    if n >= 2:                                                 # CDB, Dec 9 (01:05): steps: the bend;
+        g += comp                                              # the map; the argument
     rows = [["a slope shifts the stacking by ", ("$", r"h_0\nabla\bar h"), ", as a relative displacement ",
              ("$", r"\bm u_2-\bm u_1"), " of the layers would"],
             ["so a curvature strains one layer against the other: ",
              ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h\sim h_0/R"), ", symmetric (no twist)"]]
-    g += layer("argument", "".join(mixed(12.0, 62.0 + 6.4 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
+    if n >= 3:
+        g += layer("argument", "".join(mixed(12.0, 62.0 + 6.4 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
     # CDB, Dec 9 (00:26): no box, which only repeated the title
-    save("heterostrain", g)
+    save(f"heterostrain-{n}", g)
 
 
 def make_all():
-    question()
-    heterostrain()
+    for n in (1, 2, 3):
+        question(n)
+        heterostrain(n)
 
 
 if __name__ == "__main__":

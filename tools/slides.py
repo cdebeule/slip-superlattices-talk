@@ -240,7 +240,7 @@ def grid(cx, cy, n=28, cell=0.8, angle=0.0, color="#12a1e7", sw=0.2):
             f'transform="rotate({-angle:.2f} {cx:.3f} {cy:.3f})"/>')
 
 
-def patterns():
+def patterns(n=2):
     """CDB's introduction-1.svg (Dec 8), redrawn in Noto Sans on the column grid: two square grids, the second turned
     by 10 deg, and their moiré (drawn smaller, so that the sum is no larger than each pattern); below, moirés in daily
     life (CDB's photos; the parrot and the textile from Wikipedia) and the word's origin. CDB, Dec 8: text one size
@@ -257,6 +257,11 @@ def patterns():
     g += line(xe - 3.5, yc - 1.2, xe + 3.5, yc - 1.2, sw=0.4) + line(xe - 3.5, yc + 1.2, xe + 3.5, yc + 1.2, sw=0.4)
     for x, lab in zip(cx, ("pattern 1", "pattern 2", "moiré")):
         g += text(x, 42.2, lab, SZ["label"], anchor="middle")
+    if n < 2:                                              # CDB, Dec 9 (01:05): every slide in steps
+        save(f"patterns-{n}", layer("grids", g))
+        return
+    g = layer("grids", g)
+    p = ""
     ph, top, gap = 16.0, 49.4, 3.0                         # the photos, all 4:3 (cropped); CDB, Dec 8: 2 mm lower
     yw, yl = top + ph + 2.3, top + ph + 6.4                # the credits; the captions, on one baseline
     names = ("chair", "screen", "parrot")
@@ -267,16 +272,17 @@ def patterns():
     xm = (cx[0] + cx[1]) / 2                               # the daily-life photos under the first two columns
     xl = xm - (sum(ws) + gap * (len(ws) - 1)) / 2
     for nm, w in zip(names, ws):
-        g += jpeg(xl, top, w, ph, FG / "intro" / f"{nm}.jpg")
+        p += jpeg(xl, top, w, ph, FG / "intro" / f"{nm}.jpg")
         xl += w + gap
-    g += text(xl - gap, yw, "from Wikipedia", SZ["cite"], anchor="end")
+    p += text(xl - gap, yw, "from Wikipedia", SZ["cite"], anchor="end")
     w0, h0 = Image.open(FG / "intro" / "textile.jpg").size
     wt = ph * w0 / h0
-    g += jpeg(cx[2] - wt / 2, top, wt, ph, FG / "intro" / "textile.jpg")
-    g += text(cx[2] + wt / 2, yw, "from Wikipedia", SZ["cite"], anchor="end")
-    g += text(xm, yl, "moirés in daily life", SZ["label"], anchor="middle")
-    g += text(cx[2], yl, [("French ", ""), ("moire", "i"), (" “watered textile”", "")], SZ["label"], anchor="middle")
-    save("patterns", g)
+    p += jpeg(cx[2] - wt / 2, top, wt, ph, FG / "intro" / "textile.jpg")
+    p += text(cx[2] + wt / 2, yw, "from Wikipedia", SZ["cite"], anchor="end")
+    p += text(xm, yl, "moirés in daily life", SZ["label"], anchor="middle")
+    p += text(cx[2], yl, [("French ", ""), ("moire", "i"), (" “watered textile”", "")], SZ["label"], anchor="middle")
+    g += layer("photos", p)
+    save(f"patterns-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 1: moire superlattices
@@ -582,7 +588,8 @@ def make_all():
     acknowledgments()                                       # the title slide is CDB's slides/titleslide.svg
     for k in range(len(PARTS) + 1):
         outline(k)
-    patterns()                                              # CDB's introduction-1.svg, redrawn in Noto Sans
+    for n in (1, 2):
+        patterns(n)                                         # CDB's introduction-1.svg, redrawn in Noto Sans
     for n in (1, 2, 3):
         moire(n)
         phases(n)

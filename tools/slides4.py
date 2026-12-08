@@ -171,7 +171,7 @@ def electrons(n):
     save(f"electrons-{n}", g)
 
 
-def tunneling():
+def tunneling(n=2):
     """CDB, Dec 8: the maps as |T|/gamma1, the panel titles as slide text at the label size, the color bar as tall as the
     panels; what the electrons see, and what to look for (a speculation). Second pass: the lattice of nanoholes (the
     bumps run turned upside down and rotated by 180 deg, tools/tunneling_maps.py), the color bar's label and numbers in
@@ -191,7 +191,8 @@ def tunneling():
     g += layer("maps", fig("outlook/tunneling_maps", x0, top, tm.WIDTH, anchor="nw") + heads + bar)
     # CDB, Dec 8 (21:08): the box closer to the maps (the maps stay where they are); "include"; the citation of the
     # many-body perturbation theory marked by a star; the key of the maps' marks in the top-right corner
-    g += layer("message", keybox(80, 59.4, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
+    if n >= 2:                                                  # CDB, Dec 9 (01:05): the maps, then the message
+        g += layer("message", keybox(80, 59.4, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
                                                                  "set by the substrate", "")])[0]
                + text(80, 66.0, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
                       anchor="middle")
@@ -202,10 +203,10 @@ def tunneling():
     g += layer("key", text(CORNER["x"], CORNER["top"], "dashed: hole rims;  labels: local stacking", SZ["small"],
                            anchor="end"))
     g += layer("gamma1", mixed(CORNER["x"], CORNER["bottom"], [("$", r"\gamma_1\sim0.4"), " eV"], SZ["body"], "end")[0])
-    save("tunneling", g)
+    save(f"tunneling-{n}", g)
 
 
-def summary():
+def summary(n=3):
     """CDB, Dec 8: mostly figures with the take-home messages, around the hinge; and the papers: CDB's work on
     relaxation and buckling (Al Ezzi et al. 2024, CDB et al. 2025 x 2, the moiré-buckling preprint, the periodically
     strained graphene network with Phong and Mele) and the straintronics papers (Ho et al. 2021, Tse-Ming
@@ -233,8 +234,11 @@ def summary():
     right = (mixed(xr, 19.4 + dy0, [("bending", "b"), arr, ("moiré", "b")], SZ["body"], "middle")[0] + gr
              + text(xr, 50.0 + dy0, "curvature acts as a heterostrain:", SZ["body"], anchor="middle")
              + text(xr, 53.6 + dy0, [("slip superlattices", "i"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
-    g += layer("two ways", left + right)                    # CDB, Dec 8: the arrows are in the headings
-    g += layer("claim", text(80, 34.0 + dy0, [("a new moiré paradigm", "b")], SZ["key"], anchor="middle"))
+    g += layer("moiré to bending", left)                    # CDB, Dec 8: the arrows are in the headings; (Dec 9,
+    if n >= 2:                                              # 01:05) steps: moiré to bending; bending to moiré; the
+        g += layer("bending to moiré", right)               # claim
+    if n >= 3:
+        g += layer("claim", text(80, 34.0 + dy0, [("a new moiré paradigm", "b")], SZ["key"], anchor="middle"))
     refs_l = [("M. M. Al Ezzi, ..., ", "PRL", "133", "266201 (2024)", True),       # CDB, Dec 8: say "analytical theory";
               ("", "PRB", "113", "L241402 (2026)", False),                         # the marginal-twist Letter (arXiv:2503.19162)
               ("", "PRB, in press; arXiv:2605.17805", None, None, False),          # heterobilayers (CDB: accepted in PRB)
@@ -273,7 +277,7 @@ def summary():
                + text(qx - 2.6, qy + 4.0, [("MoireRelax", "b")], SZ["body"], anchor="end")         # CDB, Dec 8 (22:29):
                + text(qx - 2.6, qy + 7.2, "fast Julia package for moiré relaxation", SZ["small"], anchor="end")
                + text(qx - 2.6, qy + 9.8, "work in progress", SZ["small"], anchor="end"))           # not "in-plane"
-    save("summary", g)
+    save(f"summary-{n}", g)
 
 
 def qr_code(x, y, size, data):
@@ -299,8 +303,10 @@ def _hinge_name(x, y):
 def make_all():
     for k in (1, 2):
         electrons(k)
-    tunneling()
-    summary()
+    for n in (1, 2):
+        tunneling(n)
+    for n in (1, 2, 3):
+        summary(n)
 
 
 if __name__ == "__main__":

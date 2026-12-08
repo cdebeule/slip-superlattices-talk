@@ -68,7 +68,7 @@ tilt_flat</title>
 
 <circle cx="61.000" cy="17.620" r="0.620" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
 
-<g id="u108-eq1" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u106-eq1" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -85,7 +85,7 @@ tilt_flat</title>
 
 </g>
 
-<g id="u108-eq2" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u106-eq2" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -108,7 +108,7 @@ tilt_flat</title>
 
 <polygon points="30.450,16.820 29.850,15.320 31.050,15.320" fill="#000000"/>
 
-<g id="u108-eq3" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,30.5991,7.4128)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u106-eq3" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,30.5991,7.4128)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -140,7 +140,7 @@ tilt_flat</title>
 
 </g>
 <text x="22.22" y="36.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">local stacking: </text>
-<g id="eq110" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,38.7379,34.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq108" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,38.7379,34.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
