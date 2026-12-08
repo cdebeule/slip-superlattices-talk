@@ -163,8 +163,8 @@ def electrons(n):
                  + bul(xr0, y1 + dyr, ["Bernal:"])
                  + mixed(xt, y1 + dyr, [("$", r"T_{\rm BA}\simeq\gamma_1\approx0.4"), " eV"], body)[0]
                  + bul(xr0, y1 + 2 * dyr, ["slope:"])
-                 + mixed(xt, y1 + 2 * dyr, [("$", r"T_{\rm AA}\simeq i\tau_1(\partial_x+i\partial_y)\bar h"), ",  ",
-                                            ("$", r"\tau_1\approx\gamma_1Kh_0/2\sim1"), " eV"], body)[0]
+                 + mixed(xt, y1 + 2 * dyr, [("$", r"T_{\rm AA}\simeq i\eta_1(\partial_x+i\partial_y)\bar h"), ",  ",
+                                            ("$", r"\eta_1\approx\gamma_1Kh_0/2\sim1"), " eV"], body)[0]
                  + bul(xr0, y1 + 3 * dyr, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")]))
         g += layer("interlayer", right)
     save(f"electrons-{n}", g)

@@ -369,8 +369,8 @@ def flatbands(n):
     g = layer("bands", fig("tbg_flat_bands", 80, 7.6, 144))         # CDB, Dec 8: our bands, so no citation under them
     g += layer("references", cite(CORNER["x"], CORNER["top"], "R. Bistritzer and A. H. MacDonald", "PNAS", "108",
                                   "12233 (2011)", "end")
-               + cite(CORNER["x"], CORNER["top"] + CORNER["dy"], "E. Suárez Morell et al.", "PRB", "82", "121407 (2010)", "end")
-               + cite(CORNER["x"], CORNER["top"] + 2 * CORNER["dy"], "E. J. Mele", "PRB", "81", "161405 (2010)", "end"))
+               + cite(CORNER["x"], CORNER["top"] + CORNER["dy"], "E. Suárez Morell et al.", "PRB", "82", "121407(R) (2010)", "end")
+               + cite(CORNER["x"], CORNER["top"] + 2 * CORNER["dy"], "E. J. Mele", "PRB", "81", "161405(R) (2010)", "end"))
     if n >= 2:
         g += layer("message", keybox(80, 67.2, [("flat bands", "b"), (": kinetic energy is quenched, Coulomb interaction "
                                                                   "dominates", "")])[0])

@@ -146,7 +146,8 @@ def interlayer():
     distance) to bent layers, not their model; their paper is cited in the header. For a hopping t(|r|),
     d_z t = (h0/|r|) t' and grad_y t = (y/|r|) t', so the tilt term (y.grad hbar) d_z t is h0 grad hbar . grad_y t, the
     first-order change of t when y = a + delta + phi is shifted by h0 grad hbar: the tunneling of the flat bilayer at
-    the stacking phi + h0 grad hbar (the local stacking along the normal), so tau1 ~ gamma1 K h0/2 ~ 1 eV.
+    the stacking phi + h0 grad hbar (the local stacking along the normal), so eta1 ~ gamma1 K h0/2 ~ 1 eV (CDB, Dec 9: eta, not tau, which also names the
+    nearest-neighbor vectors; not alpha, the tilt angle).
     CDB, Dec 8 (23:38): "so cluttered and unclear": redone as B1, the steps named in one column and their equations
     aligned in the next, spread over the slide (no white space at the bottom), text and equations at the label size
     (6 and 7 pt), only the two boxes larger; no "Vafek and Kang's model" (the header cites them)."""
@@ -165,15 +166,15 @@ def interlayer():
                                "), to second order in the slope:"]),
     ]
     yb = 33.0                                                  # the result, boxed
-    box1, _, bh1 = eqbox_mixed(80, yb, [("$", r"T_{\rm BA}\simeq\gamma_1+\tau_3|\nabla\bar h|^2"), ",    ",
-                                        ("$", r"T_{\rm AA}\simeq i\tau_1(\partial_x\bar h+i\partial_y\bar h)"
-                                              r"+\tau_2(\partial_x\bar h-i\partial_y\bar h)^2")], fb, padx=4.0, pady=1.6)
+    box1, _, bh1 = eqbox_mixed(80, yb, [("$", r"T_{\rm BA}\simeq\gamma_1+\eta_3|\nabla\bar h|^2"), ",    ",
+                                        ("$", r"T_{\rm AA}\simeq i\eta_1(\partial_x\bar h+i\partial_y\bar h)"
+                                              r"+\eta_2(\partial_x\bar h-i\partial_y\bar h)^2")], fb, padx=4.0, pady=1.6)
     y0 = yb + bh1 / 2 + 5.0                                    # the coefficients, in the equation column
-    rows += [(y0, lab("with"), [("$", r"\tau_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,"
+    rows += [(y0, lab("with"), [("$", r"\eta_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,"
                                        r"\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})\approx\gamma_1Kh_0/2\sim1"), " eV"]),
-             (y0 + 5.0, None, [("$", r"\tau_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+             (y0 + 5.0, None, [("$", r"\eta_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
                                      r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")]),
-             (y0 + 10.0, None, [("$", r"\tau_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
+             (y0 + 10.0, None, [("$", r"\eta_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
                                       r"\partial_z^2t(\bm a+h_0\hat{\bm z})"), ",   ", ("$", r"\gamma_1\approx0.4"), " eV"]),
              (y0 + 17.0, lab("first order"), [("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,\nabla\bar h\cdot\nabla_{\bm y}t"),
                                               "  for a hopping ", ("$", r"t(|\bm r|)"), ":  the change of ", ("$", "t"),
@@ -393,11 +394,12 @@ def models():
              + text(x3 + 7.0, yl, "the stacking energy restores registry", SZ["label"])
              + arrow(x3 + 6.4, yl - 2.0, x3 + 0.8, ya, sw=0.25, head=0.9))
     g += layer("energy", e + words
-               + mixed(80, 51.6, ["layers (local elasticity):  ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
+               + mixed(80, 51.6, ["layers (local elasticity): the sine-Gordon wall  ",       # CDB, Dec 9: named
+                                  ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
                                   ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
     cols = [("Peierls–Nabarro", 28.0, [["two elastic bodies, both relax"], ["coupled by the stacking energy of their slip"]]),
             ("Frenkel–Kontorova", 86.0, [["a discrete chain in a rigid periodic potential"],    # CDB, 23:39: not "continuum
-                                         ["for ", ("$", r"\ell\gg a"), ": the same wall ", ("$", "u(x)")]])]   # limit"
+                                         ["for ", ("$", r"\ell\gg a"), ": the same sine-Gordon wall"]])]   # limit"
     for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
         g += layer(head, text(x, 56.8, [(head, "b")], SZ["body"])  # blocks under the schematic's ends
                    + "".join(mixed(x, 60.8 + 3.8 * j, ["•  "] + r, SZ["label"])[0] for j, r in enumerate(rows)))
