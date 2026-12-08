@@ -1931,7 +1931,7 @@ nsPQAAAAAElFTkSuQmCC"/>
 <g inkscape:groupmode="layer" inkscape:label="graphene on hBN">
 <text x="118.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN</tspan></text>
 <text x="118.00" y="10.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">relaxation opens the gap at the Dirac point</text>
-<image x="101.935" y="14.600" width="32.129" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAJ6CAIAAACZis0+AAC4tUlEQVR42uydd1hT1xvH3xC2yB5B
+<image x="99.269" y="14.600" width="32.129" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAJ6CAIAAACZis0+AAC4tUlEQVR42uydd1hT1xvH3xC2yB5B
 QUARZAWcqOBGFLXWrbhXVeqqP62jWhHc1doq7l2ruPfAgZOgOFAZyhBk7w1hZv3+OHobkxCiIAR4
 P4/PY7j33HXuzTfnvucdNIFAAAiCIIjco4BdgCAIgnqNIAiCoF4jCII0MxSxCxCk2RISEnLt2rXS
 0tL8/PwBAwZMnz4d+wT1GkEQuWP79u0PHjw4efKkrq5uaGho7969U1JSfv/9d+wZuYWG/iEI0gy5
@@ -2765,7 +2765,29 @@ opcA9BoAP3hiVas3bty4bt26srKyEydOdHR0BAUFxcXFzZ8/PyoqCv0DoNcA+BehoaF6vR4T0AHi
 <text x="118.00" y="60.80" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">J. Jung et al., Nat. Commun. <tspan font-weight="bold">6</tspan>, 6308 (2015)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="32.76" y="66.78" width="94.48" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="35.26" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">the structure matters</tspan>: it sets the local stacking between the layers</text>
+<rect x="35.71" y="66.78" width="88.58" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="38.21" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">structure</tspan></text>
+<g id="eq100" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,50.8720,68.7682)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(4.76,5.647)">
+<path d="M 8.3125 -2.296875 C 7.765625 -1.875 7.5 -1.46875 7.421875 -1.328125 C 6.96875 -0.640625 6.890625 -0.015625 6.890625 -0.015625 C 6.890625 0.109375 7.015625 0.109375 7.09375 0.109375 C 7.25 0.109375 7.265625 0.09375 7.3125 -0.09375 C 7.53125 -1.0625 8.125 -1.90625 9.25 -2.359375 C 9.375 -2.40625 9.40625 -2.421875 9.40625 -2.5 C 9.40625 -2.5625 9.34375 -2.59375 9.328125 -2.609375 C 8.875 -2.765625 7.671875 -3.265625 7.296875 -4.9375 C 7.265625 -5.0625 7.25 -5.09375 7.09375 -5.09375 C 7.015625 -5.09375 6.890625 -5.09375 6.890625 -4.96875 C 6.890625 -4.953125 6.984375 -4.328125 7.390625 -3.65625 C 7.59375 -3.359375 7.890625 -3.015625 8.3125 -2.6875 L 0.90625 -2.6875 C 0.734375 -2.6875 0.546875 -2.6875 0.546875 -2.5 C 0.546875 -2.296875 0.734375 -2.296875 0.90625 -2.296875 Z M 8.3125 -2.296875 " />
+
+      </g>
+</g>
+
+</g>
+<text x="56.76" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">interlayer moiré potential</text>
+<g id="eq101" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,90.1358,68.7682)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(4.76,5.647)">
+<path d="M 8.3125 -2.296875 C 7.765625 -1.875 7.5 -1.46875 7.421875 -1.328125 C 6.96875 -0.640625 6.890625 -0.015625 6.890625 -0.015625 C 6.890625 0.109375 7.015625 0.109375 7.09375 0.109375 C 7.25 0.109375 7.265625 0.09375 7.3125 -0.09375 C 7.53125 -1.0625 8.125 -1.90625 9.25 -2.359375 C 9.375 -2.40625 9.40625 -2.421875 9.40625 -2.5 C 9.40625 -2.5625 9.34375 -2.59375 9.328125 -2.609375 C 8.875 -2.765625 7.671875 -3.265625 7.296875 -4.9375 C 7.265625 -5.0625 7.25 -5.09375 7.09375 -5.09375 C 7.015625 -5.09375 6.890625 -5.09375 6.890625 -4.96875 C 6.890625 -4.953125 6.984375 -4.328125 7.390625 -3.65625 C 7.59375 -3.359375 7.890625 -3.015625 8.3125 -2.6875 L 0.90625 -2.6875 C 0.734375 -2.6875 0.546875 -2.6875 0.546875 -2.5 C 0.546875 -2.296875 0.734375 -2.296875 0.90625 -2.296875 Z M 8.3125 -2.296875 " />
+
+      </g>
+</g>
+
+</g>
+<text x="96.03" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">electronic structure</text>
 </g>
 </svg>

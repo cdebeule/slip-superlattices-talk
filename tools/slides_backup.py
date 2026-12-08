@@ -45,14 +45,14 @@ def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075, ra
     ar = bot[k // 2 - 1]                                      # the atom r of layer 1
     X1, X2p, X2 = P(R, ar), P(R + D, ar), P(R + D, top[k // 2 - 1])
     f = sw / 0.45                                              # line widths scale with the arcs
-    g += arrow(*X1, *X2p, sw=0.3 * f, head=1.0 * f)            # D n
-    g += arrow(*X1, *X2, color="#7a7a7a", sw=0.25 * f, head=0.9 * f)   # Delta X between the atoms of the same label
+    g += arrow(*X1, *X2p, sw=0.42 * f, head=1.4 * f)           # D n (CDB, Dec 8, 21:08: larger arrows)
+    g += arrow(*X1, *X2, color="#7a7a7a", sw=0.36 * f, head=1.25 * f)  # Delta X between the atoms of the same label
     g += polyline(arc(R + D + 2.1 * f, ar, top[k // 2 - 1]), color=C["slip"], sw=0.35 * f)    # CDB, Dec 8: clear of
     for a in (ar, top[k // 2 - 1]):                                                          # the atom
         g += line(*P(R + D + 1.5 * f, a), *P(R + D + 2.7 * f, a), color=C["slip"], sw=0.35 * f)
     # tangent and normal at X1(r)
     t_ = (math.cos(ar), math.sin(ar))
-    g += arrow(X1[0], X1[1], X1[0] + 6.5 * f * t_[0], X1[1] + 6.5 * f * t_[1], sw=0.25 * f, head=0.8 * f)
+    g += arrow(X1[0], X1[1], X1[0] + 6.5 * f * t_[0], X1[1] + 6.5 * f * t_[1], sw=0.36 * f, head=1.2 * f)
     lab = lambda s, px, py, anchor="c", color=None: eq(s, px, py, ls, anchor, color=color)[0]
     g += lab(r"\bm X^1(\bm r)", X1[0] - 1.2 * f, X1[1] + 3.0 * f, "e")
     g += lab(r"\bm X^2(\bm r')", X2p[0] - 1.8 * f, X2p[1] - 2.0 * f, "e")
@@ -76,11 +76,11 @@ def stacking_derivation():
     cx, cw = columns(2, gutter=6)
     fs = SZ["body"]
     g = layer("figure", facing_figure(cx[0] - 4.0, 14.6, R=72.0, D=14.0, half=0.33, ra=0.85, sw=0.6, ls=fs)
-              + text(cx[0] - 4.0, 46.0, "the stacking is set by the atom", fs, anchor="middle")
-              + mixed(cx[0] - 4.0, 50.0, ["that faces ", ("$", r"\bm X^1(\bm r)"), " along the normal"], fs, "middle")[0])
+              + text(cx[0] - 4.0, 46.0, "local stacking: the atom of layer 2", fs, anchor="middle")   # CDB, Dec 8 (21:08):
+              + mixed(cx[0] - 4.0, 50.0, ["on the normal through ", ("$", r"\bm X^1(\bm r)")], fs, "middle")[0])  # not "faces"
     rows = [                                                   # CDB, Dec 8 (third pass): the long equations split
         (7.4, ["atoms:"], [("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
-        (14.4, ["facing atom:"], [("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}")]),
+        (14.4, ["on the normal:"], [("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}")]),
         (19.6, None, ["normal ", ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
         (26.8, ["expand:"], [("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i")]),
         (32.0, None, ["tangents ", ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
@@ -147,27 +147,32 @@ def interlayer():
     bul = lambda y, parts: mixed(x, y, ["•  "] + parts, fs)[0]
     g = layer("setup", bul(7.2, ["extends the continuum model of Vafek and Kang to bent layers: pure out-of-plane, layers at ",
                                  ("$", r"\bar h\pm h_0/2")])
-              + bul(14.6, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
-              + mixed(x + 12.0, 22.4, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
+              + bul(13.8, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
+              + mixed(x + 12.0, 21.2, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
                                            r"t\big(\bm y+[h_0+\bar h(\bm r+\tfrac{\bm y}2)-\bar h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
                       fs)[0]
-              + bul(30.6, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
+              + bul(28.8, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
                                                   r"\partial_z^2t_0"), ",  ", ("$", r"t_0=t(\bm y+h_0\hat{\bm z})")])
-              + bul(37.8, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), "), to second order:"]))
-    box1, _, bh1 = eqbox_mixed(80, 45.2, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
-                                          ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
-                                                r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=2.2)
-    box2, _, bh2 = eqbox_mixed(80, 69.0, ["isotropic hopping, first order:  ",
-                                          ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,(\nabla\bar h\cdot\nabla_{\bm y})\,t"),
-                                          "  ⇒  ", ("$", r"T(\bm\phi)\to T(\bm\phi+h_0\nabla\bar h)")], padx=4.0, pady=2.2)
+              + bul(35.4, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), "), to second order:"]))
+    yb1, yb2 = 42.4, 70.2                                     # the two boxes
+    box1, _, bh1 = eqbox_mixed(80, yb1, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
+                                         ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
+                                               r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=2.2)
+    box2, _, bh2 = eqbox_mixed(80, yb2, ["isotropic hopping, first order:  ",
+                                         ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,(\nabla\bar h\cdot\nabla_{\bm y})\,t"),
+                                         ("$", r"\;\Rightarrow\;T(\bm\phi)\to T(\bm\phi+h_0\nabla\bar h)")], padx=4.0, pady=2.2)
     g += layer("Bernal", box1)
-    # CDB, Dec 8 (17:27): the coefficients without a bullet, from the left edge of the text, centered between the boxes
-    y_mid = ((45.2 + bh1 / 2) + (69.0 - bh2 / 2)) / 2
-    co = (mixed(x, y_mid - 1.6, [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"),
-                                 ",   ", ("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
-                                               r"\partial_z^2t(\bm a+h_0\hat{\bm z})")], fs)[0]
-          + mixed(x, y_mid + 4.2, [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
-                                         r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")], fs)[0])
+    # CDB, Dec 8 (17:27): the coefficients without a bullet, from the left edge of the text, between the boxes; CDB, Dec 8
+    # (21:08): one per line, with their orders of magnitude (alpha1 ~ (3/2) w K h0 = gamma1 K h0/2, w = gamma1/3; the
+    # first-order box: a slope is a stacking shift h0 grad hbar)
+    y0, y1 = yb1 + bh1 / 2, yb2 - bh2 / 2
+    ys = [y0 + 4.6 + 5.4 * k for k in range(3)]                # evenly spaced
+    co = (mixed(x, ys[0], [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"
+                                  r"\approx\gamma_1Kh_0/2\sim1"), " eV"], fs)[0]
+          + mixed(x, ys[1], [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+                                  r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")], fs)[0]
+          + mixed(x, ys[2], [("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
+                                  r"\partial_z^2t(\bm a+h_0\hat{\bm z})"), ",   ", ("$", r"\gamma_1\approx0.4"), " eV"], fs)[0])
     g += layer("coefficients", co)
     g += layer("first order", box2)
     save("interlayer", g)
@@ -213,6 +218,11 @@ def suspended_backup(system):
     for p in present:
         leg += rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15, fill=PHASE[p][1]) + text(lx + 4.0, ly, PHASE[p][0], SZ["small"])
         lx += 4.0 + textwidth(PHASE[p][0], SZ["small"]) + 4.0
+    if min(k[0] for k in data) > 0:                          # CDB, Dec 8 (21:08): the hatched angles, not computed
+        from slides2 import hatch
+        leg += hatch(lx, ly - 2.0, 3.0, 2.4, step=0.7) + rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15)
+        leg += text(lx + 4.0, ly, "not computed", SZ["small"])
+        lx += 4.0 + textwidth("not computed", SZ["small"]) + 4.0
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>'
 )
@@ -344,7 +354,8 @@ def models():
     for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
         g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"])  # blocks under the schematic's ends
                    + "".join(mixed(x, 58.6 + 3.8 * j, ["•  " + r], SZ["label"])[0] for j, r in enumerate(rows)))
-    g += layer("message", keybox(80, 69.8, [("moiré bilayers", "b"), (": both layers relax → generalized Peierls–Nabarro;  ", ""),
+    g += layer("message", keybox(80, 69.8, [("moiré bilayers", "b"), (": both layers relax", ""), ("$", r"\;\rightarrow\;"),
+                                            ("generalized Peierls–Nabarro;  ", ""),   # the arrow in LaTeX: not in Noto Sans
                                             ("$", r"\ell\sim6"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
     refs = [[("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. ", ""),
              ("59", "b"), (", 256 (1947)", "")],                 # CDB, Dec 8: Peierls and Nabarro on one line

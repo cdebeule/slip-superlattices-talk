@@ -1,7 +1,10 @@
 """suspended_maps.py: the raster figures of the free-standing moirés, from the fields that MoireRelaxBuckling's
 studies/Suspended-TBG/Export-Fields.jl writes (fields/<system>_<theta>_<box>.bin): maps of the mid-surface height hbar,
 and 3D views of the two layers in the style of the title slide (top layer colored by the stacking energy).
-Usage: python3 tools/suspended_maps.py [FIELDS_FOLDER]; writes figures/suspended/*.png."""
+Usage: python3 tools/suspended_maps.py [FIELDS_FOLDER] [views]; writes figures/suspended/*.png ("views": the 3D views
+only). The fields of the 3D views are kept in tools/data/suspended/fields (xz-compressed, CDB, Dec 8: "save the data if
+you need to replot"), so the views can be remade without the study's folder. CDB, Dec 8 (21:08): the 3D views in the
+talk's stacking-energy palette (svgkit.ENERGY); the poster-palette views are kept in figures/suspended/poster_palette."""
 import json
 import os
 import pathlib
@@ -11,15 +14,24 @@ import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FIELDS = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
+ARGS = [a for a in sys.argv[1:] if a != "views"]
+FIELDS = pathlib.Path(ARGS[0] if ARGS else
                       os.environ.get("SUSPENDED_FIELDS", "/home/claude/moirerelaxbuckling/studies/Suspended-TBG/fields"))
+KEPT = ROOT / "tools" / "data" / "suspended" / "fields"     # the fields of the 3D views, xz-compressed
 OUT = ROOT / "figures" / "suspended"
-ENERGY = np.array([[0xff, 0xff, 0xff], [0xf4, 0xe0, 0xb5], [0xe3, 0xb6, 0x6c], [0xc8, 0x91, 0x3f]], float) / 255
+sys.path.insert(0, str(ROOT / "tools"))
+from svgkit import ENERGY as _ENERGY                       # noqa: E402  (the talk's palette, as the 2D maps)
+ENERGY = np.array([[int(c[k:k + 2], 16) for k in (1, 3, 5)] for c in _ENERGY], float) / 255
 CELLS = {1.0: "1x1", 2.0: "2x1", 3.0: "sqrt3"}
 
 
 def load(system, theta, box):
-    raw = (FIELDS / f"{system}_{theta:.2f}_{box}.bin").read_bytes()
+    name = f"{system}_{theta:.2f}_{box}.bin"
+    if (FIELDS / name).exists():
+        raw = (FIELDS / name).read_bytes()
+    else:                                                    # the kept copy
+        import lzma
+        raw = lzma.decompress((KEPT / f"{name}.xz").read_bytes())
     n = int(np.frombuffer(raw[:8], np.int64)[0])
     x0, x1, Lnm, th, cell = np.frombuffer(raw[8:48], np.float64)
     hb, h1, h2, E = np.frombuffer(raw[48:], np.float32).reshape(4, n, n).astype(float)   # [y, x]
@@ -263,12 +275,13 @@ VIEW = {"fixed": {"tbg": 1.0, "ghbnsc": 0.0}, "free": {"tbg": 1.0, "ghbnsc": 0.0
 
 if __name__ == "__main__":
     meta = {}
-    for system, thetas in MAPS.items():
-        for th in thetas:
-            for box in ("free", "iso", "fixed"):
-                m = hbar_map(system, th, box)
-                meta[m["name"]] = m
-    (OUT / "maps.json").write_text(json.dumps(meta, indent=1))
+    if "views" not in sys.argv[1:]:
+        for system, thetas in MAPS.items():
+            for th in thetas:
+                for box in ("free", "iso", "fixed"):
+                    m = hbar_map(system, th, box)
+                    meta[m["name"]] = m
+        (OUT / "maps.json").write_text(json.dumps(meta, indent=1))
     for box in ("fixed", "free"):                            # the 3D views of the main slide, on the energy bar's linear scale
         print(view_3d("tbg", VIEW[box]["tbg"], box, R=1.45, zx=5.0, elev=32, power=1.0))
         print(view_3d("ghbnsc", VIEW[box]["ghbnsc"], box, R=1.3, zx=4.0, elev=36, power=1.0))

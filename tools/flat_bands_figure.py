@@ -103,7 +103,8 @@ body += band_panel(9.0 + bw + gap, 4.0, bw, bh, *res[tm], "magic angle: flat ban
 body += (f'<text transform="translate(2.2,{4.0 + bh / 2:.2f}) rotate(-90)" font-family="Noto Sans" '
          f'font-size="{sk.SZ["label"]}" text-anchor="middle">energy (meV)</text>')
 body += bz_panel(xr + 14.0, 12.0, 7.4)
-body += sk.text(xr + 26.0, 11.4, "moiré", sk.SZ["label"]) + sk.text(xr + 26.0, 14.3, "Brillouin zone", sk.SZ["label"])
+body += sk.text(xr + 26.0, 10.6, "moiré", sk.SZ["label"]) + sk.text(xr + 26.0, 13.5, "Brillouin zone", sk.SZ["label"])
+body += sk.axes_icon(xr + 26.6, 20.2, 3.2, labels=(r"k_x", r"k_y"))       # CDB, Dec 8 (21:08): reciprocal space
 body += width_panel(xr, 26.0, 44.0, 4.0 + bh - 26.0)
 out = sk.ROOT / "figures" / "tbg_flat_bands.svg"
 out.write_text(sk.document(body, round(Wtot, 2), round(Htot, 2), "tbg_flat_bands"))

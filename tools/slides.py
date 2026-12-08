@@ -4,7 +4,7 @@ Part 1 (title, acknowledgments, outline and dividers, introduction) and shared h
 Grid: content between x = 8 and 152 mm; boxes 0.15 mm; key messages at 3.0 mm in boxes of one height."""
 import pathlib
 
-from svgkit import (CORNER, BOX, C, KEYBOX, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
+from svgkit import (CORNER, BOX, C, KEYBOX, MARGIN, SZ, W, arrow, axes_icon, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
                     mixed, own, placeholder, rect, text, textwidth)
 from svgkit import cite as _cite
 
@@ -110,13 +110,14 @@ def stacking_colorbar(x, y, h=26.0, w=2.2):
     armchair line: SP at 3.06, AA at 17.62 meV/cell)"""
     import csv
     import numpy as np
-    from svgkit import DATA, ENERGY_POSTER, energy_color
+    from svgkit import DATA, ENERGY, energy_color
     rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
     sc = np.array([float(r["s_A"]) for r in rows]); gc = np.array([float(r["gamma_meV_per_cell"]) for r in rows])
     e_aa, e_sp = float(gc[0]), float(np.interp(1.5 * 2.46 / np.sqrt(3), sc, gc))
     n = 60
     g = "".join(f'<rect x="{x:.3f}" y="{y + h - h * (i + 1) / n:.3f}" width="{w}" height="{h / n + 0.05:.3f}" '
-                f'fill="{energy_color((i + 0.5) / n, ENERGY_POSTER)}"/>' for i in range(n))   # the 3D image's scale
+                f'fill="{energy_color((i + 0.5) / n, ENERGY)}"/>' for i in range(n))   # the 3D image's scale (CDB, Dec 8,
+                                                                                            # 21:08: the talk's palette)
     g += rect(x, y, w, h)
     g += text(x + w / 2, y - 5.2, [("layer", "b")], SZ["label"], anchor="middle")
     g += text(x + w / 2, y - 2.2, [("stacking", "b")], SZ["label"], anchor="middle")
@@ -189,9 +190,9 @@ def acknowledgments():
 # ------------------------------------------------------------------ outline and dividers (new layout)
 PARTS = [
     ("introduction", "what are moiré materials and why are they interesting"),
-    ("moiré gives bending", "a membrane Peierls–Nabarro theory of buckled graphene on hBN"),
+    ("moiré gives bending", "a membrane Peierls–Nabarro theory of buckling in moiré materials"),   # CDB, Dec 8 (21:08)
     ("bending gives moiré", "stretch or slip: slip superlattices"),
-    ("outlook: electronic properties", "electronic theory of deformed bilayer graphene, and the moiré tunneling"),
+    ("outlook: electronic properties", "electronic theory of deformed bilayer graphene"),   # CDB, Dec 8 (21:08)
 ]                                                           # CDB, Dec 8: part 4 as it now is (no experiments slides)
 
 
@@ -241,7 +242,8 @@ def patterns():
     from PIL import Image
     cx, _ = columns(3)                                     # 30, 80, 130
     yc = 24.6                                              # the centers of the grids (CDB, Dec 8: all lower)
-    g = text(80, 6.6, [("a ", ""), ("moiré", "b"), (" is a visual interference pattern", "")], SZ["body"], anchor="middle")
+    g = text(80, 6.6, [("a ", ""), ("moiré", "b"), (" is a visual interference pattern", "")], SZ["key"],
+             anchor="middle")                              # CDB, Dec 8 (21:08): larger
     g += grid(cx[0], yc) + grid(cx[1], yc, angle=10.0)
     g += grid(cx[2], yc, n=24) + grid(cx[2], yc, n=24, angle=10.0)
     xp, xe = (cx[0] + cx[1]) / 2, (cx[1] + cx[2]) / 2      # + and =
@@ -318,6 +320,9 @@ def moire(n):
     ya = yb - 1.75 * ah / 3 ** 0.5 - 1.1      # their arrows, on one line
     g = layer("twist", fig(f"twist_moire{st}", cx[0], top, 40)
               + caption(cx[0], yc, "twist", [["identical layers, angle ", ("$", r"\theta")]], SZ["body"]))
+    # CDB, Dec 8 (21:08): real space, once: x along the zigzag direction of every lattice, in the empty lower-left
+    # corner of the first hexagon's box
+    g += layer("axes", axes_icon(cx[0] - 18.6, top + fh - 1.0, 4.0, size=SZ["body"]))
     if n >= 2:
         g += layer("graphene", micro_cell(18.0, yb, ag, ("#000000", "#000000"), [("$", r"a\approx0.25"), " nm"],
                                           "graphene", ya, yt))
@@ -365,17 +370,25 @@ def flatbands(n):
 
 
 # ------------------------------------------------------------------ frame 2: quantum phases in moire materials
-COLS = [   # (heading: the material, subheading: its phases, panel from figures/papers, citations: the panel's first)
+COLS = [   # (heading: the material, subheading: its phases, panel from figures/papers, citations: the panel's first,
+           # underlined; CDB, Dec 8 (21:08): one paper per line, so the third column fits in four lines)
     ("twisted bilayer graphene", "correlated insulators and superconductivity", "cao2018_sc.png",
-     [[("Y. Cao et al., Nature ", ""), ("556", "b"), (", 43 and 80 (2018)", "")]]),
+     [[("Y. Cao et al., Nature ", ""), ("556", "b"), (", 43 (2018)", "")],
+      [("Y. Cao et al., Nature ", ""), ("556", "b"), (", 80 (2018)", "")]]),
     ("TMD heterobilayers", "Hubbard physics: Mott and Wigner crystal states", "regan2020_odrc.png",
      [[("E. C. Regan et al., Nature ", ""), ("579", "b"), (", 359 (2020)", "")],
       [("Y. Tang et al., Nature ", ""), ("579", "b"), (", 353 (2020)", "")]]),
-    ("twisted MoTe₂, graphene on hBN", "quantum and fractional anomalous Hall effects", "lu2024_fqah.png",
+    ("twisted MoTe₂, graphene on hBN", "integer and fractional quantum anomalous Hall", "lu2024_fqah.png",
      [[("Z. Lu et al., Nature ", ""), ("626", "b"), (", 759 (2024)", "")],
-      [("J. Cai et al., Nature ", ""), ("622", "b"), (", 63 (2023); H. Park et al., Nature ", ""), ("622", "b"), (", 74 (2023)", "")],
+      [("J. Cai et al., Nature ", ""), ("622", "b"), (", 63 (2023)", "")],
+      [("H. Park et al., Nature ", ""), ("622", "b"), (", 74 (2023)", "")],
       [("M. Serlin et al., Science ", ""), ("367", "b"), (", 900 (2020)", "")]]),
 ]
+# CDB, Dec 8 (21:08): our own y label in words beside the panels whose axis is not self-explanatory. Regan et al., Fig. 2a:
+# the optically detected resistance and capacitance (ODRC) signal, the change of the WSe2 exciton reflectance (Delta OC)
+# when an ac gate voltage charges the moire region; it dips where charging is suppressed: the insulating states at
+# n/n0 = 1/3, 2/3 and 1 (the dashed lines)
+YLABELS = {"regan2020_odrc.png": "charging (optical)"}
 
 
 def paper(name, cx, y, height=None, width=None):
@@ -427,10 +440,20 @@ def phases(n):
              + text(x, ys, sub, SZ["label"], anchor="middle")
              + paper(png, x, tops[i], height=h)[0])
         c += "".join(text(x, yc + 2.4 * j, r, SZ["cite"], anchor="middle", color=C["cite"]) for j, r in enumerate(refs))
+        wu = textwidth(refs[0], SZ["cite"])                   # the panel's source, underlined (CDB, Dec 8, 21:08)
+        c += line(x - wu / 2, yc + 0.45, x + wu / 2, yc + 0.45, color=C["cite"], sw=0.13)
+        if png in YLABELS:                                    # our own y label, left of the panel, centered on its frame
+            f0, f1 = FRAMES[png]
+            h0 = Image.open(FG / "papers" / png).size[1]
+            yl = tops[i] + (f0 + f1) / 2 / h0 * h
+            c += (f'<text transform="translate({x - w / 2 - 1.3:.2f},{yl:.2f}) rotate(-90)" font-family="Noto Sans" '
+                  f'font-size="{SZ["label"]}" text-anchor="middle">{YLABELS[png]}</text>')
         g += layer(head, c)
     if n == 3:
-        g += layer("platform", keybox(80, 64.2, [("moiré bands", "b"), (": a platform for correlations, topology and "
-                                                                       "quantum geometry", "")])[0])
+        ylast = yc + 2.4 * (max(len(r) for *_, r in COLS) - 1)  # the last line of citations
+        yk = (ylast + 1.0 + CORNER["bottom"] - 2.0) / 2           # the box halfway to the reviews (CDB, Dec 8, 21:08: lower)
+        g += layer("platform", keybox(80, yk, [("moiré bands", "b"), (": a platform for correlations, topology and "
+                                                                     "quantum geometry", "")])[0])
         reviews = [("reviews: E. Y. Andrei et al., Nat. Rev. Mater. ", ""), ("6", "b"), (", 201 (2021); K. F. Mak and "
                    "J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022); Natl. Sci. Rev. ", ""), ("13", "b"),
                    (", nwag069 (2026)", "")]
@@ -446,18 +469,21 @@ FRAMES = {"cao2018_sc.png": (63.5, 547.0),                  # the plot frame's t
 # ------------------------------------------------------------------ frame 3: lattice relaxation
 def relax(n):
     """CDB, Dec 8 (after the first mock's spacing): rigid and relaxed side by side, the stacking energy larger on the
-    right (no reference: the curve is well known). The relaxed map (MoireRelax, 0.5 deg) marks the local rotation:
-    ~3.6 theta at AA (twists more), ~0.24 theta in the AB and BA domains (untwist). Below: the message as bullets on
-    the left, with Alden et al.'s PNAS (the AB/BA domains of bilayer graphene) on the baseline of Yoo et al.'s dark field
-    on the right. CDB, Dec 8 (17:23): the slide opens with "there is a slight wrinkle to this story ..." (after the
-    platform box of the phases slide), so the maps are a little smaller; the bullets further right and up, their block
-    as tall as the dark-field panel."""
-    top, ms = 10.8, 28.0                                     # headings; map width
+    right (no reference: the curve is well known). The relaxed map (MoireRelax, 0.5 deg) marks the local rotation at
+    every AA, AB and BA site: ~3.6 theta at AA (twists more, red), ~0.24 theta in the AB and BA domains (untwist, blue),
+    and the line under its equation says so in the same colors. Below: the message as bullets on the left, with Alden
+    et al.'s PNAS (the AB/BA domains of bilayer graphene: shear walls 6.2 +- 0.6 nm wide) on the baseline of Yoo et
+    al.'s dark-field TEM (Fig. 1d: the graphene diffraction peak g = 10-10 selected) on the right.
+    CDB, Dec 8 (21:08): the opening line further from the content; u_l defined (the displacement field of layer l by
+    relaxation; for a twist u2 - u1 is nearly a pure curl, z x grad chi, as the arrows show); Yoo et al.'s panel larger,
+    with its technique; the bullets as one block, the citation under it."""
+    from figures import TWIST_MORE, UNTWIST
+    top, ms = 12.0, 28.0                                     # headings; map width
     xr, xd, xe = 26.0, 67.0, 122.0                           # rigid, relaxed, stacking energy
     ym = top + 2.6
     _, mh = figsize("twist_moire_stackings", ms)
     ye = ym + mh + 4.4                                       # the equations
-    g = layer("wrinkle", text(80, 5.4, [("there is a slight wrinkle to this story …", "i")], SZ["key"], anchor="middle"))
+    g = layer("wrinkle", text(80, 3.8, [("there is a slight wrinkle to this story …", "i")], SZ["key"], anchor="middle"))
     g += layer("rigid moiré", text(xr, top, [("rigid", "b")], SZ["body"], anchor="middle")
                + fig("twist_moire_stackings", xr, ym, ms)
                + mixed(xr, ye, [("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r")], SZ["body"], "middle")[0])
@@ -469,20 +495,27 @@ def relax(n):
                    + fig("twist_moire_relaxed", xd, ym, ms)
                    + mixed(xd, ye, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)")],
                            SZ["body"], "middle")[0]
-                   + text(xd, ye + 3.8, "AB and BA untwist, AA twists more", SZ["label"], anchor="middle",
-                          color=C["slip"]))
+                   + text(xd, ye + 4.8, [("AB and BA untwist", "", UNTWIST), (", ", ""), ("AA twists more", "", TWIST_MORE)],
+                          SZ["label"], anchor="middle"))
     if n >= 3:
-        yt, yh, xy = ye + 10.2, 14.4, 120.0                  # Yoo et al.: top, height, center
+        yh = 15.4                                            # Yoo et al.: height (CDB, Dec 8, 21:08: a little larger)
+        yt = ye + 10.6                                       # its top
+        xy = 152.0 - yh * 4.158 / 2                          # its center: the panel ends at the right margin
         yoo, wy, hy = paper("yoo2019_df.jpg", xy, yt, height=yh)
-        c = (yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, yt + hy + 2.6, lab, SZ["small"], anchor="middle")
-                           for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
-             + cite(xy, yt + hy + 5.4, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
-        rows = [["•  ", ("relaxation", "b"), ": AB/BA domains and walls"],
-                ["•  walls: partial dislocations, ", ("$", r"\sim6"), " nm wide"],
+        yc = yt + hy + 5.4                                   # the citations' baseline
+        c = (text(xy, yt - 1.4, "dark-field TEM", SZ["label"], anchor="middle")
+             + yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, yt + hy + 2.4, lab, SZ["small"], anchor="middle")
+                             for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
+             + cite(xy, yc, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
+        rows = [["•  ", ("relaxation", "b"), ": atomic displacements ", ("$", r"\bm u_l(\bm r)"), " of layer ", ("$", "l")],
+                ["•  twist: ", ("$", r"\bm u_2-\bm u_1\simeq\hat{\bm z}\times\nabla\chi"), ", a pure curl"],
+                ["•  AB/BA domains, walls ", ("$", r"\sim6"), " nm wide: partial dislocations"],
                 ["•  below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
-        xb = 14.0                                            # CDB, Dec 8 (17:23): right and up, as tall as the panel
-        c += "".join(mixed(xb, yt + 2.0 + 5.4 * j, r, SZ["body"])[0] for j, r in enumerate(rows))
-        c += cite(xb + textwidth("•  ", SZ["body"]), yt + hy + 5.4, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
+        xb, dyb = 12.0, (yc - yt - 2.4) / len(rows)          # the block from the panel's top to the citations
+        c += "".join(mixed(xb, yt + 2.4 + dyb * j, r, SZ["body"])[0] for j, r in enumerate(rows))
+        c += cite(xb + textwidth("•  ", SZ["body"]), yc, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
+        for r in rows:
+            assert xb + mixed(0, 0, r, SZ["body"])[1] < xy - wy / 2 - 3.0, r
         g += layer("experiment and message", c)
     save(f"relax-{n}", g)
 
@@ -513,14 +546,17 @@ def relaxbands(n):
               + layer("gaps", gaps)
               + cite(cx[0], top + ph_h + 4.2, "N. N. T. Nam and M. Koshino", "PRB", "96", "075311 (2017)", "middle"))
     if n >= 2:
-        jg, wj, hj = paper("jung2015_gap.png", cx[1], top, height=ph_h)
+        wj = ph_h * 485.0 / 634.0                            # CDB, Dec 8 (21:08): the plot frame (columns 86.5 to 479 of
+        xj = cx[1] - wj * ((86.5 + 479.0) / 2 / 485.0 - 0.5)   # the 485-pixel panel) centered on the column, under its
+        jg, wj, hj = paper("jung2015_gap.png", xj, top, height=ph_h)   # headings and over its citation
         g += layer("graphene on hBN",
                    text(cx[1], 5.6, [("graphene on hBN", "b")], SZ["body"], anchor="middle")
                    + text(cx[1], 10.2, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
                    + jg
                    + cite(cx[1], top + ph_h + 4.2, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
-        g += layer("message", keybox(80, 69.6, [("the structure matters", "b"),           # CDB, Dec 8 (17:23)
-                                                (": it sets the local stacking between the layers", "")])[0])
+        arrow_ = ("$", r"\;\rightarrow\;")
+        g += layer("message", keybox(80, 69.6, [("structure", "b"), arrow_, "interlayer moiré potential", arrow_,
+                                                "electronic structure"])[0])          # CDB, Dec 8 (21:08)
     save(f"relaxbands-{n}", g)
 
 

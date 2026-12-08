@@ -70,9 +70,9 @@
 
 </g>
 <line x1="42.718" y1="11.225" x2="42.718" y2="22.935" stroke="#000000" stroke-width="0.3" stroke-linecap="round" stroke-dasharray="0.5,0.6"/>
-<line x1="43.918" y1="22.935" x2="51.082" y2="22.935" stroke="#b30000" stroke-width="0.4" stroke-linecap="butt"/>
-<polygon points="52.282,22.935 51.082,23.415 51.082,22.455" fill="#b30000"/>
-<polygon points="42.718,22.935 43.918,22.455 43.918,23.415" fill="#b30000"/>
+<line x1="44.218" y1="22.935" x2="50.782" y2="22.935" stroke="#b30000" stroke-width="0.5" stroke-linecap="butt"/>
+<polygon points="52.282,22.935 50.782,23.535 50.782,22.335" fill="#b30000"/>
+<polygon points="42.718,22.935 44.218,22.335 44.218,23.535" fill="#b30000"/>
 <path d="M42.718 15.625L42.876 15.622L43.034 15.614L43.192 15.599L43.350 15.579L43.506 15.554L43.662 15.522L43.816 15.486L43.969 15.443L44.120 15.395L44.269 15.342L44.417 15.284L44.562 15.220L44.705 15.151L44.845 15.076L44.982 14.997L45.117 14.913L45.248 14.824L45.376 14.731L45.501 14.633" fill="none" stroke="#000000" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="eq7" transform="matrix(0.46178611111111106,0,0,0.46178611111111106,42.4239,15.2414)" stroke="#ffffff" stroke-width="1.949" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.309" textext:alignment="middle center" textext:jacobian_sqrt="0.46178611111111106">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">

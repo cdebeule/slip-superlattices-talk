@@ -66,16 +66,22 @@ def honeycomb_path(a, R, theta=0.0, scale=1.0, c=(0.0, 0.0), o=(0.0, 0.0)):
     return "\n".join("".join(d[i:i + 40]) for i in range(0, len(d), 40))      # no long lines
 
 
-# exaggerated, so that the moire shows. CDB, Dec 8: AA at the center of the hexagon. Both moirés have the period L = 16 mm
-# (twist 6 deg, mismatch 11.7 %), so the six neighboring AA sites sit inside the corners (circumradius R = 20 mm) and the
-# AB and BA sites around the center AA on a ring of radius L/sqrt3; the twist moiré is turned by 90 deg from its
-# lattices, so its lattices are turned by PHI0 = 90 deg to put its AA sites at the corners too (90 rather than 30 deg: AB above
-# and BA below the center in both moirés)
+# exaggerated, so that the moire shows. CDB, Dec 8: AA at the center of the hexagon. CDB, Dec 8 (21:08): x along the
+# zigzag direction in every figure (the lattice vector a1 = a x), so the two moirés are no longer drawn alike: the
+# mismatch moiré is parallel to its lattices (g = eps G) and its six neighboring AA sites sit inside the corners of the
+# flat-top hexagon (circumradius R = 20 mm, period L = 16 mm, mismatch 11.7 %), while the twist moiré is turned by 90 deg
+# from its lattices (g = theta z x G), so its AA sites sit at the middles of the edges (period sqrt3 R/2 = 17.3 mm,
+# twist 5.5 deg); the AB and BA sites lie on a ring of radius L/sqrt3 around the center AA. The period arrow points to
+# a neighboring AA site: along x (zigzag) for the mismatch, along y (armchair) for the twist.
 MOIRE = dict(R=20.0, L=16.0, theta=math.radians(6.0))
 MOIRE["a"] = 2 * MOIRE["L"] * math.sin(MOIRE["theta"] / 2)            # 1.67 mm
 MOIRE["eps"] = MOIRE["a"] / (MOIRE["L"] - MOIRE["a"])                  # L = a (1 + eps)/eps
-PHI0 = {"twist": math.radians(90.0), "mismatch": 0.0}
+MOIRE["L_twist"] = S3 / 2 * MOIRE["R"]                                 # the AA sites at the middles of the edges
+MOIRE["theta"] = 2 * math.asin(MOIRE["a"] / (2 * MOIRE["L_twist"]))    # 5.5 deg
+PHI0 = {"twist": 0.0, "mismatch": 0.0}                                  # both lattices with x along zigzag
+L_DIR = {"twist": math.pi / 2, "mismatch": 0.0}                         # the direction of the period arrow
 SW_LATTICE = 0.15                                                       # the bonds
+TWIST_MORE, UNTWIST = C["slip"], C["nitrogen"]                          # the rotation arrows of the relaxed moiré
 
 
 def moire_g(kind):
@@ -90,16 +96,16 @@ def moire_g(kind):
 
 
 def moire_lattice(kind):
-    """the moire lattice vectors (mm) dual to g_1, g_2, and the period vector L drawn on the figure (along x: from
-    the AA site at the center to the one in the right corner)"""
+    """the moire lattice vectors (mm) dual to g_1, g_2, and the period vector L drawn on the figure, from the AA site
+    at the center to a neighboring one along L_DIR[kind]"""
     g, _ = moire_g(kind)
     M = np.array([g[0], g[1]])
     Lm = 2 * np.pi * np.linalg.inv(M)                    # columns: L1, L2 with g_i . L_j = 2 pi delta_ij
     L1, L2 = Lm[:, 0], Lm[:, 1]
     cands = [L1, L2, L1 + L2, L1 - L2, -L1, -L2, -L1 - L2, L2 - L1]
     cands = [v for v in cands if abs(np.linalg.norm(v) - min(np.linalg.norm(L1), np.linalg.norm(L2))) < 1e-6]
-    target = 0.0
-    Lv = min(cands, key=lambda v: abs(math.atan2(v[1], v[0]) - target))
+    target = L_DIR[kind]
+    Lv = min(cands, key=lambda v: abs(math.remainder(math.atan2(v[1], v[0]) - target, 2 * math.pi)))
     return L1, L2, Lv
 
 
@@ -153,14 +159,18 @@ def _dist_to_segment(p, a, b):
 
 
 def label_sites(kind, R, o):
-    """where AA, AB and BA are written: AA at the center, AB and BA on the ring of radius L/sqrt3 around it, straight
-    above and below the center (which of the two is AB follows from stacking_sites)"""
+    """where AA, AB and BA are written: AA at the center, AB and BA on the ring of radius L/sqrt3 around it, on the
+    line through the center across the period arrow (above and below the center for the mismatch, left and right of
+    it for the twist; which of the two is AB follows from stacking_sites)"""
     sites = stacking_sites(kind, R, o)
-    r = MOIRE["L"] / S3
+    _, _, Lv = moire_lattice(kind)
+    r = float(np.linalg.norm(Lv)) / S3
+    n = np.array([-Lv[1], Lv[0]]) / np.linalg.norm(Lv)              # across the period arrow
     out = {"AA": min(sites["AA"], key=lambda q: math.hypot(q[0] - o[0], q[1] - o[1]))}
     for name in ("AB", "BA"):
         out[name] = next(q for q in sites[name]
-                         if abs(math.hypot(q[0] - o[0], q[1] - o[1]) - r) < 0.3 and abs(q[0] - o[0]) < 0.3)
+                         if abs(math.hypot(q[0] - o[0], q[1] - o[1]) - r) < 0.3
+                         and abs(abs(n[0] * (q[0] - o[0]) + n[1] * (q[1] - o[1])) - r) < 0.3)
     return out
 
 
@@ -188,8 +198,12 @@ def moire(kind, stackings=False):
     p0, p1 = o, (o[0] + Lv[0], o[1] + Lv[1])
     q0, q1 = (c[0] + p0[0], c[1] - p0[1]), (c[0] + p1[0], c[1] - p1[1])
     body += arrow(*q0, *q1, color=C["period"], sw=0.55, head=1.6)
-    mx = q0[0] + 0.62 * (q1[0] - q0[0])
-    body += text(mx, q0[1] - 1.4, [("L", "bi")], 3.0, anchor="middle", color=C["period"], halo=0.6)
+    if abs(q1[1] - q0[1]) < 1e-6:                          # along x: the label above the arrow
+        mx = q0[0] + 0.62 * (q1[0] - q0[0])
+        body += text(mx, q0[1] - 1.4, [("L", "bi")], 3.0, anchor="middle", color=C["period"], halo=0.6)
+    else:                                                  # along y: the label to the right of it
+        my = q0[1] + 0.62 * (q1[1] - q0[1])
+        body += text(q0[0] + 1.3, my + 1.05, [("L", "bi")], 3.0, anchor="start", color=C["period"], halo=0.6)
     if stackings:
         for name, p in label_sites(kind, R, o).items():
             body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
@@ -210,8 +224,9 @@ def relaxed_fields(path=None):
     return dict(theta=th, xs=xs, V=V, ux=ux, uy=uy, lo=lo, hi=hi)
 
 
-def rot_arrow(cx, cy, r, ccw, color, sw=0.32, gap=70.0, head=1.0):
-    """a circular arrow around (cx, cy), SVG coordinates (y down); ccw: counterclockwise on the page"""
+def rot_arrow(cx, cy, r, ccw, color, sw=0.32, gap=70.0, head=1.0, halo=0.0):
+    """a circular arrow around (cx, cy), SVG coordinates (y down); ccw: counterclockwise on the page; halo: a white
+    edge (mm) around it, to keep it legible on a dark map"""
     a0 = 90.0 + gap / 2 if ccw else 90.0 - gap / 2
     a1 = a0 + (360.0 - gap) * (1 if ccw else -1)
     P = lambda a: (cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a)))
@@ -223,8 +238,13 @@ def rot_arrow(cx, cy, r, ccw, color, sw=0.32, gap=70.0, head=1.0):
     nrm = (-d[1], d[0])
     tri = [tip, (base[0] + 0.45 * head * nrm[0], base[1] + 0.45 * head * nrm[1]),
            (base[0] - 0.45 * head * nrm[0], base[1] - 0.45 * head * nrm[1])]
-    return (polyline(pts, color=color, sw=sw)
-            + f'<polygon points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in tri)}" fill="{color}"/>')
+    pp = " ".join(f"{x:.3f},{y:.3f}" for x, y in tri)
+    out = ""
+    if halo:
+        out += (polyline(pts, color="#ffffff", sw=sw + 2 * halo)
+                + f'<polygon points="{pp}" fill="#ffffff" stroke="#ffffff" stroke-width="{2 * halo:g}" '
+                  f'stroke-linejoin="round"/>')
+    return out + polyline(pts, color=color, sw=sw) + f'<polygon points="{pp}" fill="{color}"/>'
 
 
 def relaxed_moire(px=480):
@@ -302,11 +322,19 @@ def relaxed_moire(px=480):
              f'<path d="{bonds(f0 + t / 2, +1)}" fill="none" stroke="{C["top"]}" stroke-width="{SW_LATTICE}"/>')
     hexpts = [(c[0] + R * math.cos(math.radians(60 * k)), c[1] - R * math.sin(math.radians(60 * k))) for k in range(6)]
     body += polyline(hexpts, color="#555555", sw=0.25, closed=True)
+    # the local rotation of the relaxed stacking (MoireRelax, 0.5 deg) at every AA, AB and BA site with room for its
+    # arrow (CDB, Dec 8, 21:08): the local twist is ~3.6 theta at AA (counterclockwise, the sense of the twist: TWIST_MORE)
+    # and ~0.24 theta in the AB and BA domains (they untwist: UNTWIST)
+    ra = 3.2
+    inside = lambda q: S3 / 2 * R - max(q[0] * math.cos(math.radians(30 + 60 * k)) + q[1] * math.sin(math.radians(30 + 60 * k))
+                                        for k in range(6)) > ra + 0.6
+    for name, pts in stacking_sites("twist", R, o).items():
+        for p in pts:
+            if inside(p):
+                body += rot_arrow(c[0] + p[0], c[1] - p[1], ra, name == "AA", TWIST_MORE if name == "AA" else UNTWIST,
+                                  sw=0.42, head=1.35, halo=0.22)
     for name, p in label_sites("twist", R, o).items():
         body += text(c[0] + p[0], c[1] - p[1] + 0.85, [(name, "b")], 2.4, anchor="middle", halo=0.55)
-        # the local rotation of the relaxed stacking (MoireRelax, 0.5 deg): the local twist is ~3.6 theta at AA
-        # (counterclockwise, the sense of the twist) and ~0.24 theta in the AB and BA domains (they untwist)
-        body += rot_arrow(c[0] + p[0], c[1] - p[1], 3.2, name == "AA", C["slip"], sw=0.36, head=1.2)
     return write("twist_moire_relaxed", body, w, h)
 
 
@@ -435,13 +463,13 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     if kind == "flat":
         T, B = pair(0.375)
         xa = Xs(T[0]) + 3.2
-        body += arrow(xa, Ys(B[1]) - 1.0, xa, Ys(T[1]) + 1.0, sw=0.25, head=0.9, both=True)
+        body += arrow(xa, Ys(B[1]) - 0.8, xa, Ys(T[1]) + 0.8, sw=0.4, head=1.5, both=True)   # CDB, Dec 8 (21:08)
         body += eq(r"h_0", xa + 1.0, (Ys(T[1]) + Ys(B[1])) / 2, LS, "w")[0]
     else:
         T, B = pair(XK)
         corner = (Xs(T[0]), Ys(B[1]))
         body += line(Xs(T[0]), Ys(T[1]), *corner, sw=0.3, dash="0.5,0.6")
-        body += arrow(*corner, Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.4, head=1.2, both=True)
+        body += arrow(*corner, Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.5, head=1.5, both=True)
         # the tilt angle between the vertical and the pair, at the top atom
         ang_v, ang_p = math.atan2(1, 0), math.atan2(Ys(B[1]) - Ys(T[1]), Xs(B[0]) - Xs(T[0]))
         rr = 4.4
@@ -495,7 +523,7 @@ def make_all():
         moire(kind, stackings=True)
     relaxed_moire()
     energy_bar()
-    energy_bar(palette=ENERGY_POSTER, name="energy_bar_views")
+    energy_bar(palette=ENERGY_POSTER, name="energy_bar_poster")   # the poster's scale (figures/suspended/poster_palette)
     stacking_icons()
     stacking_energy()
     tilt("flat")

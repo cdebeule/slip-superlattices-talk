@@ -76,7 +76,7 @@ def runs_of(x):
 def textwidth(runs, size):
     """width (mm) of text runs [(text, fmt)] at font size `size` (mm)"""
     w = 0.0
-    for s, f in runs_of(runs):
+    for s, f, *_ in runs_of(runs):
         f = f.replace("h", "")
         if f not in _fcache:                      # Noto Sans is one variable font here: set its weight
             font = ImageFont.truetype(_font_file(_FONTS[f]), 200)
@@ -94,11 +94,12 @@ def esc(s):
 
 
 def text(x, y, runs, size=SZ["body"], anchor="start", color="#000000", opacity=None, id=None, halo=None):
-    """one line of text at baseline y; runs: str or [(text, fmt)], fmt in '', 'b', 'i', 'bi'.
-    halo: width (mm) of a white outline behind the glyphs, for labels on maps"""
+    """one line of text at baseline y; runs: str or [(text, fmt)] or [(text, fmt, color)], fmt in '', 'b', 'i', 'bi'
+    (a run's color overrides the line's). halo: width (mm) of a white outline behind the glyphs, for labels on maps"""
     spans = []
-    for s, f in runs_of(runs):
+    for s, f, *col in runs_of(runs):
         a = (' font-weight="bold"' if "b" in f else "") + (' font-style="italic"' if "i" in f else "")
+        a += f' fill="{col[0]}"' if col else ""
         spans.append(f"<tspan{a}>{esc(s)}</tspan>" if a else esc(s))
     extra = (f' opacity="{opacity}"' if opacity is not None else "") + (f' id="{id}"' if id else "")
     if halo:
@@ -145,6 +146,16 @@ def arrowhead(x2, y2, ang, color, head):
     p = [(x2, y2)] + [(bx + 0.4 * head * math.cos(ang + s * math.pi / 2), by + 0.4 * head * math.sin(ang + s * math.pi / 2))
                       for s in (1, -1)]
     return f'<polygon points="{" ".join(f"{a:.3f},{b:.3f}" for a, b in p)}" fill="{color}"/>', (bx, by)
+
+
+def axes_icon(x, y, length=4.0, labels=("x", "y"), size=None, sw=0.25, head=0.9, color="#000000"):
+    """small coordinate axes with their origin at (x, y) (SVG, y down): the first axis to the right, the second up,
+    each labeled at its tip in LaTeX (CDB, Dec 8, 21:08: x along zigzag; real and reciprocal space)"""
+    size = size or SZ["label"]
+    g = arrow(x, y, x + length, y, color=color, sw=sw, head=head) + arrow(x, y, x, y - length, color=color, sw=sw, head=head)
+    g += eq(labels[0], x + length + 0.5, y, size, "w", color=None if color == "#000000" else color)[0]
+    g += eq(labels[1], x + 0.6, y - length + 0.3, size, "w", color=None if color == "#000000" else color)[0]
+    return g
 
 
 def arrow(x1, y1, x2, y2, color="#000000", sw=0.3, head=1.2, both=False):
@@ -310,9 +321,9 @@ def mixed(x, y, parts, size=SZ["body"], anchor="start", color="#000000", gap=Non
     for p in parts:
         if isinstance(p, tuple) and p[0] != "$":            # a single run (text, fmt)
             p = [p]
-        if isinstance(p, tuple) and len(p) == 2 and p[0] == "$":
+        if isinstance(p, tuple) and len(p) in (2, 3) and p[0] == "$":     # ('$', expr) or ('$', expr, color)
             _, w, _, _ = eq(p[1], 0, 0, size, "bl")
-            items.append(("$", p[1], w))
+            items.append(("$", p[1:], w))
         else:
             w = textwidth(p, size)
             items.append(("t", p, w))
@@ -323,11 +334,12 @@ def mixed(x, y, parts, size=SZ["body"], anchor="start", color="#000000", gap=Non
     for kind, p, w in items:
         if kind == "$":
             cx += gap
-            g += eq(p, cx, y, size, "bl", color=None if color == "#000000" else color)[0]
+            col = p[1] if len(p) > 1 else (None if color == "#000000" else color)
+            g += eq(p[0], cx, y, size, "bl", color=col)[0]
             cx += w + gap
         else:
             rx = cx
-            for s_, f_ in runs_of(p):
+            for s_, f_, *_ in runs_of(p):
                 rw = textwidth([(s_, f_)], size)
                 if "h" in f_:
                     g = rect(rx - 0.35, y - 0.86 * size, rw + 0.7, 1.16 * size, stroke="none", fill=C["pink"]) + g
