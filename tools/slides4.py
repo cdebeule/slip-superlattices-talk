@@ -37,15 +37,12 @@ def electrons(n):
             + text(cx[0], 28.0, "continuum, valley K (x along zigzag):", body, anchor="middle")
             + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{aa}", cx[0], 35.0, big, cw)
             + bul(42.0, ["acoustic pseudogauge field ", ("$", r"\bm A_{\rm ac}=\tfrac{\beta}{2a_0}(u_{yy}-u_{xx},2u_{xy})")])
-            + mixed(xb + 3.2, 45.9, ["strain with the tilt: ",
-                                     ("$", r"u_{ab}=\tfrac12(\partial_au_b+\partial_bu_a+\partial_ah\,\partial_bh)")],
-                    SZ["label"])[0]
-            + bul(51.0, ["optical pseudogauge field ", ("$", r"\bm A_{\rm op}=\tfrac{\beta}{a_0^2}\,\hat{\bm z}\times(\bm v+w\nabla h)")])
-            + bul(56.2, ["internal strain: ", ("$", r"\bm A_{\rm op}=-\zeta\bm A_{\rm ac}"), ", so ",
+            + bul(47.6, ["optical pseudogauge field ", ("$", r"\bm A_{\rm op}=\tfrac{\beta}{a_0^2}\,\hat{\bm z}\times(\bm v+w\nabla h)")])
+            + bul(53.2, ["internal strain: ", ("$", r"\bm A_{\rm op}=-\zeta\bm A_{\rm ac}"), ", so ",
                          ("$", r"\bm A=(1-\zeta)\bm A_{\rm ac}"), ",  ", ("$", r"\zeta\approx0.4")])
-            + bul(61.4, ["deformation potential ", ("$", r"\Xi\,u_{aa}"), ": not renormalized"])
-            + text(xb + 3.2, 65.4, [("CDB", "b"), (", F. Guinea, and E. J. Mele, in preparation", "")], SZ["cite"],
-                   color=C["cite"]))
+            + text(xb + 3.2, 56.9, "a renormalization set by the phonon band geometry", SZ["label"])
+            + bul(62.0, ["deformation potential ", ("$", r"\Xi\,u_{aa}"), ": not renormalized"])
+            + text(xb + 3.2, 66.0, [("CDB", "b"), (", in preparation", "")], SZ["cite"], color=C["cite"]))
     g = layer("monolayer", left)
     g += layer("extension", text(80, 71.4, "extends the continuum model of Vafek and Kang (in-plane deformations, "
                                            "interlayer distance) to bent layers", SZ["label"], anchor="middle"))
@@ -85,11 +82,13 @@ def tunneling():
     bar = "".join(eq(f"{v:g}", xb + tm.CBW + 1.2, yv(v), SZ["label"], "w")[0] for v in tm.TICKS)
     bar += eq(r"|T|/\gamma_1", xb + tm.CBW / 2, top + tm.M - 1.8, SZ["body"], "bc")[0]
     g += layer("maps", fig("outlook/tunneling_maps", x0, top, tm.WIDTH, anchor="nw") + heads + bar)
-    g += layer("message", text(80, 58.6, "electrons see AB, BA and AA regions: a moiré potential", SZ["body"], anchor="middle")
-               + keybox(80, 65.2, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, set by the "
+    g += layer("message", text(80, 57.6, "electrons see AB, BA and AA regions: a moiré potential", SZ["body"], anchor="middle")
+               + keybox(80, 63.6, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, set by the "
                                                                 "substrate", "")])[0]
-               + text(80, 71.4, "to look for: flat bands, valley-Hall networks at AB/BA walls, pseudo-Landau levels",
-                      SZ["small"], anchor="middle"))
+               + text(80, 69.6, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
+                      anchor="middle")
+               + text(80, 73.0, "correlations: many-body perturbation theory in the band basis, Hartree–Fock as a first test",
+                      SZ["label"], anchor="middle"))
     g += layer("gamma1", mixed(CORNER["x"], CORNER["bottom"], [("$", r"\gamma_1\sim0.4"), " eV"], SZ["body"], "end")[0])
     save("tunneling", g)
 
@@ -98,7 +97,7 @@ def summary():
     """CDB, Dec 8: mostly figures with the take-home messages, around the hinge; and the papers: CDB's work on
     relaxation and buckling (Al Ezzi et al. 2024, CDB et al. 2025 x 2, the moiré-buckling preprint, the periodically
     strained graphene network with Phong and Mele) and the work with Tse-Ming Chen's group (Ho et al. 2021, Hsieh et al.
-    2026, the graphene nanoslide), and [1]. Second pass: the hinge named below its box ("local stacking depends on the
+    2026, the graphene nanoslide), and the slip-superlattice paper in preparation. Second pass: the hinge named below its box ("local stacking depends on the
     average slope", the slope in the red of its term), "slip superlattices" in bold, the heterobilayer paper in press in
     PRB, everything spread down to the footer."""
     from PIL import Image
@@ -112,18 +111,15 @@ def summary():
         return image(cx - w / 2, top, w, h, png), w
 
     xl, xr = 38.0, 122.0
-    gl, wl = pic(FG / "suspended" / "view3d_ghbnsc_0.00_fixed.png", xl, 22.4, 23.0)
-    gr, wr = pic(FG / "title_slip_superlattice.png", xr, 21.0, 26.0)
+    gl, wl = pic(FG / "suspended" / "view3d_ghbnsc_0.00_fixed.png", xl, 21.8, 24.6)
+    gr, wr = pic(FG / "title_slip_superlattice.png", xr, 20.6, 27.0)
     left = (text(xl, 19.4, [("moiré → bending", "b")], SZ["body"], anchor="middle") + gl
             + text(xl, 50.0, "free-standing moirés buckle:", SZ["body"], anchor="middle")
             + text(xl, 53.6, "bending fixes the stacking ~40× cheaper", SZ["body"], anchor="middle"))
     right = (text(xr, 19.4, [("bending → moiré", "b")], SZ["body"], anchor="middle") + gr
              + text(xr, 50.0, "curvature acts as a heterostrain:", SZ["body"], anchor="middle")
-             + text(xr, 53.6, [("slip superlattices", "b"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
-    mid = (arrow(xl + wl / 2 + 2.0, 34.0, xr - wr / 2 - 2.0, 34.0, sw=0.35, head=1.4, both=True)
-           + text(80, 32.4, "stacking along", SZ["label"], anchor="middle")
-           + text(80, 38.2, "the normal", SZ["label"], anchor="middle"))
-    g += layer("two ways", left + right + mid)
+             + text(xr, 53.6, [("slip superlattices", "i"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
+    g += layer("two ways", left + right)                    # CDB, Dec 8: no arrow between them (the headings say it)
     refs_l = [("M. M. Al Ezzi, ..., ", "PRL", "133", "266201 (2024)", True),       # CDB, Dec 8: say "analytical theory";
               ("", "PRB", "113", "L241402 (2026)", False),                         # the marginal-twist Letter (arXiv:2503.19162)
               ("", "PRB, in press; arXiv:2605.17805", None, None, False),          # heterobilayers (CDB: accepted in PRB)
@@ -146,7 +142,7 @@ def summary():
     refs_r = [("corrugated bilayer", [("S.-C. Ho et al., Nat. Electron. ", ""), ("4", "b"), (", 116 (2021)", "")]),
               ("frustrated magnetism", [("Y.-C. Hsieh, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")]),
               ("graphene nanoslide", [("CDB", "b"), (", M.-H. Liu et al., PRB ", ""), ("113", "b"), (", L201403 (2026)", "")]),
-              ("slip superlattices", [("[1] ", ""), ("CDB", "b"), (", L. Covaci, and T.-M. Chen, in preparation", "")])]
+              ("slip superlattices", [("CDB", "b"), (", L. Covaci, and T.-M. Chen, in preparation", "")])]
     c += text(col_r, y0 - 3.6, [("with Tse-Ming Chen's group (NCKU)", "b")], SZ["small"])
     for k, (note, runs) in enumerate(refs_r):
         y = y0 + dy * k

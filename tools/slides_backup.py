@@ -78,18 +78,18 @@ def stacking_derivation():
     g = layer("figure", facing_figure(cx[0] - 4.0, 14.6, R=72.0, D=14.0, half=0.33, ra=0.85, sw=0.6, ls=fs)
               + text(cx[0] - 4.0, 46.0, "the stacking is set by the atom", fs, anchor="middle")
               + mixed(cx[0] - 4.0, 50.0, ["that faces ", ("$", r"\bm X^1(\bm r)"), " along the normal"], fs, "middle")[0])
-    rows = [
-        (8.6, ["atoms:"], [("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
-        (17.4, ["facing atom:"], [("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}"), ",  ",
-                                  ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
-        (26.2, ["expand:"], [("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i"), ",  ",
-                             ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
-        (35.0, ["solve:"], [("$", r"D=(\Delta h-\bm w\cdot\nabla h_1)/N")]),
-        (41.8, None, [("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+(D/N)\,\nabla h_1")]),
-        (50.6, ["with:"], [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1"), ",  ",
-                           ("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
+    rows = [                                                   # CDB, Dec 8 (third pass): the long equations split
+        (7.4, ["atoms:"], [("$", r"\bm X^l(\bm r)=\big(\bm r+\bm u_l(\bm r),\,h_l(\bm r)\big)")]),
+        (14.4, ["facing atom:"], [("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}")]),
+        (19.6, None, ["normal ", ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
+        (26.8, ["expand:"], [("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i")]),
+        (32.0, None, ["tangents ", ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
+        (39.2, ["solve:"], [("$", r"D=(\Delta h-\bm w\cdot\nabla h_1)/N")]),
+        (45.0, None, [("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+(D/N)\,\nabla h_1")]),
+        (52.2, ["with:"], [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1")]),
+        (57.6, None, [("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
     ]
-    der, _ = aligned(75.0, rows, fs)
+    der, _ = aligned(79.0, rows, fs)
     g += layer("derivation", der)
     from slides2 import eqbox_mixed                            # CDB, Dec 8: key equations boxed
     g += layer("second order",
@@ -108,32 +108,29 @@ def cost_derivation():
     h0 = 3.4 A: h0^2/(kappa_b K_par) = 40.4. The transverse (shear) part is why twist moirés relax in plane, through mu
     alone (the pure-shear walls of CDB's PRB Letter)."""
     fs = SZ["body"]
-    rows = [
-        (8.0, ["moiré force:"], [("$", r"\textstyle\int V(\bm\phi_0+\bm\Delta)\simeq\int V(\bm\phi_0)+\int\bm f\cdot\bm\Delta"),
+    rows = [                                                   # CDB, Dec 8 (third pass): no box, the result as bullets
+        (7.4, ["moiré force:"], [("$", r"\textstyle\int V(\bm\phi_0+\bm\Delta)\simeq\int V(\bm\phi_0)+\int\bm f\cdot\bm\Delta"),
                                  ",  ", ("$", r"\bm f=\partial V/\partial\bm\phi")]),
-        (13.4, None, ["mismatch: ", ("$", r"\bm f_{\bm g}\parallel\bm g"), " (longitudinal);   twist: ",
+        (12.8, None, ["mismatch: ", ("$", r"\bm f_{\bm g}\parallel\bm g"), " (longitudinal);   twist: ",
                       ("$", r"\bm f_{\bm g}\perp\bm g"), " (transverse)"]),
-        (22.0, ["in plane, layer ", ("$", "l"), ":"],
+        (20.6, ["in plane, layer ", ("$", "l"), ":"],
          [("$", r"\textstyle E_l=\frac12\sum_{\bm g}g^2\big[(\lambda_l+2\mu_l)|u^\parallel_{l,\bm g}|^2+\mu_l|u^\perp_{l,\bm g}|^2\big]")]),
-        (31.0, ["fixed ", ("$", r"\bm\Delta=\bm u_2-\bm u_1"), ":"],
+        (28.8, ["fixed ", ("$", r"\bm\Delta=\bm u_2-\bm u_1"), ":"],
          [("$", r"\textstyle E=\frac12\sum_{\bm g}g^2\big[|\Delta^\parallel_{\bm g}|^2/K_\parallel+|\Delta^\perp_{\bm g}|^2/K_\perp\big]")]),
-        (36.4, None, ["springs in series:  ", ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}"), ",  ",
+        (34.2, None, ["springs in series:  ", ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}"), ",  ",
                       ("$", r"\textstyle K_\perp=\sum_l\mu_l^{-1}")]),
-        (45.0, ["bending:"], [("$", r"\textstyle E_b=\frac12\kappa_b\sum_{\bm g}g^4|\bar h_{\bm g}|^2"), ",  ",
+        (42.0, ["bending:"], [("$", r"\textstyle E_b=\frac12\kappa_b\sum_{\bm g}g^4|\bar h_{\bm g}|^2"), ",  ",
                               ("$", r"\kappa_b=\kappa_1+\kappa_2")]),
-        (50.4, None, [("$", r"\bm\Delta=h_0\nabla\bar h"), ", so ", ("$", r"\bm\Delta_{\bm g}=ih_0\,\bm g\,\bar h_{\bm g}"),
-                      " is longitudinal:  ", ("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")]),
+        (47.4, None, [("$", r"\bm\Delta=h_0\nabla\bar h"), ", so ", ("$", r"\bm\Delta_{\bm g}=ih_0\,\bm g\,\bar h_{\bm g}"),
+                      " is longitudinal:"]),
+        (52.8, None, [("$", r"\textstyle E_b=\frac12\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")]),
+        (61.0, ["longitudinal shifts:"], ["bending is cheaper by ", ("$", r"h_0^2/\kappa_bK_\parallel\sim40"), " at every ",
+                                          ("$", r"\bm g"), " (graphene on hBN)"]),
+        (67.4, ["transverse shifts:"], ["bending cannot give them: twisted bilayers relax in plane, through ",
+                                        ("$", r"\mu"), " alone"]),
     ]
-    der, _ = aligned(10.0, rows, fs)
+    der, _ = aligned(10.0, rows, fs, gap=12.0)
     g = layer("derivation", der)
-    from slides2 import eqbox_mixed
-    g += layer("ratio", eqbox_mixed(80, 60.4, ["longitudinal shifts: bending is cheaper by ",
-                                               ("$", r"h_0^2/\kappa_bK_\parallel\sim40"), " at every ", ("$", r"\bm g")],
-                                    pady=1.8)[0]
-               + mixed(80, 66.6, [("$", r"\lambda+2\mu\sim20"), " eV/Å² per layer,  ", ("$", r"\kappa_b\sim3"), " eV,  ",
-                                  ("$", r"h_0\sim0.3"), " nm (graphene on hBN)"], SZ["label"], "middle")[0]
-               + mixed(80, 71.0, ["transverse shifts (twist): bending cannot give them, so twisted bilayers relax in plane, "
-                                  "through ", ("$", r"\mu"), " alone"], fs, "middle")[0])
     save("cost", g)
 
 
@@ -153,7 +150,7 @@ def interlayer():
               + mixed(x + 12.0, 21.4, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
                                            r"t\big(\bm y+[h_0+\bar h(\bm r+\tfrac{\bm y}2)-\bar h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
                       fs)[0]
-              + bul(29.4, ["expand:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
+              + bul(29.4, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
                                                   r"\partial_z^2t_0"), ",  ", ("$", r"t_0=t(\bm y+h_0\hat{\bm z})")])
               + bul(36.4, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), ", ",
                            ("$", r"T_{\rm BA}"), " the dimer), to second order:"]))
@@ -216,8 +213,11 @@ def suspended_backup(system):
         lx += 4.0 + textwidth(PHASE[p][0], SZ["small"]) + 4.0
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>'
-               + mixed(sx0 + sw / 2, ly0 + 4.2, ["maps of ", ("$", r"\bar h"), ": red up, blue down, AA dots"], SZ["small"],
-                       "middle")[0])
+)
+    g += layer("maps key", mixed(CORNER["xl"], 62.4, ["maps of ", ("$", r"\bar h"), ":"], SZ["small"])[0]   # CDB, Dec 8: by the box
+               + text(CORNER["xl"], 64.8, "red up, blue down,", SZ["small"])
+               + text(CORNER["xl"], 67.2, "each to its own extreme;", SZ["small"])
+               + text(CORNER["xl"], 69.6, "dots: AA", SZ["small"]))
     if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
         g += layer("pretension", text(sx0 + sw / 2, y0 + 2 * pitch + size / 2 - 3.4, PRETENSION[system], SZ["small"],
                                       anchor="middle"))         # just above the fixed-box strip
@@ -267,14 +267,14 @@ def free_edges():
         de = "ΔE = 0 (reference)" if i == 0 else f"ΔE = {dE[i]:+.2f} meV/cell".replace("-", "−")
         s_ += text(cx[i], top + size + 9.0, de, SZ["small"], anchor="middle")
         g += layer(head, s_)
-    g += layer("message", keybox(80, 61.0, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
+    g += layer("message", keybox(80, 59.8, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
                                                                   "physical", "")])[0])
     rms = ", ".join(f"{float(free[v]) if isinstance(v, str) else v:.1f}" for _, v in FREE_CELLS)
     cells = ", ".join(c for c, _ in FREE_CELLS)
     notes = [[f"free edges: rms height {rms} Å in the {cells} cells, the lowest (2×2) keeps ", ("$", "C_3")],
              [f"clamped: {float(fixed['rms_A']):.1f} Å in every cell, since an anisotropic average slope costs stretching"]]
     w = max(mixed(0, 0, ["•  "] + n, SZ["label"])[1] for n in notes)
-    g += layer("notes", "".join(mixed(80 - w / 2, 67.6 + 3.6 * k, ["•  "] + n, SZ["label"])[0] for k, n in enumerate(notes)))
+    g += layer("notes", "".join(mixed(80 - w / 2, 67.4 + 4.4 * k, ["•  "] + n, SZ["label"])[0] for k, n in enumerate(notes)))
     save("free-edges", g)
 
 
@@ -284,13 +284,13 @@ def energetics():
     pass): smaller panels, the keys in their empty corners, the stripes named, and the notes as bullets in two columns,
     without semicolons"""
     import energetics_figure as ef
-    g = layer("energetics", fig("suspended/energetics", 80, 2.0, ef.SIZES["width_mm"]))
-    bul = lambda y, parts: mixed(16.0, y, ["•  "] + parts, SZ["label"])[0]
+    g = layer("energetics", fig("suspended/energetics", 80, 1.6, 0.93 * ef.SIZES["width_mm"]))
+    bul = lambda y, parts: mixed(16.0, y, ["•  "] + parts, SZ["label"])[0]          # CDB, Dec 8: spaced out
     notes = [[("$", r"\Delta E"), ": lowest state in a supercell minus the 1×1 (moiré) cell"],
-             ["rms height of the mid-surface: lowest state of the three cells (solid), 1×1 cell only (dotted)"],
+             ["rms of the average height: lowest state of the three cells (solid), 1×1 cell only (dotted)"],
              ["free and isotropic contraction depend on the largest cell allowed, so they are not physical"],
              ["the fixed box gives the same state in every cell"]]
-    g += layer("notes", "".join(bul(61.2 + 3.3 * k, n) for k, n in enumerate(notes)))
+    g += layer("notes", "".join(bul(58.4 + 4.4 * k, n) for k, n in enumerate(notes)))
     save("energetics", g)
 
 
@@ -316,6 +316,8 @@ def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
     g += arrow(x0 - 1.6 * ell, yt - 6.2, x0 + 1.6 * ell, yt - 6.2, sw=0.25, head=0.9, both=True)
     g += eq(r"\sim\ell", x0 + 1.6 * ell + 1.2, yt - 6.2, SZ["label"], "w")[0]
     g += text(x0 - w / 2 - 3.0, (yt + yb) / 2 + 0.7, "slip plane", SZ["small"], anchor="end")
+    g += text(x0 - w / 2 - 3.0, yb + 1.6, "circles: atoms", SZ["small"], anchor="end")       # CDB, Dec 8: what the
+    g += text(x0 - w / 2 - 3.0, yb + 3.8, "color: misfit energy", SZ["small"], anchor="end")  # dots and colors are
     g += text(x0 - w / 2, yt - 6.2 + 0.7, "registry", SZ["small"]) + text(x0 + w / 2, yt - 6.2 + 0.7, "registry", SZ["small"],
                                                                          anchor="end")
     return g
@@ -338,13 +340,11 @@ def models():
                + text(xm + 2.0, 42.0, "the misfit energy restores registry", SZ["label"])
                + mixed(80, 48.4, ["layers (local elasticity):  ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
                                   ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
-    cx, _ = columns(2, gutter=8)
-    cols = [("Peierls–Nabarro", ["two elastic bodies, both relax", "coupled by the misfit energy of their slip"]),
-            ("Frenkel–Kontorova", ["a discrete chain in a rigid periodic potential", "continuum limit: the same wall"])]
-    for x, (head, rows) in zip(cx, cols):                     # CDB, Dec 8: bullets, left-aligned under the heading
-        wmax = max(mixed(0, 0, ["•  " + r], SZ["label"])[1] for r in rows)
-        g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"], anchor="middle")
-                   + "".join(mixed(x - wmax / 2, 58.2 + 3.4 * j, ["•  " + r], SZ["label"])[0] for j, r in enumerate(rows)))
+    cols = [("Peierls–Nabarro", 28.0, ["two elastic bodies, both relax", "coupled by the misfit energy of their slip"]),
+            ("Frenkel–Kontorova", 86.0, ["a discrete chain in a rigid periodic potential", "continuum limit: the same wall"])]
+    for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
+        g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"])  # blocks under the schematic's ends
+                   + "".join(mixed(x, 58.6 + 3.8 * j, ["•  " + r], SZ["label"])[0] for j, r in enumerate(rows)))
     g += layer("message", keybox(80, 68.6, [("moiré bilayers", "b"), (": both layers relax → generalized Peierls–Nabarro;  ", ""),
                                             ("$", r"\ell\sim6"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
     refs = [[("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. ", ""),

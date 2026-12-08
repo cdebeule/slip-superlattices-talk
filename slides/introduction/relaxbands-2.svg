@@ -4,7 +4,7 @@
 <g inkscape:groupmode="layer" inkscape:label="twisted bilayer graphene">
 <text x="42.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twisted bilayer graphene</tspan></text>
 <text x="42.00" y="10.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">relaxation isolates flat bands from dispersive bands</text>
-<image x="22.535" y="16.000" width="38.931" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtMAAAMMCAIAAAAeibwoAAEAAElEQVR42uxdd1hT5xc+JGxZQtNq
+<image x="22.535" y="14.600" width="38.931" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtMAAAMMCAIAAAAeibwoAAEAAElEQVR42uxdd1hT5xc+JGxZQtNq
 0VYrSqrVWnGDFUdbK8PausoUV90QpUOtIFjRWpXlap0MqXuw1NaBRcAB1mr1FxRrrVC1KZGZQMhN
 fn98cBuBhJBFAud9+vT5TO69udzvjve+55z3GEmlUkAgEAgEAoHQCRh4CBAIBAKBQCDzQCAQCAQC
 gcwDgUAgEAgEQg0Y4yFoLWpqaiiKYjAYFhYWmtqmSCSqq6sDgE6dOuER7mgoyM+/e+fujYICABgz
@@ -1914,24 +1914,24 @@ Bg7USJrJvfv3//rzz3///ffff/99XVhoaWHRpUuXzp07Dx061NLS0rCOVTuN87C2tvb193v33WYu
 BHfv3G1UC/P5fD6f37CNcrMfRAyXZgcdKJMvbBYbj1gbwGWqq4JBv3jxYsOBJu7ETk5OjW5tfIOw
 x4YnjzLnmJJXuXmenoM+HKT2Va5nz54KLpJ4lasHh8OZMGECtcK6Zhk4YMDAAQPaxrH6f2VVk7oE
 nsPQAAAAAElFTkSuQmCC"/>
-<text x="62.67" y="22.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">relaxed</text>
-<text x="62.67" y="25.00" font-family="Noto Sans" font-size="1.76389" fill="#d40000" text-anchor="start" xml:space="preserve">rigid</text>
+<text x="62.67" y="20.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">relaxed</text>
+<text x="62.67" y="23.60" font-family="Noto Sans" font-size="1.76389" fill="#d40000" text-anchor="start" xml:space="preserve">rigid</text>
 <g inkscape:groupmode="layer" inkscape:label="gaps">
-<line x1="63.465" y1="32.085" x2="63.465" y2="34.323" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
-<polygon points="63.465,35.223 63.105,34.323 63.825,34.323" fill="#000000"/>
-<polygon points="63.465,31.185 63.825,32.085 63.105,32.085" fill="#000000"/>
-<text x="64.87" y="33.90" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">∼24 meV</text>
-<line x1="63.465" y1="38.223" x2="63.465" y2="40.785" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
-<polygon points="63.465,41.685 63.105,40.785 63.825,40.785" fill="#000000"/>
-<polygon points="63.465,37.323 63.825,38.223 63.105,38.223" fill="#000000"/>
-<text x="64.87" y="40.20" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">∼25 meV</text>
+<line x1="63.465" y1="30.685" x2="63.465" y2="32.923" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
+<polygon points="63.465,33.823 63.105,32.923 63.825,32.923" fill="#000000"/>
+<polygon points="63.465,29.785 63.825,30.685 63.105,30.685" fill="#000000"/>
+<text x="64.87" y="32.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">∼24 meV</text>
+<line x1="63.465" y1="36.823" x2="63.465" y2="39.385" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
+<polygon points="63.465,40.285 63.105,39.385 63.825,39.385" fill="#000000"/>
+<polygon points="63.465,35.923 63.825,36.823 63.105,36.823" fill="#000000"/>
+<text x="64.87" y="38.80" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">∼25 meV</text>
 </g>
-<text x="42.00" y="62.20" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="middle" xml:space="preserve">N. N. T. Nam and M. Koshino, PRB <tspan font-weight="bold">96</tspan>, 075311 (2017)</text>
+<text x="42.00" y="60.80" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">N. N. T. Nam and M. Koshino, PRB <tspan font-weight="bold">96</tspan>, 075311 (2017)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="graphene on hBN">
 <text x="118.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN</tspan></text>
 <text x="118.00" y="10.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">relaxation opens the gap at the Dirac point</text>
-<image x="101.935" y="16.000" width="32.129" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAJ6CAIAAACZis0+AAC4tUlEQVR42uydd1hT1xvH3xC2yB5B
+<image x="101.935" y="14.600" width="32.129" height="42.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAJ6CAIAAACZis0+AAC4tUlEQVR42uydd1hT1xvH3xC2yB5B
 QUARZAWcqOBGFLXWrbhXVeqqP62jWhHc1doq7l2ruPfAgZOgOFAZyhBk7w1hZv3+OHobkxCiIAR4
 P4/PY7j33HXuzTfnvucdNIFAAAiCIIjco4BdgCAIgnqNIAiCoF4jCII0MxSxCxCk2RISEnLt2rXS
 0tL8/PwBAwZMnz4d+wT1GkEQuWP79u0PHjw4efKkrq5uaGho7969U1JSfv/9d+wZuYWG/iEI0gy5
@@ -2762,7 +2762,7 @@ a2tDRwHoNQA+Zs6cOezN0aNHW1panA/Izs4uKSlBRwHoNQA+JiYm5tFHHyUiQRCSkpIOHTokp/E1
 Nzdv3Ljx3LlzGHgEhPFGAPyBN998c9KkSa+99lpNTc3tt98eHh6u0+lsNtvp06eXLVv25ZdfBgYG
 opcA9BoAP3hiVas3bty4bt26srKyEydOdHR0BAUFxcXFzZ8/PyoqCv0DoNcA+BehoaF6vR4T0AHi
 1wAAAL0GAADgr/wPVvYr2ghAS7YAAAAASUVORK5CYII="/>
-<text x="118.00" y="62.20" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="middle" xml:space="preserve">J. Jung et al., Nat. Commun. <tspan font-weight="bold">6</tspan>, 6308 (2015)</text>
+<text x="118.00" y="60.80" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">J. Jung et al., Nat. Commun. <tspan font-weight="bold">6</tspan>, 6308 (2015)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
 <rect x="45.30" y="66.78" width="69.40" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>

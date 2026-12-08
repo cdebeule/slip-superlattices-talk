@@ -28,15 +28,18 @@ FONT = "Noto Sans"
 PT = 0.352778                                               # mm per point
 SZ = dict(key=8 * PT, body=7 * PT, label=6 * PT, small=5 * PT, cite=5 * PT, outline=10 * PT)   # font sizes (mm): whole points
 # (CDB, Dec 8: every Noto Sans size an integer number of points; they were 7.9, 6.6, 5.9, 5.2 and 5.0 pt)
-CORNER = dict(x=159.0, xl=1.0, top=2.1, bottom=75.6, dy=2.2)   # CDB, Dec 8: flush to the edges  # citations in a corner: right edge under the frame number,
-# left edge, first baseline at the top, last baseline at the bottom (just above the footer), line spacing (CDB, Dec 8)
-C = dict(navy="#011f5b", cite="#44aa00", slip="#b30000", period="#c0143c", ph="#9a9a9a",
+CORNER = dict(x=156.5, xl=3.5, top=4.0, bottom=73.6, dy=2.2)   # citations in a corner: right edge (under the frame
+# number), left edge, first baseline at the top, last baseline at the bottom, line spacing (CDB, Dec 8: flush to the
+# edges was too close; 3.5 mm in from the sides, about 2.5 mm from the header and the footer)
+C = dict(navy="#011f5b", cite="#338000", slip="#b30000", period="#c0143c", ph="#9a9a9a",
          top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa",
          boron="#e0789a", nitrogen="#2f6db5")                # the atoms of hBN in the unit cells of frame 1
 ENERGY = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]       # stacking energy, min -> max (the poster's maps)
 BOX = 0.15                                                  # stroke width of boxes (mm), as in the decks
 KEYBOX = dict(sw=0.2, h=2.0, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)
 MARGIN = 8.0                                                # left and right margins of the content (mm)
+BULLET = dict(r=0.19, x=0.20, y=0.36)                       # the bullet disk: radius, center from the left and
+# above the baseline, in units of the font size (CDB, Dec 8: larger disks than the font's bullet, text unchanged)
 
 
 def energy_color(t):
@@ -320,7 +323,14 @@ def mixed(x, y, parts, size=SZ["body"], anchor="start", color="#000000", gap=Non
                 if "h" in f_:
                     g = rect(rx - 0.35, y - 0.86 * size, rw + 0.7, 1.16 * size, stroke="none", fill=C["pink"]) + g
                 rx += rw
-            g += text(cx, y, p, size, color=color)
+            runs = runs_of(p)
+            if cx == x0 and runs and runs[0][0].startswith("•"):   # a bullet: a disk in place of the glyph, same advance
+                g += circle(cx + BULLET["x"] * size, y - BULLET["y"] * size, BULLET["r"] * size, color)
+                tx = cx + textwidth("•", size)
+                runs = [(runs[0][0][1:], runs[0][1])] + list(runs[1:])
+                g += text(tx, y, runs, size, color=color)
+            else:
+                g += text(cx, y, p, size, color=color)
             cx += w
     return g, wsum
 

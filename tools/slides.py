@@ -348,25 +348,27 @@ def flatbands(n):
     """the continuum model of twisted bilayer graphene (Bistritzer and MacDonald 2011): bands at 2 deg and at the
     model's magic angle, the moiré Brillouin zone (gamma, kappa, mu, kappa': CDB's notation), and the bandwidth of the
     two central bands against the twist (figures/tbg_flat_bands.svg, w = 110 meV, v_F = 1e6 m/s; BMContinuum.jl)"""
-    g = layer("bands", fig("tbg_flat_bands", 80, 3.0, 144)
-              + cite(80, 58.4, "R. Bistritzer and A. H. MacDonald", "PNAS", "108", "12233 (2011)", "middle"))
+    g = layer("bands", fig("tbg_flat_bands", 80, 5.4, 144)          # CDB, Dec 8: the whole content lower
+              + cite(80, 60.8, "R. Bistritzer and A. H. MacDonald", "PNAS", "108", "12233 (2011)", "middle"))
     g += layer("references", cite(CORNER["x"], CORNER["top"], "E. Suárez Morell et al.", "PRB", "82", "121407 (2010)", "end")
                + cite(CORNER["x"], CORNER["top"] + CORNER["dy"], "E. J. Mele", "PRB", "81", "161405 (2010)", "end"))
     if n >= 2:
-        g += layer("message", keybox(80, 65.6, [("flat bands", "b"), (": kinetic energy is quenched, Coulomb interaction "
+        g += layer("message", keybox(80, 68.0, [("flat bands", "b"), (": kinetic energy is quenched, Coulomb interaction "
                                                                   "dominates", "")])[0])
     save(f"flatbands-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 2: quantum phases in moire materials
-COLS = [   # (heading, subheading, panel from figures/papers, citations: the panel's source first)
+COLS = [   # (heading: the material, subheading: its phases, panel from figures/papers, citations: the panel's first)
     ("twisted bilayer graphene", "correlated insulators and superconductivity", "cao2018_sc.png",
-     [("Y. Cao et al.", "Nature", "556", "43 (2018)"), ("Y. Cao et al.", "Nature", "556", "80 (2018)")]),
-    ("TMD heterobilayers", "Hubbard physics, Mott and Wigner crystal states", "regan2020_odrc.png",
-     [("E. C. Regan et al.", "Nature", "579", "359 (2020)"), ("Y. Tang et al.", "Nature", "579", "353 (2020)")]),
-    ("topology", "quantum and fractional anomalous Hall effects", "lu2024_fqah.png",
-     [("Z. Lu et al.", "Nature", "626", "759 (2024)"), ("M. Serlin et al.", "Science", "367", "900 (2020)"),
-      ("J. Cai et al.", "Nature", "622", "63 (2023)"), ("H. Park et al.", "Nature", "622", "74 (2023)")]),
+     [[("Y. Cao et al., Nature ", ""), ("556", "b"), (", 43 and 80 (2018)", "")]]),
+    ("TMD heterobilayers", "Hubbard physics: Mott and Wigner crystal states", "regan2020_odrc.png",
+     [[("E. C. Regan et al., Nature ", ""), ("579", "b"), (", 359 (2020)", "")],
+      [("Y. Tang et al., Nature ", ""), ("579", "b"), (", 353 (2020)", "")]]),
+    ("twisted MoTe₂, graphene on hBN", "quantum and fractional anomalous Hall effects", "lu2024_fqah.png",
+     [[("Z. Lu et al., Nature ", ""), ("626", "b"), (", 759 (2024)", "")],
+      [("J. Cai et al., Nature ", ""), ("622", "b"), (", 63 (2023); H. Park et al., Nature ", ""), ("622", "b"), (", 74 (2023)", "")],
+      [("M. Serlin et al., Science ", ""), ("367", "b"), (", 900 (2020)", "")]]),
 ]
 
 
@@ -392,36 +394,33 @@ def jpeg(x, y, w, h, path):
 
 
 def phases(n):
-    """CDB, Dec 8: the spacing of the first mock (boxes of one width, panels of one height and aligned). The top box
-    names the moiré bands as a platform ("flat bands" is the key of the previous frame); the reviews in one long line in
-    the bottom-right corner (CDB: just "reviews:"): Andrei et al., Nat. Rev. Mater. 6, 201 (2021); Mak and Shan,
-    Nat. Nanotechnol. 17, 686 (2022) and Natl. Sci. Rev. 13, nwag069 (2026); the bottom box low."""
+    """CDB, Dec 8 (third pass, redone): one box only. The platform message as the slide's lead line (key size, no box);
+    three columns of one kind, the material as the heading and its phases under it, larger panels of one height, the
+    citations under each panel (the panel's source first; Cao et al.'s two papers on one line); the bridge to part 1's
+    next slide boxed at the bottom; the reviews in green in the bottom-left corner: Andrei et al., Nat. Rev. Mater. 6,
+    201 (2021); Mak and Shan, Nat. Nanotechnol. 17, 686 (2022) and Natl. Sci. Rev. 13, nwag069 (2026)."""
     from PIL import Image
-    top = [("moiré bands", "b"), (": platform for correlations, topology, quantum geometry", "")]
-    bot = [("the local stacking sets the moiré bands → ", ""), ("the structure matters", "b")]
-    bw = max(boxwidth(top), boxwidth(bot))
-    g = layer("message", keybox(80, 6.6, top, width=bw)[0])
+    g = layer("platform", mixed(80, 6.0, [("moiré bands", "b"), (": a platform for correlations, topology and quantum "
+                                                                  "geometry", "")], SZ["key"], "middle")[0])
     cx, cw = columns(3)
-    ptop, ph = 21.0, 28.0                                    # CDB, Dec 8: larger panels, the box lower
+    yh, ys, ptop, ph = 13.2, 16.8, 19.6, 31.0                 # headings, subheadings, panels
     for i, (head, sub, png, refs) in enumerate(COLS[:n]):
         x = cx[i]
         w0, h0 = Image.open(FG / "papers" / png).size
         w, h = min(cw, ph * w0 / h0), min(ph, cw * h0 / w0)
-        c = (text(x, 14.6, [(head, "b")], SZ["body"], anchor="middle")
-             + text(x, 18.2, sub, SZ["small"], anchor="middle")
+        c = (text(x, yh, [(head, "b")], SZ["body"], anchor="middle")
+             + text(x, ys, sub, SZ["label"], anchor="middle")
              + paper(png, x, ptop + (ph - h) / 2, height=h)[0])
-        for j, (au, jo, vo, rest) in enumerate(refs):
-            c += cite(x, ptop + ph + 3.4 + 2.6 * j, au, jo, vo, rest, anchor="middle")
+        c += "".join(text(x, ptop + ph + 3.6 + 2.4 * j, r, SZ["cite"], anchor="middle", color=C["cite"])
+                     for j, r in enumerate(refs))
         g += layer(head, c)
     if n == 3:
-        g += layer("structure matters", keybox(80, 68.4, bot, width=bw)[0])
-        reviews = [("reviews: ", ""), ("E. Y. Andrei et al., Nat. Rev. Mater. ", ""), ("6", "b"), (", 201 (2021); ", ""),
-                   ("K. F. Mak and J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022); Natl. Sci. Rev. ", ""),
-                   ("13", "b"), (", nwag069 (2026)", "")]
-        w0 = textwidth(reviews[:1], SZ["cite"])
-        wr = textwidth(reviews[1:], SZ["cite"])
-        g += layer("reviews", text(CORNER["x"] - wr, CORNER["bottom"], reviews[:1], SZ["cite"], anchor="end")
-                   + text(CORNER["x"], CORNER["bottom"], reviews[1:], SZ["cite"], anchor="end", color=C["cite"]))
+        g += layer("structure matters", keybox(80, 65.6, [("the local stacking sets the moiré bands → ", ""),
+                                                          ("the structure matters", "b")])[0])
+        reviews = [("reviews: E. Y. Andrei et al., Nat. Rev. Mater. ", ""), ("6", "b"), (", 201 (2021); K. F. Mak and "
+                   "J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022); Natl. Sci. Rev. ", ""), ("13", "b"),
+                   (", nwag069 (2026)", "")]
+        g += layer("reviews", text(CORNER["xl"], CORNER["bottom"], reviews, SZ["cite"], color=C["cite"]))
     save(f"phases-{n}", g)
 
 
@@ -445,19 +444,12 @@ def relax(n):
                                        anchor="middle")
                + fig("stacking_energy", xe, top + 3.0, 52))
     if n >= 2:
-        lead = [("analytical theory: ", "")]
-        ref1 = [("M. M. Al Ezzi, ", ""), ("CDB", "b"), (" et al., PRL ", ""), ("133", "b"), (", 266201 (2024)", "")]
-        w1, wl = textwidth(ref1, SZ["cite"]), textwidth(lead, SZ["cite"])
-        x1 = xd - (wl + w1) / 2                              # the first line centered as a whole
         g += layer("relaxed", text(xd, top, [("relaxed", "b"), (" (θ = 0.5°)", "")], SZ["body"], anchor="middle")
                    + fig("twist_moire_relaxed", xd, ym, ms)
                    + mixed(xd, ye, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)")],
                            SZ["body"], "middle")[0]
                    + text(xd, ye + 4.0, "AB and BA untwist, AA twists more", SZ["label"], anchor="middle",
-                          color=C["slip"])
-                   + text(x1, ye + 7.3, lead, SZ["cite"]) + text(x1 + wl, ye + 7.3, ref1, SZ["cite"], color=C["cite"])
-                   + text(xd, ye + 9.7, [("CDB", "b"), (" et al., PRB ", ""), ("113", "b"), (", L241402 (2026)", "")], SZ["cite"],
-                          anchor="middle", color=C["cite"]))
+                          color=C["slip"]))
     if n >= 3:
         yt, yh, xy = ye + 12.0, 15.0, 120.0                  # Yoo et al.: top, height, center
         yoo, wy, hy = paper("yoo2019_df.jpg", xy, yt, height=yh)
@@ -467,9 +459,10 @@ def relax(n):
         rows = [["•  ", ("relaxation", "b"), ": AB/BA domains and walls"],
                 ["•  walls: partial dislocations, ", ("$", r"\sim6"), " nm wide"],
                 ["•  below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
-        yc = yt + hy / 2 - 1.2                               # the bullets (key size), centered on the dark field
-        c += "".join(mixed(9.0, yc - 5.4 + 5.4 * j + 1.0, r, SZ["key"])[0] for j, r in enumerate(rows))
-        c += cite(9.0 + 3.6, yc + 5.4 + 5.0, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
+        yr = yt + hy + 5.4                                   # CDB, Dec 8: the bullets lower, at the body size again,
+        xb = 9.0                                             # Alden et al. on the baseline of Yoo et al.
+        c += "".join(mixed(xb, yr - 4.6 - 5.2 * (2 - j), r, SZ["body"])[0] for j, r in enumerate(rows))
+        c += cite(xb + textwidth("•  ", SZ["body"]), yr, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
         g += layer("experiment and message", c)
     save(f"relax-{n}", g)
 
@@ -483,7 +476,7 @@ def relaxbands(n):
     references lower. Jung et al. (2015), aligned graphene on hBN: the gap at the Dirac point is ~1 meV rigid, ~7 meV
     relaxed, ~20 meV with exchange (Fig. 1b)."""
     cx, cw = columns(2, gutter=8)
-    top, ph_h = 16.0, 42.0                                   # CDB, Dec 8: the figures and the box lower
+    top, ph_h = 14.6, 42.0                                   # CDB, Dec 8: the panels and citations a little higher
     nk, wn, hn = paper("namkoshino2020_bands.png", cx[0], top, height=ph_h)
     k = ph_h / 780.0                                          # mm per pixel of the panel image
     xa = cx[0] + wn / 2 + 2.0                                 # the gap arrows, right of the panel

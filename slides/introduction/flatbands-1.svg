@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>flatbands-1</title>
 <g inkscape:groupmode="layer" inkscape:label="bands">
-<g transform="translate(8.000,3.000) scale(0.993103)">
+<g transform="translate(8.000,5.400) scale(0.993103)">
 <desc>
 figure: figures/tbg_flat_bands.svg</desc>
 
@@ -529,10 +529,10 @@ tbg_flat_bands</title>
 <text x="104.10" y="42.44" font-family="Noto Sans" font-size="1.85" fill="#c0143c" text-anchor="start" xml:space="preserve">magic angle</text>
 
 </g>
-<text x="80.00" y="58.40" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="middle" xml:space="preserve">R. Bistritzer and A. H. MacDonald, PNAS <tspan font-weight="bold">108</tspan>, 12233 (2011)</text>
+<text x="80.00" y="60.80" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">R. Bistritzer and A. H. MacDonald, PNAS <tspan font-weight="bold">108</tspan>, 12233 (2011)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="references">
-<text x="159.00" y="2.10" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="end" xml:space="preserve">E. Suárez Morell et al., PRB <tspan font-weight="bold">82</tspan>, 121407 (2010)</text>
-<text x="159.00" y="4.30" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="end" xml:space="preserve">E. J. Mele, PRB <tspan font-weight="bold">81</tspan>, 161405 (2010)</text>
+<text x="156.50" y="4.00" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">E. Suárez Morell et al., PRB <tspan font-weight="bold">82</tspan>, 121407 (2010)</text>
+<text x="156.50" y="6.20" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">E. J. Mele, PRB <tspan font-weight="bold">81</tspan>, 161405 (2010)</text>
 </g>
 </svg>

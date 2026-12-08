@@ -3,7 +3,7 @@
 <title>question</title>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="58.65" y="3.78" width="42.70" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq1" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq295" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -9057,7 +9057,7 @@ ZbAShxKGYa1Wq1arrut6K3Eo/Y53xkjZkynecqXaKfoweDHmZ9VgMBgMBoMB/pvHRBoMBoPBYDAY
 DAbDtQMxp8BgMBgMBoPBYDAYuWIwGAwGg8FgMBgMRq4YDAaDwWAwGAyG65//H/TEeOj7gUgdAAAA
 AElFTkSuQmCC"/>
 <text x="36.00" y="69.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">bilayer graphene on corrugated hBN</text>
-<text x="36.00" y="72.40" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="middle" xml:space="preserve">S.-C. Ho et al., Nat. Electron. <tspan font-weight="bold">4</tspan>, 116 (2021)</text>
+<text x="36.00" y="72.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">S.-C. Ho et al., Nat. Electron. <tspan font-weight="bold">4</tspan>, 116 (2021)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="2D">
 <text x="113.09" y="15.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">2D</tspan>: a lattice of nanoholes</text>
@@ -13964,11 +13964,39 @@ m81O+mQ+8eA+MSnRi8SxZDKQlID3ev8L3v04vPn5+Obnx8eIg2oPOr3MHr60huUpOfPX1v9gjJAB
 0kP3vb97c7xYt92VYKuagmcM35MtdC74z/xr02krE4BiPo0qn0lOoc9WAI+iJx1K/Q+U2S3y/wHs
 214Ptg6g6QAAAABJRU5ErkJggg=="/>
 <text x="139.45" y="20.26" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">experiment (AFM)</tspan></text>
-<text x="113.09" y="53.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">graphene on hBN with nanoholes: frustrated magnetism from pseudo-Landau levels</text>
-<text x="113.09" y="56.40" font-family="Noto Sans" font-size="1.76389" fill="#44aa00" text-anchor="middle" xml:space="preserve">Y.-C. Hsieh, W.-H. Kao, <tspan font-weight="bold">CDB</tspan> et al., arXiv:2609.31581 (2026)</text>
+<text x="113.09" y="53.00" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">Y.-C. Hsieh, W.-H. Kao, <tspan font-weight="bold">CDB</tspan> et al., arXiv:2609.31581 (2026)</text>
+<circle cx="76.676" cy="58.311" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="77.11" y="59.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<text x="78.39" y="59.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">strain: pseudo-magnetic field </text>
+<g id="eq297" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,112.4627,56.7930)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim5$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(1.993,8.412)">
+<path d="M 7.203125 -3.328125 C 7.203125 -3.546875 7.140625 -3.65625 7.0625 -3.65625 C 7.015625 -3.65625 6.921875 -3.578125 6.921875 -3.390625 C 6.875 -2.4375 6.21875 -1.890625 5.515625 -1.890625 C 4.890625 -1.890625 4.421875 -2.3125 3.921875 -2.734375 C 3.421875 -3.203125 2.90625 -3.65625 2.21875 -3.65625 C 1.140625 -3.65625 0.546875 -2.5625 0.546875 -1.65625 C 0.546875 -1.328125 0.671875 -1.328125 0.6875 -1.328125 C 0.796875 -1.328125 0.828125 -1.53125 0.828125 -1.5625 C 0.875 -2.65625 1.609375 -3.09375 2.21875 -3.09375 C 2.84375 -3.09375 3.328125 -2.671875 3.8125 -2.25 C 4.328125 -1.78125 4.84375 -1.328125 5.515625 -1.328125 C 6.609375 -1.328125 7.203125 -2.421875 7.203125 -3.328125 Z M 7.203125 -3.328125 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(12.509,8.412)">
+<path d="M 4.46875 -2 C 4.46875 -3.1875 3.65625 -4.1875 2.578125 -4.1875 C 2.109375 -4.1875 1.671875 -4.03125 1.3125 -3.671875 L 1.3125 -5.625 C 1.515625 -5.5625 1.84375 -5.5 2.15625 -5.5 C 3.390625 -5.5 4.09375 -6.40625 4.09375 -6.53125 C 4.09375 -6.59375 4.0625 -6.640625 3.984375 -6.640625 C 3.984375 -6.640625 3.953125 -6.640625 3.90625 -6.609375 C 3.703125 -6.515625 3.21875 -6.3125 2.546875 -6.3125 C 2.15625 -6.3125 1.6875 -6.390625 1.21875 -6.59375 C 1.140625 -6.625 1.125 -6.625 1.109375 -6.625 C 1 -6.625 1 -6.546875 1 -6.390625 L 1 -3.4375 C 1 -3.265625 1 -3.1875 1.140625 -3.1875 C 1.21875 -3.1875 1.234375 -3.203125 1.28125 -3.265625 C 1.390625 -3.421875 1.75 -3.96875 2.5625 -3.96875 C 3.078125 -3.96875 3.328125 -3.515625 3.40625 -3.328125 C 3.5625 -2.953125 3.59375 -2.578125 3.59375 -2.078125 C 3.59375 -1.71875 3.59375 -1.125 3.34375 -0.703125 C 3.109375 -0.3125 2.734375 -0.0625 2.28125 -0.0625 C 1.5625 -0.0625 0.984375 -0.59375 0.8125 -1.171875 C 0.84375 -1.171875 0.875 -1.15625 0.984375 -1.15625 C 1.3125 -1.15625 1.484375 -1.40625 1.484375 -1.640625 C 1.484375 -1.890625 1.3125 -2.140625 0.984375 -2.140625 C 0.84375 -2.140625 0.5 -2.0625 0.5 -1.609375 C 0.5 -0.75 1.1875 0.21875 2.296875 0.21875 C 3.453125 0.21875 4.46875 -0.734375 4.46875 -2 Z M 4.46875 -2 " />
+
+      </g>
+</g>
+
+</g>
+<text x="117.61" y="59.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> T on a ruby lattice</text>
+<circle cx="76.676" cy="63.111" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="77.11" y="64.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<text x="78.39" y="64.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">flat topological bands: frustrated magnetism</text>
+<circle cx="76.676" cy="67.911" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="77.11" y="68.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<text x="78.39" y="68.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">bending also shifts the stacking: a </text>
+<text x="118.36" y="68.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-style="italic">slip superlattice</tspan></text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="credit">
-<text x="159.00" y="73.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve"><tspan font-weight="bold">experiments</tspan>: Tse-Ming Chen's group</text>
-<text x="159.00" y="75.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">NCKU and QFort</text>
+<text x="156.50" y="4.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve"><tspan font-weight="bold">experiments</tspan>: Tse-Ming Chen's group</text>
+<text x="156.50" y="6.20" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">NCKU and QFort</text>
 </g>
 </svg>

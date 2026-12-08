@@ -25,7 +25,7 @@ def question():
     Fig. 4a) in the same row as the maps, at the height of the map squares, although the scales differ. The holes maps
     are the bumps run turned upside down and rotated by 180 deg (the S6 symmetry of Bernal bilayer graphene, up to terms
     in the spacing modulation; MoireRelaxBuckling, studies/Patterned-Bernal, plot_poster_maps(...; s6 = true)). The credit for the
-    experiments in the bottom-right corner."""
+    experiments in the top-right corner; under the 2D row, Hsieh et al.'s findings and the message in bullets."""
     g = layer("hinge", boxed(80, 6.6, HINGE))
     yh, top, hmap = 15.4, 18.6, 30.0                           # headings; the maps (both rows at one height)
     sq0, sqh = 84 / 984 * hmap, 760 / 984 * hmap               # the map squares within the panels (rows 84-843 of 984)
@@ -46,15 +46,18 @@ def question():
     afm, _, _ = picture(FG / "papers" / "hsieh2026_afm.png", 152.0 - wa / 2, top + sq0, height=sqh)
     c = (text(xr, yh, [("2D", "b"), (": a lattice of nanoholes", "")], SZ["body"], anchor="middle") + pic2 + afm
          + text(152.0 - wa / 2, top + sq0 - 0.9, [("experiment (AFM)", "b")], SZ["small"], anchor="middle"))
-    yc = top + hr + 5.0
-    c += (text(xr, yc, "graphene on hBN with nanoholes: frustrated magnetism from pseudo-Landau levels", SZ["label"],
-               anchor="middle")
-          + text(xr, yc + 2.8, [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")],
-                 SZ["cite"], anchor="middle", color=C["cite"]))
+    yc = top + hr + 4.4                                        # CDB, Dec 8 (third pass): the experiment in bullets
+    c += text(xr, yc, [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")], SZ["cite"],
+              anchor="middle", color=C["cite"])
+    rows = [["strain: pseudo-magnetic field ", ("$", r"\sim5"), " T on a ruby lattice"],
+            ["flat topological bands: frustrated magnetism"],
+            ["bending also shifts the stacking: a ", ("slip superlattice", "i")]]
+    xb = x0 + 2.0
+    c += "".join(mixed(xb, yc + 6.2 + 4.8 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows))
     g += layer("2D", c)
-    g += layer("credit", text(CORNER["x"], CORNER["bottom"] - CORNER["dy"], [("experiments", "b"), (": Tse-Ming Chen's group", "")],
+    g += layer("credit", text(CORNER["x"], CORNER["top"], [("experiments", "b"), (": Tse-Ming Chen's group", "")],
                               SZ["small"], anchor="end")
-               + text(CORNER["x"], CORNER["bottom"], "NCKU and QFort", SZ["small"], anchor="end"))
+               + text(CORNER["x"], CORNER["top"] + CORNER["dy"], "NCKU and QFort", SZ["small"], anchor="end"))
     save("question", g)
 
 
