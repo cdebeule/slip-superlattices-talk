@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="80.0mm" viewBox="0 -1.8 160 80.0">
-<title>summary-2</title>
+<title>summary</title>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="59.14" y="3.78" width="41.73" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq98" transform="matrix(0.3175,0,0,0.3175,61.0022,4.3360)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle center" textext:jacobian_sqrt="0.3175">
+<g id="eq91" transform="matrix(0.3175,0,0,0.3175,61.0022,4.3360)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle center" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -138,7 +138,7 @@
 </g>
 <g inkscape:groupmode="layer" inkscape:label="moiré to bending">
 <text x="27.10" y="17.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">moiré</tspan></text>
-<g id="eq100" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,33.8987,15.9318)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\,\\boldsymbol\\rightarrow\\,$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq93" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,33.8987,15.9318)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\,\\boldsymbol\\rightarrow\\,$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(3.653,5.889)">
@@ -15267,7 +15267,7 @@ MvHLAJ5k5g89//zz9+IjEyNGjBgxYsSIESNGjD/RtUmH0cWIESNGjBgP8P8DquGF1cNIaRUAAAAA
 SUVORK5CYII="/>
 <text x="38.00" y="48.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">free-standing moirés buckle:</text>
 <text x="10.82" y="51.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">bending is </text>
-<g id="eq102" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,23.1437,49.4168)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim40\\times$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq95" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,23.1437,49.4168)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim40\\times$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.413)">
@@ -15301,7 +15301,7 @@ SUVORK5CYII="/>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="bending to moiré">
 <text x="111.10" y="17.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">bending</tspan></text>
-<g id="eq104" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,120.7862,15.9318)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\,\\boldsymbol\\rightarrow\\,$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq97" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,120.7862,15.9318)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\,\\boldsymbol\\rightarrow\\,$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(3.653,5.889)">
@@ -35688,6 +35688,9 @@ RBYPPaXUh+7cufNrb+oX7cOHDx8+3vLwVTd9+PDhw8ebGnfu3NkRQjwrhMBy4c/5JM+HDx8+fLwV
 8P8DnGwpeVIN6oEAAAAASUVORK5CYII="/>
 <text x="122.00" y="48.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">curvature acts as a heterostrain:</text>
 <text x="122.00" y="51.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">slip superlattices</tspan>, a moiré without twist</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="claim">
+<text x="80.00" y="32.20" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a new moiré paradigm</tspan></text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="papers">
 <text x="8.00" y="58.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">relaxation and buckling in moirés</tspan></text>

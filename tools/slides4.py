@@ -206,7 +206,7 @@ def tunneling(n=2):
     save(f"tunneling-{n}", g)
 
 
-def summary(n=3):
+def summary(n=3, name=None):
     """CDB, Dec 8: mostly figures with the take-home messages, around the hinge; and the papers: CDB's work on
     relaxation and buckling (Al Ezzi et al. 2024, CDB et al. 2025 x 2, the moiré-buckling preprint, the periodically
     strained graphene network with Phong and Mele) and the straintronics papers (Ho et al. 2021, Tse-Ming
@@ -277,7 +277,7 @@ def summary(n=3):
                + text(qx - 2.6, qy + 4.0, [("MoireRelax", "b")], SZ["body"], anchor="end")         # CDB, Dec 8 (22:29):
                + text(qx - 2.6, qy + 7.2, "fast Julia package for moiré relaxation", SZ["small"], anchor="end")
                + text(qx - 2.6, qy + 9.8, "work in progress", SZ["small"], anchor="end"))           # not "in-plane"
-    save(f"summary-{n}", g)
+    save(name or f"summary-{n}", g)
 
 
 def qr_code(x, y, size, data):
@@ -305,8 +305,7 @@ def make_all():
         electrons(k)
     for n in (1, 2):
         tunneling(n)
-    for n in (1, 2, 3):
-        summary(n)
+    summary(3, name="summary")                              # CDB, Dec 9 (01:08): the summary at once
 
 
 if __name__ == "__main__":
