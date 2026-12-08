@@ -3121,6 +3121,6 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 <rect x="109.51" y="63.18" width="34.99" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 <text x="112.01" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">twist</tspan>: relaxes <tspan font-weight="bold">in plane</tspan></text>
 <text x="127.00" y="72.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">free standing: buckles by breaking moiré translations</text>
-<line x1="97.000" y1="4.000" x2="97.000" y2="74.000" stroke="#d0d0d0" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="95.000" y1="4.000" x2="95.000" y2="74.000" stroke="#d0d0d0" stroke-width="0.2" stroke-linecap="round"/>
 </g>
 </svg>

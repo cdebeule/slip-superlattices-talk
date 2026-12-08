@@ -441,8 +441,8 @@ def mechanisms(n, name="mechanisms"):
     Delta_g defined; "(curl free)" in parentheses; the rows further apart; the line under the left box lower, and the
     caveat of the free-standing twisted bilayer under the right box; the relaxed map larger."""
     from figures import TWIST_MORE, UNTWIST
-    xL, cA, cB, xR, xd = 51.0, 29.0, 74.0, 127.0, 97.0        # graphene on hBN (its two columns); twisted bilayer; divider
-                                                               # (CDB, Dec 8, 23:30: the divider a little to the left)
+    xL, cA, cB, xR, xd = 51.0, 29.0, 74.0, 127.0, 95.0        # graphene on hBN (its two columns); twisted bilayer; divider
+                                                               # (CDB, Dec 8, 23:30 and Dec 9, 01:00: further left)
     yh, ys, yk, yi = 6.0, 10.6, 17.6, 21.0                    # headings, their lines, column headings, icons
     yb, dy, yk2 = 46.0, 6.6, 66.0                             # bullets, their spacing; the key boxes
     fs, fb = SZ["label"], SZ["body"]                          # CDB, Dec 8: lines with math at the body size
