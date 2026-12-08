@@ -30,7 +30,7 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 
 ## Slides
 
-- Inkscape-editable SVGs, 160 × 76.4 mm (the title pages 160 × 90 mm). Each element is a layer, so subslides can be rearranged in the Layers panel. All text is real Noto Sans text.
+- Inkscape-editable SVGs, 160 × 80 mm under the 10 mm header of the 16:9 page (160 × 90 mm, as the title pages); there is no footer (Dec 8). The generators lay out in a frame of 76.4 mm (the slides' height with the old footer), which the viewBox centers in the slide (`svgkit.H`, `Y0`). A slide drawn by hand must be 160 × 80 mm. Each element is a layer, so subslides can be rearranged in the Layers panel. All text is real Noto Sans text.
 - **Title:** `titleslide.svg` is your edited version (logos, date line); the generator writes `titleslide-generated.svg` and `titleslide-maps.svg` (the three slip-moiré maps of the NCKU poster) and leaves yours alone.
 - **Equations** are TexText objects in standard LaTeX (Computer Modern): select one and run TexText to edit it (Extensions → Text → TexText).
   - Each one stores your preamble path, `/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex`, and uses only its packages (amsmath, amssymb, color, bm).
@@ -81,10 +81,11 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - **Fonts:** Noto Sans for text; math in standard LaTeX (Computer Modern), scaled 1.15× to match the text. All text is black; no gray text.
 - **Key boxes (yours):** 0.2 mm black line, 2.0 times the text height (Dec 7: shorter), 2.5 mm side padding; pink highlight `#ffd5d5`; gray side remarks `#eaeaea`.
 - **Bold:** only headings, the label before a colon (the keyword of a box), and CDB in citations; no bold for emphasis inside sentences, and none on backup slides.
-- **Margins:** the last line at least 4 mm above the footer, like the gap under the header, with the white space at the bottom about that at the top. No "see backup" on slides.
+- **Header (Dec 8):** white, the title at the content's left margin (8 mm) sitting on a navy rule, the slide number on its baseline at the right margin; no footer. Backups: a gray band and rule, no "backup:" in their titles, numbered B1, B2, ... (`\backupslides` in `talk.tex`; `\whiteheaderfalse` gives the gray band on every slide).
+- **Margins:** the white space at the bottom about that at the top, and at least 4 mm. No "see backup" on slides.
 - **Citations:** a single citation goes in the header when the title leaves room (`{\headcite{...}\slide{...}{...}}` in `talk.tex`); otherwise citations sit flush in a corner (`svgkit.CORNER`), stacked. Font sizes are whole points.
 - **Citations:** green `#338000`, "A. Author et al., Journal **vol**, page (year)", centered under each panel; your own work with CDB in bold.
-- **Stacking:** the stacking-energy map (white to gold) with AA, AB and BA written on it, as on the poster.
+- **Stacking:** the stacking-energy map (white to gold) with AA, AB and BA written on it, as on the poster. The maps computed here use a darker upper end (`svgkit.ENERGY`, Dec 8: AA stays visible on a washed-out projector); the 3D views and the poster maps are images in the poster's scale (`ENERGY_POSTER`), and their color bar (`energy_bar_views.svg`, slide 18) keeps it.
 - **Colors:**
 
   | use | color |

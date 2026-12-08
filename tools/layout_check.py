@@ -16,9 +16,14 @@ import tempfile
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PXMM = 8.0                                        # pixels per mm
-TOP, BOTTOM, BALANCE = (3.5, 6.5), (3.5, 7.5), (-0.5, 2.5)
+# the rules for the layout frame of the generators (BODY_H, the slides of the old footer), shifted by the extra white
+# space that the taller slides put above and below it (svgkit: H, Y0)
+from svgkit import Y0  # noqa: E402
+TOP, BOTTOM, BALANCE = (3.5 - Y0, 6.5 - Y0), (3.5 - Y0, 7.5 - Y0), (-0.5, 2.5)
 
 
 def slides(tex):

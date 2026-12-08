@@ -25,12 +25,14 @@ FOLDERS = {"introduction": ("patterns", "moire", "flatbands", "phases", "relax",
                       "energetics", "interlayer")}
 
 
-def save(name, content, h=76.4, title=None):
+def save(name, content, h=None, title=None):
+    """a regular slide (160 x H mm, laid out in the BODY_H frame that the viewBox centers) or, with h, a full page"""
+    from svgkit import H, Y0
     base = name.rsplit("-", 1)[0] if name[-1].isdigit() else name
     sub = next((f for f, frames in FOLDERS.items() if base in frames), "")
     out = SL / sub / f"{name}.svg"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(document(content, 160, h, title or name))
+    out.write_text(document(content, 160, h or H, title or name, 0.0 if h else Y0))
 
 
 def fig(name, x, y, width=None, anchor="nc", desc=None, height=None):
@@ -108,13 +110,13 @@ def stacking_colorbar(x, y, h=26.0, w=2.2):
     armchair line: SP at 3.06, AA at 17.62 meV/cell)"""
     import csv
     import numpy as np
-    from svgkit import DATA, energy_color
+    from svgkit import DATA, ENERGY_POSTER, energy_color
     rows = list(csv.DictReader(open(DATA / "gamma_cut.csv")))
     sc = np.array([float(r["s_A"]) for r in rows]); gc = np.array([float(r["gamma_meV_per_cell"]) for r in rows])
     e_aa, e_sp = float(gc[0]), float(np.interp(1.5 * 2.46 / np.sqrt(3), sc, gc))
     n = 60
     g = "".join(f'<rect x="{x:.3f}" y="{y + h - h * (i + 1) / n:.3f}" width="{w}" height="{h / n + 0.05:.3f}" '
-                f'fill="{energy_color((i + 0.5) / n)}"/>' for i in range(n))
+                f'fill="{energy_color((i + 0.5) / n, ENERGY_POSTER)}"/>' for i in range(n))   # the 3D image's scale
     g += rect(x, y, w, h)
     g += text(x + w / 2, y - 5.2, [("layer", "b")], SZ["label"], anchor="middle")
     g += text(x + w / 2, y - 2.2, [("stacking", "b")], SZ["label"], anchor="middle")
@@ -270,11 +272,11 @@ def patterns():
 
 
 # ------------------------------------------------------------------ frame 1: moire superlattices
-def caption(x, y, head, rows):
-    """a bold head and lines below it (black), centered at x; rows: mixed() parts per line"""
+def caption(x, y, head, rows, size0=SZ["label"]):
+    """a bold head and lines below it (black), centered at x; rows: mixed() parts per line, the first at size0"""
     g = text(x, y, [(head, "b")], SZ["body"], anchor="middle")
     for j, r in enumerate(rows):
-        g += mixed(x, y + 3.7 + 3.3 * j, r, SZ["label"] if j == 0 else SZ["small"], "middle")[0]
+        g += mixed(x, y + 3.9 + 3.3 * j, r, size0 if j == 0 else SZ["small"], "middle")[0]
     return g
 
 
@@ -295,7 +297,7 @@ def micro_cell(cx, cy, a, colors, dim, name, ya, ytext):
         g += f'<polygon points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in pts)}" fill="none" stroke="#000000" stroke-width="0.22"/>'
     g += "".join(circle(x, y, 0.38, colors[sub]) for (x, y), sub in atoms.items())
     g += arrow(cx - a / 2, ya, cx + a / 2, ya, sw=0.2, head=0.75, both=True)
-    g += mixed(cx, ya - 1.0, dim, SZ["label"], "middle")[0]
+    g += mixed(cx, ya - 1.0, dim, SZ["body"], "middle")[0]              # math: at the body size
     g += text(cx, ytext, name, SZ["label"], anchor="middle")
     return g
 
@@ -315,22 +317,22 @@ def moire(n):
     ag, ah = 4.2, 4.2 * 1.1                   # the unit cells: graphene and hBN (drawn 10 % larger)
     ya = yb - 1.75 * ah / 3 ** 0.5 - 1.1      # their arrows, on one line
     g = layer("twist", fig(f"twist_moire{st}", cx[0], top, 40)
-              + caption(cx[0], yc, "twist", [["identical layers, angle ", ("$", r"\theta")],
-                                             ["e.g. twisted bilayer graphene"]]))
+              + caption(cx[0], yc, "twist", [["identical layers, angle ", ("$", r"\theta")]], SZ["body"]))
     if n >= 2:
         g += layer("graphene", micro_cell(18.0, yb, ag, ("#000000", "#000000"), [("$", r"a\approx0.25"), " nm"],
                                           "graphene", ya, yt))
         g += layer("mismatch", fig(f"mismatch_moire{st}", cx[1], top, 40)
-                   + caption(cx[1], yc, "lattice mismatch", [["lattice constants ", ("$", "a"), " and ", ("$", r"(1+\epsilon)\,a"), ""],
-                                                             ["e.g. graphene on hBN, ", ("$", r"\epsilon\approx1.8\%")]]))
-        g += layer("hBN", micro_cell(42.0, yb, ah, (C["boron"], C["nitrogen"]), [("$", r"(1+\epsilon)\,a")], "hBN",
+                   + caption(cx[1], yc, "lattice mismatch", [["lattice constants ", ("$", "a"), " and ", ("$", r"(1+\epsilon)\,a")]],
+                             SZ["body"]))                 # CDB, Dec 8: math at the body size; the examples below
+        g += layer("hBN", micro_cell(42.0, yb, ah, (C["boron"], C["nitrogen"]), [("$", r"(1+\epsilon)\,a"), ",  ",
+                                                                            ("$", r"\epsilon\approx1.8\%")], "hBN",
                                      ya, yt))
         e, w, h, _ = eq(r"L\simeq\frac{a}{\sqrt{\epsilon^2+\theta^2}}", cx[1], yp, SZ["key"], "c")
         hh, pw = h + 2.0, w + 2 * KEYBOX["padx"]
         g += layer("moire period", text(cx[1], yp - hh / 2 - 1.7, [("moiré period", "b")], SZ["body"], anchor="middle")
                    + rect(cx[1] - pw / 2, yp - hh / 2, pw, hh, sw=KEYBOX["sw"]) + e
                    + mixed(cx[1], yt, [("$", r"\approx14"), " nm for ", ("$", r"\theta=1^\circ"), " or graphene on hBN"],
-                           SZ["label"], "middle")[0])
+                           SZ["body"], "middle")[0])
     if n >= 3:
         x = cx[2]
         kb, _, _ = keybox(x, top + KEYH / 2, [("locally a twist is a shift", "i")])

@@ -21,39 +21,53 @@
 \setbeamertemplate{navigation symbols}{}
 \ifpdf\graphicspath{{.build/slides/}}\else\graphicspath{{slides/}}\fi
 
-% Layout: the header (frame title) and the footer have fixed heights, so regular slides fill
-% the 160 x 76.4 mm between them; full-page slides are 160 x 90 mm.
+% Layout: the header (frame title) has a fixed height and there is no footer, so regular slides fill the
+% 160 x 80 mm under the header (tools/svgkit.py: H = 80); full-page slides are 160 x 90 mm.
 \newlength\headerheight \setlength\headerheight{10mm}
-\newlength\footerheight \setlength\footerheight{3.6mm}
+\newlength\footerheight \setlength\footerheight{0mm} % no footer (CDB, Dec 8): the slides are 160 x 80 mm
 
-\definecolor{titlebg}{RGB}{226,219,227}
-\setbeamercolor{frametitle}{bg=titlebg,fg=black}
-\setbeamercolor{cbox1}{bg=titlebg,fg=black}
-\setbeamercolor{cbox2}{bg=lightgray,fg=black}
-
-% header: frame title on the left, frame number on the right, and before the number an optional citation, for a
-% slide with a single one: {\headcite{...}\slide{...}{...}} (5 pt, in the green of the citations on the slides). Only
-% where title and citation fit on the line: a longer pair wraps (the stacking slide keeps its citation in a corner)
+\definecolor{titlebg}{RGB}{226,219,227}  % the band of the earlier header: a light gray with a faint violet tint
+\definecolor{navy}{HTML}{011F5B}          % the outline's color: the rule under the header
+\definecolor{backupbg}{HTML}{E2E2E2}      % backup slides: a neutral gray band and a gray rule
+\definecolor{backuprule}{HTML}{8C8C8C}
 \definecolor{citegreen}{HTML}{338000}
+\setbeamercolor{headrule}{bg=navy}
+
+% header: the frame title on the left over a navy rule that closes the header (CDB, Dec 8), and on the right an
+% optional citation for a slide with a single one, {\headcite{...}\slide{...}{...}} (5 pt, in the green of the
+% citations on the slides; only where title and citation fit on the line), and the frame number: B1, B2, ... for the
+% backups. White header: the title starts at the slides' left margin (8 mm) and sits on the rule (its baseline
+% 2.65 mm above it), the number on the same baseline at the right margin. \whiteheaderfalse: the gray band, with
+% the title 1em in and centered in the band. Band (or white space) and rule together keep the header 10 mm high.
+\newif\ifwhiteheader \whiteheadertrue
+\newlength\headrulewidth \setlength\headrulewidth{0.45mm}
+\newlength\titledepth \newlength\titleindent
+\ifwhiteheader
+  \setlength\titledepth{2.65mm}\setlength\titleindent{8mm}
+  \setbeamercolor{frametitle}{bg=white,fg=black}
+\else
+  \setlength\titledepth{3.33mm}\setlength\titleindent{5mm}
+  \setbeamercolor{frametitle}{bg=titlebg,fg=black}
+\fi
 \newcommand\headcitetext{}
 \newcommand\headcite[1]{\renewcommand\headcitetext{#1}}
+\newif\ifbackup
+\newcommand\mainframes{0}
+\newcommand\framenum{\ifbackup B\number\numexpr\value{framenumber}-\mainframes\relax\else\insertframenumber\fi}
 \setbeamertemplate{frametitle}{\nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=\dimexpr\headerheight-3.33mm\relax,dp=3.33mm]{frametitle}
-    \hspace*{1em} \insertframetitle \hfill{\fontsize{5}{6}\selectfont\color{citegreen}\headcitetext}%
-    \hspace*{1em}{\scriptsize\insertframenumber} \hspace*{.5em}%
-  \end{beamercolorbox}}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=\dimexpr\headerheight-\titledepth-\headrulewidth\relax,dp=\titledepth]{frametitle}
+    \hspace*{\titleindent}\insertframetitle\hfill{\fontsize{5}{6}\selectfont\color{citegreen}\headcitetext}%
+    \hspace*{1em}{\scriptsize\framenum}\hspace*{\titleindent}%
+  \end{beamercolorbox}%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=\headrulewidth,dp=0pt]{headrule}\end{beamercolorbox}}
 
-% footer: short author, short title and short date, in boxes 1/4, 1/2 and 1/4 of the page wide
-\newcommand\footbox[3]{% #1: width as a fraction of the page, #2: color, #3: text
-  \begin{beamercolorbox}[wd=#1\paperwidth,ht=\dimexpr\footerheight-1mm\relax,dp=1mm,center]{#2}%
-    #3%
-  \end{beamercolorbox}}
-\setbeamertemplate{footline}{%
-  \leavevmode\hbox{%
-    \footbox{.25}{cbox2}{\insertshortauthor}%
-    \footbox{.5}{cbox1}{\insertshorttitle}%
-    \footbox{.25}{cbox2}{\insertshortdate}}%
-  \vskip0pt}
+% no footer: the author, title and date are on the title slide
+\setbeamertemplate{footline}{}
+
+% backup slides: \backupslides before the first one; a gray band and rule, numbered B1, B2, ...
+\newcommand\backupslides{%
+  \xdef\mainframes{\the\value{framenumber}}\global\backuptrue
+  \setbeamercolor{frametitle}{bg=backupbg,fg=black}\setbeamercolor{headrule}{bg=backuprule}}
 
 % Slides:
 %   \slide[frame options]{frame title}{file}        one slide
@@ -106,7 +120,7 @@
 \slides{graphene on hBN}{moire-to-bending/ghbn}{2}
 \slides{elastic energy of a single membrane}{moire-to-bending/fvk}{3}
 \slides{the stacking is measured along the normal}{moire-to-bending/normal}{3}
-\slides{the moir\'e as a generalized Peierls--Nabarro problem}{moire-to-bending/pn}{2}
+\slides{moir\'es as a generalized Peierls--Nabarro problem}{moire-to-bending/pn}{2}
 \slides{why graphene on hBN bends}{moire-to-bending/mechanisms}{3}
 \slides{buckled graphene on hBN}{moire-to-bending/buckled}{2}
 \slides{free-standing moir\'es}{moire-to-bending/suspended}{2}
@@ -129,16 +143,17 @@
 \slide{summary}{summary}
 % extras: research group, the summary again
 
-% backup
-\slide{backup: the local stacking of a bent bilayer}{backup/stacking}
-\slide{backup: the cost of a stacking shift}{backup/cost}
-\slide{backup: free-standing graphene on hBN}{backup/suspended-ghbn}
-\slide{backup: graphene on hBN in the moir\'e cell}{backup/suspended-ghbn-moire}
-\slide{backup: graphene on hBN with free edges}{backup/free-edges}
-\slide{backup: free-standing twisted bilayer graphene}{backup/suspended-tbg}
-\slide{backup: energetics of the free-standing moir\'es}{backup/energetics}
+% backup: a gray header, no "backup:" in the titles, numbered B1, B2, ...
+\backupslides
+\slide{the local stacking of a bent bilayer}{backup/stacking}
+\slide{the cost of a stacking shift}{backup/cost}
+\slide{free-standing graphene on hBN}{backup/suspended-ghbn}
+\slide{graphene on hBN in the moir\'e cell}{backup/suspended-ghbn-moire}
+\slide{graphene on hBN with free edges}{backup/free-edges}
+\slide{free-standing twisted bilayer graphene}{backup/suspended-tbg}
+\slide{energetics of the free-standing moir\'es}{backup/energetics}
 {\headcite{O.\ Vafek and J.\ Kang, PRB \textbf{107}, 075123 (2023)}%
- \slide{backup: the tunneling of a bent bilayer}{backup/interlayer}}
-\slide{backup: Peierls--Nabarro or Frenkel--Kontorova?}{backup/models}
+ \slide{the tunneling of a bent bilayer}{backup/interlayer}}
+\slide{Peierls--Nabarro or Frenkel--Kontorova?}{backup/models}
 
 \end{document}

@@ -20,7 +20,7 @@ import subprocess
 import numpy as np
 from PIL import Image
 
-from svgkit import (BOX, C, DATA, ENERGY, ROOT, SZ, TEXMF, TMP, arrow, circle, document, energy_color, eq, image, line, pdf_to_svg,
+from svgkit import (BOX, C, DATA, ENERGY, ENERGY_POSTER, ROOT, SZ, TEXMF, TMP, arrow, circle, document, energy_color, eq, image, line, pdf_to_svg,
                     rect,
                     polyline, text)
 
@@ -310,15 +310,16 @@ def relaxed_moire(px=480):
     return write("twist_moire_relaxed", body, w, h)
 
 
-def energy_bar(w=24.0, h=1.8):
-    """the colorbar of the stacking-energy maps, with 'stacking energy', min and max"""
+def energy_bar(w=24.0, h=1.8, palette=None, name="energy_bar"):
+    """the colorbar of the stacking-energy maps, with 'stacking energy', min and max (energy_bar_views: the poster's
+    scale, for the 3D views, which are images)"""
     n = 60
-    body = "".join(f'<rect x="{w * i / n:.3f}" y="3.2" width="{w / n + 0.05:.3f}" height="{h}" fill="{energy_color(i / (n - 1))}"/>'
-                   for i in range(n))
+    body = "".join(f'<rect x="{w * i / n:.3f}" y="3.2" width="{w / n + 0.05:.3f}" height="{h}" '
+                   f'fill="{energy_color(i / (n - 1), palette)}"/>' for i in range(n))
     body += f'<rect x="0" y="3.2" width="{w}" height="{h}" fill="none" stroke="#000000" stroke-width="{BOX}"/>'
     body += text(w / 2, 2.4, "stacking energy", SZ["label"], anchor="middle")
     body += text(0, 3.2 + h + 2.3, "min", SZ["small"]) + text(w, 3.2 + h + 2.3, "max", SZ["small"], anchor="end")
-    return write("energy_bar", body, w, 3.2 + h + 2.8)
+    return write(name, body, w, 3.2 + h + 2.8)
 
 
 # ------------------------------------------------------------------ stacking icons
@@ -494,6 +495,7 @@ def make_all():
         moire(kind, stackings=True)
     relaxed_moire()
     energy_bar()
+    energy_bar(palette=ENERGY_POSTER, name="energy_bar_views")
     stacking_icons()
     stacking_energy()
     tilt("flat")

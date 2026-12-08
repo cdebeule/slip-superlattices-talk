@@ -23,18 +23,26 @@ DATA = ROOT / "tools" / "data"                            # inputs of the genera
 TMP.mkdir(parents=True, exist_ok=True)
 TEXMF = os.environ.get("TEXMFHOME", "")  # extra TeX packages, if any are not in the TeX distribution
 
-W, H = 160.0, 76.4                       # regular slide; full page 160 x 90
+# CDB, Dec 8 (18:43): no footer, so a regular slide is 160 x 80 mm under the 10 mm header (16:9 page, 160 x 90). The
+# generators lay out in a frame of BODY_H = 76.4 mm, the height of the slides with the old 3.6 mm footer; the viewBox
+# starts at Y0, which centers that frame in the slide (1.8 mm more white space above and below the content)
+W, BODY_H, H = 160.0, 76.4, 80.0         # full page 160 x 90
+Y0 = -(H - BODY_H) / 2
 FONT = "Noto Sans"
 PT = 0.352778                                               # mm per point
 SZ = dict(key=8 * PT, body=7 * PT, label=6 * PT, small=5 * PT, cite=5 * PT, outline=10 * PT)   # font sizes (mm): whole points
 # (CDB, Dec 8: every Noto Sans size an integer number of points; they were 7.9, 6.6, 5.9, 5.2 and 5.0 pt)
-CORNER = dict(x=156.5, xl=3.5, top=4.0, bottom=73.6, dy=2.2)   # citations in a corner: right edge (under the frame
-# number), left edge, first baseline at the top, last baseline at the bottom, line spacing (CDB, Dec 8: flush to the
-# edges was too close; 3.5 mm in from the sides, about 2.5 mm from the header and the footer)
+CORNER = dict(x=156.5, xl=3.5, top=4.0 + Y0, bottom=H - 2.8 + Y0, dy=2.2)   # citations in a corner: right edge,
+# left edge, first baseline at the top, last baseline at the bottom (in the coordinates of the layout frame: 4.0 and
+# 2.8 mm from the slide's top and bottom edges), line spacing (CDB, Dec 8: flush to the edges was too close; 3.5 mm in
+# from the sides, about 2.5 mm from the header and from the bottom)
 C = dict(navy="#011f5b", cite="#338000", slip="#b30000", period="#c0143c", ph="#9a9a9a",
          top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa",
          boron="#e0789a", nitrogen="#2f6db5")                # the atoms of hBN in the unit cells of frame 1
-ENERGY = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]       # stacking energy, min -> max (the poster's maps)
+ENERGY = ["#ffffff", "#f3d9a4", "#dca24a", "#a8691a"]       # stacking energy, min -> max: the maps computed here (CDB,
+# Dec 8: a darker upper end, so that AA stays visible on a washed-out projector)
+ENERGY_POSTER = ["#ffffff", "#f4e0b5", "#e3b66c", "#c8913f"]  # the poster's scale: the 3D views and poster maps are
+# images made with it, so their color bars keep it
 BOX = 0.15                                                  # stroke width of boxes (mm), as in the decks
 KEYBOX = dict(sw=0.2, h=2.0, padx=2.5)                      # CDB's key boxes: line (mm), height (× text), side padding (mm)
 MARGIN = 8.0                                                # left and right margins of the content (mm)
@@ -42,12 +50,13 @@ BULLET = dict(r=0.19, x=0.20, y=0.36)                       # the bullet disk: r
 # above the baseline, in units of the font size (CDB, Dec 8: larger disks than the font's bullet, text unchanged)
 
 
-def energy_color(t):
-    """the stacking-energy colormap at t in [0, 1]"""
-    t = min(max(t, 0.0), 1.0) * (len(ENERGY) - 1)
-    i = min(int(t), len(ENERGY) - 2)
+def energy_color(t, palette=None):
+    """the stacking-energy colormap at t in [0, 1] (palette: ENERGY, or ENERGY_POSTER for the images)"""
+    pal = palette or ENERGY
+    t = min(max(t, 0.0), 1.0) * (len(pal) - 1)
+    i = min(int(t), len(pal) - 2)
     f = t - i
-    a, b = (int(ENERGY[i][k:k + 2], 16) for k in (1, 3, 5)), (int(ENERGY[i + 1][k:k + 2], 16) for k in (1, 3, 5))
+    a, b = (int(pal[i][k:k + 2], 16) for k in (1, 3, 5)), (int(pal[i + 1][k:k + 2], 16) for k in (1, 3, 5))
     return "#" + "".join(f"{round(x + f * (y - x)):02x}" for x, y in zip(a, b))
 
 
@@ -468,12 +477,13 @@ def _break_lines(s):
     return "".join(out)
 
 
-def document(content, w=W, h=H, title=None):
+def document(content, w=W, h=H, title=None, y0=0.0):
+    """an SVG document of w x h mm whose viewBox starts at (0, y0)"""
     t = f"<title>{esc(title)}</title>\n" if title else ""
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="{TT_NS}" '
-            f'width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}">\n{t}{_break_lines(content)}</svg>\n')
+            f'width="{w}mm" height="{h}mm" viewBox="0 {y0:g} {w} {h}">\n{t}{_break_lines(content)}</svg>\n')
 
 
 def columns(n, left=MARGIN, right=W - MARGIN, gutter=6.0):

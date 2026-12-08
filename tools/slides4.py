@@ -102,8 +102,8 @@ def electrons(n):
                mixed(cx[1], 5.6, [("tight-binding model", "b"), " (", ("$", r"p_z"), " orbitals, lab frame)"], body, "middle")[0]
                + fit(r"H_{\rm tb}=\sum_{\bm R_\sigma,\bm R'_{\sigma'}}t\big[\bm r_\sigma-\bm r'_{\sigma'}+(h_\sigma-h'_{\sigma'})"
                      r"\hat{\bm z}\big]\,c^\dagger_{\bm R_\sigma}c_{\bm R'_{\sigma'}}", cx[1], 14.2, big, cw)
-               + mixed(cx[1], 22.8, ["sites at ", ("$", r"\bm r_\sigma=\bm R_\sigma+\bm u_\sigma(\bm r_\sigma)"), ", heights ",
-                                     ("$", r"h_\sigma(\bm r_\sigma)")], SZ["label"], "middle")[0])
+               + mixed(cx[1], 23.0, ["sites at ", ("$", r"\bm r_\sigma=\bm R_\sigma+\bm u_\sigma(\bm r_\sigma)"), ", heights ",
+                                     ("$", r"h_\sigma(\bm r_\sigma)")], body, "middle")[0])      # math: body size
     yh = 31.0                                                       # the headings of the two columns
     xb = cx[0] - cw / 2 + 1.0
     left = (text(cx[0], yh, [("intralayer", "b"), (": continuum limit", "")], body, anchor="middle")
@@ -121,16 +121,15 @@ def electrons(n):
         right = (text(cx[1], yh, [("interlayer tunneling", "b")], body, anchor="middle")
                  + fit(r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
                        r"t\big(\bm y+[h_0+\bm y\cdot\nabla\bar h]\hat{\bm z}\big)", cx[1], 38.8, big, cw)
-                 + mixed(cx[1], 45.2, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi")],
-                         SZ["label"], "middle")[0]
-                 + mixed(cx[1], 50.8, ["pure out-of-plane, Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), ", to second order:"],
+                 + mixed(cx[1], 45.6, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi")],
+                         body, "middle")[0]                  # CDB, Dec 8: math at the body size
+                 + mixed(cx[1], 51.6, ["pure out-of-plane, Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), ", to second order:"],
                          body, "middle")[0]
-                 + fit(r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2", cx[1], 56.2, big, cw)
+                 + fit(r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2", cx[1], 57.4, big, cw)
                  + fit(r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2",
-                       cx[1], 62.0, big, cw)
-                 + mixed(cx[1], 67.8, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")],
-                         body, "middle")[0]
-                 + text(cx[1], 71.8, "stacking measured along the normal, again", SZ["label"], anchor="middle"))
+                       cx[1], 63.6, big, cw)
+                 + mixed(cx[1], 70.0, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")],
+                         body, "middle")[0])
         g += layer("interlayer", right)
     save(f"electrons-{n}", g)
 
@@ -146,20 +145,18 @@ def tunneling():
     g = layer("system", text(80, 5.0, "AB bilayer graphene on a lattice of nanoholes (20 nm), relaxed", SZ["body"],
                              anchor="middle"))
     titles = [[("$", r"|T_{\rm BA}|")], [("$", r"|T_{\rm AB}|")], [("$", r"|T_{\rm AA}|")]]   # CDB, Dec 8: no "dimer"
-    heads = "".join(mixed(x0 + tm.S / 2 + j * (tm.S + tm.G), top + tm.M - 1.8, t, SZ["label"], "middle")[0]
+    heads = "".join(mixed(x0 + tm.S / 2 + j * (tm.S + tm.G), top + tm.M - 1.8, t, SZ["body"], "middle")[0]
                     for j, t in enumerate(titles))
     xb = x0 + 3 * tm.S + 2 * tm.G + tm.CBGAP                    # the color bar: its numbers and label (LaTeX)
     yv = lambda v: top + tm.M + tm.S * (1 - v / tm.VMAX)
     bar = "".join(eq(f"{v:g}", xb + tm.CBW + 1.2, yv(v), SZ["label"], "w")[0] for v in tm.TICKS)
     bar += eq(r"|T|/\gamma_1", xb + tm.CBW / 2, top + tm.M - 1.8, SZ["body"], "bc")[0]
     g += layer("maps", fig("outlook/tunneling_maps", x0, top, tm.WIDTH, anchor="nw") + heads + bar)
-    g += layer("message", text(80, 57.6, "electrons see AB, BA and AA regions, as in a twisted moiré", SZ["body"],
-                               anchor="middle")
-               + keybox(80, 63.6, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, set by the "
-                                                                "substrate", "")])[0]
-               + text(80, 69.6, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
+    g += layer("message", keybox(80, 61.6, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
+                                                                 "set by the substrate", "")])[0]      # CDB, Dec 8: the
+               + text(80, 68.6, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
                       anchor="middle")
-               + text(80, 73.0, "electron–electron interactions: many-body perturbation theory", SZ["label"],
+               + text(80, 72.2, "electron–electron interactions: many-body perturbation theory", SZ["label"],
                       anchor="middle"))                    # CDB, Dec 8 (17:23): the tool only
     g += layer("gamma1", mixed(CORNER["x"], CORNER["bottom"], [("$", r"\gamma_1\sim0.4"), " eV"], SZ["body"], "end")[0])
     save("tunneling", g)
