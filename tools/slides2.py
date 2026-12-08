@@ -457,7 +457,8 @@ def mechanisms(n, name="mechanisms"):
                + icon_shear(cA, yi + 5.6, w=36.0)
                + bul(xa, yb, [("$", r"\bm\Delta=\bm u_2-\bm u_1=\textstyle\sum_{\bm g}\bm\Delta_{\bm g}\,e^{i\bm g\cdot\bm r}")])
                + bul(xa, yb + dy, [("$", r"E_u=\tfrac12\textstyle\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel")])
-               + bul(xa, yb + 2 * dy, [("$", r"K_\parallel=\textstyle\sum_l(\lambda_l+2\mu_l)^{-1}")]))
+               + mixed(xa + textwidth("•  ", fb), yb + dy + 4.6,                 # CDB, Dec 9: K_par defines a
+                       [("$", r"K_\parallel=\textstyle\sum_l(\lambda_l+2\mu_l)^{-1}")], fb)[0])  # symbol, no bullet
     if n >= 2:
         xb = cB - 19.0
         _, fh = figsize("tilt_bent_plain", 31.0)
