@@ -184,12 +184,13 @@ def heterostrain():
                                   ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h")], SZ["body"], "middle")[0]
                + mixed(xm, 53.6, [("$", r"\sim2\text{--}3\,\%"), ", like a twist of ", ("$", r"1\text{--}2^\circ")],
                        SZ["body"], "middle")[0])
-    rows = [["the substrate sets the superlattice period, here 20 nm"],
-            ["the curvature sets a local moiré period ", ("$", r"L\sim a/|\epsilon|\sim10"),
-             " nm: AB, BA and AA in every period"]]
+    rows = [["a slope shifts the stacking by ", ("$", r"h_0\nabla\bar h"), ", as a relative displacement ",
+             ("$", r"\bm u_2-\bm u_1"), " of the layers would"],
+            ["so a curvature strains one layer against the other: ", ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h"),
+             ", symmetric (no twist)"]]
     g += layer("argument", "".join(mixed(12.0, 59.8 + 5.2 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
-    g += layer("message", keybox(80, 70.8, [("curvature = local heterostrain", "b"), (": ", ""), ("$", r"\epsilon\sim h_0/R"),
-                                            (", so ", ""), ("$", r"L\sim aR/h_0")])[0])
+    g += layer("message", keybox(80, 70.8, [("curvature acts as a heterostrain", "b"), (": ", ""),
+                                            ("$", r"\epsilon\sim h_0/R")])[0])
     save("heterostrain", g)
 
 

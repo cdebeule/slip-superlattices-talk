@@ -302,7 +302,8 @@ def normal(n):
                                                           (", 085410 (2016)", "")], SZ["cite"], anchor="end",
                           color=C["cite"]))
     if n >= 3:                                # CDB, Dec 8 (third pass): one line per icon, the icon centered on it
-        y1, y2 = ybot + 27.0, ybot + 38.0                     # the baselines of the two rows (CDB: further apart)
+        y1, y2 = ybot + 27.0, ybot + 36.6                     # the baselines of the two rows (CDB, Dec 9: the bend
+                                                              # row up, clear of Dai et al.'s citation)
         rows = [[[("a rigid tilt", "b"), (" keeps the stacking: in projection ", "")], ("$", r"\bm u_2-\bm u_1=-h_0\nabla\bar h")],
                 [[("a bend", "b"), (" does not: the outer layer is longer by ", "")], ("$", r"h_0\,\Delta\alpha"),
                  ", so the layers stretch or slip"]]
@@ -366,7 +367,8 @@ def pn(n):
     e, bounds, ew = terms([r"E=", r"\sum\nolimits_lE_{\rm el}[\bm u_l,h_l]", r"+", r"\int\!d^2\bm r\;V(\bm\phi(\bm r))"], 80, 8.0)
     xm1, xm3 = (bounds[1][0] + bounds[1][1]) / 2, (bounds[3][0] + bounds[3][1]) / 2
     lab = (text(xm1, 13.6, "elastic energy of each layer", SZ["label"], anchor="middle")
-           + text(xm3, 13.6, "stacking energy", SZ["label"], anchor="middle"))
+           + text(xm3 - textwidth("stacking energy", SZ["label"]) / 2, 13.6, "interlayer stacking energy",
+                  SZ["label"]))                              # CDB, Dec 9: "interlayer", on the old left edge
     phi = [("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1+\textcolor{slip}{h_0\nabla\bar h}")]
     per = [("$", r"V(\bm\phi+\bm a)=V(\bm\phi)")]
     gl = [("$", r"\bm a"), ": monolayer lattice vector"]           # CDB, Dec 8: math at the body size

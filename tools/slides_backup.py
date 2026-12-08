@@ -286,7 +286,8 @@ def free_edges():
     e0 = float(fixed["E"])
     dE = [0.0, float(free["E_1x1"]) - e0, float(free["E_2x1"]) - e0]
     cx, cw = columns(3, gutter=8)
-    size, top = 31.0, 12.6                                   # CDB, Dec 8 (22:29): the top line higher
+    size, top = 33.0, 12.6                                   # CDB, Dec 8 (22:29): the top line higher;
+                                                             # (Dec 9) larger maps, into the box's room
     cols = [("clamped edges", "map_ghbnsc_1.20_fixed", ["bending (", ("$", "C_3"), ")"], "bending"),
             ("free edges, moiré cell", "map_ghbn_1.20_free", ["nematic"], "nematic"),
             ("free edges, 2×1 cell", "map_ghbnsc_1.20_free", ["smectic: stripes, period doubled"], "2x1")]
@@ -304,22 +305,15 @@ def free_edges():
               else [("$", rf"\Delta E={dE[i]:+.2f}".replace("+", "{+}")), " meV/cell"])
         s_ += mixed(cx[i], top + size + 9.0, de, SZ["small"], "middle")[0]
         g += layer(head, s_)
-    g += layer("message", keybox(80, 57.2, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
-                                                                  "physical", "")])[0])
-    rms = ", ".join(f"{float(free[v]) if isinstance(v, str) else v:.1f}" for _, v in FREE_CELLS)
-    cells = r",\ ".join(c for c, _ in FREE_CELLS)
-    e22 = dE[1] - 0.14747                                    # cells_check.txt: 2x2 at -147.47 ueV/cell from the 1x1
-    notes = [[f"free edges: rms height {rms} Å in the ", ("$", cells), " cells"],
-             ["the lowest energy is in the ", ("$", r"2\times2"), " cell (", ("$", rf"\Delta E={e22:.2f}".replace("-", "{-}")),
-              " meV/cell): ", ("$", "C_3"), " symmetric, but it doubles the period"],      # CDB, Dec 8 (23:38): "the
-                                                                                         # lowest" was unclear
-             [f"clamped: {float(fixed['rms_A']):.1f} Å in every cell, since an anisotropic average slope costs stretching"],
-             # CDB, Dec 8 (23:10): the dots are the AA points of each relaxed state (tools/aa_points.py): one per moiré
-             # cell; with free edges they move with the stripes (up to 0.2 L), since the slopes shift the stacking
-             ["dots: AA stacking of each state; with free edges it moves, as the slopes shift the stacking by ",
-              ("$", r"h_0\nabla\bar h")]]
-    w = max(mixed(0, 0, ["•  "] + n, SZ["label"])[1] for n in notes)
-    g += layer("notes", "".join(mixed(80 - w / 2, 63.6 + 3.6 * k, ["•  "] + n, SZ["label"])[0] for k, n in enumerate(notes)))
+    # CDB, Dec 9 (00:16): only what explains the panels: no box, two bullets (the cells' energies are in
+    # cells_check.txt and the project notes: the lowest found, 2x2, is C3 symmetric with the period doubled)
+    rms = [float(free[v]) if isinstance(v, str) else v for _, v in FREE_CELLS]
+    notes = [["free edges: the lowest state changes with the cell (rms ", f"{rms[0]:.1f}", " Å in the moiré cell, up to ",
+              f"{max(rms):.1f}", " Å in ", ("$", r"3\times1"), "), so it is not physical"],
+             [f"clamped edges: the same state in every cell ({float(fixed['rms_A']):.1f} Å rms)"]]
+    w = max(mixed(0, 0, ["•  "] + n, SZ["body"])[1] for n in notes)
+    g += layer("notes", "".join(mixed(80 - w / 2, 62.4 + 5.2 * k, ["•  "] + n, SZ["body"])[0] for k, n in enumerate(notes)))
+    g += layer("key", text(CORNER["x"], CORNER["top"], "dots: AA", SZ["small"], anchor="end"))
     save("free-edges", g)
 
 

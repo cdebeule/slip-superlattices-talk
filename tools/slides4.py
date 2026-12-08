@@ -79,7 +79,8 @@ def tb_sketch(xc=42.0, ytop=9.4, half=0.49, Rt=59.5, gap=7.0, k=9, ra=0.62):
     g += arrow(xa, ytop, xa, ya - ra - 0.1, color=H_COLOR, sw=0.4, head=1.1)
     g += eq(r"\bm R", xR - 1.5, ytop - 2.0, lab, "c")[0]
     g += eq(r"\bm u", (xR + xa) / 2 + 0.3, ytop - 2.0, lab, "c", color=U_COLOR)[0]
-    g += eq(r"h", xa + 1.0, (ytop + ya) / 2 + 0.3, lab, "w", color=H_COLOR)[0]
+    g += eq(r"h", xa - 1.0, (ytop + ya) / 2 + 0.3, lab, "e", color=H_COLOR)[0]   # CDB, Dec 9: left of the arrow,
+                                                                                    # clear of layer 2
     # V_pp_sigma: head to head, beside the lobes; V_pp_pi: side by side, above the upper lobes
     (xs, ys), (_, yb) = orbit[0], orbit[1]
     c2, m2 = curved_arrow(xs + 2.4, ys + 0.7, xs + 2.4, yb - 0.7, 1.5, sw=0.3, head=1.0)   # bulges right
@@ -129,12 +130,12 @@ def electrons(n):
     g = layer("sketch", tb_sketch())
     g += layer("tight-binding model",
                mixed(cx[1], 5.6, [("tight-binding model", "b"), " (", ("$", r"p_z"), " orbitals, lab frame)"], body, "middle")[0]
-               + fit(r"H_{\rm tb}=\sum_{\bm R_\sigma,\bm R'_{\sigma'}}t\big[\bm r_\sigma-\bm r'_{\sigma'}+(h_\sigma-h'_{\sigma'})"
-                     r"\hat{\bm z}\big]\,c^\dagger_{\bm R_\sigma}c_{\bm R'_{\sigma'}}", cx[1], 13.2, big, cw)
+               + fit(r"H_{\rm tb}=\sum_{\bm R_\sigma,\bm R'_{\sigma'}}t(\bm r_\sigma-\bm r'_{\sigma'})\,"
+                     r"c^\dagger_{\bm R_\sigma}c_{\bm R'_{\sigma'}}", cx[1], 13.2, big, cw)   # CDB, Dec 9: r holds h
                + mixed(cx[1], 22.6, ["Slater–Koster: ", ("$", r"t(\bm d)=V_{pp\pi}(d)\,(1-n_z^2)+V_{pp\sigma}(d)\,n_z^2")],
                        body, "middle")[0]
-               + mixed(cx[1], 27.8, ["atoms at ", ("$", r"\bm r_\sigma=\bm R_\sigma+\bm u_\sigma(\bm r_\sigma)"), ", heights ",
-                                     ("$", r"h_\sigma(\bm r_\sigma)")], body, "middle")[0])      # math: body size
+               + mixed(cx[1], 27.8, ["atoms at ", ("$", r"\bm r_\sigma=\bm R_\sigma+\bm u_\sigma(\bm r_\sigma)"
+                                                       r"+h_\sigma(\bm r_\sigma)\,\hat{\bm z}")], body, "middle")[0])
     # CDB, Dec 8 (22:29): the two columns on common lines: headings; H_K and T_ss' on one baseline at one size (T
     # smaller than before), "Dirac Hamiltonian" under H_K; then the bullets on common rows, the T's of the Bernal and
     # slope rows aligned
@@ -143,8 +144,8 @@ def electrons(n):
     xb = cx[0] - cw / 2 + 1.0
     left = (text(cx[0], yh, [("intralayer", "b"), (": continuum limit", "")], body, anchor="middle")
             + dirac_cones(20.5, ye - 2.0)
-            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{ii}", 55.0, ye, ez, 40.0)   # u_ii: slide 13
-            + text(55.0, ye + 4.0, "Dirac Hamiltonian", SZ["small"], anchor="middle")
+            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{ii}", 55.0, ye, big, 44.0)  # Dec 9: larger
+            + text(55.0, ye + 4.4, "Dirac Hamiltonian", SZ["small"], anchor="middle")
             + bul(xb, y1, ["pseudogauge field with internal strain:"])
             + mixed(xb + textwidth("•  ", body), y1 + dyr, [("$", r"\bm A=(1-\zeta)\,\tfrac{\sqrt3\beta}{2a}(u_{yy}-u_{xx},2u_{xy})")], body)[0])
     t3, w3 = mixed(xb, y1 + 2 * dyr, ["•  ", ("$", r"\zeta\approx0.4"), ": set by phonon band geometry"], body)
@@ -244,7 +245,7 @@ def summary():
     y0, dy = 61.9, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount;
                                                              # (23:32) back up halfway (60.6 before 22:29)
     col_l, col_r = 8.0, 88.0
-    c = text(col_l, y0 - 3.6, [("relaxation and buckling", "b")], SZ["small"])
+    c = text(col_l, y0 - 3.6, [("relaxation and buckling in moirés", "b")], SZ["small"])      # CDB, Dec 9
     for k, ((pre, jo, vo, rest, mid_cdb), note) in enumerate(zip(refs_l, notes_l)):
         y = y0 + dy * k
         if mid_cdb:

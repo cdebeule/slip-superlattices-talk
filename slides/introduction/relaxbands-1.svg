@@ -1920,7 +1920,7 @@ nsPQAAAAAElFTkSuQmCC"/>
 <line x1="63.465" y1="30.685" x2="63.465" y2="32.923" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
 <polygon points="63.465,33.823 63.105,32.923 63.825,32.923" fill="#000000"/>
 <polygon points="63.465,29.785 63.825,30.685 63.105,30.685" fill="#000000"/>
-<g id="eq106" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,64.5479,30.7164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim24$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq111" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,64.5479,30.7164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim24$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -1946,7 +1946,7 @@ nsPQAAAAAElFTkSuQmCC"/>
 <line x1="63.465" y1="36.823" x2="63.465" y2="39.385" stroke="#000000" stroke-width="0.3" stroke-linecap="butt"/>
 <polygon points="63.465,40.285 63.105,39.385 63.825,39.385" fill="#000000"/>
 <polygon points="63.465,35.923 63.825,36.823 63.105,36.823" fill="#000000"/>
-<g id="eq108" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,64.5479,37.0164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim25$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq113" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,64.5479,37.0164)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim25$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">

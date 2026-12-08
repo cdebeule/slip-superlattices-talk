@@ -4549,17 +4549,7 @@ ZLELEARBEARB5wBBEARBEHQOEARBEAQRj/8HWgvdkBOUCtQAAAAASUVORK5CYII="/>
 <text x="80.00" y="54.49" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">Y. Tang et al., Nature <tspan font-weight="bold">579</tspan>, 353 (2020)</text>
 <line x1="63.323" y1="52.539" x2="96.677" y2="52.539" stroke="#338000" stroke-width="0.13" stroke-linecap="round"/>
 <g transform="translate(60.66,31.60) rotate(-90)">
-<g id="eq35" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,-9.2095,-1.5571)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\propto$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
-<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-
-    <g transform="translate(1.993,6.282)">
-<path d="M 7.203125 -0.3125 C 7.15625 -0.3125 7 -0.296875 6.96875 -0.296875 C 6.1875 -0.296875 5.65625 -1.078125 5.3125 -1.59375 C 5.21875 -1.765625 4.9375 -2.171875 4.828125 -2.34375 C 5.078125 -2.875 5.734375 -4.109375 6.921875 -4.109375 C 7 -4.109375 7.09375 -4.109375 7.203125 -4.09375 C 7.203125 -4.34375 7.1875 -4.359375 7.171875 -4.375 C 7.09375 -4.390625 6.953125 -4.40625 6.859375 -4.40625 C 5.59375 -4.40625 4.859375 -3.1875 4.609375 -2.6875 C 4.21875 -3.296875 4.078125 -3.515625 3.703125 -3.828125 C 3.09375 -4.359375 2.546875 -4.40625 2.296875 -4.40625 C 1.203125 -4.40625 0.5625 -3.296875 0.5625 -2.140625 C 0.5625 -1.03125 1.171875 0.109375 2.265625 0.109375 C 3.53125 0.109375 4.28125 -1.109375 4.515625 -1.609375 C 4.921875 -1 5.046875 -0.78125 5.421875 -0.46875 C 6.03125 0.0625 6.578125 0.109375 6.828125 0.109375 C 6.953125 0.109375 7.109375 0.09375 7.203125 0.0625 Z M 4.296875 -1.953125 C 4.0625 -1.421875 3.390625 -0.171875 2.203125 -0.171875 C 1.234375 -0.171875 0.78125 -1.234375 0.78125 -2.140625 C 0.78125 -3.125 1.328125 -4 2.15625 -4 C 2.953125 -4 3.484375 -3.21875 3.8125 -2.703125 C 3.921875 -2.53125 4.1875 -2.125 4.296875 -1.953125 Z M 4.296875 -1.953125 " />
-
-      </g>
-</g>
-
-</g>
-<text x="-6.67" y="0.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> compressibility</text>
+<text x="-10.71" y="0.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">compressibility signal</text>
 </g>
 </g>
 </svg>

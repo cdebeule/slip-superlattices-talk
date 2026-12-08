@@ -934,28 +934,28 @@ tilt_bent</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="bend">
-<line x1="24.254" y1="71.532" x2="23.377" y2="69.515" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
-<line x1="27.686" y1="70.442" x2="27.238" y2="68.288" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
-<line x1="31.269" y1="70.074" x2="31.269" y2="67.874" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
-<line x1="34.852" y1="70.442" x2="35.300" y2="68.288" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
-<line x1="38.285" y1="71.532" x2="39.162" y2="69.515" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
-<path d="M24.254 71.532L24.595 71.388L24.938 71.252L25.285 71.122L25.634 71.000L25.986 70.885L26.340 70.778L26.697 70.678L27.055 70.586L27.415 70.501L27.777 70.423L28.140 70.354L28.505 70.292L28.871 70.238L29.238 70.191L29.606 70.152L29.975 70.121L30.344 70.098L30.714 70.082L31.084 70.075L31.454 70.075L31.824 70.082L32.194 70.098L32.563 70.121L32.932 70.152L33.300 70.191L33.667 70.238L34.033 70.292L34.398 70.354L34.761 70.423L35.123 70.501L35.483 70.586L35.842 70.678L36.198 70.778L36.552 70.885L36.904 71.000L37.253 71.122L37.600 71.252L37.944 71.388L38.285 71.532" fill="none" stroke="#8c8c8c" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.377 69.515L23.717 69.370L24.061 69.232L24.407 69.101L24.755 68.976L25.106 68.857L25.458 68.745L25.813 68.640L26.170 68.541L26.528 68.450L26.888 68.364L27.250 68.286L27.613 68.214L27.977 68.149L28.343 68.091L28.709 68.040L29.076 67.995L29.445 67.958L29.813 67.927L30.183 67.903L30.552 67.887L30.922 67.877L31.292 67.874L31.662 67.877L32.032 67.888L32.402 67.906L32.771 67.931L33.140 67.962L33.508 68.001L33.875 68.046L34.241 68.098L34.607 68.157L34.971 68.223L35.334 68.295L35.695 68.375L36.055 68.461L36.413 68.553L36.770 68.653L37.124 68.759L37.477 68.872" fill="none" stroke="#000000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="24.254" cy="71.532" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="27.686" cy="70.442" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="31.269" cy="70.074" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="34.852" cy="70.442" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="38.285" cy="71.532" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="23.377" cy="69.515" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="26.798" cy="68.385" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="30.367" cy="67.894" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="33.967" cy="68.058" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="37.477" cy="68.872" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
-<path d="M37.947 67.447L37.994 67.463L38.041 67.479L38.089 67.495L38.136 67.511L38.183 67.527L38.230 67.543L38.277 67.559L38.324 67.576L38.371 67.592L38.418 67.609L38.464 67.626L38.511 67.643L38.558 67.660L38.605 67.677L38.651 67.694L38.698 67.711L38.745 67.728L38.791 67.746L38.838 67.764L38.884 67.781L38.931 67.799L38.977 67.817L39.024 67.835L39.070 67.853L39.116 67.872L39.162 67.890L39.209 67.909L39.255 67.927L39.301 67.946L39.347 67.965L39.393 67.984L39.439 68.003L39.485 68.022L39.531 68.041L39.577 68.060L39.622 68.080L39.668 68.099L39.714 68.119L39.760 68.139" fill="none" stroke="#b30000" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="37.774" y1="67.970" x2="38.119" y2="66.925" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
-<line x1="39.540" y1="68.643" x2="39.979" y2="67.634" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
-<text x="43.77" y="71.34" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">a bend</tspan> does not: the outer layer is longer by </text>
-<g id="eq205" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,95.5799,68.8160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\,\\Delta\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<line x1="24.254" y1="70.132" x2="23.377" y2="68.115" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
+<line x1="27.686" y1="69.042" x2="27.238" y2="66.888" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
+<line x1="31.269" y1="68.674" x2="31.269" y2="66.474" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
+<line x1="34.852" y1="69.042" x2="35.300" y2="66.888" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
+<line x1="38.285" y1="70.132" x2="39.162" y2="68.115" stroke="#a0a0a0" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="0.45,0.35"/>
+<path d="M24.254 70.132L24.595 69.988L24.938 69.852L25.285 69.722L25.634 69.600L25.986 69.485L26.340 69.378L26.697 69.278L27.055 69.186L27.415 69.101L27.777 69.023L28.140 68.954L28.505 68.892L28.871 68.838L29.238 68.791L29.606 68.752L29.975 68.721L30.344 68.698L30.714 68.682L31.084 68.675L31.454 68.675L31.824 68.682L32.194 68.698L32.563 68.721L32.932 68.752L33.300 68.791L33.667 68.838L34.033 68.892L34.398 68.954L34.761 69.023L35.123 69.101L35.483 69.186L35.842 69.278L36.198 69.378L36.552 69.485L36.904 69.600L37.253 69.722L37.600 69.852L37.944 69.988L38.285 70.132" fill="none" stroke="#8c8c8c" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.377 68.115L23.717 67.970L24.061 67.832L24.407 67.701L24.755 67.576L25.106 67.457L25.458 67.345L25.813 67.240L26.170 67.141L26.528 67.050L26.888 66.964L27.250 66.886L27.613 66.814L27.977 66.749L28.343 66.691L28.709 66.640L29.076 66.595L29.445 66.558L29.813 66.527L30.183 66.503L30.552 66.487L30.922 66.477L31.292 66.474L31.662 66.477L32.032 66.488L32.402 66.506L32.771 66.531L33.140 66.562L33.508 66.601L33.875 66.646L34.241 66.698L34.607 66.757L34.971 66.823L35.334 66.895L35.695 66.975L36.055 67.061L36.413 67.153L36.770 67.253L37.124 67.359L37.477 67.472" fill="none" stroke="#000000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24.254" cy="70.132" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="27.686" cy="69.042" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="31.269" cy="68.674" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="34.852" cy="69.042" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="38.285" cy="70.132" r="0.420" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="23.377" cy="68.115" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="26.798" cy="66.985" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="30.367" cy="66.494" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="33.967" cy="66.658" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="37.477" cy="67.472" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
+<path d="M37.947 66.047L37.994 66.063L38.041 66.079L38.089 66.095L38.136 66.111L38.183 66.127L38.230 66.143L38.277 66.159L38.324 66.176L38.371 66.192L38.418 66.209L38.464 66.226L38.511 66.243L38.558 66.260L38.605 66.277L38.651 66.294L38.698 66.311L38.745 66.328L38.791 66.346L38.838 66.364L38.884 66.381L38.931 66.399L38.977 66.417L39.024 66.435L39.070 66.453L39.116 66.472L39.162 66.490L39.209 66.509L39.255 66.527L39.301 66.546L39.347 66.565L39.393 66.584L39.439 66.603L39.485 66.622L39.531 66.641L39.577 66.660L39.622 66.680L39.668 66.699L39.714 66.719L39.760 66.739" fill="none" stroke="#b30000" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="37.774" y1="66.570" x2="38.119" y2="65.525" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
+<line x1="39.540" y1="67.243" x2="39.979" y2="66.234" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
+<text x="43.77" y="69.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">a bend</tspan> does not: the outer layer is longer by </text>
+<g id="eq205" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,95.5799,67.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\,\\Delta\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -989,6 +989,6 @@ tilt_bent</title>
 </g>
 
 </g>
-<text x="103.82" y="71.34" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, so the layers stretch or slip</text>
+<text x="103.82" y="69.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, so the layers stretch or slip</text>
 </g>
 </svg>

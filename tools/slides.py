@@ -396,7 +396,7 @@ COLS = [   # (heading: the material, subheading: its phases, panel from figures/
 # the optically detected resistance and capacitance (ODRC) signal, the change of the WSe2 exciton reflectance (Delta OC)
 # when an ac gate voltage charges the moire region; it dips where charging is suppressed: the insulating states at
 # n/n0 = 1/3, 2/3 and 1 (the dashed lines)
-YLABELS = {"regan2020_odrc.png": [("$", r"\propto"), " compressibility"]}   # CDB, Dec 8 (23:10): the charging of the
+YLABELS = {"regan2020_odrc.png": ["compressibility signal"]}   # CDB, Dec 9: no proportional sign   # CDB, Dec 8 (23:10): the charging of the
 # moiré layer, set by its quantum capacitance e^2 dn/dmu, so a measure of the compressibility (and of the resistance at
 # the higher frequency); LaTeX for the proportional sign, which Noto Sans lacks
 
@@ -489,7 +489,7 @@ def relax(n):
     relaxation; for a twist u2 - u1 is nearly a pure curl, z x grad chi, as the arrows show); Yoo et al.'s panel larger,
     with its technique; the bullets as one block, the citation under it."""
     from figures import TWIST_MORE, UNTWIST
-    top, ms = 12.0, 28.0                                     # headings; map width
+    top, ms = 10.4, 28.0                                     # headings; map width (CDB, Dec 9: all up)
     xr, xd, xe = 26.0, 67.0, 122.0                           # rigid, relaxed, stacking energy
     ym = top + 2.6
     _, mh = figsize("twist_moire_stackings_28", ms)
@@ -500,7 +500,10 @@ def relax(n):
                + mixed(xr, ye, [("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r")], SZ["body"], "middle")[0])
     g += layer("stacking energy", text(xe, top, [("stacking energy", "b"), (" (bilayer graphene)", "")], SZ["body"],
                                        anchor="middle")
-               + fig("stacking_energy", xe, top + 2.6, 49))        # drawn 49 mm wide
+               + fig("stacking_energy", xe, top + 2.6, 49)         # drawn 49 mm wide
+               + mixed(xe, top + 2.6 + figsize("stacking_energy", 49)[1] + 3.2,   # CDB, Dec 9: the symmetry that
+                       [("$", r"C_{6v}"), " stacking symmetry: AB and BA equivalent"], SZ["label"], "middle")[0])  # sets
+                                                                    # its shape (other moirés have others)
     if n >= 2:
         g += layer("relaxed", mixed(xd, top, [("relaxed", "b"), " (", ("$", r"\theta=0.5^\circ"), ")"], SZ["body"],
                                     "middle")[0]
@@ -511,7 +514,7 @@ def relax(n):
                           SZ["label"], anchor="middle"))
     if n >= 3:
         yh = 15.4                                            # Yoo et al.: height (CDB, Dec 8, 21:08: a little larger)
-        yt = ye + 10.6                                       # its top
+        yt = ye + 11.2                                       # its top (Dec 9: clear of the C6v line)
         xy = 152.0 - yh * 4.158 / 2                          # its center: the panel ends at the right margin
         yoo, wy, hy = paper("yoo2019_df.jpg", xy, yt, height=yh)
         yc = yt + hy + 5.4                                   # the citations' baseline
@@ -523,8 +526,8 @@ def relax(n):
                 ["•  twist: ", ("$", r"\bm u_2-\bm u_1\simeq\hat{\bm z}\times\nabla\chi"), ", a pure curl"],
                 ["•  AB/BA domains, walls ", ("$", r"\sim6"), " nm wide: partial dislocations"],
                 ["•  below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
-        xb, y0b = 12.0, yt + 1.8                             # CDB, Dec 8 (23:30): no Alden et al.; the block lower,
-        dyb = (yc - y0b) / (len(rows) - 1)                   # away from "AB and BA untwist", down to Yoo et al.'s citation
+        xb, y0b = 12.0, yt + 0.2                             # CDB, Dec 8 (23:30): no Alden et al.; the block lower,
+        dyb = (yc - 1.8 - y0b) / (len(rows) - 1)             # away from "AB and BA untwist" (Dec 9: a little up again)
         c += "".join(mixed(xb, y0b + dyb * j, r, SZ["body"])[0] for j, r in enumerate(rows))
         for r in rows:
             assert xb + mixed(0, 0, r, SZ["body"])[1] < xy - wy / 2 - 3.0, r
