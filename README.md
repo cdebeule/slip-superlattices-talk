@@ -23,7 +23,8 @@ The generators in `tools/`:
 - `heterostrain_map.py`: the heterostrain h₀∂_i∂_jh̄ of the same relaxed bilayer on the lattice of nanoholes (part 3), from the same exported fields (no new relaxation): the largest principal value, 2.3 % median and 3.4 % at most, i.e. the moiré periods of a 1.3° to 1.9° twist;
 - `paper_panels.py`: the literature panels, cropped from the papers' PDFs (which are not in the repository);
 - `patterned_panels.py`: the 1D and 2D maps of the Patterned-Bernal study, from its poster figures; the 2D maps of the lattice of nanoholes are `holes_poster_maps.png` of `Patterned-Bernal-Plot.jl` (until the holes are run: the bumps run turned upside down and rotated by 180°, by the S6 symmetry of Bernal bilayer graphene);
-- `slip_mechanism_figure.tex`: the TikZ source of the slip figure.
+- `slip_mechanism_figure.tex`: the TikZ source of the slip figure;
+- `layout_check.py`: the white space above and below the content of every slide in `talk.tex` (corner citations left out), with the slides that break the style's rules flagged; run it after a rebuild: `python3 tools/layout_check.py`.
 
 To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py`, `tools/slides2.py`, `tools/slides3.py`, `tools/slides4.py` and `tools/slides_backup.py` (the computed figures first if their data changed: `tools/heterostrain_map.py`, `tools/tunneling_maps.py`, `tools/energetics_figure.py`). They need Python 3 with Pillow and numpy, pdflatex (amsmath, bm, standalone) and Inkscape. The raster figures are rebuilt separately and need more: `suspended_maps.py` needs matplotlib, scipy and the exported fields; `paper_panels.py` needs the PDFs (`python3 tools/paper_panels.py FOLDER`). A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy (`slides/titleslide.svg` is the exception, below). The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.
 
@@ -63,6 +64,13 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - `logos/`: NCKU and QFort (from your title slide), UAntwerp (your acknowledgments file) and TSMC (rendered from your `tsmc.svg`).
 - `intro/`: the photos of the moiré-patterns slide, from your `introduction-1.svg` (the parrot and the textile from Wikipedia).
 - `poster_map_*.png`: the three slip-moiré maps cropped from your NCKU poster (`titleslide-maps`).
+
+## Notes for future talks (CDB, Dec 8)
+
+- **Text size.** On this 160 mm page, the sizes correspond on a standard 13.33-inch slide to: titles 30 pt, key boxes 17 pt, body 15 pt, labels 13 pt, small text and citations 11 pt. The usual floor for text the audience must read is 18 pt, so labels are hard to read beyond the first rows. Next time: one size up everywhere (key 9, body 8, labels 7 pt; 5 pt only for citations), which means about a third less text per slide.
+- **Math.** Keep the LaTeX (Computer Modern) style everywhere; its strokes are thinner than Noto Sans, so never set math below the body size: a line with math is at least body size (7 pt now, 8 pt next time), and a 5–6 pt label that needs math is raised or loses the math.
+- **Density.** One figure, one box, about 25 words of other text per main slide; derivations go to the backups.
+- **Positions.** One baseline for the first line under the header and two or three heights for the key boxes; `tools/layout_check.py` flags the slides whose top and bottom white space break the rules.
 
 ## To fill in
 

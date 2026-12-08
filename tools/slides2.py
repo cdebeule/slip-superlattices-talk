@@ -391,7 +391,7 @@ def icon_shear(x, y, w=44.0):
     return g
 
 
-def mechanisms(n):
+def mechanisms(n, fs=None, name="mechanisms", series_note=True):
     """why graphene on hBN bends, and twisted bilayers do not (CDB, Dec 8, third pass: remade; the boxes under their own
     columns, not centered on the slide). Left, graphene on hBN: the mismatch phi0 = eps r is undone by longitudinal
     shifts, Delta_g || g. In plane the two layers are springs in series, E = 1/2 sum g^2 |Delta_g|^2 / K_par with
@@ -405,7 +405,7 @@ def mechanisms(n):
     xL, cA, cB, xR, xd = 51.0, 29.0, 74.0, 128.0, 99.0        # graphene on hBN (its two columns); twisted bilayer; divider
     yh, ys, yk, yi = 6.0, 10.4, 17.6, 21.0                    # headings, their lines, column headings, icons
     yb, dy, yk2 = 46.4, 5.2, 66.0                             # bullets, their spacing; the key boxes
-    fs = SZ["label"]
+    fs = fs or SZ["label"]
     bul = lambda x, y, parts, size=fs: mixed(x, y, ["•  "] + parts, size)[0]
     g = layer("graphene on hBN",
               text(xL, yh, [("graphene on hBN", "b"), (": mismatch", "")], SZ["body"], anchor="middle")
@@ -416,7 +416,8 @@ def mechanisms(n):
                text(cA, yk, [("in-plane", "b"), (": the layers slide", "")], fs, anchor="middle")
                + icon_shear(cA, yi + 5.6, w=36.0)
                + bul(xa, yb, [("$", r"E=\tfrac12\textstyle\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel")])
-               + bul(xa, yb + dy, [("$", r"K_\parallel=\textstyle\sum_l(\lambda_l+2\mu_l)^{-1}"), ": springs in series"]))
+               + bul(xa, yb + dy, [("$", r"K_\parallel=\textstyle\sum_l(\lambda_l+2\mu_l)^{-1}")]
+                     + ([": springs in series"] if series_note else [])))
     if n >= 2:
         xb = cB - 19.0
         _, fh = figsize("tilt_bent_plain", 31.0)
@@ -443,7 +444,7 @@ def mechanisms(n):
                  + mixed(xr + textwidth("•  ", fs), yb + dy + 6.8, ["encapsulated or not"], fs)[0]
                  + keybox(xR, yk2, [("twist", "b"), (": relaxes ", ""), ("in plane", "b")])[0])
         g += layer("twisted bilayer", right + line(xd, 4.0, xd, 70.0, color="#d0d0d0", sw=0.2))
-    save(f"mechanisms-{n}", g)
+    save(f"{name}-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 9: buckled graphene on hBN

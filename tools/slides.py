@@ -189,32 +189,33 @@ PARTS = [
     ("introduction", "what are moiré materials and why are they interesting"),
     ("moiré gives bending", "a membrane Peierls–Nabarro theory of buckled graphene on hBN"),
     ("bending gives moiré", "stretch or slip: slip superlattices"),
-    ("outlook: electronic properties and experiments", "a tight-binding model with smooth displacements, and patterned substrates"),
-]
+    ("outlook: electronic properties", "electronic theory of deformed bilayer graphene, and the moiré tunneling"),
+]                                                           # CDB, Dec 8: part 4 as it now is (no experiments slides)
 
 
 def outline(k):
     """k = 0: the outline, numbered parts; k = 1..5: the divider of part k, which is highlighted (navy number,
     bold title, one-line description) while the other parts fade. The parts never move."""
-    n, dy, r = len(PARTS), 13.0, 3.0
-    yc0 = 76.4 / 2 - (n - 1) * dy / 2 - 1.5
-    ds = 7 * 0.352778                                       # the one-line descriptions: 7 pt
-    tw = max(max(textwidth([(p, "b")], SZ["outline"]), textwidth(d, ds)) for p, d in PARTS)
-    x0 = 80 - (2 * r + 4.0 + tw) / 2
-    xt = x0 + 2 * r + 4.0
+    n, dy, r = len(PARTS), 15.0, 3.8                         # CDB, Dec 8 (18:36): larger, centered on the slide
+    yc0 = 76.4 / 2 - (n - 1) * dy / 2 - 1.2
+    ds = 9 * 0.352778                                       # the one-line descriptions: 9 pt
+    fo = 13 * 0.352778                                      # the part titles: 13 pt
+    tw = max(max(textwidth([(p, "b")], fo), textwidth(d, ds)) for p, d in PARTS)
+    x0 = 80 - (2 * r + 4.5 + tw) / 2
+    xt = x0 + 2 * r + 4.5
     g = ""
     for i, (part, desc) in enumerate(PARTS, 1):
         yc = yc0 + (i - 1) * dy
         cur = k == i
-        fs = SZ["outline"]
+        fs = fo
         item = (circle(x0 + r, yc, r, C["navy"]) + text(x0 + r, yc + 0.36 * fs, [(str(i), "b")], fs, anchor="middle",
                                                        color="#ffffff")
                 if cur else
-                circle(x0 + r, yc, r, "none", stroke=C["navy"], sw=0.25) + text(x0 + r, yc + 0.36 * fs, str(i), fs,
-                                                                                anchor="middle", color=C["navy"]))
-        item += text(xt, yc + 0.36 * SZ["outline"], [(part, "b" if cur else "")], SZ["outline"])
+                circle(x0 + r, yc, r, "none", stroke=C["navy"], sw=0.3) + text(x0 + r, yc + 0.36 * fs, str(i), fs,
+                                                                               anchor="middle", color=C["navy"]))
+        item += text(xt, yc + 0.36 * fo, [(part, "b" if cur else "")], fo)
         if cur:
-            item += text(xt, yc + 5.6, desc, ds)
+            item += text(xt, yc + 6.8, desc, ds)
         op = "" if k in (0, i) else ' opacity="0.3"'
         g += f'<g{op}>{item}</g>'
     save(f"outline-{k}", g)

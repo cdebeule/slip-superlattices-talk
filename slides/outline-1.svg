@@ -2,24 +2,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>outline-1</title>
 <g>
-<circle cx="33.789" cy="17.200" r="3.000" fill="#011f5b" stroke="none" stroke-width="0.2"/>
-<text x="33.79" y="18.47" font-family="Noto Sans" font-size="3.52778" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">1</tspan></text>
-<text x="40.79" y="18.47" font-family="Noto Sans" font-size="3.52778" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">introduction</tspan></text>
-<text x="40.79" y="22.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">what are moiré materials and why are they interesting</text>
+<circle cx="23.441" cy="14.500" r="3.800" fill="#011f5b" stroke="none" stroke-width="0.2"/>
+<text x="23.44" y="16.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">1</tspan></text>
+<text x="31.74" y="16.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">introduction</tspan></text>
+<text x="31.74" y="21.30" font-family="Noto Sans" font-size="3.1750019999999997" fill="#000000" text-anchor="start" xml:space="preserve">what are moiré materials and why are they interesting</text>
 </g>
 <g opacity="0.3">
-<circle cx="33.789" cy="30.200" r="3.000" fill="none" stroke="#011f5b" stroke-width="0.25"/>
-<text x="33.79" y="31.47" font-family="Noto Sans" font-size="3.52778" fill="#011f5b" text-anchor="middle" xml:space="preserve">2</text>
-<text x="40.79" y="31.47" font-family="Noto Sans" font-size="3.52778" fill="#000000" text-anchor="start" xml:space="preserve">moiré gives bending</text>
+<circle cx="23.441" cy="29.500" r="3.800" fill="none" stroke="#011f5b" stroke-width="0.3"/>
+<text x="23.44" y="31.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#011f5b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="31.74" y="31.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#000000" text-anchor="start" xml:space="preserve">moiré gives bending</text>
 </g>
 <g opacity="0.3">
-<circle cx="33.789" cy="43.200" r="3.000" fill="none" stroke="#011f5b" stroke-width="0.25"/>
-<text x="33.79" y="44.47" font-family="Noto Sans" font-size="3.52778" fill="#011f5b" text-anchor="middle" xml:space="preserve">3</text>
-<text x="40.79" y="44.47" font-family="Noto Sans" font-size="3.52778" fill="#000000" text-anchor="start" xml:space="preserve">bending gives moiré</text>
+<circle cx="23.441" cy="44.500" r="3.800" fill="none" stroke="#011f5b" stroke-width="0.3"/>
+<text x="23.44" y="46.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#011f5b" text-anchor="middle" xml:space="preserve">3</text>
+<text x="31.74" y="46.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#000000" text-anchor="start" xml:space="preserve">bending gives moiré</text>
 </g>
 <g opacity="0.3">
-<circle cx="33.789" cy="56.200" r="3.000" fill="none" stroke="#011f5b" stroke-width="0.25"/>
-<text x="33.79" y="57.47" font-family="Noto Sans" font-size="3.52778" fill="#011f5b" text-anchor="middle" xml:space="preserve">4</text>
-<text x="40.79" y="57.47" font-family="Noto Sans" font-size="3.52778" fill="#000000" text-anchor="start" xml:space="preserve">outlook: electronic properties and experiments</text>
+<circle cx="23.441" cy="59.500" r="3.800" fill="none" stroke="#011f5b" stroke-width="0.3"/>
+<text x="23.44" y="61.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#011f5b" text-anchor="middle" xml:space="preserve">4</text>
+<text x="31.74" y="61.15" font-family="Noto Sans" font-size="4.586113999999999" fill="#000000" text-anchor="start" xml:space="preserve">outlook: electronic properties</text>
 </g>
 </svg>
