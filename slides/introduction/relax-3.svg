@@ -7977,11 +7977,9 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 <text x="127.99" y="71.65" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">0.8°</text>
 <text x="144.00" y="71.65" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">1.2°</text>
 <text x="119.98" y="74.65" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">H. Yoo et al., Nat. Mater. <tspan font-weight="bold">18</tspan>, 448 (2019)</text>
-<circle cx="12.494" cy="55.360" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="56.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<text x="14.21" y="56.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">relaxation</tspan></text>
-<text x="26.82" y="56.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: atomic displacements </text>
-<g id="eq79" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,53.6461,53.5408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_l(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<circle cx="12.494" cy="51.960" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="52.85" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  atomic displacements </text>
+<g id="eq79" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,39.7369,50.1408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_l(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -8023,8 +8021,8 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 </g>
 
 </g>
-<text x="61.00" y="56.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> of layer </text>
-<g id="eq80" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,70.5377,53.6991)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$l$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<text x="47.09" y="52.85" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> of layer </text>
+<g id="eq80" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,56.6285,50.2991)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$l$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -8034,9 +8032,9 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 </g>
 
 </g>
-<circle cx="12.494" cy="59.960" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="60.85" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  twist: </text>
-<g id="eq82" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,20.6384,58.2596)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1\\simeq\\hat{\\bm z}\\times\\nabla\\chi$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<circle cx="12.494" cy="57.426" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="58.32" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  twist: </text>
+<g id="eq82" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,20.6384,55.7262)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1\\simeq\\hat{\\bm z}\\times\\nabla\\chi$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.049)">
@@ -8126,10 +8124,10 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 </g>
 
 </g>
-<text x="44.43" y="60.85" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, a pure curl</text>
-<circle cx="12.494" cy="64.560" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="65.45" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  AB/BA domains, walls </text>
-<g id="eq84" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,39.4998,63.0417)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim6$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<text x="44.43" y="58.32" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">, a pure curl</text>
+<circle cx="12.494" cy="62.893" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="63.78" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  AB/BA domains, walls </text>
+<g id="eq84" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,39.4998,61.3750)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim6$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -8147,10 +8145,10 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 </g>
 
 </g>
-<text x="44.65" y="65.45" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> nm wide: partial dislocations</text>
-<circle cx="12.494" cy="69.160" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="12.93" y="70.05" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  below </text>
-<g id="eq86" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,21.3669,67.4991)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta\\sim1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<text x="44.65" y="63.78" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> nm wide: partial dislocations</text>
+<circle cx="12.494" cy="68.360" r="0.469" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="12.93" y="69.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  below </text>
+<g id="eq86" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,21.3669,66.6991)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta\\sim1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -8184,7 +8182,7 @@ WMTA/wDAaKpfCX/khvhT/sGQ/wDoIooA/9k="/>
 </g>
 
 </g>
-<text x="30.04" y="70.05" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: triangular domains</text>
+<text x="30.04" y="69.25" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">: triangular domains</text>
 <text x="14.21" y="74.65" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">J. S. Alden et al., PNAS <tspan font-weight="bold">110</tspan>, 11256 (2013)</text>
 </g>
 </svg>

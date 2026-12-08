@@ -104,7 +104,7 @@ def titleslide():
     save("titleslide-maps", g, h=90)
 
 
-def stacking_colorbar(x, y, h=26.0, w=2.2):
+def stacking_colorbar(x, y, h=26.0, w=2.2, side="right"):
     """a vertical colorbar of the stacking energy E from AB/BA (0, bottom) to AA (top) on the square-root scale of the
     3D figure, (E/E_AA)^0.5, with the stackings named at their energies (the study's stacking energy along the
     armchair line: SP at 3.06, AA at 17.62 meV/cell)"""
@@ -123,14 +123,19 @@ def stacking_colorbar(x, y, h=26.0, w=2.2):
     g += text(x + w / 2, y - 2.2, [("stacking", "b")], SZ["label"], anchor="middle")
     for frac, lab in ((1.0, "AA"), ((e_sp / e_aa) ** 0.5, "SP"), (0.0, "AB, BA")):     # square-root scale, as the figure
         yy = y + h - h * frac
-        g += line(x + w, yy, x + w + 1.0, yy, sw=BOX)
-        g += text(x + w + 1.8, yy + 0.36 * SZ["label"], lab, SZ["label"])
+        if side == "left":                                     # CDB, Dec 8 (22:33): the labels left of the bar
+            g += line(x - 1.0, yy, x, yy, sw=BOX)
+            g += text(x - 1.8, yy + 0.36 * SZ["label"], lab, SZ["label"], anchor="end")
+        else:
+            g += line(x + w, yy, x + w + 1.0, yy, sw=BOX)
+            g += text(x + w + 1.8, yy + 0.36 * SZ["label"], lab, SZ["label"])
     return g
 
 
-def titleslide_3d():
+def titleslide_3d(bar="left"):
     """version B: the 3D view of the relaxed bilayer on a lattice of bumps (results/title_slip_superlattice.png),
-    centered under the centered title, with a colorbar that names the stackings"""
+    centered under the centered title, with a colorbar that names the stackings (CDB, Dec 8, 22:33: on the left, since
+    the logos fill the right side; the composite of the two is the image of CDB's titleslide.svg)"""
     from svgkit import image
     png = FG / "title_slip_superlattice.png"
     pw, ph = _png_size(png)
@@ -142,7 +147,8 @@ def titleslide_3d():
     g += text(80, 29.4 + 0.7, "Center for Quantum Frontiers of Research and Technology (QFort)", 2.2, anchor="middle")
     top = 35.5
     g += layer("figure: bilayer on bumps, 3D", image(80 - w / 2, top, w, h, png))
-    g += layer("colorbar: stacking", stacking_colorbar(80 + w / 2 + 7.0, top + h / 2 - 9.25, h=22.0))
+    xb = 80 - w / 2 - 7.0 - 2.2 if bar == "left" else 80 + w / 2 + 7.0
+    g += layer("colorbar: stacking", stacking_colorbar(xb, top + h / 2 - 9.25, h=22.0, side=bar))
     g += text(6, 86.0, "9 December 2026 @ CTCP, National Yang Ming Chiao Tung University", 2.8)
     g += placeholder(125, 78, 13, 10, ["NCKU", "logo"])
     g += placeholder(141, 78, 13, 10, ["QFort", "logo"])
@@ -388,7 +394,7 @@ COLS = [   # (heading: the material, subheading: its phases, panel from figures/
 # the optically detected resistance and capacitance (ODRC) signal, the change of the WSe2 exciton reflectance (Delta OC)
 # when an ac gate voltage charges the moire region; it dips where charging is suppressed: the insulating states at
 # n/n0 = 1/3, 2/3 and 1 (the dashed lines)
-YLABELS = {"regan2020_odrc.png": "charging (optical)"}
+YLABELS = {"regan2020_odrc.png": "optical contrast change"}   # CDB, Dec 8 (22:29): what is measured
 
 
 def paper(name, cx, y, height=None, width=None):
@@ -507,12 +513,13 @@ def relax(n):
              + yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, yt + hy + 2.4, lab, SZ["small"], anchor="middle")
                              for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
              + cite(xy, yc, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
-        rows = [["•  ", ("relaxation", "b"), ": atomic displacements ", ("$", r"\bm u_l(\bm r)"), " of layer ", ("$", "l")],
+        rows = [["•  atomic displacements ", ("$", r"\bm u_l(\bm r)"), " of layer ", ("$", "l")],   # CDB, 22:29: no "relaxation:"
                 ["•  twist: ", ("$", r"\bm u_2-\bm u_1\simeq\hat{\bm z}\times\nabla\chi"), ", a pure curl"],
                 ["•  AB/BA domains, walls ", ("$", r"\sim6"), " nm wide: partial dislocations"],
                 ["•  below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
-        xb, dyb = 12.0, (yc - yt - 2.4) / len(rows)          # the block from the panel's top to the citations
-        c += "".join(mixed(xb, yt + 2.4 + dyb * j, r, SZ["body"])[0] for j, r in enumerate(rows))
+        xb, y0b = 12.0, yt - 1.0                             # CDB, Dec 8 (22:29): the block higher, the rows apart:
+        dyb = (yc - 5.4 - y0b) / (len(rows) - 1)             # from the panel's heading to a row above the citations
+        c += "".join(mixed(xb, y0b + dyb * j, r, SZ["body"])[0] for j, r in enumerate(rows))
         c += cite(xb + textwidth("•  ", SZ["body"]), yc, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
         for r in rows:
             assert xb + mixed(0, 0, r, SZ["body"])[1] < xy - wy / 2 - 3.0, r

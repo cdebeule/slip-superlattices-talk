@@ -41,45 +41,49 @@ def pz(x, y, lobe=2.9, w=1.7, gap=0.25):
     return up + dn
 
 
-def tb_sketch(xl=12.0, xr=72.0, yt=9.4, gap=7.4, A=5.0, U=4.0, k=9, ra=0.62):
+def tb_sketch(xc=42.0, ytop=9.4, half=0.49, Rt=59.5, gap=7.0, k=9, ra=0.62):
     """CDB, Dec 8 (17:23): the tight-binding model in real space, in the style of the talk's bilayer schematics (a
-    clearer version of the deformations in Vafek and Kang's figure): two layers of carbon atoms, top black and bottom
-    gray, bent together (sagging) and the top one displaced in plane; for one atom of the top layer its reference
-    position R on the flat layer (dashed), its in-plane displacement u (red) and its height h (blue, as on the slide of
-    the membrane's energy). CDB, Dec 8 (21:08): Slater-Koster hoppings between p_z orbitals (lab frame, drawn on the
-    atoms that hop): side by side within a layer, V_pp_pi; head to head between the layers, V_pp_sigma"""
+    clearer version of the deformations in Vafek and Kang's figure). CDB, Dec 8 (22:29): the bend of the local-stacking
+    backup (two concentric arcs, layer 1 inside, layer 2 outside, atoms of both layers on common radii), the layers
+    labeled; p_z orbitals in the lab frame on the atoms that hop: between the layers head to head at the top of the
+    arch, V_pp_sigma; within layer 2 side by side, V_pp_pi (the bond tilts on the arch, so n_z is small, not zero);
+    for one atom of layer 2 its reference position R on the flat layer (dashed), its in-plane displacement u (red) and
+    its height h (blue), exaggerated; clearer arrowheads, labels clear of the arrows"""
     import math
     from slides2 import H_COLOR, U_COLOR
-    L = xr - xl
-    sag = lambda X: A * math.sin(math.pi * (X - xl) / L)            # the sag, both layers (down on the page)
-    ux = lambda X: U * math.sin(2 * math.pi * (X - xl) / L)         # the in-plane displacement of the top layer
-    s = L / (k - 1)
-    fine = [xl + L * i / 120 for i in range(121)]
-    g = line(xl - 2.0, yt, xr + 2.0, yt, color="#b4b4b4", sw=0.22, dash="0.8,0.6")         # the flat reference layer
-    g += polyline([(X, yt + gap + sag(X)) for X in fine], color=C["bottom"], sw=0.4)
-    g += polyline([(X + ux(X), yt + sag(X)) for X in fine], color=C["top"], sw=0.4)
-    top = [(X + ux(X), yt + sag(X)) for X in (xl + i * s for i in range(k))]
-    bot = [(X, yt + gap + sag(X)) for X in (xl + (i + 0.5) * s for i in range(k - 1))]
-    X = xl + 2 * s                                                 # the atom with its displacements: u at its largest
-    xu, yh = X + ux(X), yt + sag(X)
-    g += circle(X, yt, ra, "#ffffff", stroke="#7a7a7a", sw=0.2)
-    g += arrow(X + ra, yt, xu, yt, color=U_COLOR, sw=0.38, head=1.0)
-    g += arrow(xu, yt, xu, yh - ra, color=H_COLOR, sw=0.38, head=1.0)
+    cy = ytop + Rt                                                 # the center of the arcs, below
+    P = lambda r, a: (xc + r * math.sin(a), cy - r * math.cos(a))
+    arc = lambda r, a0, a1: [P(r, a0 + (a1 - a0) * i / 80) for i in range(81)]
+    Rb = Rt - gap
+    angs = [-half + 2 * half * i / (k - 1) for i in range(k)]
+    g = polyline(arc(Rb, -half - 0.03, half + 0.03), color=C["bottom"], sw=0.4)
+    g += polyline(arc(Rt, -half - 0.03, half + 0.03), color=C["top"], sw=0.4)
     lab = SZ["label"] * 1.2
-    g += eq(r"\bm R", X - 1.5, yt - 1.6, lab, "c")[0]
-    g += eq(r"\bm u", (X + ra + xu) / 2 + 0.5, yt - 1.7, lab, "c", color=U_COLOR)[0]
-    g += eq(r"h", xu + 1.0, (yt + yh) / 2 + 0.2, lab, "w", color=H_COLOR)[0]
-    i1, i2, it, ib = 4, 5, 6, 5                                    # the intralayer pair; the interlayer pair (head to head)
-    orbit = [top[i1], top[i2], top[it], bot[ib]]
+    i_s, i_p = k // 2, (k // 2 + 2, k // 2 + 3)                    # sigma: the top of the arch; pi: two atoms right of it
+    orbit = [P(Rt, angs[i_s]), P(Rb, angs[i_s]), P(Rt, angs[i_p[0]]), P(Rt, angs[i_p[1]])]
     g += "".join(pz(x, y) for x, y in orbit)
-    g += "".join(circle(x, y, ra, C["bottom"]) for x, y in bot) + "".join(circle(x, y, ra, C["top"]) for x, y in top)
-    a, b = top[i1], top[i2]                                        # V_pp_pi: side by side, above the upper lobes
-    c1, m1 = curved_arrow(a[0] + 0.2, a[1] - 3.9, b[0] - 0.2, b[1] - 3.9, 1.3)
-    a, b = top[it], bot[ib]                                        # V_pp_sigma: head to head, beside the lobes
-    c2, m2 = curved_arrow(a[0] + 1.5, a[1] + 0.6, b[0] + 1.5, b[1] - 0.6, 1.6)
+    g += "".join(circle(*P(Rb, a), ra, C["bottom"]) for a in angs) + "".join(circle(*P(Rt, a), ra, C["top"]) for a in angs)
+    # the layers, named at their left ends
+    g += eq(r"2", *(lambda q: (q[0] - 3.6, q[1] + 0.3))(P(Rt, -half)), lab, "c")[0]
+    g += eq(r"1", *(lambda q: (q[0] - 3.6, q[1] + 0.3))(P(Rb, -half)), lab, "c")[0]
+    # one atom of layer 2 with its displacements from the flat reference layer (exaggerated)
+    xa, ya = P(Rt, angs[1])
+    xR = xa - 4.2
+    g += line(xR - 3.0, ytop, xa + 3.0, ytop, color="#b4b4b4", sw=0.22, dash="0.8,0.6")
+    g += circle(xR, ytop, ra, "#ffffff", stroke="#7a7a7a", sw=0.2)
+    g += arrow(xR + ra, ytop, xa, ytop, color=U_COLOR, sw=0.4, head=1.1)
+    g += arrow(xa, ytop, xa, ya - ra - 0.1, color=H_COLOR, sw=0.4, head=1.1)
+    g += eq(r"\bm R", xR - 1.5, ytop - 2.0, lab, "c")[0]
+    g += eq(r"\bm u", (xR + xa) / 2 + 0.3, ytop - 2.0, lab, "c", color=U_COLOR)[0]
+    g += eq(r"h", xa + 1.0, (ytop + ya) / 2 + 0.3, lab, "w", color=H_COLOR)[0]
+    # V_pp_sigma: head to head, beside the lobes; V_pp_pi: side by side, above the upper lobes
+    (xs, ys), (_, yb) = orbit[0], orbit[1]
+    c2, m2 = curved_arrow(xs + 2.4, ys + 0.7, xs + 2.4, yb - 0.7, 1.5, sw=0.3, head=1.0)   # bulges right
+    (x1, y1), (x2, y2) = orbit[2], orbit[3]
+    c1, m1 = curved_arrow(x1 + 0.3, y1 - 4.0, x2 - 0.3, y2 - 4.0, 1.4, sw=0.3, head=1.0)
     g += c1 + c2
-    g += eq(r"V_{pp\pi}", m1[0], m1[1] - 1.5, lab, "c")[0]
-    g += eq(r"V_{pp\sigma}", m2[0] + 0.9, m2[1], lab, "w")[0]
+    g += eq(r"V_{pp\sigma}", max(m2[0], xs + 2.4) + 1.2, m2[1], lab, "w")[0]
+    g += eq(r"V_{pp\pi}", m1[0] - 0.6, m1[1] - 2.2, lab, "c")[0]
     return g
 
 
@@ -127,29 +131,37 @@ def electrons(n):
                        body, "middle")[0]
                + mixed(cx[1], 27.8, ["atoms at ", ("$", r"\bm r_\sigma=\bm R_\sigma+\bm u_\sigma(\bm r_\sigma)"), ", heights ",
                                      ("$", r"h_\sigma(\bm r_\sigma)")], body, "middle")[0])      # math: body size
-    yh = 34.2                                                       # the headings of the two columns
+    # CDB, Dec 8 (22:29): the two columns on common lines: headings; H_K and T_ss' on one baseline at one size (T
+    # smaller than before), "Dirac Hamiltonian" under H_K; then the bullets on common rows, the T's of the Bernal and
+    # slope rows aligned
+    yh, ye, y1, dyr = 34.2, 44.6, 55.0, 5.8                         # headings; equations; first bullet row, spacing
+    ez = 2.5                                                        # the size of the two equations
     xb = cx[0] - cw / 2 + 1.0
     left = (text(cx[0], yh, [("intralayer", "b"), (": continuum limit", "")], body, anchor="middle")
-            + dirac_cones(20.5, 44.0)
-            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{aa}", 55.0, 46.2, big, 40.0)
-            + bul(xb, 57.0, ["pseudogauge field with internal strain:"])
-            + mixed(xb + textwidth("•  ", body), 62.4, [("$", r"\bm A=(1-\zeta)\,\tfrac{\beta}{2a_0}(u_{yy}-u_{xx},2u_{xy})")], body)[0])
-    t3, w3 = mixed(xb, 69.6, ["•  ", ("$", r"\zeta\approx0.4"), ": set by phonon band geometry"], body)
-    left += t3 + text(xb + w3 + 1.6, 69.6, [("CDB", "b"), (", in preparation", "")], SZ["cite"], color=C["cite"])
+            + dirac_cones(20.5, ye - 2.0)
+            + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{aa}", 55.0, ye, ez, 40.0)
+            + text(55.0, ye + 4.0, "Dirac Hamiltonian", SZ["small"], anchor="middle")
+            + bul(xb, y1, ["pseudogauge field with internal strain:"])
+            + mixed(xb + textwidth("•  ", body), y1 + dyr, [("$", r"\bm A=(1-\zeta)\,\tfrac{\beta}{2a_0}(u_{yy}-u_{xx},2u_{xy})")], body)[0])
+    t3, w3 = mixed(xb, y1 + 2 * dyr, ["•  ", ("$", r"\zeta\approx0.4"), ": set by phonon band geometry"], body)
+    left += t3 + text(xb + w3 + 1.6, y1 + 2 * dyr, [("CDB", "b"), (", in preparation", "")], SZ["cite"], color=C["cite"])
     g += layer("intralayer", left)
     g += layer("Vafek and Kang", text(CORNER["xl"], CORNER["bottom"], [("O. Vafek and J. Kang, PRB ", ""), ("107", "b"),
                                                                        (", 075123 (2023)", "")], SZ["cite"],
                                       color=C["cite"]))      # the long title leaves no room in the header
     if n >= 2:
         xr0 = cx[1] - cw / 2 + 1.0
+        xt = xr0 + max(textwidth(t, body) for t in ("•  Bernal:  ", "•  slope:  "))   # the T's on one left edge
         right = (text(cx[1], yh, [("interlayer tunneling", "b")], body, anchor="middle")
                  + fit(r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
-                       r"t\big(\bm y+[h_0+\bm y\cdot\nabla\bar h]\hat{\bm z}\big)", cx[1], 43.4, big, cw)
-                 + bul(xr0, 51.4, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi")])
-                 + bul(xr0, 57.4, ["Bernal: ", ("$", r"T_{\rm BA}\simeq\gamma_1\approx0.4"), " eV"])
-                 + bul(xr0, 63.4, ["slope: ", ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x+i\partial_y)\bar h"), ",  ",
-                                   ("$", r"\alpha_1\approx\gamma_1Kh_0/2\sim1"), " eV"])
-                 + bul(xr0, 69.4, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")]))
+                       r"t\big(\bm y+[h_0+\bm y\cdot\nabla\bar h]\hat{\bm z}\big)", cx[1], ye, ez, cw)
+                 + bul(xr0, y1, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi")])
+                 + bul(xr0, y1 + dyr, ["Bernal:"])
+                 + mixed(xt, y1 + dyr, [("$", r"T_{\rm BA}\simeq\gamma_1\approx0.4"), " eV"], body)[0]
+                 + bul(xr0, y1 + 2 * dyr, ["slope:"])
+                 + mixed(xt, y1 + 2 * dyr, [("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x+i\partial_y)\bar h"), ",  ",
+                                            ("$", r"\alpha_1\approx\gamma_1Kh_0/2\sim1"), " eV"], body)[0]
+                 + bul(xr0, y1 + 3 * dyr, ["to first order: Bernal tunneling at ", ("$", r"\bm\phi+h_0\nabla\bar h")]))
         g += layer("interlayer", right)
     save(f"electrons-{n}", g)
 
@@ -172,14 +184,18 @@ def tunneling():
     bar = "".join(eq(f"{v:g}", xb + tm.CBW + 1.2, yv(v), SZ["label"], "w")[0] for v in tm.TICKS)
     bar += eq(r"|T|/\gamma_1", xb + tm.CBW / 2, top + tm.M - 1.8, SZ["body"], "bc")[0]
     g += layer("maps", fig("outlook/tunneling_maps", x0, top, tm.WIDTH, anchor="nw") + heads + bar)
-    g += layer("message", keybox(80, 61.6, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
-                                                                 "set by the substrate", "")])[0]      # CDB, Dec 8: the
-               + text(80, 68.2, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
+    # CDB, Dec 8 (21:08): the box closer to the maps (the maps stay where they are); "include"; the citation of the
+    # many-body perturbation theory marked by a star; the key of the maps' marks in the top-right corner
+    g += layer("message", keybox(80, 59.4, [("slip superlattices", "b"), (": moiré physics without twist or mismatch, "
+                                                                 "set by the substrate", "")])[0]
+               + text(80, 66.0, "to look for: flat bands, valley-Hall networks at AB/BA walls, correlated states", SZ["label"],
                       anchor="middle")
-               + text(80, 71.8, "including electron–electron interactions with many-body perturbation theory", SZ["label"],
-                      anchor="middle")                     # CDB, Dec 8 (21:08): with Liangtao Peng's paper
-               + text(80, 75.0, [("L. Peng, G. Vignale, and S. Adam, PRB ", ""), ("112", "b"), (", 075146 (2025)", "")],
+               + text(80, 69.6, "include electron–electron interactions with many-body perturbation theory*", SZ["label"],
+                      anchor="middle")
+               + text(80, 72.8, [("*L. Peng, G. Vignale, and S. Adam, PRB ", ""), ("112", "b"), (", 075146 (2025)", "")],
                       SZ["cite"], anchor="middle", color=C["cite"]))
+    g += layer("key", text(CORNER["x"], CORNER["top"], "dashed: hole rims;  labels: local stacking", SZ["small"],
+                           anchor="end"))
     g += layer("gamma1", mixed(CORNER["x"], CORNER["bottom"], [("$", r"\gamma_1\sim0.4"), " eV"], SZ["body"], "end")[0])
     save("tunneling", g)
 
@@ -207,7 +223,7 @@ def summary():
     arr = ("$", r"\,\boldsymbol\rightarrow\,")                # the arrow in LaTeX: Noto Sans has none
     left = (mixed(xl, 19.4 + dy0, [("moiré", "b"), arr, ("bending", "b")], SZ["body"], "middle")[0] + gl
             + text(xl, 50.0 + dy0, "free-standing moirés buckle:", SZ["body"], anchor="middle")
-            + text(xl, 53.6 + dy0, "bending fixes the stacking ~40× cheaper", SZ["body"], anchor="middle"))
+            + text(xl, 53.6 + dy0, "bending is ~40× cheaper than in-plane strain", SZ["body"], anchor="middle"))
     right = (mixed(xr, 19.4 + dy0, [("bending", "b"), arr, ("moiré", "b")], SZ["body"], "middle")[0] + gr
              + text(xr, 50.0 + dy0, "curvature acts as a heterostrain:", SZ["body"], anchor="middle")
              + text(xr, 53.6 + dy0, [("slip superlattices", "i"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
@@ -220,7 +236,7 @@ def summary():
               ("", "PRB", "107", "045405 (2023)", False)]
     notes_l = ["analytical theory, twisted moirés", "analytical theory, marginal twist", "analytical theory, heterobilayers",
                "elastic screening", "periodically strained graphene"]
-    y0, dy = 60.6, 2.7                                       # CDB, Dec 8 (17:35): more room for the papers
+    y0, dy = 63.2, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount
     col_l, col_r = 8.0, 88.0
     c = text(col_l, y0 - 3.6, [("relaxation and buckling", "b")], SZ["small"])
     for k, ((pre, jo, vo, rest, mid_cdb), note) in enumerate(zip(refs_l, notes_l)):
@@ -243,8 +259,9 @@ def summary():
     g += layer("papers", c)
     qs, qx, qy = 12.0, 142.0, 0.8                          # CDB, Dec 8: the public in-plane code, as an advertisement
     g += layer("code", qr_code(qx, qy, qs, "https://github.com/cdebeule/MoireRelax")
-               + text(qx - 2.6, qy + 5.0, [("MoireRelax", "b")], SZ["body"], anchor="end")
-               + text(qx - 2.6, qy + 8.2, "in-plane relaxation, Julia", SZ["small"], anchor="end"))
+               + text(qx - 2.6, qy + 4.0, [("MoireRelax", "b")], SZ["body"], anchor="end")         # CDB, Dec 8 (22:29):
+               + text(qx - 2.6, qy + 7.2, "fast Julia package for moiré relaxation", SZ["small"], anchor="end")
+               + text(qx - 2.6, qy + 9.8, "work in progress", SZ["small"], anchor="end"))           # not "in-plane"
     save("summary", g)
 
 

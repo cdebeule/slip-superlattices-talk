@@ -107,7 +107,7 @@ HEIGHT = S + 2 * M
 
 def make():
     import subprocess
-    from matplotlib import font_manager
+    from matplotlib import font_manager, patheffects
     import glob
     files = [subprocess.run(["fc-match", "-f", "%{file}", f"Noto Sans:style={style}"], capture_output=True,
                             text=True).stdout for style in ("Regular", "Bold")]
@@ -132,9 +132,22 @@ def make():
         im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=VMAX,
                        interpolation="bilinear")
         ax.set_xticks([]), ax.set_yticks([])
+        # CDB, Dec 8 (21:08, slide 24): marks that say what the maps mean. The rims of the holes, dashed, as on the
+        # heterostrain slide; and each channel's local stacking where it is largest: T_BA is the Bernal dimer (AB, at
+        # the hole's center), T_AB the opposite Bernal stacking (BA) and T_AA the AA stacking, on the rim
+        lev = 0.5 * (q["hsub"].min() + q["hsub"].max())
+        ax.contour(X, X, q["hsub"].T, levels=[lev], colors="#ffffff", alpha=0.75, linewidths=0.45,
+                   linestyles=[(0, (2.2, 1.6))])
+        Tk = np.abs(rel[key]) / norm
+        near = np.hypot(*np.meshgrid(X, X, indexing="ij")) < 8.0          # the hole at the center
+        i, k = np.unravel_index(np.argmax(np.where(near, Tk, -1.0)), Tk.shape)
+        ax.text(X[i], X[k], {"BA": "AB", "AB": "BA", "AA": "AA"}[key], fontsize=6.4, fontweight="bold",
+                ha="center", va="center", color="#000000",
+                path_effects=[patheffects.withStroke(linewidth=1.6, foreground="#ffffff")])
         if j == 0:
             ax.plot([X[0] + 2, X[0] + 12], [X[0] + 2] * 2, color="white", lw=1.6, solid_capstyle="butt")
-            ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold")
+            ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold",
+                    path_effects=[patheffects.withStroke(linewidth=1.4, foreground="#2b0b3f")])   # over the rim
     cax = fig.add_axes([(3 * S + 2 * G + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
     cb = fig.colorbar(im, cax=cax)
     cb.set_ticks(TICKS)                                                 # the numbers and label: on the slide, LaTeX

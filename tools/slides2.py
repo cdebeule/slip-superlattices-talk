@@ -563,7 +563,18 @@ def buckled(n):
 # ------------------------------------------------------------------ frame: free-standing moirés (after "buckled")
 SUSP = FG / "suspended"                                     # maps and 3D views from tools/suspended_maps.py
 PHASE = {"flat": ("flat", "#f0f0f0"), "bending": ("bending", "#c4c4c4"), "nematic": ("nematic", "#cdb8de"),
-         "2x1": ("2×1", "#bcdcae"), "sqrt3": ("√3×√3", "#79b273"), "stripes": ("stripes", "#f2d39b")}
+         "2x1": ("2×1", "#bcdcae", r"2{\times}1"), "sqrt3": ("√3×√3", "#79b273", r"\sqrt3{\times}\sqrt3"),
+         "stripes": ("stripes", "#f2d39b")}
+# CDB, Dec 8 (22:29): the cells in LaTeX (Noto Sans has no square root, so the text one came from a fallback font),
+# at the label size inside the strips and legends; the patterns in Noto Sans
+
+
+def phase_label(ph, x, y, size=SZ["small"], anchor="middle"):
+    """the name of a phase at baseline y: a cell in LaTeX (at the label size), a pattern in text; returns (svg, width)"""
+    lab = PHASE[ph]
+    if len(lab) > 2:
+        return mixed(x, y, [("$", lab[2])], SZ["label"], anchor)
+    return text(x, y, lab[0], size, anchor=anchor), textwidth(lab[0], size)
 SYSNAME = {"ghbn": "graphene on hBN", "ghbnsc": "graphene on hBN", "tbg": "twisted bilayer graphene"}
 BOXNAME = {"free": "free contraction", "iso": "isotropic contraction", "fixed": "fixed box"}
 TMAX = 4.0
@@ -622,8 +633,9 @@ def phase_strip(x0, y0, w, system, box, h=3.4, labels=True, data=None, tmin=0.0)
         g += hatch(X(0), y0, X(thetas[0] - 0.025) - X(0), h)  # 21:08: not white, which reads as flat)
     for ph, a, b in runs:
         g += rect(X(a), y0, X(b) - X(a), h, stroke="none", fill=PHASE[ph][1])
-        if labels and X(b) - X(a) > textwidth(PHASE[ph][0], SZ["small"]) + 2.0:
-            g += text((X(a) + X(b)) / 2, y0 + h / 2 + 0.36 * SZ["small"], PHASE[ph][0], SZ["small"], anchor="middle")
+        lab, wl = phase_label(ph, (X(a) + X(b)) / 2, y0 + h / 2 + 0.36 * SZ["small"])
+        if labels and X(b) - X(a) > wl + 2.0:
+            g += lab
     return g + rect(x0, y0, w, h, sw=0.15)
 
 

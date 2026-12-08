@@ -19,7 +19,7 @@ DATA = ROOT / "tools" / "data" / "suspended"
 OUT = ROOT / "figures" / "suspended" / "energetics.svg"
 BOXES = {"free": ("free contraction", "#d9822b"), "iso": ("isotropic contraction", "#2a9d8f"),
          "fixed": ("fixed box (main slide)", "#1f4e9a")}
-SIZES = dict(width_mm=140.0, height_mm=58.0)          # the canvas on the slide (CDB, Dec 8: the slide redone, no notes)
+SIZES = dict(width_mm=136.0, height_mm=50.0)          # the canvas on the slide (CDB, Dec 8, 22:29: the notes back under it)
 SYSTEMS = {"tbg": "twisted bilayer graphene", "ghbnsc": "graphene on hBN"}
 MM = 1 / 25.4
 
@@ -52,7 +52,7 @@ def make(width_mm=SIZES["width_mm"], height_mm=SIZES["height_mm"]):
     plt.rcParams.update({"font.family": "Noto Sans", "font.size": 6.0, "axes.labelsize": 6.0, "xtick.labelsize": 5.0,
                          "ytick.labelsize": 5.0, "legend.fontsize": 5.0, "axes.linewidth": 0.5, "xtick.major.width": 0.5,
                          "mathtext.fontset": "cm",
-                         "ytick.major.width": 0.5, "xtick.major.size": 2.0, "ytick.major.size": 2.0, "svg.fonttype": "none",
+                         "ytick.major.width": 0.5, "xtick.major.size": 2.0, "ytick.major.size": 2.0, "svg.fonttype": "path",
                          "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out",
                          "ytick.direction": "out", "legend.frameon": False})
     fig, axes = plt.subplots(2, 2, figsize=(width_mm * MM, height_mm * MM), sharex="col")
@@ -80,9 +80,10 @@ def make(width_mm=SIZES["width_mm"], height_mm=SIZES["height_mm"]):
     # the keys in the empty corners, each with its own panels: the box conditions; the cells of the energies (top);
     # the lowest state and the moiré cell alone (bottom)
     axes[0, 1].legend(loc="lower right", handlelength=2.4)
-    axes[0, 0].plot([], [], "-", color="#444444", lw=0.9, label="2×1 cell")
-    axes[0, 0].plot([], [], "--", color="#444444", lw=0.9, label="√3×√3 cell")
-    axes[0, 0].legend(loc="lower right", handlelength=2.4)
+    axes[0, 0].plot([], [], "-", color="#444444", lw=0.9, label=r"$2\times1$ cell")          # the cells in LaTeX;
+    axes[0, 0].plot([], [], "--", color="#444444", lw=0.9, label=r"$\sqrt{3}\times\sqrt{3}$ cell")   # the key in the
+    axes[0, 0].legend(loc="lower right", bbox_to_anchor=(1.1, -0.03), handlelength=1.3,              # empty corner,
+                      borderaxespad=0.2)                                                             # clear of curves
     axes[1, 1].plot([], [], "-", color="#444444", lw=0.9, label="lowest state of the three cells")
     axes[1, 1].plot([], [], ":", color="#444444", lw=0.7, label="moiré cell alone")
     axes[1, 1].legend(loc="upper right", handlelength=2.4)

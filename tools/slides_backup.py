@@ -83,7 +83,8 @@ def stacking_derivation():
         (14.4, ["on the normal:"], [("$", r"\bm X^2(\bm r')=\bm X^1(\bm r)+D\,\hat{\bm n}")]),
         (19.6, None, ["normal ", ("$", r"\hat{\bm n}=(-\nabla h_1,1)/N")]),
         (26.8, ["expand:"], [("$", r"\bm X^2(\bm r')\simeq\bm X^2(\bm r)+(r'-r)^i\,\bm t_i")]),
-        (32.0, None, ["tangents ", ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
+        (32.0, None, ["tangents ", ("$", r"\bm t_i=\partial_i\bm X^2\simeq(\hat{\bm e}_i,\partial_ih_1)")]),   # CDB, Dec 8
+        # (22:29): layer 2's tangents; dropping d_i u2 and d_i(h2 - h1), higher order, they have layer 1's slope
         (39.2, ["solve:"], [("$", r"D=(\Delta h-\bm w\cdot\nabla h_1)/N")]),
         (45.0, None, [("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+(D/N)\,\nabla h_1")]),
     ]
@@ -137,44 +138,45 @@ def cost_derivation():
 
 def interlayer():
     """CDB, Dec 8: the interlayer tunneling of a bent bilayer with the corrected coefficients (checked against the
-    lattice sums, Dec 7): alpha_1 without the 1/2, alpha_2 with the opposite sign, the hopping at a + phi + h0 z. Second
-    pass: an extension of the continuum model of Vafek and Kang (who keep the in-plane deformations and the local
-    interlayer distance) to bent layers, not their model; their paper is cited in the header; bullets, left-aligned,
-    the equations spaced and the boxes roomier; the talk's notation (h0 the interlayer distance, hbar the mid-surface)."""
+    lattice sums, Dec 7): alpha_1 without the 1/2, alpha_2 with the opposite sign, the hopping at a + phi + h0 z; an
+    extension of the continuum model of Vafek and Kang (who keep the in-plane deformations and the local interlayer
+    distance) to bent layers, not their model; their paper is cited in the header. CDB, Dec 8 (22:29): "interlayer
+    tunneling in a bent bilayer" (talk.tex); more compact, less white space at the top; the coefficients indented
+    with the equations; the first-order statement spelled out: for a hopping t(|r|), d_z t = (h0/|r|) t' and
+    grad_y t = (y/|r|) t', so the tilt term (y.grad hbar) d_z t is h0 grad hbar . grad_y t, the first-order change of
+    t when y = a + delta + phi is shifted by h0 grad hbar: the tunneling of the flat bilayer at the stacking
+    phi + h0 grad hbar (the local stacking along the normal), so alpha1 ~ (3/2) w K h0 = gamma1 K h0/2 ~ 1 eV."""
     from slides2 import eqbox_mixed
     fs = SZ["body"]
-    x = 10.0
+    x, xe = 10.0, 22.0                                         # bullets; the indented equations
     bul = lambda y, parts: mixed(x, y, ["•  "] + parts, fs)[0]
-    g = layer("setup", bul(7.2, ["extends the continuum model of Vafek and Kang to bent layers: pure out-of-plane, layers at ",
-                                 ("$", r"\bar h\pm h_0/2")])
-              + bul(13.8, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
-              + mixed(x + 12.0, 21.2, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
-                                           r"t\big(\bm y+[h_0+\bar h(\bm r+\tfrac{\bm y}2)-\bar h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
+    g = layer("setup", bul(5.8, ["Vafek and Kang's model for bent layers at ", ("$", r"\bar h\pm h_0/2"),
+                                 ", with the in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
+              + mixed(xe, 12.8, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
+                                       r"t\big(\bm y+[h_0+\bar h(\bm r+\tfrac{\bm y}2)-\bar h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
                       fs)[0]
-              + bul(28.8, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
+              + bul(20.4, ["expand the hopping:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
                                                   r"\partial_z^2t_0"), ",  ", ("$", r"t_0=t(\bm y+h_0\hat{\bm z})")])
-              + bul(35.4, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), "), to second order:"]))
-    yb1, yb2 = 42.4, 70.2                                     # the two boxes
-    box1, _, bh1 = eqbox_mixed(80, yb1, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
-                                         ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
-                                               r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=2.2)
-    box2, _, bh2 = eqbox_mixed(80, yb2, ["isotropic hopping, first order:  ",
-                                         ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,(\nabla\bar h\cdot\nabla_{\bm y})\,t"),
-                                         ("$", r"\;\Rightarrow\;T(\bm\phi)\to T(\bm\phi+h_0\nabla\bar h)")], padx=4.0, pady=2.2)
+              + bul(26.8, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), "), to second order in the slope:"]))
+    box1, _, bh1 = eqbox_mixed(80, 33.8, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
+                                          ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
+                                                r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=1.8)
     g += layer("Bernal", box1)
-    # CDB, Dec 8 (17:27): the coefficients without a bullet, from the left edge of the text, between the boxes; CDB, Dec 8
-    # (21:08): one per line, with their orders of magnitude (alpha1 ~ (3/2) w K h0 = gamma1 K h0/2, w = gamma1/3; the
-    # first-order box: a slope is a stacking shift h0 grad hbar)
-    y0, y1 = yb1 + bh1 / 2, yb2 - bh2 / 2
-    ys = [y0 + 4.6 + 5.4 * k for k in range(3)]                # evenly spaced
-    co = (mixed(x, ys[0], [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"
-                                  r"\approx\gamma_1Kh_0/2\sim1"), " eV"], fs)[0]
-          + mixed(x, ys[1], [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
-                                  r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")], fs)[0]
-          + mixed(x, ys[2], [("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
-                                  r"\partial_z^2t(\bm a+h_0\hat{\bm z})"), ",   ", ("$", r"\gamma_1\approx0.4"), " eV"], fs)[0])
+    ys = [33.8 + bh1 / 2 + 4.6 + 5.2 * k for k in range(3)]  # the coefficients, indented with the equations
+    co = (mixed(xe, ys[0], [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"
+                                   r"\approx\gamma_1Kh_0/2\sim1"), " eV"], fs)[0]
+          + mixed(xe, ys[1], [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+                                   r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")], fs)[0]
+          + mixed(xe, ys[2], [("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
+                                   r"\partial_z^2t(\bm a+h_0\hat{\bm z})"), ",   ", ("$", r"\gamma_1\approx0.4"), " eV"], fs)[0])
     g += layer("coefficients", co)
-    g += layer("first order", box2)
+    yf = ys[2] + 7.0
+    g += layer("first order", bul(yf, ["first order, hopping ", ("$", r"t(|\bm r|)"), ":  ",
+                                       ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,\nabla\bar h\cdot\nabla_{\bm y}t"),
+                                       ", the change of ", ("$", "t"), " when ", ("$", r"\bm y"), " shifts by ",
+                                       ("$", r"h_0\nabla\bar h")])
+               + eqbox_mixed(80, yf + 7.4, [("a slope shifts the stacking", "b"), ":  ",
+                                            ("$", r"T(\bm\phi)\;\to\;T(\bm\phi+h_0\nabla\bar h)")], pady=1.6)[0])
     save("interlayer", g)
 
 
@@ -182,8 +184,9 @@ def interlayer():
 ANGLES = {"ghbnsc": [0.0, 0.6, 1.2, 2.0, 3.0], "ghbn": [0.0, 1.2, 2.0, 3.0], "tbg": [0.6, 1.0, 2.0, 3.0, 3.5]}
 
 
-PRETENSION = {"tbg": "0.05 % pretension (fixed box): 2×1 to 2.0°, √3×√3 to 2.35°, flat above",
-              "ghbnsc": "0.05 % pretension (fixed box): bending to 3.5°"}
+PRETENSION = {"tbg": ["0.05 % pretension: ", ("$", r"2{\times}1"), " to 2.0°, ", ("$", r"\sqrt3{\times}\sqrt3"),
+                      " to 2.35°, flat above"],
+              "ghbnsc": ["0.05 % pretension: bending to 3.5°"]}    # the fixed box's row (its label says so)
 
 
 def suspended_backup(system):
@@ -212,26 +215,38 @@ def suspended_backup(system):
         row += phase_strip(sx0, y + size / 2 - 1.7, sw, system, box, data=data)
         g += layer(BOXNAME[box], row)
     g += angle_axis(sx0, y0 + 2 * pitch + size / 2 + 1.7, sw)
-    # legend of the phases that occur
+    # legend of the phases that occur, and the hatched angles that were not computed (CDB, Dec 8, 21:08), in rows as
+    # wide as the strips (CDB, Dec 8, 22:29: the cells in LaTeX make it longer)
+    from slides2 import hatch, phase_label
     present = [p for p in PHASE if any(r["phase"] == p for r in data.values())]
-    lx, ly, leg = 0.0, 0.0, ""
-    for p in present:
-        leg += rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15, fill=PHASE[p][1]) + text(lx + 4.0, ly, PHASE[p][0], SZ["small"])
-        lx += 4.0 + textwidth(PHASE[p][0], SZ["small"]) + 4.0
-    if min(k[0] for k in data) > 0:                          # CDB, Dec 8 (21:08): the hatched angles, not computed
-        from slides2 import hatch
-        leg += hatch(lx, ly - 2.0, 3.0, 2.4, step=0.7) + rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15)
-        leg += text(lx + 4.0, ly, "not computed", SZ["small"])
-        lx += 4.0 + textwidth("not computed", SZ["small"]) + 4.0
+    items = [(p, None) for p in present] + ([("hatch", "not computed")] if min(k[0] for k in data) > 0 else [])
+    rows, cur, wcur = [], [], 0.0
+    for p, lab in items:
+        w_ = 4.0 + (textwidth(lab, SZ["small"]) if lab else phase_label(p, 0, 0)[1])
+        if cur and wcur + w_ > sw:
+            rows.append((cur, wcur - 3.2)); cur, wcur = [], 0.0
+        cur.append((p, lab, w_)); wcur += w_ + 3.2
+    rows.append((cur, wcur - 3.2))
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
-    g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>'
-)
+    leg = ""
+    for r, (row, wrow) in enumerate(rows):
+        lx, ly = sx0 + sw / 2 - wrow / 2, ly0 + 4.0 * r     # each row centered on the strips
+        for p, lab, w_ in row:
+            if lab:
+                leg += hatch(lx, ly - 2.0, 3.0, 2.4, step=0.7) + rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15)
+                leg += text(lx + 4.0, ly, lab, SZ["small"])
+            else:
+                leg += rect(lx, ly - 2.0, 3.0, 2.4, sw=0.15, fill=PHASE[p][1]) + phase_label(p, lx + 4.0, ly, anchor="start")[0]
+            lx += w_ + 3.2
+    g += layer("legend", leg)
     from slides2 import hbar_colorbar                          # CDB, Dec 8 (17:27): the color bar of the main slide,
     g += layer("maps key", hbar_colorbar(11.0, 58.6, 11.0, -1, 1, [-1, 0, 1], r"\bar h", labels=["-", "0", "+"])  # each
-               + text(12.0, 58.6 + 11.0 + 2.8, "dots: AA", SZ["small"], anchor="middle"))            # map to its own extreme
+               + text(12.0, 58.6 + 11.0 + 2.8, "dots: AA of the", SZ["small"], anchor="middle")       # map to its own extreme;
+               + text(12.0, 58.6 + 11.0 + 5.0, "rigid moiré", SZ["small"], anchor="middle"))       # with free or isotropic
+    # contraction the slopes can shift the stacking at those points (CDB, Dec 8, 22:29: not AA there any more)
     if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
-        g += layer("pretension", text(sx0 + sw / 2, y0 + 2 * pitch + size / 2 - 3.4, PRETENSION[system], SZ["small"],
-                                      anchor="middle"))         # just above the fixed-box strip
+        g += layer("pretension", mixed(sx0 + sw / 2, y0 + 2 * pitch + size / 2 - 3.4, PRETENSION[system], SZ["small"],
+                                       "middle")[0])           # just above the fixed-box strip
     from slides2 import eqbox_mixed                            # CDB, Dec 8: key equation boxed, tighter wording
     g += layer("box conditions",
                eqbox_mixed(80, 64.6, [("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs  ",
@@ -246,7 +261,8 @@ def suspended_backup(system):
 # larger cells (/tmp/checks/free_cells.jl, output in tools/data/suspended/cells_check.txt): rms 2.47 A in 2x2 (C3
 # symmetric, 147 ueV/cell below the moiré cell, the lowest of all cells tried) and 8.07 A in 3x1 (stripes, -130 ueV/cell);
 # clamped: 0.73 A in every cell, no supercell gain
-FREE_CELLS = [("1×1", "rms_1x1"), ("√3×√3", "rms_sqrt3"), ("2×1", "rms_2x1"), ("2×2", 2.47), ("3×1", 8.07)]
+FREE_CELLS = [(r"1\times1", "rms_1x1"), (r"\sqrt3\times\sqrt3", "rms_sqrt3"), (r"2\times1", "rms_2x1"),
+              (r"2\times2", 2.47), (r"3\times1", 8.07)]                 # the cells in LaTeX (CDB, Dec 8, 22:29)
 
 
 def free_edges():
@@ -263,51 +279,66 @@ def free_edges():
     e0 = float(fixed["E"])
     dE = [0.0, float(free["E_1x1"]) - e0, float(free["E_2x1"]) - e0]
     cx, cw = columns(3, gutter=8)
-    size, top = 31.0, 13.4                                   # CDB, Dec 8: everything a little lower
+    size, top = 31.0, 12.6                                   # CDB, Dec 8 (22:29): the top line higher
     cols = [("clamped edges", "map_ghbnsc_1.20_fixed", ["bending (", ("$", "C_3"), ")"], "bending"),
             ("free edges, moiré cell", "map_ghbn_1.20_free", ["nematic"], "nematic"),
             ("free edges, 2×1 cell", "map_ghbnsc_1.20_free", ["smectic: stripes, period doubled"], "2x1")]
-    g = layer("system", text(80, 6.2, "graphene on hBN, θ = 1.2°: the lowest state for each edge condition", SZ["body"],
+    heads = {2: [("free edges, ", "b"), ("$", r"\bm{2\times1}"), (" cell", "b")]}      # the cell in LaTeX
+    g = layer("system", text(80, 4.8, "graphene on hBN, θ = 1.2°: the lowest state for each edge condition", SZ["body"],
                              anchor="middle"))
     for i, (head, name, phase, key) in enumerate(cols):
         x = cx[i] - size / 2
-        s_ = text(cx[i], top - 2.0, [(head, "b")], SZ["body"], anchor="middle")
+        s_ = (mixed(cx[i], top - 2.0, heads[i], SZ["body"], "middle")[0] if i in heads
+              else text(cx[i], top - 2.0, [(head, "b")], SZ["body"], anchor="middle"))
         s_ += map_tile(x, top, size, name, meta)
         s_ += rect(x, top + size + 0.6, size, 1.3, stroke="none", fill=PHASE[key][1])
         s_ += mixed(cx[i], top + size + 5.4, phase + [f", ±{meta[name]['vmax']:.1f} Å"], SZ["label"], "middle")[0]
         de = "ΔE = 0 (reference)" if i == 0 else f"ΔE = {dE[i]:+.2f} meV/cell".replace("-", "−")
         s_ += text(cx[i], top + size + 9.0, de, SZ["small"], anchor="middle")
         g += layer(head, s_)
-    g += layer("message", keybox(80, 59.8, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
+    g += layer("message", keybox(80, 58.0, [("free edges", "b"), (": the lowest state depends on the cell, so it is not "
                                                                   "physical", "")])[0])
     rms = ", ".join(f"{float(free[v]) if isinstance(v, str) else v:.1f}" for _, v in FREE_CELLS)
-    cells = ", ".join(c for c, _ in FREE_CELLS)
-    notes = [[f"free edges: rms height {rms} Å in the {cells} cells, the lowest (2×2) keeps ", ("$", "C_3")],
-             [f"clamped: {float(fixed['rms_A']):.1f} Å in every cell, since an anisotropic average slope costs stretching"]]
+    cells = r",\ ".join(c for c, _ in FREE_CELLS)
+    notes = [[f"free edges: rms height {rms} Å in the ", ("$", cells), " cells, the lowest (", ("$", r"2\times2"),
+              ") keeps ", ("$", "C_3")],
+             [f"clamped: {float(fixed['rms_A']):.1f} Å in every cell, since an anisotropic average slope costs stretching"],
+             # CDB, Dec 8 (22:29): are the dots still AA? Not with free edges: the stacking energy at the dots is 0.57 of the
+             # (normalized) range in the nematic and 0.19 to 0.78 in the stripes, against 0.87 for AA (the clamped state),
+             # since the large slopes shift the stacking by h0 grad hbar (studies/Suspended-TBG fields)
+             ["dots: AA sites of the rigid moiré; with free edges the slopes shift the stacking there by ",
+              ("$", r"h_0\nabla\bar h")]]
     w = max(mixed(0, 0, ["•  "] + n, SZ["label"])[1] for n in notes)
-    g += layer("notes", "".join(mixed(80 - w / 2, 67.4 + 4.4 * k, ["•  "] + n, SZ["label"])[0] for k, n in enumerate(notes)))
+    g += layer("notes", "".join(mixed(80 - w / 2, 65.2 + 4.2 * k, ["•  "] + n, SZ["label"])[0] for k, n in enumerate(notes)))
     save("free-edges", g)
 
 
 def energetics():
     """the energetics of the free-standing moirés (CDB, Dec 7: is the 2x1 really much more stable?), in the style of
-    the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py. CDB, Dec 8 (17:27):
-    redone with less text: the notes are now the axis labels and keys of the figure, and one box says what they show
-    (tools/data/suspended/cells_check.txt: with the fixed box larger cells, 2x2, 3x1, 4x1, give the state of the
-    2x1 cell or of the moiré cell; with free or isotropic contraction they give lower states still)"""
+    the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py. CDB, Dec 8 (22:29):
+    the notes back under the figure (they had been cut to one box): what is plotted, and what larger cells do
+    (tools/data/suspended/cells_check.txt: with the fixed box, 2x2, 3x1 and 4x1 give the state of the 2x1 cell or a
+    higher one; with free or isotropic contraction they give lower states still, e.g. TBG 0.6 deg isotropic, 4x1
+    -16.1 against 2x1 -10.5 ueV/cell; G/hBN 1.2 deg isotropic, 2x2 -512 against sqrt3 -191 ueV/cell)"""
     import energetics_figure as ef
-    from slides2 import eqbox_mixed
-    g = layer("energetics", fig("suspended/energetics", 80, 2.4, ef.SIZES["width_mm"]))
-    g += layer("message", eqbox_mixed(80, 67.6, ["larger cells: the same state in the fixed box, lower ones with free or "
-                                                 "isotropic contraction"], SZ["body"], pady=1.6)[0])
+    g = layer("energetics", fig("suspended/energetics", 80, 1.8, ef.SIZES["width_mm"]))
+    fs = SZ["label"]
+    notes = [["energy: lowest state in the ", ("$", r"2\times1"), " or ", ("$", r"\sqrt3\times\sqrt3"),
+              " supercell minus that in the moiré cell, for each box"],
+             ["rms of the average height: the lowest state of the three cells (solid), the moiré cell alone (dotted)"],
+             [("fixed box", "b"), ": larger cells (", ("$", r"2\times2,\ 3\times1,\ 4\times1"), ") give the ",
+              ("$", r"2\times1"), " state or a higher one, so its states are physical"],
+             [("free or isotropic contraction", "b"), ": larger cells give lower states still; they depend on the cell"]]
+    g += layer("notes", "".join(mixed(14.0, 58.6 + 4.6 * k, ["•  "] + n, fs)[0] for k, n in enumerate(notes)))
     save("energetics", g)
 
 
 # ------------------------------------------------------------------ Peierls-Nabarro or Frenkel-Kontorova
 def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
     """two crystals across a slip plane: the top row is displaced by u(x) = (2a/pi) arctan exp(x/ell) relative to the
-    bottom row, in registry far left and far right (one spacing apart) and misfit in a wall of width ~ell; the top atoms
-    are colored by the misfit energy (the stacking-energy colors), guides join each bottom atom to the top row"""
+    bottom row, in registry far left and far right (one spacing apart) and out of registry in a wall of width ~ell; the
+    top atoms are colored by the stacking energy (Peierls and Nabarro's misfit energy), guides join each bottom atom to
+    the top row"""
     from svgkit import energy_color
     n = int(w / s) + 1
     xs = [x0 - w / 2 + k * s for k in range(n)]
@@ -326,7 +357,7 @@ def pn_schematic(x0, y0, w=104.0, ell=6.0, s=4.0):
     g += eq(r"\sim\ell", x0 + 1.6 * ell + 1.2, yt - 6.2, SZ["label"], "w")[0]
     g += text(x0 - w / 2 - 3.0, (yt + yb) / 2 + 0.7, "slip plane", SZ["small"], anchor="end")
     g += text(x0 - w / 2 - 3.0, yb + 1.6, "circles: atoms", SZ["small"], anchor="end")       # CDB, Dec 8: what the
-    g += text(x0 - w / 2 - 3.0, yb + 3.8, "color: misfit energy", SZ["small"], anchor="end")  # dots and colors are
+    g += text(x0 - w / 2 - 3.0, yb + 3.8, "color: stacking energy", SZ["small"], anchor="end")  # dots and colors are
     g += text(x0 - w / 2, yt - 6.2 + 0.7, "registry", SZ["small"]) + text(x0 + w / 2, yt - 6.2 + 0.7, "registry", SZ["small"],
                                                                          anchor="end")
     return g
@@ -343,13 +374,18 @@ def models():
     g = layer("schematic", pn_schematic(80, 20.0))
     e, bounds, ew = terms([r"E[u]=\int\!dx\,\Big[", r"\tfrac K2\,(\partial_xu)^2", r"+", r"V(u)", r"\Big]"], 80, 37.0,
                           SZ["key"])
-    xm = (bounds[2][0] + bounds[2][1]) / 2                  # the plus sign: the labels part there
-    g += layer("energy", e
-               + text(xm - 2.0, 42.0, "elasticity spreads the misfit", SZ["label"], anchor="end")
-               + text(xm + 2.0, 42.0, "the misfit energy restores registry", SZ["label"])
+    # CDB, Dec 8 (22:29): the two terms numbered under the equation, (1) and (2), and said in words at its sides;
+    # "stacking energy", the moiré name of Peierls and Nabarro's misfit energy (the energy of the disregistry across the
+    # slip plane, the generalized stacking-fault energy)
+    xl_, xr_ = bounds[0][0], bounds[-1][1]
+    num = "".join(text((bounds[k][0] + bounds[k][1]) / 2, 41.8, f"({j})", SZ["label"], anchor="middle")
+                  for j, k in ((1, 1), (2, 3)))
+    g += layer("energy", e + num
+               + text(xl_ - 5.0, 36.0, "(1) elasticity spreads the slip", SZ["label"], anchor="end")
+               + text(xr_ + 5.0, 36.0, "(2) the stacking energy restores registry", SZ["label"])
                + mixed(80, 48.4, ["layers (local elasticity):  ", ("$", r"u(x)=\tfrac{2a}\pi\arctan e^{x/\ell}"), ",   ",
                                   ("$", r"\ell=\sqrt{K/V''}")], SZ["body"], "middle")[0])
-    cols = [("Peierls–Nabarro", 28.0, ["two elastic bodies, both relax", "coupled by the misfit energy of their slip"]),
+    cols = [("Peierls–Nabarro", 28.0, ["two elastic bodies, both relax", "coupled by the stacking energy of their slip"]),
             ("Frenkel–Kontorova", 86.0, ["a discrete chain in a rigid periodic potential", "continuum limit: the same wall"])]
     for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
         g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"])  # blocks under the schematic's ends

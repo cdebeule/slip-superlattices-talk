@@ -100,21 +100,25 @@ def star(cx, cy, r, color, inner=0.42):
     return f'<polygon points="{" ".join(f"{a:.3f},{b:.3f}" for a, b in pts)}" fill="{color}"/>'
 
 
-def bent_bilayer(x, y, R=30.0, gap=2.5, half=0.58, k=7, ra=0.62, sw=0.55):
-    """a bilayer bent around a center (x, y + R) below, with the inner layer's top at y: both layers keep their atom
-    spacing, so the outer layer ends short of the normal (dashed) through the last inner atom by h0 times the bending
-    angle (the slip, red); the radii to the ends with the bending angle, R and h0 labeled. CDB, Dec 8 (21:08): the slip
-    half a spacing (gap (k - 1)/R = 1/2), so that the outer layer reads as shifted, not as one atom short"""
+def bent_bilayer(x, y, R=28.0, half=0.6, k=7, ra=0.62, sw=0.55):
+    """a bilayer bent around a center (x, y + R) below, with the inner layer's top at y. CDB, Dec 8 (22:29): drawn
+    so that it is exactly right and reads so: both layers keep their atom spacing a (no stretch), the inner layer has k
+    atoms on the normals (dashed), and the outer layer, longer by h0 Delta alpha, is drawn with h0 Delta alpha = a, so it
+    holds one atom more and both layers end on the same radii (nothing missing at either end). Along the bend the outer
+    atoms fall behind the normals linearly, by i a/(k - 1) at the i-th normal: the growing red marks, the slip, which
+    reaches h0 Delta alpha at the right end. A slip that grows linearly along the bend is a heterostrain, here
+    eps = h0/R; the drawing spans one period of the stacking, a/eps = R Delta alpha (AB to AB)."""
+    gap = R / (k - 1)                                           # h0 Delta alpha = a: one atom more in the outer layer
     cy = y + R
     P = lambda r, t: (x + r * math.sin(t), cy - r * math.cos(t))
     arc = lambda r, t0, t1: [P(r, t0 + (t1 - t0) * i / 60) for i in range(61)]
-    step = 2 * half * R / (k - 1)                               # the spacing of the atoms, the same in both layers
-    inner = [-half + i * step / R for i in range(k)]
-    outer = [-half + i * step / (R + gap) for i in range(k)]
+    a = 2 * half * R / (k - 1)                                  # the atom spacing (mm), the same in both layers
+    inner = [-half + i * a / R for i in range(k)]
+    outer = [-half + j * a / (R + gap) for j in range(k + 1)]  # the last one on the right radius
     lab = SZ["label"] * 1.2
     g = "".join(line(*P(R, t), *P(R + gap, t), color="#a0a0a0", sw=0.2, dash="0.6,0.45") for t in inner)   # the normals
     g += polyline(arc(R, -half, half), color=C["bottom"], sw=sw)
-    g += polyline(arc(R + gap, -half, outer[-1]), color=C["top"], sw=sw)     # ends at its last atom
+    g += polyline(arc(R + gap, -half, half), color=C["top"], sw=sw)
     g += "".join(circle(*P(R, t), ra, C["bottom"]) for t in inner) + "".join(circle(*P(R + gap, t), ra, C["top"]) for t in outer)
     g += "".join(line(x, cy, *P(R - 1.2, t), sw=0.25, dash="0.8,0.6") for t in (-half, half))   # the radii
     g += polyline(arc(6.0, -half, half), sw=0.25)                                               # the bending angle
@@ -122,13 +126,13 @@ def bent_bilayer(x, y, R=30.0, gap=2.5, half=0.58, k=7, ra=0.62, sw=0.55):
     g += eq(r"R", *P(R / 2 + 1.0, -half - 0.16), lab, "c")[0]
     xm, ym = P(R + gap / 2, -half)                              # h0: left of the middle of the first normal
     g += eq(r"h_0", xm - 1.5, ym + 0.5, lab, "e")[0]
-    t0, t1 = outer[-1], inner[-1]                                # the slip at the end, in red, clear of the atoms
-    rm = R + gap + 2.2
-    g += polyline(arc(rm, t0, t1), color=C["slip"], sw=0.45)
-    for t in (t0, t1):
-        g += line(*P(rm - 0.7, t), *P(rm + 0.7, t), color=C["slip"], sw=0.45)
-    xs, ys = P(rm + 1.9, (t0 + t1) / 2)
-    g += eq(r"h_0\,\Delta\alpha", xs + 1.0, ys - 1.0, lab, "w", color=C["slip"])[0]
+    rm = R + gap + 1.6                                          # the slip at each normal, clear of the atoms
+    for i in range(1, k):
+        t0, t1 = outer[i], inner[i]
+        g += polyline(arc(rm, t0 + 0.012, t1), color=C["slip"], sw=0.5)
+        g += line(*P(rm - 0.6, t1), *P(rm + 0.6, t1), color=C["slip"], sw=0.35)       # a tick on the normal
+    xs, ys = P(rm + 1.6, (outer[k - 1] + inner[k - 1]) / 2)
+    g += eq(r"h_0\,\Delta\alpha", xs + 0.8, ys - 0.8, lab, "w", color=C["slip"])[0]
     return g
 
 
@@ -136,19 +140,20 @@ def heterostrain():
     """CDB, Dec 8: the abstract's claim on a slide ("the arc of the outer layer is longer than that of the inner one by
     the interlayer distance times the bending angle. If the layers slip rather than stretch, this difference becomes a
     change of stacking. The curvature therefore acts as an effective heterostrain and produces a moiré pattern whose
-    period scales with the local radius of curvature"). CDB, Dec 8 (17:23): less text, no "hinge", phi defined, and a
-    computed figure: left, a bent bilayer whose layers keep their spacing, so the outer one ends short by h0 Delta alpha
-    (the slip); right, the heterostrain h0 d_i d_j hbar of the relaxed AB bilayer on the lattice of nanoholes (the largest
-    principal value, |eps| = max(|eps_1|, |eps_2|), not the trace; tools/heterostrain_map.py: 2.3 % median, 3.4 % at most,
-    the median the moiré period of a 1.3 deg twist, the maximum of 1.9 deg). Then the slip that turns curvature into
-    heterostrain and the slope change that takes AB to BA (a/(sqrt3 h0) ~ 0.4); the box: eps ~ h0/R, L ~ a/eps ~ aR/h0.
-    CDB, Dec 8 (21:08): epsilon as on the other slides; the key of the dashed lines on the map's top line, with the color
-    bar's label; two shorter bullets (the domains are on the Peierls-Nabarro slide); the box lower."""
+    period scales with the local radius of curvature"). Left, a bent bilayer whose layers keep their spacing (one full
+    period of the slip, bent_bilayer); right, the heterostrain eps_ij = h0 d_i d_j hbar of the relaxed AB bilayer on the
+    lattice of nanoholes (|eps|: the largest principal value, max(|eps_1|, |eps_2|), not the trace;
+    tools/heterostrain_map.py: 2.3 % median, 3.4 % at most: local moiré periods a/|eps| of 11 and 7 nm, those of 1.3 and
+    1.9 deg twists). CDB, Dec 8 (22:29): the period. On a patterned substrate the superlattice has the substrate's period
+    (20 nm here); the curvature varies within it, so a/|eps| is a local moiré period, the length over which the stacking
+    would run through one period at that curvature; the stacking goes from AB to BA where the slope changes by
+    a/(sqrt3 h0) ~ 0.4 across the pattern. Captions on two lines; 2-3 % in one font (LaTeX); epsilon (the talk's)."""
     import heterostrain_map as hm
     xf = 40.0
     g = layer("bent bilayer", text(xf, 5.6, [("bent bilayer", "b"), (" (exaggerated)", "")], SZ["body"], anchor="middle")
-              + bent_bilayer(xf, 13.6)
-              + mixed(xf, 48.6, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha")], SZ["body"], "middle")[0])   # the box: h0/R
+              + bent_bilayer(xf, 16.0)
+              + mixed(xf, 49.8, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha"), ":"], SZ["body"], "middle")[0]
+              + text(xf, 53.6, "the slip grows along the bend", SZ["body"], anchor="middle"))
     x0, top = 95.0, 9.8                                        # the map (its frame at x0 + 0 .. S, top + M .. + S)
     xm = x0 + hm.S / 2
     yv = lambda v: top + hm.M + hm.S * (1 - v / hm.VMAX)
@@ -160,14 +165,16 @@ def heterostrain():
                                 anchor="middle")
                + fig("bending-to-moire/heterostrain_map", x0, top, hm.WIDTH, anchor="nw") + bar
                + text(xm, yk, "dashed: hole rims", SZ["small"], anchor="middle")
-               + mixed(xm, 48.6, [("$", r"|\epsilon|"), ": largest principal value, ", ("$", r"\sim2"), "–3 %, like a 1–2° twist"],
+               + mixed(xm, 49.8, [("$", r"|\epsilon|"), ": largest principal value of ",
+                                  ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h")], SZ["body"], "middle")[0]
+               + mixed(xm, 53.6, [("$", r"\sim2\text{--}3\,\%"), ", like a twist of ", ("$", r"1\text{--}2^\circ")],
                        SZ["body"], "middle")[0])
-    rows = [["if the layers slip: ", ("$", r"h_0\nabla\bar h"), " acts as a heterostrain ",
-             ("$", r"\epsilon_{ij}=h_0\,\partial_i\partial_j\bar h")],
-            ["AB to BA for a slope change of ", ("$", r"a/(\sqrt{3}\,h_0)\sim0.4")]]
-    g += layer("argument", "".join(mixed(12.0, 57.4 + 5.6 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
-    g += layer("message", keybox(80, 70.0, [("curvature = heterostrain", "b"), (": ", ""), ("$", r"\epsilon\sim h_0/R"),
-                                            (", moiré period ", ""), ("$", r"L\sim a/\epsilon\sim aR/h_0")])[0])
+    rows = [["the substrate sets the superlattice period; curvature, a local moiré period ", ("$", r"a/|\epsilon|\sim10"),
+             " nm"],
+            ["AB to BA where the slope changes by ", ("$", r"a/(\sqrt{3}\,h_0)\sim0.4")]]
+    g += layer("argument", "".join(mixed(12.0, 59.8 + 5.2 * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
+    g += layer("message", keybox(80, 70.8, [("curvature = local heterostrain", "b"), (": ", ""), ("$", r"\epsilon\sim h_0/R"),
+                                            (", local moiré period ", ""), ("$", r"a/\epsilon\sim aR/h_0")])[0])
     save("heterostrain", g)
 
 
