@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>pn-1</title>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<g id="eq77" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,53.3483,2.9113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq1" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,53.3483,2.9113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\sum\\nolimits_lE_{\\rm el}[\\bm u_l,h_l]+\\int\\!d^2\\bm r\\;V(\\bm\\phi(\\bm r))$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,15.552)">
@@ -206,7 +206,7 @@
 </g>
 <text x="70.98" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">elastic energy of each layer</text>
 <text x="95.50" y="13.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">stacking energy</text>
-<g id="eq89" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,30.0227,17.4593)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq13" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,30.0227,17.4593)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -336,7 +336,7 @@
 </g>
 
 </g>
-<g id="eq91" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,77.2904,17.6921)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq15" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,77.2904,17.6921)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$V(\\bm\\phi+\\bm a)=V(\\bm\\phi)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -426,7 +426,7 @@
 </g>
 
 </g>
-<g id="eq93" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,102.2234,18.8245)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g id="eq17" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,102.2234,18.8245)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,6.42)">
@@ -439,99 +439,99 @@
 <text x="104.39" y="20.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">: monolayer lattice vector</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="walls">
-<text x="42.00" y="28.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">one wall</tspan>: from AB to BA</text>
-<line x1="13.000" y1="49.200" x2="71.000" y2="49.200" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
-<line x1="13.000" y1="33.700" x2="71.000" y2="33.700" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
-<path d="M13.000 49.167L13.291 49.166L13.583 49.163L13.874 49.161L14.166 49.159L14.457 49.157L14.749 49.154L15.040 49.151L15.332 49.148L15.623 49.145L15.915 49.142L16.206 49.139L16.497 49.135L16.789 49.131L17.080 49.127L17.372 49.123L17.663 49.118L17.955 49.114L18.246 49.108L18.538 49.103L18.829 49.097L19.121 49.091L19.412 49.085L19.704 49.078L19.995 49.071L20.286 49.063L20.578 49.055L20.869 49.047L21.161 49.038L21.452 49.028L21.744 49.018L22.035 49.007L22.327 48.996L22.618 48.983L22.910 48.971L23.201 48.957L23.492 48.943L23.784 48.928L24.075 48.911L24.367 48.894L24.658 48.876L24.950 48.857L25.241 48.837L25.533 48.816L25.824 48.793L26.116 48.769L26.407 48.743L26.698 48.716L26.990 48.688L27.281 48.658L27.573 48.626L27.864 48.592L28.156 48.556L28.447 48.518L28.739 48.478L29.030 48.435L29.322 48.390L29.613 48.343L29.905 48.292L30.196 48.239L30.487 48.183L30.779 48.123L31.070 48.060L31.362 47.993L31.653 47.923L31.945 47.848L32.236 47.769L32.528 47.686L32.819 47.598L33.111 47.505L33.402 47.407L33.693 47.303L33.985 47.194L34.276 47.079L34.568 46.958L34.859 46.830L35.151 46.696L35.442 46.555L35.734 46.407L36.025 46.251L36.317 46.088L36.608 45.917L36.899 45.738L37.191 45.551L37.482 45.356L37.774 45.152L38.065 44.941L38.357 44.722L38.648 44.495L38.940 44.260L39.231 44.017L39.523 43.768L39.814 43.512L40.106 43.250L40.397 42.983L40.688 42.711L40.980 42.435L41.271 42.156L41.563 41.874L41.854 41.592L42.146 41.308L42.437 41.026L42.729 40.744L43.020 40.465L43.312 40.189L43.603 39.917L43.894 39.650L44.186 39.388L44.477 39.132L44.769 38.883L45.060 38.640L45.352 38.405L45.643 38.178L45.935 37.959L46.226 37.748L46.518 37.544L46.809 37.349L47.101 37.162L47.392 36.983L47.683 36.812L47.975 36.649L48.266 36.493L48.558 36.345L48.849 36.204L49.141 36.070L49.432 35.942L49.724 35.821L50.015 35.706L50.307 35.597L50.598 35.493L50.889 35.395L51.181 35.302L51.472 35.214L51.764 35.131L52.055 35.052L52.347 34.977L52.638 34.907L52.930 34.840L53.221 34.777L53.513 34.717L53.804 34.661L54.095 34.608L54.387 34.557L54.678 34.510L54.970 34.465L55.261 34.422L55.553 34.382L55.844 34.344L56.136 34.308L56.427 34.274L56.719 34.242L57.010 34.212L57.302 34.184L57.593 34.157L57.884 34.131L58.176 34.107L58.467 34.084L58.759 34.063L59.050 34.043L59.342 34.024L59.633 34.006L59.925 33.989L60.216 33.972L60.508 33.957L60.799 33.943L61.090 33.929L61.382 33.917L61.673 33.904L61.965 33.893L62.256 33.882L62.548 33.872L62.839 33.862L63.131 33.853L63.422 33.845L63.714 33.837L64.005 33.829L64.296 33.822L64.588 33.815L64.879 33.809L65.171 33.803L65.462 33.797L65.754 33.792L66.045 33.786L66.337 33.782L66.628 33.777L66.920 33.773L67.211 33.769L67.503 33.765L67.794 33.761L68.085 33.758L68.377 33.755L68.668 33.752L68.960 33.749L69.251 33.746L69.543 33.743L69.834 33.741L70.126 33.739L70.417 33.737L70.709 33.734L71.000 33.733" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="72.50" y="49.90" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">AB</text>
-<text x="72.50" y="34.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">BA</text>
-<rect x="13.000" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="13.725" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="14.450" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="15.175" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="15.900" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="16.625" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="17.350" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="18.075" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="18.800" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="19.525" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="20.250" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="20.975" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="21.700" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="22.425" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="23.150" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="23.875" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="24.600" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="25.325" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="26.050" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="26.775" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="27.500" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="28.225" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="28.950" y="52.200" width="0.765" height="3.2" fill="#fffefe"/>
-<rect x="29.675" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
-<rect x="30.400" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
-<rect x="31.125" y="52.200" width="0.765" height="3.2" fill="#fffefc"/>
-<rect x="31.850" y="52.200" width="0.765" height="3.2" fill="#fefdfb"/>
-<rect x="32.575" y="52.200" width="0.765" height="3.2" fill="#fefdfa"/>
-<rect x="33.300" y="52.200" width="0.765" height="3.2" fill="#fefcf9"/>
-<rect x="34.025" y="52.200" width="0.765" height="3.2" fill="#fefcf7"/>
-<rect x="34.750" y="52.200" width="0.765" height="3.2" fill="#fefbf5"/>
-<rect x="35.475" y="52.200" width="0.765" height="3.2" fill="#fdfaf2"/>
-<rect x="36.200" y="52.200" width="0.765" height="3.2" fill="#fdf8ef"/>
-<rect x="36.925" y="52.200" width="0.765" height="3.2" fill="#fcf7ec"/>
-<rect x="37.650" y="52.200" width="0.765" height="3.2" fill="#fcf5e8"/>
-<rect x="38.375" y="52.200" width="0.765" height="3.2" fill="#fbf4e4"/>
-<rect x="39.100" y="52.200" width="0.765" height="3.2" fill="#faf2e0"/>
-<rect x="39.825" y="52.200" width="0.765" height="3.2" fill="#faf1dd"/>
-<rect x="40.550" y="52.200" width="0.765" height="3.2" fill="#faf0da"/>
-<rect x="41.275" y="52.200" width="0.765" height="3.2" fill="#f9efd9"/>
-<rect x="42.000" y="52.200" width="0.765" height="3.2" fill="#f9efd9"/>
-<rect x="42.725" y="52.200" width="0.765" height="3.2" fill="#faf0da"/>
-<rect x="43.450" y="52.200" width="0.765" height="3.2" fill="#faf1dd"/>
-<rect x="44.175" y="52.200" width="0.765" height="3.2" fill="#faf2e0"/>
-<rect x="44.900" y="52.200" width="0.765" height="3.2" fill="#fbf4e4"/>
-<rect x="45.625" y="52.200" width="0.765" height="3.2" fill="#fcf5e8"/>
-<rect x="46.350" y="52.200" width="0.765" height="3.2" fill="#fcf7ec"/>
-<rect x="47.075" y="52.200" width="0.765" height="3.2" fill="#fdf8ef"/>
-<rect x="47.800" y="52.200" width="0.765" height="3.2" fill="#fdfaf2"/>
-<rect x="48.525" y="52.200" width="0.765" height="3.2" fill="#fefbf5"/>
-<rect x="49.250" y="52.200" width="0.765" height="3.2" fill="#fefcf7"/>
-<rect x="49.975" y="52.200" width="0.765" height="3.2" fill="#fefcf9"/>
-<rect x="50.700" y="52.200" width="0.765" height="3.2" fill="#fefdfa"/>
-<rect x="51.425" y="52.200" width="0.765" height="3.2" fill="#fefdfb"/>
-<rect x="52.150" y="52.200" width="0.765" height="3.2" fill="#fffefc"/>
-<rect x="52.875" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
-<rect x="53.600" y="52.200" width="0.765" height="3.2" fill="#fffefd"/>
-<rect x="54.325" y="52.200" width="0.765" height="3.2" fill="#fffefe"/>
-<rect x="55.050" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="55.775" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="56.500" y="52.200" width="0.765" height="3.2" fill="#fffffe"/>
-<rect x="57.225" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="57.950" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="58.675" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="59.400" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="60.125" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="60.850" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="61.575" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="62.300" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="63.025" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="63.750" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="64.475" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="65.200" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="65.925" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="66.650" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="67.375" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="68.100" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="68.825" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="69.550" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="70.275" y="52.200" width="0.765" height="3.2" fill="#ffffff"/>
-<rect x="13.00" y="52.20" width="58.00" height="3.20" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<text x="27.50" y="54.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">AB</tspan></text>
-<text x="56.50" y="54.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">BA</tspan></text>
-<line x1="34.780" y1="57.800" x2="49.220" y2="57.800" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="50.120,57.800 49.220,58.160 49.220,57.440" fill="#000000"/>
-<polygon points="33.880,57.800 34.780,57.440 34.780,58.160" fill="#000000"/>
-<g id="eq94" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,50.8311,56.4622)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<text x="42.00" y="29.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">one wall</tspan>: from AB to BA</text>
+<line x1="13.000" y1="49.600" x2="71.000" y2="49.600" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
+<line x1="13.000" y1="34.100" x2="71.000" y2="34.100" stroke="#8c8c8c" stroke-width="0.2" stroke-linecap="round" stroke-dasharray="0.8,0.6"/>
+<path d="M13.000 49.567L13.291 49.566L13.583 49.563L13.874 49.561L14.166 49.559L14.457 49.557L14.749 49.554L15.040 49.551L15.332 49.548L15.623 49.545L15.915 49.542L16.206 49.539L16.497 49.535L16.789 49.531L17.080 49.527L17.372 49.523L17.663 49.518L17.955 49.514L18.246 49.508L18.538 49.503L18.829 49.497L19.121 49.491L19.412 49.485L19.704 49.478L19.995 49.471L20.286 49.463L20.578 49.455L20.869 49.447L21.161 49.438L21.452 49.428L21.744 49.418L22.035 49.407L22.327 49.396L22.618 49.383L22.910 49.371L23.201 49.357L23.492 49.343L23.784 49.328L24.075 49.311L24.367 49.294L24.658 49.276L24.950 49.257L25.241 49.237L25.533 49.216L25.824 49.193L26.116 49.169L26.407 49.143L26.698 49.116L26.990 49.088L27.281 49.058L27.573 49.026L27.864 48.992L28.156 48.956L28.447 48.918L28.739 48.878L29.030 48.835L29.322 48.790L29.613 48.743L29.905 48.692L30.196 48.639L30.487 48.583L30.779 48.523L31.070 48.460L31.362 48.393L31.653 48.323L31.945 48.248L32.236 48.169L32.528 48.086L32.819 47.998L33.111 47.905L33.402 47.807L33.693 47.703L33.985 47.594L34.276 47.479L34.568 47.358L34.859 47.230L35.151 47.096L35.442 46.955L35.734 46.807L36.025 46.651L36.317 46.488L36.608 46.317L36.899 46.138L37.191 45.951L37.482 45.756L37.774 45.552L38.065 45.341L38.357 45.122L38.648 44.895L38.940 44.660L39.231 44.417L39.523 44.168L39.814 43.912L40.106 43.650L40.397 43.383L40.688 43.111L40.980 42.835L41.271 42.556L41.563 42.274L41.854 41.992L42.146 41.708L42.437 41.426L42.729 41.144L43.020 40.865L43.312 40.589L43.603 40.317L43.894 40.050L44.186 39.788L44.477 39.532L44.769 39.283L45.060 39.040L45.352 38.805L45.643 38.578L45.935 38.359L46.226 38.148L46.518 37.944L46.809 37.749L47.101 37.562L47.392 37.383L47.683 37.212L47.975 37.049L48.266 36.893L48.558 36.745L48.849 36.604L49.141 36.470L49.432 36.342L49.724 36.221L50.015 36.106L50.307 35.997L50.598 35.893L50.889 35.795L51.181 35.702L51.472 35.614L51.764 35.531L52.055 35.452L52.347 35.377L52.638 35.307L52.930 35.240L53.221 35.177L53.513 35.117L53.804 35.061L54.095 35.008L54.387 34.957L54.678 34.910L54.970 34.865L55.261 34.822L55.553 34.782L55.844 34.744L56.136 34.708L56.427 34.674L56.719 34.642L57.010 34.612L57.302 34.584L57.593 34.557L57.884 34.531L58.176 34.507L58.467 34.484L58.759 34.463L59.050 34.443L59.342 34.424L59.633 34.406L59.925 34.389L60.216 34.372L60.508 34.357L60.799 34.343L61.090 34.329L61.382 34.317L61.673 34.304L61.965 34.293L62.256 34.282L62.548 34.272L62.839 34.262L63.131 34.253L63.422 34.245L63.714 34.237L64.005 34.229L64.296 34.222L64.588 34.215L64.879 34.209L65.171 34.203L65.462 34.197L65.754 34.192L66.045 34.186L66.337 34.182L66.628 34.177L66.920 34.173L67.211 34.169L67.503 34.165L67.794 34.161L68.085 34.158L68.377 34.155L68.668 34.152L68.960 34.149L69.251 34.146L69.543 34.143L69.834 34.141L70.126 34.139L70.417 34.137L70.709 34.134L71.000 34.133" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.50" y="50.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">AB</text>
+<text x="72.50" y="34.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">BA</text>
+<rect x="13.000" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="13.725" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="14.450" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="15.175" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="15.900" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="16.625" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="17.350" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="18.075" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="18.800" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="19.525" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="20.250" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="20.975" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="21.700" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="22.425" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="23.150" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="23.875" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="24.600" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="25.325" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="26.050" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="26.775" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="27.500" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="28.225" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="28.950" y="52.600" width="0.765" height="3.2" fill="#fffefe"/>
+<rect x="29.675" y="52.600" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="30.400" y="52.600" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="31.125" y="52.600" width="0.765" height="3.2" fill="#fffefc"/>
+<rect x="31.850" y="52.600" width="0.765" height="3.2" fill="#fefdfb"/>
+<rect x="32.575" y="52.600" width="0.765" height="3.2" fill="#fefdfa"/>
+<rect x="33.300" y="52.600" width="0.765" height="3.2" fill="#fefcf9"/>
+<rect x="34.025" y="52.600" width="0.765" height="3.2" fill="#fefcf7"/>
+<rect x="34.750" y="52.600" width="0.765" height="3.2" fill="#fefbf5"/>
+<rect x="35.475" y="52.600" width="0.765" height="3.2" fill="#fdfaf2"/>
+<rect x="36.200" y="52.600" width="0.765" height="3.2" fill="#fdf8ef"/>
+<rect x="36.925" y="52.600" width="0.765" height="3.2" fill="#fcf7ec"/>
+<rect x="37.650" y="52.600" width="0.765" height="3.2" fill="#fcf5e8"/>
+<rect x="38.375" y="52.600" width="0.765" height="3.2" fill="#fbf4e4"/>
+<rect x="39.100" y="52.600" width="0.765" height="3.2" fill="#faf2e0"/>
+<rect x="39.825" y="52.600" width="0.765" height="3.2" fill="#faf1dd"/>
+<rect x="40.550" y="52.600" width="0.765" height="3.2" fill="#faf0da"/>
+<rect x="41.275" y="52.600" width="0.765" height="3.2" fill="#f9efd9"/>
+<rect x="42.000" y="52.600" width="0.765" height="3.2" fill="#f9efd9"/>
+<rect x="42.725" y="52.600" width="0.765" height="3.2" fill="#faf0da"/>
+<rect x="43.450" y="52.600" width="0.765" height="3.2" fill="#faf1dd"/>
+<rect x="44.175" y="52.600" width="0.765" height="3.2" fill="#faf2e0"/>
+<rect x="44.900" y="52.600" width="0.765" height="3.2" fill="#fbf4e4"/>
+<rect x="45.625" y="52.600" width="0.765" height="3.2" fill="#fcf5e8"/>
+<rect x="46.350" y="52.600" width="0.765" height="3.2" fill="#fcf7ec"/>
+<rect x="47.075" y="52.600" width="0.765" height="3.2" fill="#fdf8ef"/>
+<rect x="47.800" y="52.600" width="0.765" height="3.2" fill="#fdfaf2"/>
+<rect x="48.525" y="52.600" width="0.765" height="3.2" fill="#fefbf5"/>
+<rect x="49.250" y="52.600" width="0.765" height="3.2" fill="#fefcf7"/>
+<rect x="49.975" y="52.600" width="0.765" height="3.2" fill="#fefcf9"/>
+<rect x="50.700" y="52.600" width="0.765" height="3.2" fill="#fefdfa"/>
+<rect x="51.425" y="52.600" width="0.765" height="3.2" fill="#fefdfb"/>
+<rect x="52.150" y="52.600" width="0.765" height="3.2" fill="#fffefc"/>
+<rect x="52.875" y="52.600" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="53.600" y="52.600" width="0.765" height="3.2" fill="#fffefd"/>
+<rect x="54.325" y="52.600" width="0.765" height="3.2" fill="#fffefe"/>
+<rect x="55.050" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="55.775" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="56.500" y="52.600" width="0.765" height="3.2" fill="#fffffe"/>
+<rect x="57.225" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="57.950" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="58.675" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="59.400" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="60.125" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="60.850" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="61.575" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="62.300" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="63.025" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="63.750" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="64.475" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="65.200" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="65.925" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="66.650" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="67.375" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="68.100" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="68.825" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="69.550" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="70.275" y="52.600" width="0.765" height="3.2" fill="#ffffff"/>
+<rect x="13.00" y="52.60" width="58.00" height="3.20" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<text x="27.50" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">AB</tspan></text>
+<text x="56.50" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">BA</tspan></text>
+<line x1="34.780" y1="58.200" x2="49.220" y2="58.200" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="50.120,58.200 49.220,58.560 49.220,57.840" fill="#000000"/>
+<polygon points="33.880,58.200 34.780,57.840 34.780,58.560" fill="#000000"/>
+<g id="eq18" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,50.8311,56.8622)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -549,9 +549,29 @@
 </g>
 
 </g>
-<text x="11.50" y="42.15" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">stacking</text>
-<text x="118.00" y="28.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a network of walls</tspan>: relaxed twisted bilayer</text>
-<g transform="translate(103.000,31.000) scale(0.750000)">
+<text x="11.50" y="42.55" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">stacking</text>
+<circle cx="42.000" cy="41.850" r="0.550" fill="#b30000" stroke="none" stroke-width="0.2"/>
+<text x="44.20" y="44.65" font-family="Noto Sans" font-size="2.1166679999999998" fill="#b30000" text-anchor="start" xml:space="preserve">SP: barrier </text>
+<g id="eq20" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,54.7999,42.4905)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.702,0,0}V_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g fill="rgb(70.199585%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(1.993,8.8)">
+<path d="M 6.265625 -5.671875 C 6.75 -6.453125 7.171875 -6.484375 7.53125 -6.5 C 7.65625 -6.515625 7.671875 -6.671875 7.671875 -6.6875 C 7.671875 -6.765625 7.609375 -6.8125 7.53125 -6.8125 C 7.28125 -6.8125 6.984375 -6.78125 6.71875 -6.78125 C 6.390625 -6.78125 6.046875 -6.8125 5.734375 -6.8125 C 5.671875 -6.8125 5.546875 -6.8125 5.546875 -6.625 C 5.546875 -6.515625 5.625 -6.5 5.703125 -6.5 C 5.96875 -6.484375 6.15625 -6.375 6.15625 -6.171875 C 6.15625 -6.015625 6.015625 -5.796875 6.015625 -5.796875 L 2.953125 -0.921875 L 2.265625 -6.203125 C 2.265625 -6.375 2.5 -6.5 2.953125 -6.5 C 3.09375 -6.5 3.203125 -6.5 3.203125 -6.703125 C 3.203125 -6.78125 3.125 -6.8125 3.078125 -6.8125 C 2.671875 -6.8125 2.25 -6.78125 1.828125 -6.78125 C 1.65625 -6.78125 1.46875 -6.78125 1.28125 -6.78125 C 1.109375 -6.78125 0.921875 -6.8125 0.75 -6.8125 C 0.671875 -6.8125 0.5625 -6.8125 0.5625 -6.625 C 0.5625 -6.5 0.640625 -6.5 0.8125 -6.5 C 1.359375 -6.5 1.375 -6.40625 1.40625 -6.15625 L 2.1875 -0.015625 C 2.21875 0.1875 2.265625 0.21875 2.390625 0.21875 C 2.546875 0.21875 2.59375 0.171875 2.671875 0.046875 Z M 6.265625 -5.671875 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(70.199585%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(7.804,10.294)">
+<path d="M 2.328125 -4.4375 C 2.328125 -4.625 2.328125 -4.625 2.125 -4.625 C 1.671875 -4.1875 1.046875 -4.1875 0.765625 -4.1875 L 0.765625 -3.9375 C 0.921875 -3.9375 1.390625 -3.9375 1.765625 -4.125 L 1.765625 -0.578125 C 1.765625 -0.34375 1.765625 -0.25 1.078125 -0.25 L 0.8125 -0.25 L 0.8125 0 C 0.9375 0 1.796875 -0.03125 2.046875 -0.03125 C 2.265625 -0.03125 3.140625 0 3.296875 0 L 3.296875 -0.25 L 3.03125 -0.25 C 2.328125 -0.25 2.328125 -0.34375 2.328125 -0.578125 Z M 2.328125 -4.4375 " />
+
+      </g>
+</g>
+
+</g>
+<text x="118.00" y="29.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a network of walls</tspan>: relaxed twisted bilayer</text>
+<g transform="translate(103.000,31.400) scale(0.750000)">
 <desc>
 figure: figures/twist_moire_relaxed.svg</desc>
 

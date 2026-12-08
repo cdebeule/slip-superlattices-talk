@@ -2474,7 +2474,7 @@ M29.31 0.90L28.34 0.95M29.31 0.90L29.83 1.71M29.31 0.90L29.75 0.04M27.81 0.14L26
 
 </g>
 <text x="20.66" y="56.03" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> nm</text>
-<text x="18.00" y="70.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">graphene</text>
+<text x="18.00" y="72.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">graphene</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="mismatch">
 <g transform="translate(60.000,4.000) scale(1.000000)">
@@ -5028,12 +5028,12 @@ M29.35 33.52L29.35 32.44M29.35 33.52L28.42 34.06M29.35 33.52L30.29 34.06M30.29 3
 </g>
 
 </g>
-<text x="42.00" y="70.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">hBN</text>
+<text x="42.00" y="72.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">hBN</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="moire period">
-<text x="80.00" y="56.78" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">moiré period</tspan></text>
-<rect x="67.54" y="58.48" width="24.92" height="8.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq53" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,69.3901,58.8280)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle L\\simeq\\frac{a}{\\sqrt{\\epsilon^2+\\theta^2}}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<text x="80.00" y="57.58" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">moiré period</tspan></text>
+<rect x="67.54" y="59.28" width="24.92" height="8.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<g id="eq53" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,69.3901,59.6280)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle L\\simeq\\frac{a}{\\sqrt{\\epsilon^2+\\theta^2}}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,13.021)">
@@ -5111,7 +5111,7 @@ M29.35 33.52L29.35 32.44M29.35 33.52L28.42 34.06M29.35 33.52L30.29 34.06M30.29 3
 </g>
 
 </g>
-<g id="eq56" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,59.1184,68.5355)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\approx14$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g id="eq56" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,59.1184,69.9355)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\approx14$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -5133,8 +5133,8 @@ M29.35 33.52L29.35 32.44M29.35 33.52L28.42 34.06M29.35 33.52L30.29 34.06M30.29 3
 </g>
 
 </g>
-<text x="64.76" y="70.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> nm for </text>
-<g id="eq57" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,72.2186,68.4133)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<text x="64.76" y="72.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> nm for </text>
+<g id="eq57" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,72.2186,69.8133)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=1^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -5168,7 +5168,7 @@ M29.35 33.52L29.35 32.44M29.35 33.52L28.42 34.06M29.35 33.52L30.29 34.06M30.29 3
 </g>
 
 </g>
-<text x="79.66" y="70.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> or graphene on hBN</text>
+<text x="79.66" y="72.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> or graphene on hBN</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="local stacking">
 <rect x="113.46" y="4.00" width="33.07" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
@@ -5496,7 +5496,7 @@ stacking_icons</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="stacking energy colorbar">
-<g transform="translate(117.000,58.575) scale(1.083333)">
+<g transform="translate(117.000,59.375) scale(1.083333)">
 <desc>
 figure: figures/energy_bar.svg</desc>
 

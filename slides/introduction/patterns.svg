@@ -13,7 +13,7 @@
 <text x="30.00" y="42.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">pattern 1</text>
 <text x="80.00" y="42.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">pattern 2</text>
 <text x="130.00" y="42.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">moiré</text>
-<image x="20.004" y="47.400" width="21.333" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4M
+<image x="20.004" y="49.400" width="21.333" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4M
 DQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgY
 GBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAKjA4QDASIA
 AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
@@ -4218,7 +4218,7 @@ SWdrpuvJZ2ECW1u+ZTFENq7jnJAHToOlFFAFHSLy6FjE3nuWleZZGY5L7WYAsT1PA5PNWtSuZnvt
 IZ2UmUvG52jkKmR26+/WiigCbSo0jvrvaMb9rMM5GeecdqxNQnmsvEenzWkrROZWDFT94eWxwfUZ
 556UUU0JGjpFxNfQyS3b+axnYEkAcZHp9aYY0/4SPUYsfIFicL2DBeD9aKKnqMg0YCL4gX1ogxB5
 Am8vqoc7fmA7Hk/nRfTSrp0cwciQXmwMOuNxGKKKpiNNoombc0ak+pFFFFQI/9k="/>
-<image x="44.337" y="47.400" width="21.326" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
+<image x="44.337" y="49.400" width="21.326" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
 CwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQU
 FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCALFA7EDASIA
 AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
@@ -7506,7 +7506,7 @@ Ia8z+gooqWBT0+XfrXiFtoGYU4q5qsxF7ovAwbYnHvgf40UUgIrBtug7wMM1znP50y6keXVdUO8q
 VUDI/wB2iigC28bIsCeYx2xNgn06AfhVW2hD/K7Mw8xh1x2BoooAimijjuXABIJI5P1pAUjbATou
 OvtRRSYCNKC7Dy1HGOn1oV9vl7Rt4xxRRS6FMNzGWPnhjz+NNud32aYBsbWGKKKaJLf2Qf3v0ooo
 pgf/2Q=="/>
-<image x="68.663" y="47.400" width="21.333" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
+<image x="68.663" y="49.400" width="21.333" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
 CwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQU
 FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAJYAyADASIA
 AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
@@ -12300,8 +12300,8 @@ iCVjorSaVkWraLz7lFUqN2TuY4AFb8NmghGDuPRsc0UU5nKjoNKs1jWMgL5ZPGBWlfaZHcpKiIo3
 qckDr+VFFKIT2PI/HuhxJNIViUMBnKg8jGK5TRIfIuCGHPAUkc/jRRWs2+Q4n8R6hpsoS1UfNyvI
 B6msu/kKyYb5SOeT/nmiivnam7O+G6KD3wU88n0z0rPvrzEf3kGexPNFFb04rmR6K+ExLm63Z+b8
 qqq3Tu3eiivTglY45j0Xe/I5q5EoXOMt2oorOY4JWP/Z"/>
-<text x="90.00" y="65.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">from Wikipedia</text>
-<image x="119.321" y="47.400" width="21.357" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
+<text x="90.00" y="67.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">from Wikipedia</text>
+<image x="119.321" y="49.400" width="21.357" height="16.000" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsK
 CwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQU
 FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAHAAlYDASIA
 AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
@@ -13536,7 +13536,7 @@ fDeGM4zx61VZMv1pscJ8zcxx7VfKjwU2p7nR6XM804x8qnpXrnhjT4be3jnZR8nY968j0BkF2isc
 D6V7HbSL/ZYBYEn0rE9mg7mpb+MEtZ2RUJVelZfiLxq9wGjHBPYVyc0zrIzAnms66nJOd241VzeT
 sRXEjXdxlsMK3NJ05Hj3yjfWJaYSXI+auw0h0a1yOlJtszgbGiafBE28gFf7mKt3usPp0mDgr7Vn
 2EkiyHHKjuDVTXkkds807I0NFL9L5ixOTRXNW181q7gk0UrlczP/2Q=="/>
-<text x="140.68" y="65.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">from Wikipedia</text>
-<text x="55.00" y="69.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">moirés in daily life</text>
-<text x="130.00" y="69.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">French <tspan font-style="italic">moire</tspan> “watered textile”</text>
+<text x="140.68" y="67.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">from Wikipedia</text>
+<text x="55.00" y="71.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">moirés in daily life</text>
+<text x="130.00" y="71.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">French <tspan font-style="italic">moire</tspan> “watered textile”</text>
 </svg>

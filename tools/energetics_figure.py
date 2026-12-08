@@ -19,7 +19,7 @@ DATA = ROOT / "tools" / "data" / "suspended"
 OUT = ROOT / "figures" / "suspended" / "energetics.svg"
 BOXES = {"free": ("free contraction", "#d9822b"), "iso": ("isotropic contraction", "#2a9d8f"),
          "fixed": ("fixed box (main slide)", "#1f4e9a")}
-SIZES = dict(width_mm=136.0, height_mm=56.0)          # the canvas on the slide
+SIZES = dict(width_mm=140.0, height_mm=58.0)          # the canvas on the slide (CDB, Dec 8: the slide redone, no notes)
 SYSTEMS = {"tbg": "twisted bilayer graphene", "ghbnsc": "graphene on hBN"}
 MM = 1 / 25.4
 
@@ -71,17 +71,20 @@ def make(width_mm=SIZES["width_mm"], height_mm=SIZES["height_mm"]):
             axes[0, 1].plot([], [], "-", color=col, lw=0.9, label=label) if j == 0 else None
         ax_e.axhline(0, color="#888888", lw=0.4)
         ax_e.set_title(title, fontsize=6.0, loc="center", pad=3)              # backups: no bold (CDB, Dec 7)
-        ax_e.set_ylabel("ΔE (μeV/cell)")
-        ax_r.set_ylabel("rms height h\u0304 (Å)")                             # hbar, in Noto Sans
+        ax_e.set_ylabel("supercell − moiré cell\n(μeV/cell)")               # CDB, Dec 8: what the notes said
+        ax_r.set_ylabel("rms of h\u0304 (Å)")                                  # hbar, in Noto Sans
         ax_r.set_xlabel("twist angle θ (°)")
         ax_r.set_xlim(0, 4)
         ax_r.set_ylim(bottom=0)
         ax_e.margins(x=0.0, y=0.04)
-    # the keys, once, in the empty corners of the right panels: the box conditions and the cells (line styles)
+    # the keys in the empty corners, each with its own panels: the box conditions; the cells of the energies (top);
+    # the lowest state and the moiré cell alone (bottom)
     axes[0, 1].legend(loc="lower right", handlelength=2.4)
-    axes[1, 1].plot([], [], "-", color="#444444", lw=0.9, label="2×1 cell, lowest state")
-    axes[1, 1].plot([], [], "--", color="#444444", lw=0.9, label="√3×√3 cell")
-    axes[1, 1].plot([], [], ":", color="#444444", lw=0.7, label="1×1 cell only")
+    axes[0, 0].plot([], [], "-", color="#444444", lw=0.9, label="2×1 cell")
+    axes[0, 0].plot([], [], "--", color="#444444", lw=0.9, label="√3×√3 cell")
+    axes[0, 0].legend(loc="lower right", handlelength=2.4)
+    axes[1, 1].plot([], [], "-", color="#444444", lw=0.9, label="lowest state of the three cells")
+    axes[1, 1].plot([], [], ":", color="#444444", lw=0.7, label="moiré cell alone")
     axes[1, 1].legend(loc="upper right", handlelength=2.4)
     # the spike of twisted bilayer graphene with free contraction: the stripes of the sqrt3 x sqrt3 cell (main phase strip)
     tbg_free = rows("tbg")["free"]

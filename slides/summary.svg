@@ -3,7 +3,7 @@
 <title>summary</title>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="58.65" y="3.78" width="42.70" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq550" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq70" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -133,12 +133,12 @@
 </g>
 
 </g>
-<text x="52.81" y="13.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">local stacking depends on the </tspan></text>
-<text x="90.06" y="13.40" font-family="Noto Sans" font-size="2.469446" fill="#b30000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">average slope</tspan></text>
+<text x="56.02" y="13.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">stacking depends on the </tspan></text>
+<text x="86.86" y="13.40" font-family="Noto Sans" font-size="2.469446" fill="#b30000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">average slope</tspan></text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="two ways">
-<text x="38.00" y="19.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">moiré → bending</tspan></text>
-<image x="20.480" y="21.800" width="35.040" height="24.600" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAw4AAAIlCAYAAAB8Xq8MAAEAAElEQVR42uz9d7BkV57fiX1/v3Ou
+<text x="38.00" y="17.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">moiré → bending</tspan></text>
+<image x="20.480" y="20.000" width="35.040" height="24.600" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAw4AAAIlCAYAAAB8Xq8MAAEAAElEQVR42uz9d7BkV57fiX1/v3Ou
 S5/58nlX3huYKqAANGyj0egG2ncPe4bTHJoVgytyKa12GbGK/WMlraTYiBUVuystORySo7E9M+3R
 FmgADTTMK3hUoQrl/fM+X/przvnpj8xqgsMhxRHdmPuJyLgZL/Plu+/mueee7/2ZLyElJSUlJeU/
 Mvfff78GUAZQAVC4/XMREQAgoraIrBPR+szMTJIesZSUlJT/9FB6CFJSUlJS/j0KAgIwICKTRDR5
@@ -15203,10 +15203,10 @@ nGeffdZLRD8rAuLDMPkRse/eLhaLI5GINyYmMsNMZtKdTKZOvF7PHID9brcbefHF56P7+/se2fyf
 AXypUCi09AoriqKocFAURVHwYxs+tyoi4sMAfh4m8+E7/yAQIRqNDiORqOvk5NgZDAYWgD6ArwD4
 WqFQYL2aiqIoKhwURVGUnywxMQHgZwB86NLP1HdtdgzglwuFwtt6xRRFURQVDoqiKMpYTGRFTHwJ
 wIeY+aPr6+v39MooiqIoiqIoivK/Tm2SMDpFURRFecj/AN2y4k3UAefKAAAAAElFTkSuQmCC"/>
-<text x="38.00" y="50.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">free-standing moirés buckle:</text>
-<text x="38.00" y="53.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">bending fixes the stacking ~40× cheaper</text>
-<text x="122.00" y="19.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bending → moiré</tspan></text>
-<image x="103.740" y="20.600" width="36.520" height="27.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAKSCAYAAACEM6kjAAAACXBIWXMAAC4jAAAuIwF4pT92AAEA
+<text x="38.00" y="48.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">free-standing moirés buckle:</text>
+<text x="38.00" y="51.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">bending fixes the stacking ~40× cheaper</text>
+<text x="122.00" y="17.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">bending → moiré</tspan></text>
+<image x="103.740" y="18.800" width="36.520" height="27.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAKSCAYAAACEM6kjAAAACXBIWXMAAC4jAAAuIwF4pT92AAEA
 AElEQVR4Xuz9B7icV3aeia4d/lTh5ByQ40GOBIoRzOxEdVBqqWV5LFuWLWdPuLZHM7bv2M+9Hs+M
 r8fWWJYseRS7W93NZrObZDOTIACSyOEg4+AAJ8fKf9p7r/us/4Cy/HhsK3SrA/f7NPoAB3Wq/vqr
 ilUfvrW+j4HFYrFYLD+EjIyMMABwAcADAAkABgAQADQARKOjo+qH8G5bLBaLxZJBb4IWi8VisfzA
@@ -35429,29 +35429,32 @@ Sp2dnZ1x79+f9St7CLn8rOM4jRP3JhgYGBgYvKdhiJ6BgYGBwYmEbds/LoT4PZQ1E4mEuH79R+Yf
 PnwwvryMRovGp4QQ/8pxnKP+TgMDAwMDgxMEQ/QMDAwMDE4sbNu+LIT4AyHEkJRSKaXY93BX/4eO
 4/zmiX3hBgYGBgbveRiiZ2BgYGBwojE5OZmTUt4UQqTx0FNKfXxqaupLJ/pFGxgYGBi852FUNw0M
 DAwMTjSmpqaWhRDPCSGwXPgZQ/IMDAwMDN4L+P9TRFbMcIEAHwAAAABJRU5ErkJggg=="/>
-<text x="122.00" y="50.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">curvature acts as a heterostrain:</text>
-<text x="122.00" y="53.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">slip superlattices</tspan>, a moiré without twist</text>
+<text x="122.00" y="48.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">curvature acts as a heterostrain:</text>
+<text x="122.00" y="51.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">slip superlattices</tspan>, a moiré without twist</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="claim">
+<text x="80.00" y="32.20" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">a new moiré paradigm</tspan></text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="papers">
-<text x="8.00" y="58.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">relaxation and buckling</tspan></text>
-<text x="8.00" y="61.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, twisted moirés: </text>
-<text x="37.00" y="61.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">M. M. Al Ezzi, ..., <tspan font-weight="bold">CDB</tspan> et al., PRL <tspan font-weight="bold">133</tspan>, 266201 (2024)</text>
-<text x="8.00" y="64.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, marginal twist: </text>
-<text x="37.00" y="64.10" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB <tspan font-weight="bold">113</tspan>, L241402 (2026)</text>
-<text x="8.00" y="66.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, heterobilayers: </text>
-<text x="37.00" y="66.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB, in press; arXiv:2605.17805</text>
-<text x="8.00" y="69.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">elastic screening: </text>
-<text x="37.00" y="69.10" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRL <tspan font-weight="bold">134</tspan>, 046404 (2025)</text>
-<text x="8.00" y="71.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">periodically strained graphene: </text>
-<text x="37.00" y="71.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB <tspan font-weight="bold">107</tspan>, 045405 (2023)</text>
-<text x="88.00" y="58.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">with Tse-Ming Chen's group (NCKU)</tspan></text>
-<text x="88.00" y="61.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">corrugated bilayer: </text>
-<text x="108.00" y="61.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">S.-C. Ho et al., Nat. Electron. <tspan font-weight="bold">4</tspan>, 116 (2021)</text>
-<text x="88.00" y="64.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">frustrated magnetism: </text>
-<text x="108.00" y="64.10" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">Y.-C. Hsieh, <tspan font-weight="bold">CDB</tspan> et al., arXiv:2609.31581 (2026)</text>
-<text x="88.00" y="66.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">graphene nanoslide: </text>
-<text x="108.00" y="66.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan>, M.-H. Liu et al., PRB <tspan font-weight="bold">113</tspan>, L201403 (2026)</text>
-<text x="88.00" y="69.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">slip superlattices: </text>
-<text x="108.00" y="69.10" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan>, L. Covaci, and T.-M. Chen, in preparation</text>
+<text x="8.00" y="57.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">relaxation and buckling</tspan></text>
+<text x="8.00" y="60.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, twisted moirés: </text>
+<text x="37.00" y="60.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">M. M. Al Ezzi, ..., <tspan font-weight="bold">CDB</tspan> et al., PRL <tspan font-weight="bold">133</tspan>, 266201 (2024)</text>
+<text x="8.00" y="63.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, marginal twist: </text>
+<text x="37.00" y="63.30" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB <tspan font-weight="bold">113</tspan>, L241402 (2026)</text>
+<text x="8.00" y="66.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">analytical theory, heterobilayers: </text>
+<text x="37.00" y="66.00" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB, in press; arXiv:2605.17805</text>
+<text x="8.00" y="68.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">elastic screening: </text>
+<text x="37.00" y="68.70" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRL <tspan font-weight="bold">134</tspan>, 046404 (2025)</text>
+<text x="8.00" y="71.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">periodically strained graphene: </text>
+<text x="37.00" y="71.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan> et al., PRB <tspan font-weight="bold">107</tspan>, 045405 (2023)</text>
+<text x="88.00" y="57.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">with Tse-Ming Chen's group (NCKU)</tspan></text>
+<text x="88.00" y="60.60" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">corrugated bilayer: </text>
+<text x="108.00" y="60.60" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">S.-C. Ho et al., Nat. Electron. <tspan font-weight="bold">4</tspan>, 116 (2021)</text>
+<text x="88.00" y="63.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">frustrated magnetism: </text>
+<text x="108.00" y="63.30" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve">Y.-C. Hsieh, <tspan font-weight="bold">CDB</tspan> et al., arXiv:2609.31581 (2026)</text>
+<text x="88.00" y="66.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">graphene nanoslide: </text>
+<text x="108.00" y="66.00" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan>, M.-H. Liu et al., PRB <tspan font-weight="bold">113</tspan>, L201403 (2026)</text>
+<text x="88.00" y="68.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">slip superlattices: </text>
+<text x="108.00" y="68.70" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">CDB</tspan>, L. Covaci, and T.-M. Chen, in preparation</text>
 </g>
 </svg>

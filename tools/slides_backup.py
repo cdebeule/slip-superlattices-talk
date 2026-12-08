@@ -47,9 +47,9 @@ def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075, ra
     f = sw / 0.45                                              # line widths scale with the arcs
     g += arrow(*X1, *X2p, sw=0.3 * f, head=1.0 * f)            # D n
     g += arrow(*X1, *X2, color="#7a7a7a", sw=0.25 * f, head=0.9 * f)   # Delta X between the atoms of the same label
-    g += polyline(arc(R + D + 1.3 * f, ar, top[k // 2 - 1]), color=C["slip"], sw=0.35 * f)
-    for a in (ar, top[k // 2 - 1]):
-        g += line(*P(R + D + 0.8 * f, a), *P(R + D + 1.8 * f, a), color=C["slip"], sw=0.35 * f)
+    g += polyline(arc(R + D + 2.1 * f, ar, top[k // 2 - 1]), color=C["slip"], sw=0.35 * f)    # CDB, Dec 8: clear of
+    for a in (ar, top[k // 2 - 1]):                                                          # the atom
+        g += line(*P(R + D + 1.5 * f, a), *P(R + D + 2.7 * f, a), color=C["slip"], sw=0.35 * f)
     # tangent and normal at X1(r)
     t_ = (math.cos(ar), math.sin(ar))
     g += arrow(X1[0], X1[1], X1[0] + 6.5 * f * t_[0], X1[1] + 6.5 * f * t_[1], sw=0.25 * f, head=0.8 * f)
@@ -60,7 +60,7 @@ def facing_figure(x, y, R=46.0, D=9.0, half=0.36, k=7, shift=0.55, a0=-0.075, ra
     g += lab(r"D\,\hat{\bm n}", (X1[0] + X2p[0]) / 2 - 1.2 * f, (X1[1] + X2p[1]) / 2, "e")
     g += lab(r"\Delta\bm X", (X1[0] + X2[0]) / 2 + 1.6 * f, (X1[1] + X2[1]) / 2 + 1.0 * f, "w", color="#7a7a7a")
     mid = (ar + top[k // 2 - 1]) / 2
-    g += lab(r"\bm\sigma", *P(R + D + 4.4 * f, mid), "c", color=C["slip"])
+    g += lab(r"\bm\sigma", *P(R + D + 5.0 * f, mid), "c", color=C["slip"])
     g += lab(r"\bm t", X1[0] + 7.6 * f * t_[0] + 0.6 * f, X1[1] + 7.6 * f * t_[1] + 1.2 * f, "w")
     g += lab(r"1", *P(R - 3.2 * f, -half), "c") + lab(r"2", *P(R + D + 3.0 * f, -half), "c")
     return g
@@ -86,10 +86,10 @@ def stacking_derivation():
         (32.0, None, ["tangents ", ("$", r"\bm t_i=(\hat{\bm e}_i,\partial_ih_1)")]),
         (39.2, ["solve:"], [("$", r"D=(\Delta h-\bm w\cdot\nabla h_1)/N")]),
         (45.0, None, [("$", r"\bm\phi=\bm\phi_0+\bm r-\bm r'=\bm\phi_0+\bm w+(D/N)\,\nabla h_1")]),
-        (52.2, ["with:"], [("$", r"\bm w=\bm u_2-\bm u_1"), ",  ", ("$", r"\Delta h=h_2-h_1")]),
-        (57.6, None, [("$", r"N=\sqrt{1+|\nabla h_1|^2}")]),
     ]
     der, _ = aligned(79.0, rows, fs)
+    der += mixed(79.0, 53.4, [("$", r"\bm w=\bm u_2-\bm u_1"), ",   ", ("$", r"\Delta h=h_2-h_1"), ",   ",   # CDB, Dec 8:
+                              ("$", r"N=\sqrt{1+|\nabla h_1|^2}")], fs)[0]                                # no "with" bullet
     g += layer("derivation", der)
     from slides2 import eqbox_mixed                            # CDB, Dec 8: key equations boxed
     g += layer("second order",
@@ -129,6 +129,7 @@ def cost_derivation():
         (67.4, ["transverse shifts:"], ["bending cannot give them: twisted bilayers relax in plane, through ",
                                         ("$", r"\mu"), " alone"]),
     ]
+    rows = [(8.2 + 1.035 * (y - 7.4), lab, parts) for y, lab, parts in rows]   # CDB, Dec 8 (17:23): lower, spread
     der, _ = aligned(10.0, rows, fs, gap=12.0)
     g = layer("derivation", der)
     save("cost", g)
@@ -144,30 +145,31 @@ def interlayer():
     fs = SZ["body"]
     x = 10.0
     bul = lambda y, parts: mixed(x, y, ["•  "] + parts, fs)[0]
-    g = layer("setup", bul(6.4, ["extends the continuum model of Vafek and Kang to bent layers: pure out-of-plane, layers at ",
+    g = layer("setup", bul(7.2, ["extends the continuum model of Vafek and Kang to bent layers: pure out-of-plane, layers at ",
                                  ("$", r"\bar h\pm h_0/2")])
-              + bul(13.6, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
-              + mixed(x + 12.0, 21.4, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
+              + bul(14.6, ["in-plane separation ", ("$", r"\bm y=\bm a+\bm\delta_{\sigma\sigma'}+\bm\phi"), ":"])
+              + mixed(x + 12.0, 22.4, [("$", r"T_{\sigma\sigma'}(\bm r)=\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\sigma\sigma'})}\,"
                                            r"t\big(\bm y+[h_0+\bar h(\bm r+\tfrac{\bm y}2)-\bar h(\bm r-\tfrac{\bm y}2)]\hat{\bm z}\big)")],
                       fs)[0]
-              + bul(29.4, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
+              + bul(30.6, ["expand the hopping function:  ", ("$", r"t\simeq t_0+(\bm y\cdot\nabla\bar h)\,\partial_zt_0+\tfrac12(\bm y\cdot\nabla\bar h)^2\,"
                                                   r"\partial_z^2t_0"), ",  ", ("$", r"t_0=t(\bm y+h_0\hat{\bm z})")])
-              + bul(36.4, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), ", ",
-                           ("$", r"T_{\rm BA}"), " the dimer), to second order:"]))
-    g += layer("Bernal", eqbox_mixed(80, 43.6, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
-                                                 ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
-                                                       r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=2.2)[0])
-    co, _ = aligned(x, [
-        (52.6, ["with"], [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"),
-                          ",  ", ("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
-                                       r"\partial_z^2t(\bm a+h_0\hat{\bm z})")]),
-        (58.4, None, [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
-                            r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")])], fs)
+              + bul(37.8, ["Bernal ", ("$", r"\bm\phi=a_0\hat{\bm y}"), " (zigzag along ", ("$", "x"), "), to second order:"]))
+    box1, _, bh1 = eqbox_mixed(80, 45.2, [("$", r"T_{\rm BA}\simeq\gamma_1+\alpha_3|\nabla\bar h|^2"), ",    ",
+                                          ("$", r"T_{\rm AA}\simeq i\alpha_1(\partial_x\bar h+i\partial_y\bar h)"
+                                                r"+\alpha_2(\partial_x\bar h-i\partial_y\bar h)^2")], padx=4.0, pady=2.2)
+    box2, _, bh2 = eqbox_mixed(80, 69.0, ["isotropic hopping, first order:  ",
+                                          ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,(\nabla\bar h\cdot\nabla_{\bm y})\,t"),
+                                          "  ⇒  ", ("$", r"T(\bm\phi)\to T(\bm\phi+h_0\nabla\bar h)")], padx=4.0, pady=2.2)
+    g += layer("Bernal", box1)
+    # CDB, Dec 8 (17:27): the coefficients without a bullet, from the left edge of the text, centered between the boxes
+    y_mid = ((45.2 + bh1 / 2) + (69.0 - bh2 / 2)) / 2
+    co = (mixed(x, y_mid - 1.6, [("$", r"\alpha_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})"),
+                                 ",   ", ("$", r"\alpha_3=\tfrac14\textstyle\sum_{\bm a}e^{-i\bm K\cdot(\bm a+\bm\delta_{\rm BA})}\,|\bm a|^2\,"
+                                               r"\partial_z^2t(\bm a+h_0\hat{\bm z})")], fs)[0]
+          + mixed(x, y_mid + 4.2, [("$", r"\alpha_2=-\tfrac12\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}\big[(\bm a+\bm\phi)_y\big]^2\,"
+                                         r"\partial_z^2t(\bm a+\bm\phi+h_0\hat{\bm z})")], fs)[0])
     g += layer("coefficients", co)
-    g += layer("first order",
-               eqbox_mixed(80, 67.6, ["isotropic hopping, first order:  ",
-                                      ("$", r"(\bm y\cdot\nabla\bar h)\,\partial_zt=h_0\,(\nabla\bar h\cdot\nabla_{\bm y})\,t"),
-                                      "  ⇒  ", ("$", r"T(\bm\phi)\to T(\bm\phi+h_0\nabla\bar h)")], padx=4.0, pady=2.2)[0])
+    g += layer("first order", box2)
     save("interlayer", g)
 
 
@@ -214,10 +216,9 @@ def suspended_backup(system):
     ly0 = y0 + 2 * pitch + size / 2 + 10.4                  # under the angle axis of the strips
     g += layer("legend", f'<g transform="translate({sx0 + sw / 2 - (lx - 4.0) / 2:.3f},{ly0:.3f})">{leg}</g>'
 )
-    g += layer("maps key", mixed(CORNER["xl"], 62.4, ["maps of ", ("$", r"\bar h"), ":"], SZ["small"])[0]   # CDB, Dec 8: by the box
-               + text(CORNER["xl"], 64.8, "red up, blue down,", SZ["small"])
-               + text(CORNER["xl"], 67.2, "each to its own extreme;", SZ["small"])
-               + text(CORNER["xl"], 69.6, "dots: AA", SZ["small"]))
+    from slides2 import hbar_colorbar                          # CDB, Dec 8 (17:27): the color bar of the main slide,
+    g += layer("maps key", hbar_colorbar(11.0, 58.6, 11.0, -1, 1, [-1, 0, 1], r"\bar h", labels=["-", "0", "+"])  # each
+               + text(12.0, 58.6 + 11.0 + 2.8, "dots: AA", SZ["small"], anchor="middle"))            # map to its own extreme
     if system in PRETENSION:                                # the clamped box with a 0.05 % pretension (Dec 7)
         g += layer("pretension", text(sx0 + sw / 2, y0 + 2 * pitch + size / 2 - 3.4, PRETENSION[system], SZ["small"],
                                       anchor="middle"))         # just above the fixed-box strip
@@ -280,17 +281,15 @@ def free_edges():
 
 def energetics():
     """the energetics of the free-standing moirés (CDB, Dec 7: is the 2x1 really much more stable?), in the style of
-    the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py. CDB, Dec 8 (second
-    pass): smaller panels, the keys in their empty corners, the stripes named, and the notes as bullets in two columns,
-    without semicolons"""
+    the NCKU poster's lower panels: figures/suspended/energetics.svg from tools/energetics_figure.py. CDB, Dec 8 (17:27):
+    redone with less text: the notes are now the axis labels and keys of the figure, and one box says what they show
+    (tools/data/suspended/cells_check.txt: with the fixed box larger cells, 2x2, 3x1, 4x1, give the state of the
+    2x1 cell or of the moiré cell; with free or isotropic contraction they give lower states still)"""
     import energetics_figure as ef
-    g = layer("energetics", fig("suspended/energetics", 80, 1.6, 0.93 * ef.SIZES["width_mm"]))
-    bul = lambda y, parts: mixed(16.0, y, ["•  "] + parts, SZ["label"])[0]          # CDB, Dec 8: spaced out
-    notes = [[("$", r"\Delta E"), ": lowest state in a supercell minus the 1×1 (moiré) cell"],
-             ["rms of the average height: lowest state of the three cells (solid), 1×1 cell only (dotted)"],
-             ["free and isotropic contraction depend on the largest cell allowed, so they are not physical"],
-             ["the fixed box gives the same state in every cell"]]
-    g += layer("notes", "".join(bul(58.4 + 4.4 * k, n) for k, n in enumerate(notes)))
+    from slides2 import eqbox_mixed
+    g = layer("energetics", fig("suspended/energetics", 80, 2.4, ef.SIZES["width_mm"]))
+    g += layer("message", eqbox_mixed(80, 67.6, ["larger cells: the same state in the fixed box, lower ones with free or "
+                                                 "isotropic contraction"], SZ["body"], pady=1.6)[0])
     save("energetics", g)
 
 
@@ -345,7 +344,7 @@ def models():
     for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
         g += layer(head, text(x, 54.4, [(head, "b")], SZ["body"])  # blocks under the schematic's ends
                    + "".join(mixed(x, 58.6 + 3.8 * j, ["•  " + r], SZ["label"])[0] for j, r in enumerate(rows)))
-    g += layer("message", keybox(80, 68.6, [("moiré bilayers", "b"), (": both layers relax → generalized Peierls–Nabarro;  ", ""),
+    g += layer("message", keybox(80, 69.8, [("moiré bilayers", "b"), (": both layers relax → generalized Peierls–Nabarro;  ", ""),
                                             ("$", r"\ell\sim6"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
     refs = [[("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. ", ""),
              ("59", "b"), (", 256 (1947)", "")],                 # CDB, Dec 8: Peierls and Nabarro on one line

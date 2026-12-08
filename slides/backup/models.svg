@@ -141,7 +141,7 @@
 <line x1="71.300" y1="13.800" x2="88.700" y2="13.800" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
 <polygon points="89.600,13.800 88.700,14.160 88.700,13.440" fill="#000000"/>
 <polygon points="70.400,13.800 71.300,13.440 71.300,14.160" fill="#000000"/>
-<g id="eq464" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,90.3110,12.4622)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<g id="eq147" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,90.3110,12.4622)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sim\\ell$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -166,7 +166,7 @@
 <text x="132.00" y="14.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">registry</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<g id="eq465" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,56.8577,31.9113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E[u]=\\int\\!dx\\,\\Big[\\tfrac K2\\,(\\partial_xu)^2+V(u)\\Big]$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq148" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,56.8577,31.9113)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E[u]=\\int\\!dx\\,\\Big[\\tfrac K2\\,(\\partial_xu)^2+V(u)\\Big]$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,15.552)">
@@ -353,7 +353,7 @@
 <text x="89.93" y="42.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">elasticity spreads the misfit</text>
 <text x="93.93" y="42.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">the misfit energy restores registry</text>
 <text x="44.11" y="48.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">layers (local elasticity):  </text>
-<g id="eq473" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,70.7121,45.2990)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$u(x)=\\tfrac{2a}\\pi\\arctan e^{x/\\ell}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq156" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,70.7121,45.2990)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$u(x)=\\tfrac{2a}\\pi\\arctan e^{x/\\ell}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.838)">
@@ -474,7 +474,7 @@
 
 </g>
 <text x="97.53" y="48.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">,   </text>
-<g id="eq474" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,99.6918,45.1647)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\ell=\\sqrt{K/V&#x27;&#x27;}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq157" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,99.6918,45.1647)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\ell=\\sqrt{K/V&#x27;&#x27;}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,11.308)">
@@ -550,10 +550,10 @@
 <text x="86.80" y="62.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">  continuum limit: the same wall</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="16.40" y="65.78" width="127.20" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="18.90" y="69.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">moiré bilayers</tspan></text>
-<text x="39.02" y="69.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">: both layers relax → generalized Peierls–Nabarro;  </text>
-<g id="eq477" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,104.9508,66.7004)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\ell\\sim6$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
+<rect x="16.40" y="66.98" width="127.20" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="18.90" y="70.82" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">moiré bilayers</tspan></text>
+<text x="39.02" y="70.82" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">: both layers relax → generalized Peierls–Nabarro;  </text>
+<g id="eq160" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,104.9508,67.9004)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\ell\\sim6$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -579,8 +579,8 @@
 </g>
 
 </g>
-<text x="113.11" y="69.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"> nm </text>
-<g id="eq478" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,118.4741,67.2068)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gg a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
+<text x="113.11" y="70.82" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"> nm </text>
+<g id="eq161" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,118.4741,68.4068)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gg a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle left" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.363)">
@@ -598,7 +598,7 @@
 </g>
 
 </g>
-<text x="125.18" y="69.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">: continuum</text>
+<text x="125.18" y="70.82" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">: continuum</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="references">
 <text x="156.50" y="4.00" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">R. Peierls, Proc. Phys. Soc. <tspan font-weight="bold">52</tspan>, 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. <tspan font-weight="bold">59</tspan>, 256 (1947)</text>

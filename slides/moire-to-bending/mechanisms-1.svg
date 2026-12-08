@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>mechanisms-1</title>
 <g inkscape:groupmode="layer" inkscape:label="graphene on hBN">
-<text x="54.00" y="6.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN</tspan>: mismatch</text>
-<g id="eq167" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,32.1054,8.2133)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<text x="51.00" y="6.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN</tspan>: mismatch</text>
+<g id="eq91" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,29.1054,8.2133)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0=\\epsilon\\,\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -45,8 +45,8 @@
 </g>
 
 </g>
-<text x="41.59" y="10.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> needs longitudinal shifts, </text>
-<g id="eq168" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,67.3258,8.0775)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<text x="38.59" y="10.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> needs longitudinal shifts, </text>
+<g id="eq92" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,64.3258,8.0775)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\Delta_{\\bm g}\\parallel\\bm g$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.464)">
@@ -82,54 +82,54 @@
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="in-plane">
-<text x="31.00" y="17.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">in-plane</tspan>: the layers slide</text>
-<line x1="13.000" y1="26.600" x2="49.000" y2="26.600" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<line x1="13.000" y1="33.600" x2="49.000" y2="33.600" stroke="#8c8c8c" stroke-width="0.5" stroke-linecap="round"/>
-<circle cx="13.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="13.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="18.490" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="16.510" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="17.500" y1="25.000" x2="18.978" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="19.678,25.000 18.978,25.280 18.978,24.720" fill="#b30000"/>
-<line x1="17.500" y1="35.200" x2="16.022" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="15.322,35.200 16.022,34.920 16.022,35.480" fill="#b30000"/>
-<circle cx="23.400" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="20.600" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="22.000" y1="25.000" x2="24.380" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="25.080,25.000 24.380,25.280 24.380,24.720" fill="#b30000"/>
-<line x1="22.000" y1="35.200" x2="19.620" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="18.920,35.200 19.620,34.920 19.620,35.480" fill="#b30000"/>
-<circle cx="27.490" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="25.510" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="26.500" y1="25.000" x2="27.978" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="28.678,25.000 27.978,25.280 27.978,24.720" fill="#b30000"/>
-<line x1="26.500" y1="35.200" x2="25.022" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="24.322,35.200 25.022,34.920 25.022,35.480" fill="#b30000"/>
-<circle cx="31.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="31.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="34.510" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="36.490" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="35.500" y1="25.000" x2="34.022" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="33.322,25.000 34.022,24.720 34.022,25.280" fill="#b30000"/>
-<line x1="35.500" y1="35.200" x2="36.978" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="37.678,35.200 36.978,35.480 36.978,34.920" fill="#b30000"/>
-<circle cx="38.600" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="41.400" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="40.000" y1="25.000" x2="37.620" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="36.920,25.000 37.620,24.720 37.620,25.280" fill="#b30000"/>
-<line x1="40.000" y1="35.200" x2="42.380" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="43.080,35.200 42.380,35.480 42.380,34.920" fill="#b30000"/>
-<circle cx="43.510" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.490" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<line x1="44.500" y1="25.000" x2="43.022" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="42.322,25.000 43.022,24.720 43.022,25.280" fill="#b30000"/>
-<line x1="44.500" y1="35.200" x2="45.978" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
-<polygon points="46.678,35.200 45.978,35.480 45.978,34.920" fill="#b30000"/>
-<circle cx="49.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="49.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
-<circle cx="10.423" cy="44.638" r="0.402" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="10.80" y="45.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq170" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,11.5346,42.8456)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\tfrac12\\textstyle\\sum_{\\bm g}g^2|\\bm\\Delta_{\\bm g}|^2/K_\\parallel$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<text x="29.00" y="17.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">in-plane</tspan>: the layers slide</text>
+<line x1="11.000" y1="26.600" x2="47.000" y2="26.600" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="11.000" y1="33.600" x2="47.000" y2="33.600" stroke="#8c8c8c" stroke-width="0.5" stroke-linecap="round"/>
+<circle cx="11.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="11.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="16.490" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="14.510" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="15.500" y1="25.000" x2="16.978" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="17.678,25.000 16.978,25.280 16.978,24.720" fill="#b30000"/>
+<line x1="15.500" y1="35.200" x2="14.022" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="13.322,35.200 14.022,34.920 14.022,35.480" fill="#b30000"/>
+<circle cx="21.400" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="18.600" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="20.000" y1="25.000" x2="22.380" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="23.080,25.000 22.380,25.280 22.380,24.720" fill="#b30000"/>
+<line x1="20.000" y1="35.200" x2="17.620" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="16.920,35.200 17.620,34.920 17.620,35.480" fill="#b30000"/>
+<circle cx="25.490" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="23.510" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="24.500" y1="25.000" x2="25.978" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="26.678,25.000 25.978,25.280 25.978,24.720" fill="#b30000"/>
+<line x1="24.500" y1="35.200" x2="23.022" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="22.322,35.200 23.022,34.920 23.022,35.480" fill="#b30000"/>
+<circle cx="29.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="29.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="32.510" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="34.490" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="33.500" y1="25.000" x2="32.022" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="31.322,25.000 32.022,24.720 32.022,25.280" fill="#b30000"/>
+<line x1="33.500" y1="35.200" x2="34.978" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="35.678,35.200 34.978,35.480 34.978,34.920" fill="#b30000"/>
+<circle cx="36.600" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="39.400" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="38.000" y1="25.000" x2="35.620" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="34.920,25.000 35.620,24.720 35.620,25.280" fill="#b30000"/>
+<line x1="38.000" y1="35.200" x2="40.380" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="41.080,35.200 40.380,35.480 40.380,34.920" fill="#b30000"/>
+<circle cx="41.510" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="43.490" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<line x1="42.500" y1="25.000" x2="41.022" y2="25.000" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="40.322,25.000 41.022,24.720 41.022,25.280" fill="#b30000"/>
+<line x1="42.500" y1="35.200" x2="43.978" y2="35.200" stroke="#b30000" stroke-width="0.25" stroke-linecap="butt"/>
+<polygon points="44.678,35.200 43.978,35.480 43.978,34.920" fill="#b30000"/>
+<circle cx="47.000" cy="26.600" r="0.600" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="47.000" cy="33.600" r="0.600" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
+<circle cx="9.423" cy="45.638" r="0.402" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="9.80" y="46.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<g id="eq94" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,10.5346,43.8456)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle E=\\tfrac12\\textstyle\\sum_{\\bm g}g^2|\\bm\\Delta_{\\bm g}|^2/K_\\parallel$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.41)">
@@ -257,9 +257,9 @@
 </g>
 
 </g>
-<circle cx="10.423" cy="49.838" r="0.402" fill="#000000" stroke="none" stroke-width="0.2"/>
-<text x="10.80" y="50.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
-<g id="eq172" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,11.5346,48.1210)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\textstyle\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
+<circle cx="9.423" cy="50.838" r="0.402" fill="#000000" stroke="none" stroke-width="0.2"/>
+<text x="9.80" y="51.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">  </text>
+<g id="eq96" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,10.5346,49.1210)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle K_\\parallel=\\textstyle\\sum_l(\\lambda_l+2\\mu_l)^{-1}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">
@@ -381,6 +381,6 @@
 </g>
 
 </g>
-<text x="35.08" y="50.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">: springs in series</text>
+<text x="34.08" y="51.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">: springs in series</text>
 </g>
 </svg>

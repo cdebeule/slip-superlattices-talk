@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>relax-2</title>
+<g inkscape:groupmode="layer" inkscape:label="wrinkle">
+<text x="80.00" y="5.40" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">there is a slight wrinkle to this story …</tspan></text>
+</g>
 <g inkscape:groupmode="layer" inkscape:label="rigid moiré">
-<text x="26.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">rigid</tspan></text>
-<g transform="translate(10.500,8.200) scale(0.775000)">
+<text x="26.00" y="10.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">rigid</tspan></text>
+<g transform="translate(12.000,13.400) scale(0.700000)">
 <desc>
 figure: figures/twist_moire_stackings.svg</desc>
 
@@ -2394,7 +2397,7 @@ M29.31 0.90L28.34 0.95M29.31 0.90L29.83 1.71M29.31 0.90L29.75 0.04M27.81 0.14L26
 <text x="20.00" y="27.41" font-family="Noto Sans" font-size="2.4" fill="#000000" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold">BA</tspan></text>
 
 </g>
-<g id="eq33" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,15.6289,36.9389)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq33" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,15.6289,39.3408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi_0(\\bm r)=\\theta\\,\\hat{\\bm z}\\times\\bm r$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -2486,8 +2489,8 @@ M29.31 0.90L28.34 0.95M29.31 0.90L29.83 1.71M29.31 0.90L29.75 0.04M27.81 0.14L26
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="stacking energy">
-<text x="122.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">stacking energy</tspan> (bilayer graphene)</text>
-<g transform="translate(96.000,8.600) scale(0.896552)">
+<text x="122.00" y="10.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">stacking energy</tspan> (bilayer graphene)</text>
+<g transform="translate(97.500,13.400) scale(0.844828)">
 <desc>
 figure: figures/stacking_energy.svg</desc>
 
@@ -2553,8 +2556,8 @@ stacking_energy</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="relaxed">
-<text x="67.00" y="5.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">relaxed</tspan> (θ = 0.5°)</text>
-<g transform="translate(51.500,8.200) scale(0.775000)">
+<text x="67.00" y="10.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">relaxed</tspan> (θ = 0.5°)</text>
+<g transform="translate(53.000,13.400) scale(0.700000)">
 <desc>
 figure: figures/twist_moire_relaxed.svg</desc>
 
@@ -4341,7 +4344,7 @@ M25.39 7.10L25.85 6.26M23.86 6.37L24.31 5.53M22.35 5.57L22.78 4.73M20.85 4.74L21
 <polygon points="18.705,23.558 18.032,24.689 17.412,23.804" fill="#b30000"/>
 
 </g>
-<g id="eq37" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,47.5253,36.9389)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
+<g id="eq37" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,47.5253,39.3408)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi(\\bm r)=\\bm\\phi_0(\\bm r)+\\bm u_2(\\bm r)-\\bm u_1(\\bm r)$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,9.465)">
@@ -4519,6 +4522,6 @@ M25.39 7.10L25.85 6.26M23.86 6.37L24.31 5.53M22.35 5.57L22.78 4.73M20.85 4.74L21
 </g>
 
 </g>
-<text x="67.00" y="43.65" font-family="Noto Sans" font-size="2.1166679999999998" fill="#b30000" text-anchor="middle" xml:space="preserve">AB and BA untwist, AA twists more</text>
+<text x="67.00" y="45.85" font-family="Noto Sans" font-size="2.1166679999999998" fill="#b30000" text-anchor="middle" xml:space="preserve">AB and BA untwist, AA twists more</text>
 </g>
 </svg>
