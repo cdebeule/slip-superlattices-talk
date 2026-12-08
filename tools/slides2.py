@@ -240,8 +240,8 @@ def icon_bend_slip(x, y, R=11.0, gap=2.6, half=0.6, k=5):
 
 def normal(n):
     """flat: facing atoms give phi = phi0 + u2 - u1 (phi0: the stacking of the rigid moiré). Bent (exaggerated): the
-    slope of the mid-surface is tan(theta) = |grad hbar| (CDB, Dec 8: lead with it), and the atoms that face each other
-    along the normal are offset by h0 sin(theta) ~ h0 |grad hbar|, which adds h0 grad hbar (the hinge; Dai, Xiang and
+    tilt angle alpha of the mid-surface has tan(alpha) = |grad hbar| (CDB, Dec 8: lead with it; alpha, not theta, which is
+    the twist angle), and the atoms that face each other along the normal are offset by h0 sin(alpha) ~ h0 |grad hbar|, which adds h0 grad hbar (the hinge; Dai, Xiang and
     Srolovitz, PRB 93, 085410 (2016), Sec. II: their u_perp to leading order). A rigid tilt gives u2 - u1 = -h0 grad hbar
     in projection, so it keeps the stacking; a bend by dtheta makes the outer layer longer by h0 dtheta: it stretches,
     or the layers slip. Both schematics at one scale; their labels larger, on white halos."""
@@ -261,9 +261,9 @@ def normal(n):
         right = (text(cx[1], 6.4, [("bent", "b")], SZ["key"], anchor="middle")
                  + text(cx[1], 10.0, "(exaggerated)", SZ["label"], anchor="middle")     # CDB: under "bent", normal face
                  + fig("tilt_bent", cx[1], top, fw)
-                 + mixed(cx[1], ybot + 4.0, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
-                                             ("$", r"\tan\theta=|\nabla\bar h|")], SZ["body"], "middle")[0]
-                 + mixed(cx[1], ybot + 8.0, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
+                 + mixed(cx[1], ybot + 4.0, ["tilt angle ", ("$", r"\alpha"), " of the mid-surface ", ("$", r"\bar h"), ": ",
+                                             ("$", r"\tan\alpha=|\nabla\bar h|")], SZ["body"], "middle")[0]
+                 + mixed(cx[1], ybot + 8.0, ["facing atoms are offset by ", ("$", r"h_0\sin\alpha\simeq h_0|\nabla\bar h|")],
                          SZ["body"], "middle")[0])
         g += layer("bent", right)
         g += layer("hinge", boxed(80, ybot + 14.2, HINGE)          # Dai et al.: the title leaves no room in the header
@@ -275,7 +275,7 @@ def normal(n):
         rows = [(y1 - 1.8, [[("a rigid tilt", "b"), (" does not change the stacking", "")]], SZ["body"]),
                 (y1 + 2.6, ["in projection the layers shift by ", ("$", r"\bm u_2-\bm u_1=-h_0\nabla\bar h"),
                             ", which cancels the new term"], SZ["label"]),
-                (y2 - 1.8, [[("a bend", "b"), (" does: the outer layer is longer by ", "")], ("$", r"h_0\,\Delta\theta")],
+                (y2 - 1.8, [[("a bend", "b"), (" does: the outer layer is longer by ", "")], ("$", r"h_0\,\Delta\alpha")],
                  SZ["body"]),
                 (y2 + 2.6, ["it stretches, or the layers slip (red)"], SZ["label"])]
         wmax = max(mixed(0, 0, parts, size)[1] for _, parts, size in rows)

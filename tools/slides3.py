@@ -5,7 +5,9 @@ from PIL import Image
 
 from slides import FG, cite, save
 from slides2 import HINGE, boxed
-from svgkit import CORNER, C, SZ, columns, image, layer, mixed, text
+import math
+
+from svgkit import CORNER, C, SZ, circle, columns, eq, image, keybox, layer, line, mixed, polyline, text
 
 
 def picture(png, cx, y, width=None, height=None):
@@ -56,8 +58,64 @@ def question():
     save("question", g)
 
 
+def bent_bilayer(x, y, R=36.0, gap=4.6, half=0.56, k=9, ra=0.75, sw=0.6):
+    """a bilayer bent around a center (x, y + R) below, with the inner layer's top at y: both layers keep their atom
+    spacing, so the outer layer ends short of the normal through the last inner atom by h0 times the bending angle (the
+    slip, red); the radii to the ends with the bending angle, R and h0 labeled"""
+    cy = y + R
+    P = lambda r, t: (x + r * math.sin(t), cy - r * math.cos(t))
+    arc = lambda r, t0, t1: [P(r, t0 + (t1 - t0) * i / 60) for i in range(61)]
+    step = 2 * half * R / (k - 1)                               # the spacing of the atoms, the same in both layers
+    inner = [-half + i * step / R for i in range(k)]
+    outer = [-half + i * step / (R + gap) for i in range(k)]
+    lab = SZ["label"] * 1.2
+    g = "".join(line(*P(R, t), *P(R + gap, t), color="#b4b4b4", sw=0.22) for t in inner)     # the normals
+    g += polyline(arc(R, -half, half), color=C["bottom"], sw=sw) + polyline(arc(R + gap, -half, half), color=C["top"], sw=sw)
+    g += "".join(circle(*P(R, t), ra, C["bottom"]) for t in inner) + "".join(circle(*P(R + gap, t), ra, C["top"]) for t in outer)
+    g += "".join(line(x, cy, *P(R - 1.2, t), sw=0.25, dash="0.8,0.6") for t in (-half, half))   # the radii
+    g += polyline(arc(6.0, -half, half), sw=0.25)                                               # the bending angle
+    g += eq(r"\Delta\alpha", x, cy - 8.4, lab, "c")[0]
+    g += eq(r"R", *P(R / 2 + 1.0, -half - 0.16), lab, "c")[0]
+    xm, ym = P(R + gap / 2, -half)                              # h0: left of the middle of the first normal
+    g += eq(r"h_0", xm - 1.5, ym + 0.5, lab, "e")[0]
+    t0, t1 = outer[-1], inner[-1]                                # the slip at the end, in red
+    g += polyline(arc(R + gap + 1.3, t0, t1), color=C["slip"], sw=0.45)
+    for t in (t0, t1):
+        g += line(*P(R + gap + 0.6, t), *P(R + gap + 2.0, t), color=C["slip"], sw=0.45)
+    xs, ys = P(R + gap + 3.2, (t0 + t1) / 2)
+    g += eq(r"h_0\,\Delta\alpha", xs + 1.0, ys - 1.0, lab, "w", color=C["slip"])[0]
+    return g
+
+
+def heterostrain():
+    """CDB, Dec 8: the abstract's claim on a slide ("the arc of the outer layer is longer than that of the inner one by
+    the interlayer distance times the bending angle. If the layers slip rather than stretch, this difference becomes a
+    change of stacking. The curvature therefore acts as an effective heterostrain and produces a moiré pattern whose
+    period scales with the local radius of curvature"). Left: a bent bilayer whose layers keep their spacing, so the
+    outer one ends short by h0 Delta alpha (the slip). Right: the strain h0/R between the layers; the hinge
+    differentiated, d_i phi_j = d_i(u2 - u1)_j + h0 d_i d_j hbar, so that with slip the curvature acts as the heterostrain
+    eps_ij = h0 d_i d_j hbar; the moiré period L ~ a/eps ~ aR/h0 ~ R (a = 0.25 nm, h0 = 0.34 nm: L ~ 0.7 R); AB to BA when
+    the slope changes by a/(sqrt3 h0) ~ 0.4 (the Bernal shift a/sqrt3); domains and walls when L >> l ~ 6 nm, the wall
+    width of the domain-wall slide. Orders of magnitude only."""
+    xf = 36.0
+    g = layer("bent bilayer", text(xf, 8.0, [("bent bilayer", "b"), (" (exaggerated)", "")], SZ["body"], anchor="middle")
+              + bent_bilayer(xf, 16.4))
+    x0, y0, dy = 75.0, 14.4, 7.6
+    rows = [["outer arc longer by ", ("$", r"h_0\,\Delta\alpha"), ": strain ", ("$", r"\varepsilon\simeq h_0/R"),
+             " between the layers"],
+            ["the hinge: ", ("$", r"\partial_i\phi_j=\partial_i(u_2-u_1)_j+h_0\,\partial_i\partial_j\bar h")],
+            ["slip rather than stretch: heterostrain ", ("$", r"\varepsilon_{ij}=h_0\,\partial_i\partial_j\bar h")],
+            ["moiré period ", ("$", r"L\sim a/\varepsilon\sim aR/h_0\sim R")],
+            ["AB to BA when the slope changes by ", ("$", r"a/(\sqrt{3}\,h_0)\sim0.4")],
+            ["domains and walls when ", ("$", r"L\gg\ell\sim6"), " nm, as for any moiré"]]
+    g += layer("argument", "".join(mixed(x0, y0 + dy * k, ["•  "] + r, SZ["body"])[0] for k, r in enumerate(rows)))
+    g += layer("message", keybox(80, 67.0, [("curvature = heterostrain", "b"), (": ", ""), ("$", r"\varepsilon\sim h_0/R"),
+                                            (", moiré period ", ""), ("$", r"L\sim aR/h_0")])[0])
+    save("heterostrain", g)
+
 def make_all():
     question()
+    heterostrain()
 
 
 if __name__ == "__main__":

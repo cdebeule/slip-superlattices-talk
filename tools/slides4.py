@@ -118,7 +118,7 @@ def summary():
             + text(xl, 50.0, "free-standing moirés buckle:", SZ["body"], anchor="middle")
             + text(xl, 53.6, "bending fixes the stacking ~40× cheaper", SZ["body"], anchor="middle"))
     right = (text(xr, 19.4, [("bending → moiré", "b")], SZ["body"], anchor="middle") + gr
-             + text(xr, 50.0, "curvature shifts the stacking:", SZ["body"], anchor="middle")
+             + text(xr, 50.0, "curvature acts as a heterostrain:", SZ["body"], anchor="middle")
              + text(xr, 53.6, [("slip superlattices", "b"), (", a moiré without twist", "")], SZ["body"], anchor="middle"))
     mid = (arrow(xl + wl / 2 + 2.0, 34.0, xr - wr / 2 - 2.0, 34.0, sw=0.35, head=1.4, both=True)
            + text(80, 32.4, "stacking along", SZ["label"], anchor="middle")

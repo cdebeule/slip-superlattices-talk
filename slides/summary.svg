@@ -3,7 +3,7 @@
 <title>summary</title>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="58.65" y="3.78" width="42.70" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq265" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
+<g id="eq1" transform="matrix(0.3259666666666666,0,0,0.3259666666666666,60.4956,4.2757)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.924" textext:alignment="middle center" textext:jacobian_sqrt="0.3259666666666666">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -35429,7 +35429,7 @@ Sp2dnZ1x79+f9St7CLn8rOM4jRP3JhgYGBgYvKdhiJ6BgYGBwYmEbds/LoT4PZQ1E4mEuH79R+Yf
 PnwwvryMRovGp4QQ/8pxnKP+TgMDAwMDgxMEQ/QMDAwMDE4sbNu+LIT4AyHEkJRSKaXY93BX/4eO
 4/zmiX3hBgYGBgbveRiiZ2BgYGBwojE5OZmTUt4UQqTx0FNKfXxqaupLJ/pFGxgYGBi852FUNw0M
 DAwMTjSmpqaWhRDPCSGwXPgZQ/IMDAwMDN4L+P9TRFbMcIEAHwAAAABJRU5ErkJggg=="/>
-<text x="122.00" y="50.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">curvature shifts the stacking:</text>
+<text x="122.00" y="50.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">curvature acts as a heterostrain:</text>
 <text x="122.00" y="53.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">slip superlattices</tspan>, a moiré without twist</text>
 <line x1="57.781" y1="34.000" x2="101.016" y2="34.000" stroke="#000000" stroke-width="0.35" stroke-linecap="butt"/>
 <polygon points="102.416,34.000 101.016,34.560 101.016,33.440" fill="#000000"/>

@@ -387,7 +387,8 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     """after tilt_shift_schematic.py: two layers a distance d apart along the normal of the mid-surface
     h = A cos(2 pi x) (one period = 1, scaled to W_ mm); bars join the atoms that face each other along the
     normal. kind 'flat': A = 0. For the highlighted pair (at the steepest slope), the dotted vertical and the
-    red arrow form a right triangle with the pair as hypotenuse: the arrow is the offset h0 sin(theta). plain: an icon,
+    red arrow form a right triangle with the pair as hypotenuse: the arrow is the offset h0 sin(alpha), with alpha the
+    tilt angle (CDB, Dec 8: alpha, so that theta stays the twist angle). plain: an icon,
     with the offset (red) and no labels, angles or slope mark (written as tilt_<kind>_plain)."""
     if kind == "flat":
         A = 0.0
@@ -446,7 +447,7 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         arc = [(Xs(T[0]) + rr * math.cos(t), Ys(T[1]) + rr * math.sin(t)) for t in np.linspace(ang_v, ang_p, 20)]
         body += polyline(arc, sw=0.22)
         tm = (ang_v + ang_p) / 2
-        body += eq(r"\theta", Xs(T[0]) + (rr + 1.9) * math.cos(tm), Ys(T[1]) + (rr + 1.9) * math.sin(tm), LS,
+        body += eq(r"\alpha", Xs(T[0]) + (rr + 1.9) * math.cos(tm), Ys(T[1]) + (rr + 1.9) * math.sin(tm), LS,
                    halo=HA)[0]
         ux, uy = Xs(T[0]) - Xs(B[0]), Ys(T[1]) - Ys(B[1])
         L_ = math.hypot(ux, uy)
@@ -460,10 +461,10 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += line(P[0], P[1], P[0] + 8.5, P[1], sw=0.25, dash="0.6,0.5")
         r2 = 5.0
         body += polyline([(P[0] + r2 * math.cos(t), P[1] - r2 * math.sin(t)) for t in np.linspace(0.0, phi, 20)], sw=0.22)
-        body += eq(r"\theta", P[0] + (r2 + 2.0) * math.cos(phi / 2), P[1] - (r2 + 2.0) * math.sin(phi / 2), LS,
+        body += eq(r"\alpha", P[0] + (r2 + 2.0) * math.cos(phi / 2), P[1] - (r2 + 2.0) * math.sin(phi / 2), LS,
                    halo=HA)[0]
         if label_delta:                                        # the offset, red, in the open space under the
-            body += eq(r"h_0\sin\theta", Xs(B[0]) - 1.3, Ys(B[1]) + 3.7, LS, "w", color=C["slip"],  # rising layer
+            body += eq(r"h_0\sin\alpha", Xs(B[0]) - 1.3, Ys(B[1]) + 3.7, LS, "w", color=C["slip"],  # rising layer
                        halo=HA)[0]
     hmax = 2 * pad_t + (0.6 if kind == "bent" else 0.0)
     return write(f"tilt_{kind}", body, pad_l + k + (6.0 if kind != "flat" else 2.0), hmax)

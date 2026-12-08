@@ -19,7 +19,7 @@ BOTTOM = 72.0                                # the last baseline: 4 mm above the
 FOLDERS = {"introduction": ("patterns", "moire", "flatbands", "phases", "relax", "relaxbands"),
            "moire-to-bending": ("environments", "ghbn", "fvk", "normal", "pn", "mechanisms", "buckled",
                                  "suspended"),
-           "bending-to-moire": ("question",),
+           "bending-to-moire": ("question", "heterostrain"),
            "outlook": ("electrons", "tunneling"),
            "backup": ("models", "stacking", "cost", "suspended-ghbn", "suspended-ghbn-moire", "free-edges", "suspended-tbg",
                       "energetics", "interlayer")}
