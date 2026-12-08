@@ -348,7 +348,8 @@ def moire(n):
                            SZ["body"], "middle")[0])
     if n >= 3:
         x = cx[2]
-        kb, _, _ = keybox(x, top + KEYH / 2, [("locally a twist is a shift", "i")])
+        kb = text(x, top + KEYH / 2 + 0.36 * SZ["key"], [("locally a twist is a shift", "i")], SZ["key"],
+                  anchor="middle")                # CDB, Dec 9: a heading, not a box (the period is the result)
         _, ih = figsize("stacking_icons", 40)
         _, eh = figsize("energy_bar", 26)                 # drawn 26 mm wide (figures.make_all)
         ye = yc                                   # the equation on the row of the captions

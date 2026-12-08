@@ -96,11 +96,11 @@ def stacking_derivation():
                     [("$", r"N=\sqrt{1+|\nabla h_1|^2}")], fs)[0])
     g += layer("derivation", der)
     from slides2 import eqbox_mixed                            # CDB, Dec 8: key equations boxed
-    g += layer("second order",
-               eqbox_mixed(80, 66.0, ["to second order in the slope:   ",
+    g += layer("second order",                                 # CDB, Dec 9: no box on the backups
+               mixed(80, 66.0 + 0.36 * SZ["key"], ["to second order in the slope:   ",
                                       ("$", r"\bm\phi\simeq\bm\phi_0+\bm u_2-\bm u_1+h_0\nabla\bar h"), ",   ",
                                       ("$", r"D\simeq\Delta h-(\bm u_2-\bm u_1)\cdot\nabla\bar h-\tfrac12h_0|\nabla\bar h|^2")],
-                           pady=1.8)[0])
+                     SZ["key"], "middle")[0])
     save("stacking", g)
 
 
@@ -166,9 +166,10 @@ def interlayer():
                                "), to second order in the slope:"]),
     ]
     yb = 33.0                                                  # the result, boxed
-    box1, _, bh1 = eqbox_mixed(80, yb, [("$", r"T_{\rm BA}\simeq\gamma_1+\eta_3|\nabla\bar h|^2"), ",    ",
-                                        ("$", r"T_{\rm AA}\simeq i\eta_1(\partial_x\bar h+i\partial_y\bar h)"
-                                              r"+\eta_2(\partial_x\bar h-i\partial_y\bar h)^2")], fb, padx=4.0, pady=1.6)
+    tres = [("$", r"T_{\rm BA}\simeq\gamma_1+\eta_3|\nabla\bar h|^2"), ",    ",
+            ("$", r"T_{\rm AA}\simeq i\eta_1(\partial_x\bar h+i\partial_y\bar h)+\eta_2(\partial_x\bar h-i\partial_y\bar h)^2")]
+    _, _, bh1 = eqbox_mixed(80, yb, tres, fb, padx=4.0, pady=1.6)          # its height only: CDB, Dec 9, no box
+    box1 = mixed(80, yb + 0.36 * fb, tres, fb, "middle")[0]                 # here, the last one stays
     y0 = yb + bh1 / 2 + 5.0                                    # the coefficients, in the equation column
     rows += [(y0, lab("with"), [("$", r"\eta_1=-\textstyle\sum_{\bm a}e^{-i\bm K\cdot\bm a}(\bm a+\bm\phi)_y\,"
                                        r"\partial_zt(\bm a+\bm\phi+h_0\hat{\bm z})\approx\gamma_1Kh_0/2\sim1"), " eV"]),
@@ -256,10 +257,10 @@ def suspended_backup(system):
                                        "middle")[0])           # just above the fixed-box strip
     from slides2 import eqbox_mixed                            # CDB, Dec 8: key equation boxed, tighter wording
     g += layer("box conditions",
-               eqbox_mixed(80, 64.6, [("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs  ",
+               mixed(80, 64.6 + 0.36 * SZ["body"], [("$", r"\bar f=\langle\nabla h\,\nabla h\rangle"), " costs  ",
                                       ("$", r"\frac{H_0}A=\frac{\lambda+\mu}8(\mathrm{tr}\,\bar f)^2+\frac\mu8\big|\bar f_{xx}"
-                                            r"-\bar f_{yy}+2i\bar f_{xy}\big|^2"), "  per layer"], SZ["body"], pady=1.6)[0]
-               + text(80, 73.4, "the fixed box pays both terms, isotropic contraction the second, free contraction neither",
+                                            r"-\bar f_{yy}+2i\bar f_{xy}\big|^2"), "  per layer"], SZ["body"], "middle")[0]
+               + text(80, 72.4, "the fixed box pays both terms, isotropic contraction the second, free contraction neither",
                       SZ["label"], anchor="middle"))
     save({"ghbnsc": "suspended-ghbn", "ghbn": "suspended-ghbn-moire"}.get(system, f"suspended-{system}"), g)
 
@@ -397,9 +398,11 @@ def models():
     for head, x, rows in cols:                                # CDB, Dec 8: heading and bullets on one left edge, the
         g += layer(head, text(x, 56.8, [(head, "b")], SZ["body"])  # blocks under the schematic's ends
                    + "".join(mixed(x, 60.8 + 3.8 * j, ["•  "] + r, SZ["label"])[0] for j, r in enumerate(rows)))
-    g += layer("message", keybox(80, 70.8, [("moiré bilayers", "b"), (": both layers relax", ""), ("$", r"\;\rightarrow\;"),
+    g += layer("message", mixed(80, 70.8 + 0.36 * SZ["key"], [("moiré bilayers", "b"), (": both layers relax", ""),
+                                                             ("$", r"\;\rightarrow\;"),
                                             ("generalized Peierls–Nabarro;  ", ""),   # the arrow in LaTeX: not in Noto Sans
-                                            ("$", r"\ell\sim6"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
+                                            ("$", r"\ell\sim6"), " nm ", ("$", r"\gg a"), ": continuum"], SZ["key"],
+                                "middle")[0])
     refs = [[("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. ", ""),
              ("59", "b"), (", 256 (1947)", "")],                 # CDB, Dec 8: Peierls and Nabarro on one line
             [("Ya. I. Frenkel and T. A. Kontorova, Zh. Eksp. Teor. Fiz. ", ""), ("8", "b"), (", 1340 (1938)", "")],

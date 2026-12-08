@@ -42149,7 +42149,6 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 <text x="12.00" y="72.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">dots: AA</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="box conditions">
-<rect x="32.63" y="60.10" width="94.73" height="9.01" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 <g id="eq149" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,34.7168,62.5774)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar f=\\langle\\nabla h\\,\\nabla h\\rangle$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -42526,6 +42525,6 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 
 </g>
 <text x="113.32" y="65.49" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  per layer</text>
-<text x="80.00" y="73.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">the fixed box pays both terms, isotropic contraction the second, free contraction neither</text>
+<text x="80.00" y="72.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">the fixed box pays both terms, isotropic contraction the second, free contraction neither</text>
 </g>
 </svg>
