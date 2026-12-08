@@ -218,7 +218,22 @@ def summary():
         y = y0 + dy * k
         c += text(col_r, y, note + ": ", SZ["cite"]) + text(col_r + 20.0, y, runs, SZ["cite"], color=C["cite"])
     g += layer("papers", c)
+    qs, qx, qy = 12.0, 142.0, 0.8                          # CDB, Dec 8: the public in-plane code, as an advertisement
+    g += layer("code", qr_code(qx, qy, qs, "https://github.com/cdebeule/MoireRelax")
+               + text(qx - 2.6, qy + 5.0, [("MoireRelax", "b")], SZ["body"], anchor="end")
+               + text(qx - 2.6, qy + 8.2, "in-plane relaxation, Julia", SZ["small"], anchor="end"))
     save("summary", g)
+
+
+def qr_code(x, y, size, data):
+    """a QR code (segno, error correction M) as one vector path, its top-left corner at (x, y), size mm wide; the white
+    quiet zone is the slide around it, so nothing may be drawn within 4 modules"""
+    import segno
+    m = segno.make(data, error="m", micro=False).matrix
+    n, k = len(m), size / len(m)
+    d = "".join(f"M{x + j * k:.3f} {y + i * k:.3f}h{k:.3f}v{k:.3f}h{-k:.3f}z"
+                for i, row in enumerate(m) for j, v in enumerate(row) if v)
+    return f'<path d="{d}" fill="#000000" shape-rendering="crispEdges"/>'
 
 
 def _hinge_name(x, y):
