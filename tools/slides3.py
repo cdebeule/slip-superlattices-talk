@@ -22,7 +22,7 @@ def question():
     nanoholes, the patterned substrates of Tse-Ming Chen's group, with their AFM (Hsieh et al., arXiv:2609.31581,
     Fig. 4a) in the same row as the maps, at the height of the map squares, although the scales differ. The holes maps
     are the bumps run turned upside down and rotated by 180 deg (the S6 symmetry of Bernal bilayer graphene, up to terms
-    in the spacing modulation; MoireRelaxBuckling, studies/Patterned-Bernal, holes_maps.jl). The credit for the
+    in the spacing modulation; MoireRelaxBuckling, studies/Patterned-Bernal, plot_poster_maps(...; s6 = true)). The credit for the
     experiments in the bottom-right corner."""
     g = layer("hinge", boxed(80, 6.6, HINGE))
     yh, top, hmap = 15.4, 18.6, 30.0                           # headings; the maps (both rows at one height)

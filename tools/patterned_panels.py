@@ -1,6 +1,6 @@
 """patterned_panels.py: the substrate-height and stacking-energy maps of the Patterned-Bernal study (MoireRelaxBuckling,
-studies/Patterned-Bernal/figures/{stripes,bumps}_poster_maps.png, CDB's poster figures): the first two of the three
-panels of each, for the opening slide of part 3. Usage: python3 tools/patterned_panels.py [FIGURES_FOLDER]"""
+studies/Patterned-Bernal/figures/{stripes,bumps,holes}_poster_maps.png, CDB's poster figures): the first two panels
+of each, for the opening slide of part 3 (holes: the bumps turned by S6 until the holes are run, two panels). Usage: python3 tools/patterned_panels.py [FIGURES_FOLDER]"""
 import pathlib
 import sys
 
@@ -35,7 +35,7 @@ def first_two(png):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in ("stripes", "bumps"):
+    for name in ("stripes", "bumps", "holes"):
         im = first_two(SRC / f"{name}_poster_maps.png")
         im.save(OUT / f"{name}_maps.png", optimize=True)
         print(name, im.size)
