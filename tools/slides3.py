@@ -129,8 +129,7 @@ def heterostrain():
     xf = 40.0
     g = layer("bent bilayer", text(xf, 5.6, [("bent bilayer", "b"), (" (exaggerated)", "")], SZ["body"], anchor="middle")
               + bent_bilayer(xf, 13.6, R=30.0, gap=4.2, half=0.58)
-              + mixed(xf, 48.6, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha"), ": strain ",
-                                 ("$", r"h_0/R"), " between the layers"], SZ["body"], "middle")[0])
+              + mixed(xf, 48.6, ["outer arc longer by ", ("$", r"h_0\,\Delta\alpha")], SZ["body"], "middle")[0])   # the box: h0/R
     x0, top = 95.0, 9.0                                        # the map (its frame at x0 + 0 .. S, top + M .. + S)
     xm = x0 + hm.S / 2
     yv = lambda v: top + hm.M + hm.S * (1 - v / hm.VMAX)

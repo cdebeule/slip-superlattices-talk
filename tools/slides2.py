@@ -94,14 +94,14 @@ def ghbn(n):
     from PIL import Image
     from slides import paper
     cx, cw = columns(2, gutter=8)
-    top, ph = 16.6, 35.0                                      # CDB, Dec 8 (third pass): two short bullets per column
+    top, ph = 13.4, 37.0                                      # CDB, Dec 8 (19:16): one line per column, larger panels
     w0, h0 = Image.open(FG / "papers" / "argentero2017_relaxed.png").size
     wa = min(cw - 4.0, ph * w0 / h0)
     ha = wa * h0 / w0
     wd, ww, hw = paper("woods2014_modulus.jpg", cx[0], top, height=ph)
     g = layer("on a substrate",
               text(cx[0], 5.6, [("on thick hBN", "b")], SZ["body"], anchor="middle")
-              + bullet_block(cx[0], 9.8, [["graphene stretches to match hBN"], ["commensurate domains"]])
+              + text(cx[0], 9.6, "commensurate domains: graphene stretches to match hBN", SZ["label"], anchor="middle")
               + wd + text(cx[0] + ww / 2 + 1.2, top + 3.0, "Young's", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 5.6, "modulus", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 8.2, "(14 nm moiré)", SZ["small"])
@@ -111,7 +111,8 @@ def ghbn(n):
         ag = paper("argentero2017_relaxed.png", cx[1], top + (ph - ha) / 2, width=wa)[0]
         g += layer("suspended",
                    text(cx[1], 5.6, [("suspended", "b")], SZ["body"], anchor="middle")
-                   + bullet_block(cx[1], 9.8, [["graphene on monolayer hBN"], ["(a) rigid and (b) relaxed model of STEM data"]])
+                   + text(cx[1], 9.6, "graphene on monolayer hBN: (a) rigid and (b) relaxed model of STEM data", SZ["label"],
+                          anchor="middle")
                    + ag
                    + cite(cx[1], top + ph + 4.0, "G. Argentero et al.", "Nano Lett.", "17", "1409 (2017)", "middle")
                    + text(cx[1], top + ph + 9.4, "bends with the moiré period", SZ["body"], anchor="middle"))
@@ -515,11 +516,10 @@ def buckled(n):
     g = layer("map", left)
     right = (heads(cx[1], 6.4, "energy gain", "against the rigid flat bilayer (meV/cell)")
              + bars(cx[1] - 12.0, 12.6, 30.0, 12.0, [("in-plane only", -0.93, "#bdbdbd", "~1"),
-                                                     ("with bending", -4.56, C["slip"], "~5")], 4.56, "")
-             + text(cx[1], 30.6, "bending gains ~5× more", SZ["body"], anchor="middle"))
+                                                     ("with bending", -4.56, C["slip"], "~5")], 4.56, ""))
     g += layer("energy", right)
     if n >= 2:
-        g += layer("amplitude", rms_plot(cx[1] - 18.0, 37.0, 40.0, 15.0))
+        g += layer("amplitude", rms_plot(cx[1] - 18.0, 33.4, 40.0, 18.0))   # CDB, Dec 8: higher and taller
         g += layer("message", keybox(80, 68.2, [("graphene on hBN", "b"), (": bends at every angle;  ", ""), ("TBG", "b"),
                                                 (": buckles only below a critical angle ", ""), ("$", r"\theta_c")])[0])
     save(f"buckled-{n}", g)
