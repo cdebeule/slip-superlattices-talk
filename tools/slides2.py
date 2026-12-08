@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from slides import FG, KEYH, cite, fig, figsize, save, terms
-from svgkit import (BOX, C, DATA, KEYBOX, MARGIN, SZ, TMP, W, arrow, circle, columns, energy_color, eq, keybox, layer, line,
+from svgkit import (CORNER, BOX, C, DATA, KEYBOX, MARGIN, SZ, TMP, W, arrow, circle, columns, energy_color, eq, keybox, layer, line,
                     mixed, placeholder, polyline, rect, text, textwidth)
 
 S3 = math.sqrt(3)
@@ -163,9 +163,10 @@ def fvk(n):
     """CDB, Dec 8: orders of magnitude (kappa ~ 1 eV, lambda + 2 mu ~ 20 eV/A^2), a box that fits the equation, all
     lower (less white space at the bottom); three books stacked in the bottom-right corner (Landau and Lifshitz;
     Timoshenko and Woinowsky-Krieger, CDB's suggestion; Nelson, Piran and Weinberg, cited in CDB's heterobilayer
-    preprint); the bilayer line under the box's left edge, without the words the equation already says"""
+    preprint); the bilayer line under the box's left edge, without the words the equation already says; one caption
+    line per column (the tilt icon already shows that a tilt shortens the projection)"""
     cx, cw = columns(3)
-    yh, yi, ye1, ye2, yc = 5.8, 11.4, 32.2, 40.4, 47.0
+    yh, yi, ye1, ye2, yc = 6.4, 12.4, 34.2, 42.6, 49.6         # CDB, Dec 8: all lower, one caption line each
     cols = [
         ("in-plane", icon_inplane(cx[0], yi + 2.0),
          r"e_{ij}=\tfrac12(\partial_iu_j+\partial_ju_i)",
@@ -174,11 +175,11 @@ def fvk(n):
         ("out-of-plane", icon_bend(cx[1], yi + 3.0),
          r"h(\bm r)",
          r"E_h=\tfrac\kappa2\!\int\!(\nabla^2h)^2+\tfrac{\lambda+2\mu}8\!\int\!|\nabla h|^4",
-         [["bending: ", ("$", r"\kappa\sim1"), " eV, easy"], ["and stretching by the tilt"]]),
+         [["bending: ", ("$", r"\kappa\sim1"), " eV, easy"]]),
         ("coupling", icon_tilt(cx[2], yi + 3.5),
          r"u_{ij}=e_{ij}+\tfrac12\partial_ih\,\partial_jh",
          r"E_c=\tfrac12\!\int\!\sigma_{ij}\,\partial_ih\,\partial_jh",
-         [["a tilt shortens the projection:"], ["compression ", ("$", r"(\sigma<0)"), " favors buckling"]]),
+         [["compression ", ("$", r"(\sigma<0)"), " favors buckling"]]),
     ]
     g = ""
     for i, (head, icon, e1, e2, cm) in enumerate(cols[:n]):
@@ -189,15 +190,16 @@ def fvk(n):
             c += mixed(x, yc + 3.4 * j, r, SZ["label"], "middle")[0]
         g += layer(head, c)
     if n >= 3:                                # CDB, Dec 8: all lower; three books stacked in the corner
-        box, bw_, bh_ = eqbox_mixed(80, 60.0, [("Föppl–von Kármán", "b"), (": ", ""),
+        box, bw_, bh_ = eqbox_mixed(80, 60.6, [("Föppl–von Kármán", "b"), (": ", ""),
                                                ("$", r"E=\tfrac12\!\int\!\big[\lambda u_{ii}^2+2\mu\,u_{ij}u_{ij}+\kappa(\nabla^2h)^2\big]"
                                                      r"=E_\parallel+E_c+E_h")])
-        bil = mixed(80 - bw_ / 2, 69.9, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]")],
+        bil = mixed(80 - bw_ / 2, 70.6, [("bilayer", "b"), ": ", ("$", r"\textstyle E_{\rm el}=\sum_lE_l[\bm u_l,h_l]")],
                     SZ["body"])[0]
         books = ["L. D. Landau and E. M. Lifshitz, Theory of Elasticity (1986)",
                  "S. P. Timoshenko and S. Woinowsky-Krieger, Theory of Plates and Shells (1959)",
                  "D. R. Nelson, T. Piran, and S. Weinberg, Statistical Mechanics of Membranes and Surfaces (2004)"]
-        ref = "".join(text(152.0, 67.6 + 2.3 * j, b, SZ["cite"], anchor="end", color=C["cite"]) for j, b in enumerate(books))
+        ref = "".join(text(CORNER["x"], CORNER["bottom"] - CORNER["dy"] * (len(books) - 1 - j), b, SZ["cite"], anchor="end",
+                           color=C["cite"]) for j, b in enumerate(books))
         g += layer("energy per layer", box + bil + ref)
     save(f"fvk-{n}", g)
 
@@ -237,32 +239,39 @@ def icon_bend_slip(x, y, R=11.0, gap=2.6, half=0.6, k=5):
 
 
 def normal(n):
-    """flat: facing atoms give phi = phi0 + u2 - u1. Bent: the atoms that face each other along the normal are offset
-    by h0 sin(theta), with tan(theta) = |grad hbar|, which adds h0 grad hbar (the hinge). A rigid tilt gives
-    u2 - u1 = -h0 grad hbar in projection, so it keeps the stacking; a bend by dtheta makes the outer layer longer by
-    h0 dtheta: it stretches, or the layers slip. The full derivation is a backup slide. CDB, Dec 8: no opening
-    sentence (the title says it), the two bottom rows spaced, the icons further from their text."""
+    """flat: facing atoms give phi = phi0 + u2 - u1 (phi0: the stacking of the rigid moiré). Bent (exaggerated): the
+    slope of the mid-surface is tan(theta) = |grad hbar| (CDB, Dec 8: lead with it), and the atoms that face each other
+    along the normal are offset by h0 sin(theta) ~ h0 |grad hbar|, which adds h0 grad hbar (the hinge; Dai, Xiang and
+    Srolovitz, PRB 93, 085410 (2016), Sec. II: their u_perp to leading order). A rigid tilt gives u2 - u1 = -h0 grad hbar
+    in projection, so it keeps the stacking; a bend by dtheta makes the outer layer longer by h0 dtheta: it stretches,
+    or the layers slip. Both schematics at one scale; their labels larger, on white halos."""
     cx, cw = columns(2, gutter=8)
-    top, fw = 8.6, 46.0                                      # CDB, Dec 8: larger headings and schematics, all lower
-    _, fh_flat = figsize("tilt_flat", fw)
+    top, fw = 8.8, 50.0                                      # the bent schematic's width; the flat one at its scale
+    fwf = fw * 63.0 / 67.0
+    _, fh_flat = figsize("tilt_flat", fwf)
     _, fh_bent = figsize("tilt_bent", fw)
     ybot = top + fh_bent
-    left = (text(cx[0], 6.2, [("flat", "b")], SZ["key"], anchor="middle")
-            + fig("tilt_flat", cx[0], top + (fh_bent - fh_flat) / 2, fw)
-            + mixed(cx[0], ybot + 3.8, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
-                    SZ["body"], "middle")[0])
+    left = (text(cx[0], 6.4, [("flat", "b")], SZ["key"], anchor="middle")
+            + fig("tilt_flat", cx[0], top + (fh_bent - fh_flat) / 2, fwf)
+            + mixed(cx[0], ybot + 4.0, ["facing atoms: ", ("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1")],
+                    SZ["body"], "middle")[0]
+            + mixed(cx[0], ybot + 8.0, [("$", r"\bm\phi_0"), ": stacking of the rigid moiré"], SZ["label"], "middle")[0])
     g = layer("flat", left)
     if n >= 2:
-        right = (text(cx[1], 6.2, [("bent", "b")], SZ["key"], anchor="middle")
+        right = (text(cx[1], 6.4, [("bent", "b")], SZ["key"], anchor="middle")
+                 + text(cx[1], 10.0, "(exaggerated)", SZ["label"], anchor="middle")     # CDB: under "bent", normal face
                  + fig("tilt_bent", cx[1], top, fw)
-                 + mixed(cx[1], ybot + 3.8, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
-                         SZ["body"], "middle")[0]
-                 + mixed(cx[1], ybot + 7.8, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
-                                             ("$", r"\tan\theta=|\nabla\bar h|")], SZ["label"], "middle")[0])
+                 + mixed(cx[1], ybot + 4.0, ["slope of the mid-surface ", ("$", r"\bar h"), ": ",
+                                             ("$", r"\tan\theta=|\nabla\bar h|")], SZ["body"], "middle")[0]
+                 + mixed(cx[1], ybot + 8.0, ["facing atoms are offset by ", ("$", r"h_0\sin\theta\simeq h_0|\nabla\bar h|")],
+                         SZ["body"], "middle")[0])
         g += layer("bent", right)
-        g += layer("hinge", boxed(80, ybot + 13.8, HINGE))
+        g += layer("hinge", boxed(80, ybot + 14.2, HINGE)          # Dai et al.: the title leaves no room in the header
+                   + text(CORNER["x"], CORNER["bottom"], [("S. Dai, Y. Xiang, and D. J. Srolovitz, PRB ", ""), ("93", "b"),
+                                                          (", 085410 (2016)", "")], SZ["cite"], anchor="end",
+                          color=C["cite"]))
     if n >= 3:
-        y1, y2 = ybot + 24.0, ybot + 34.2
+        y1, y2 = ybot + 24.4, ybot + 34.2
         rows = [(y1 - 1.8, [[("a rigid tilt", "b"), (" does not change the stacking", "")]], SZ["body"]),
                 (y1 + 2.6, ["in projection the layers shift by ", ("$", r"\bm u_2-\bm u_1=-h_0\nabla\bar h"),
                             ", which cancels the new term"], SZ["label"]),
@@ -315,17 +324,25 @@ def pn(n):
     """the moiré as a generalized Peierls-Nabarro problem (CDB, Dec 8: the name used for two elastic layers coupled by the
     stacking energy of their relative displacement: Dai, Xiang and Srolovitz, PRB 93, 085410 (2016), membranes in
     place of Peierls's half-crystals, with buckling, and Nano Lett. 16, 5923 (2016), twisted bilayer graphene; no
-    separate slide on the classical model, whose half-crystals give a different wall profile). No repeat of frame 7's stacking
-    energy and rigid map): the energy, elastic energy of each layer and stacking energy V of the local stacking phi(r)
-    (periodic in the monolayer lattice); a single wall from AB to BA, width l = sqrt((lambda + 2 mu)/2V''); in 2D the
-    relaxed twisted bilayer (frame 7) is a network of such walls"""
+    separate slide on the classical model). The energy, with each label centered under its term; the local stacking
+    phi and the periodicity of V apart, with a the monolayer lattice vector; one wall from AB to BA, and in 2D the
+    relaxed twisted bilayer as a network of walls. CDB, Dec 8: the walls of twisted bilayer graphene are pure shear, so
+    their width has no lambda: the full width at half maximum of the AB/SP/BA wall is
+    ln(1 + sqrt3)/(2 pi sqrt(c1)) a ~ a/(2 pi sqrt(c1)), c1 = V1/mu, V1 the first-star amplitude (the SP barrier),
+    about 24 a ~ 6 nm for c1 ~ 4.5e-5 (CDB et al., PRB 113, L241402 (2026), SM Eqs. (S12)-(S20))."""
     e, bounds, ew = terms([r"E=", r"\sum\nolimits_lE_{\rm el}[\bm u_l,h_l]", r"+", r"\int\!d^2\bm r\;V(\bm\phi(\bm r))"], 80, 8.0)
-    xm = (bounds[2][0] + bounds[2][1]) / 2
-    lab = (text(xm - 2.0, 13.4, "elastic energy of each layer", SZ["small"], anchor="end")
-           + text(xm + 2.0, 13.4, "stacking energy", SZ["small"], anchor="start")
-           + mixed(80, 19.4, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)+"
-                                    r"\textcolor{slip}{h_0\nabla\bar h(\bm r)}"), ",   ", ("$", r"V(\bm\phi+\bm a)=V(\bm\phi)")],
-                   SZ["body"], "middle")[0])
+    xm1, xm3 = (bounds[1][0] + bounds[1][1]) / 2, (bounds[3][0] + bounds[3][1]) / 2
+    lab = (text(xm1, 13.6, "elastic energy of each layer", SZ["label"], anchor="middle")
+           + text(xm3, 13.6, "stacking energy", SZ["label"], anchor="middle"))
+    phi = [("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1+\textcolor{slip}{h_0\nabla\bar h}")]
+    per = [("$", r"V(\bm\phi+\bm a)=V(\bm\phi)")]
+    gl = [("$", r"\bm a"), ": monolayer lattice vector"]
+    w1, w2 = mixed(0, 0, phi, SZ["body"])[1], mixed(0, 0, per, SZ["body"])[1]
+    w3 = mixed(0, 0, gl, SZ["label"])[1]
+    gap, gap2 = 14.0, 2.4                                     # CDB: the two equations well apart
+    x0 = 80 - (w1 + gap + w2 + gap2 + w3) / 2
+    lab += (mixed(x0, 20.4, phi, SZ["body"])[0] + mixed(x0 + w1 + gap, 20.4, per, SZ["body"])[0]
+            + mixed(x0 + w1 + gap + w2 + gap2, 20.4, gl, SZ["label"])[0])
     g = layer("energy", e + lab)
     cx, cw = columns(2, gutter=8)
     yh = 28.6                                                 # CDB, Dec 8: the walls lower and larger
@@ -336,13 +353,18 @@ def pn(n):
              + fig("twist_moire_relaxed", cx[1], yh + 2.4, 30.0))
     g += layer("walls", left + right)
     if n >= 2:
-        g += layer("Peierls-Nabarro", keybox(80, 64.8, [("Peierls–Nabarro", "b"), (": domains, with walls of width ", ""),
-                                                        ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\sim4"), " nm"])[0]
-                   + mixed(80, 71.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
-                                      ");   ", ("$", r"L\lesssim\ell"), ": nearly rigid"], SZ["label"], "middle")[0])
+        g += layer("wall width", keybox(80, 64.8, [("wall width", "b"), ": ",
+                                                   ("$", r"\ell\simeq(a/2\pi)\sqrt{\mu/V_1}\approx6"), " nm"])[0]
+                   + mixed(80, 71.6, ["twisted bilayer graphene: pure shear walls (only ", ("$", r"\mu"), ");   ", ("$", r"V_1"),
+                                      ": barrier at SP;   domains when ", ("$", r"L\gg\ell")], SZ["label"], "middle")[0])
+        lead = [("analytical theory: ", "")]
+        ref = [("CDB", "b"), (" et al., PRB ", ""), ("113", "b"), (", L241402 (2026)", "")]
+        wr = textwidth(ref, SZ["cite"])
+        g += layer("Letter", text(CORNER["x"] - wr, CORNER["bottom"], lead, SZ["cite"], anchor="end")
+                   + text(CORNER["x"], CORNER["bottom"], ref, SZ["cite"], anchor="end", color=C["cite"]))
     refs = [[("S. Dai, Y. Xiang, and D. J. Srolovitz,", "")], [("PRB ", ""), ("93", "b"), (", 085410 (2016)", "")],
             [("Nano Lett. ", ""), ("16", "b"), (", 5923 (2016)", "")]]       # CDB, Dec 8: a narrow block, spaced
-    g += layer("references", "".join(text(152.0, 3.6 + 2.6 * j, r, SZ["cite"], anchor="end", color=C["cite"])
+    g += layer("references", "".join(text(CORNER["x"], CORNER["top"] + CORNER["dy"] * j, r, SZ["cite"], anchor="end", color=C["cite"])
                                      for j, r in enumerate(refs)))
     save(f"pn-{n}", g)
 
@@ -367,44 +389,43 @@ def mechanisms(n):
     Bending gives Delta = h0 grad hbar (curl free, so longitudinal only): Delta_g = i h0 g hbar_g and
     E_b = 1/2 kappa_b sum g^4 |hbar_g|^2 = 1/2 sum kappa_b g^2 |Delta_g|^2 / h0^2. Ratio h0^2/(kappa_b K_par) ~ 40,
     the same for every g, i.e. for any moiré period. Homobilayers (twist) relax by local twists, Delta_g perp g, which
-    bending cannot supply: encapsulated or free, twisted bilayers relax in plane. The steps are a backup slide.
-    CDB, Dec 8: descriptive title ('why graphene on hBN bends'), the bending sketch as large as the in-plane one,
-    orders of magnitude (h0 ~ 0.3 nm)."""
-    from figures import rot_arrow
+    bending cannot supply: encapsulated or free, twisted bilayers relax in plane. CDB, Dec 8 (second pass): bullets, a
+    plain bending icon (the offset in red, as the slides in the in-plane icon), the two columns on one grid."""
     g = layer("heterobilayer",
-              mixed(80, 5.0, [("heterobilayer", "b"), " (graphene on hBN): the mismatch ", ("$", r"\bm\phi_0=\epsilon\,\bm r"),
+              mixed(80, 6.0, [("heterobilayer", "b"), ": the mismatch ", ("$", r"\bm\phi_0=\epsilon\,\bm r"),
                               " is undone by longitudinal shifts, ", ("$", r"\bm\Delta_{\bm g}\parallel\bm g")],
                     SZ["body"], "middle")[0])
     cx, cw = columns(2, gutter=8)
-    yh, y1, y2 = 11.8, 34.6, 43.4
+    yh, yb, dy = 13.4, 38.4, 5.6                              # headings; the first bullet; the bullet spacing
+    fw = 32.0
+    _, fh = figsize("tilt_bent_plain", fw)
+    ytop = yh + 2.6                                           # the icons, centered on one line
+    yc = ytop + fh / 2
+    xl = [x - 30.0 for x in cx]                               # the bullets, left-aligned in each column
+    bul = lambda x, y, parts: mixed(x, y, ["•  "] + parts, SZ["body"])[0]
     left = (text(cx[0], yh, [("in-plane", "b"), (": the layers slide", "")], SZ["body"], anchor="middle")
-            + icon_shear(cx[0], yh + 8.0, w=40.0)
-            + mixed(cx[0], y1, ["springs in series: ", ("$", r"\textstyle K_\parallel=\sum_l(\lambda_l+2\mu_l)^{-1}")],
-                    SZ["label"], "middle")[0]
-            + mixed(cx[0], y2, [("$", r"E=\frac12\sum_{\bm g}\frac{g^2}{K_\parallel}|\bm\Delta_{\bm g}|^2")], SZ["body"],
-                    "middle")[0])
+            + icon_shear(cx[0], yc - 3.5, w=40.0)
+            + bul(xl[0], yb, ["springs in series: ", ("$", r"K_\parallel=\textstyle\sum_l(\lambda_l+2\mu_l)^{-1}")])
+            + bul(xl[0], yb + dy, [("$", r"E=\tfrac12\textstyle\sum_{\bm g}g^2|\bm\Delta_{\bm g}|^2/K_\parallel")]))
     g += layer("in-plane", left)
     if n >= 2:
-        _, fh = figsize("tilt_bent", 40.0)
         right = (text(cx[1], yh, [("bending", "b"), (": the bilayer tilts", "")], SZ["body"], anchor="middle")
-                 + fig("tilt_bent", cx[1], yh + 2.0 + max(0.0, (19.0 - fh) / 2), 40.0)
-                 + mixed(cx[1], y1, [("$", r"\bm\Delta=h_0\nabla\bar h"), ": longitudinal only, ",
-                                     ("$", r"\kappa_b=\kappa_1+\kappa_2")], SZ["label"], "middle")[0]
-                 + mixed(cx[1], y2, [("$", r"E=\frac12\sum_{\bm g}\frac{\kappa_b\,g^2}{h_0^2}|\bm\Delta_{\bm g}|^2")],
-                         SZ["body"], "middle")[0])
+                 + fig("tilt_bent_plain", cx[1], ytop, fw)
+                 + bul(xl[1], yb, [("$", r"\bm\Delta=h_0\nabla\bar h"), ": curl free, so longitudinal only"])
+                 + bul(xl[1], yb + dy, [("$", r"E=\tfrac12\textstyle\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2"),
+                                        ",  ", ("$", r"\kappa_b=\kappa_1+\kappa_2")]))
         g += layer("bending", right)
     if n >= 3:
-        g += layer("ratio", keybox(80, 54.0, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\sim40"),
-                                              (" for any moiré period", "")])[0]
-                   + mixed(80, 59.6, [("$", r"h_0\sim0.3"), " nm,  ", ("$", r"\kappa\sim1"), " eV,  ",
-                                      ("$", r"\lambda+2\mu\sim20"), " eV/Å² per layer"], SZ["small"], "middle")[0])
+        g += layer("ratio", keybox(80, 55.0, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\sim40"),
+                                              (", for any moiré period", "")])[0]
+                   + mixed(80, 61.0, [("$", r"h_0\sim0.3"), " nm,  ", ("$", r"\kappa\sim1"), " eV,  ",
+                                      ("$", r"\lambda+2\mu\sim20"), " eV/Å² per layer"], SZ["label"], "middle")[0])
         hb = [[("homobilayers", "b"), " (twist): local twists, ", ("$", r"\bm\Delta_{\bm g}\perp\bm g"),
                ", which bending (curl free) cannot give"],
-              ["so encapsulated or not, twisted bilayers relax in plane, into AB/BA domains"]]
-        wmax = max(mixed(0, 0, r, SZ["body"] if i == 0 else SZ["label"])[1] for i, r in enumerate(hb))
-        xt = 80 - wmax / 2 + 3.0
-        g += layer("homobilayers", rot_arrow(xt - 4.2, 66.0, 1.6, False, C["slip"], sw=0.3, head=0.9)
-                   + mixed(xt, 66.0, hb[0], SZ["body"])[0] + mixed(xt, 69.8, hb[1], SZ["label"])[0])
+              ["so twisted bilayers relax in plane, into AB/BA domains, encapsulated or not"]]
+        wmax = max(mixed(0, 0, ["•  "] + r, SZ["body"])[1] for r in hb)
+        xt = 80 - wmax / 2
+        g += layer("homobilayers", bul(xt, 67.0, hb[0]) + bul(xt, 71.4, hb[1]))
     save(f"mechanisms-{n}", g)
 
 
@@ -442,7 +463,7 @@ def rms_plot(x0, y0, w, h):
     for v in (0.0, 0.5, 1.0, 1.5):
         g += line(x0 - 0.8, Y(v), x0, Y(v), sw=0.25) + text(x0 - 1.3, Y(v) + 0.65, f"{v:g}", SZ["small"], anchor="end")
     g += (f'<text transform="translate({x0 - 6.4:.2f},{y0 + h / 2:.2f}) rotate(-90)" font-family="Noto Sans" '
-          f'font-size="{SZ["label"]}" text-anchor="middle">rms (Å)</text>')
+          f'font-size="{SZ["label"]}" text-anchor="middle">rms height (Å)</text>')        # CDB: rms of what
     g += text(x0 + w / 2, y0 + h + 6.4, "twist angle", SZ["label"], anchor="middle")
     for k, (pts, col, lab) in enumerate(series):
         g += polyline([(X(t), Y(v)) for t, v in pts], color=col, sw=0.45)
@@ -473,8 +494,8 @@ def buckled(n):
              + text(cx[1], 30.6, "bending gains ~5× more", SZ["body"], anchor="middle"))
     g += layer("energy", right)
     if n >= 2:
-        g += layer("amplitude", rms_plot(cx[1] - 18.0, 36.0, 40.0, 15.0))
-        g += layer("message", keybox(80, 66.0, [("mismatch", "b"), (": bends at every angle;  ", ""), ("twist", "b"),
+        g += layer("amplitude", rms_plot(cx[1] - 18.0, 37.0, 40.0, 15.0))
+        g += layer("message", keybox(80, 68.2, [("mismatch", "b"), (": bends at every angle;  ", ""), ("twist", "b"),
                                                 (": buckles only below ~3.5°", "")])[0])
     save(f"buckled-{n}", g)
 

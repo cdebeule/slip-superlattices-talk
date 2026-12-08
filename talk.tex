@@ -31,10 +31,16 @@
 \setbeamercolor{cbox1}{bg=titlebg,fg=black}
 \setbeamercolor{cbox2}{bg=lightgray,fg=black}
 
-% header: frame title on the left, frame number on the right
+% header: frame title on the left, frame number on the right, and before the number an optional citation, for a
+% slide with a single one: {\headcite{...}\slide{...}{...}} (5 pt, in the green of the citations on the slides). Only
+% where title and citation fit on the line: a longer pair wraps (the stacking slide keeps its citation in a corner)
+\definecolor{citegreen}{HTML}{44AA00}
+\newcommand\headcitetext{}
+\newcommand\headcite[1]{\renewcommand\headcitetext{#1}}
 \setbeamertemplate{frametitle}{\nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,ht=\dimexpr\headerheight-3.33mm\relax,dp=3.33mm]{frametitle}
-    \hspace*{1em} \insertframetitle \hfill{\scriptsize\insertframenumber} \hspace*{.5em}%
+    \hspace*{1em} \insertframetitle \hfill{\fontsize{5}{6}\selectfont\color{citegreen}\headcitetext}%
+    \hspace*{1em}{\scriptsize\insertframenumber} \hspace*{.5em}%
   \end{beamercolorbox}}
 
 % footer: short author, short title and short date, in boxes 1/4, 1/2 and 1/4 of the page wide
@@ -115,7 +121,8 @@
 
 % outlook: electronic properties and experiments (to do); the talk ends on the experiments
 \slide{outlook}{outline-4}
-\slides{electrons in a deformed bilayer}{outlook/electrons}{2}
+{\headcite{O.\ Vafek and J.\ Kang, PRB \textbf{107}, 075123 (2023)}%
+ \slides{electrons in a deformed bilayer}{outlook/electrons}{2}}
 \slide{the moir\'e potential of a slip superlattice}{outlook/tunneling}
 % \slides{domain-wall channels}{outlook/channels}{2}
 % \slides{patterned substrates}{outlook/patterned}{3}
@@ -124,7 +131,6 @@
 % extras: research group, the summary again
 
 % backup
-\slide{backup: Peierls--Nabarro or Frenkel--Kontorova?}{backup/models}
 \slide{backup: the local stacking of a bent bilayer}{backup/stacking}
 \slide{backup: the cost of a stacking shift}{backup/cost}
 \slide{backup: free-standing graphene on hBN}{backup/suspended-ghbn}
@@ -132,6 +138,8 @@
 \slide{backup: graphene on hBN with free edges}{backup/free-edges}
 \slide{backup: free-standing twisted bilayer graphene}{backup/suspended-tbg}
 \slide{backup: energetics of the free-standing moir\'es}{backup/energetics}
-\slide{backup: the tunneling of a bent bilayer}{backup/interlayer}
+{\headcite{O.\ Vafek and J.\ Kang, PRB \textbf{107}, 075123 (2023)}%
+ \slide{backup: the tunneling of a bent bilayer}{backup/interlayer}}
+\slide{backup: Peierls--Nabarro or Frenkel--Kontorova?}{backup/models}
 
 \end{document}

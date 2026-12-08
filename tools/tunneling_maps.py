@@ -10,8 +10,15 @@ and gamma1 ~ 0.4 eV sets the scale (CDB, Dec 8). Where the layers come closer (t
 |T_BA| exceeds gamma1 (up to 1.6).
 
 Fields: the relaxed AB bilayer on the lattice of bumps of studies/Patterned-Bernal (period 20 nm, substrate 6 A rms),
-exported by bumps_fields.jl to tools/data/tunneling/bumps_fields.bin; the maps are normalized to the largest |T_BA|
-(AB, where the layers are closest).
+exported by bumps_fields.jl to tools/data/tunneling/bumps_fields.bin. CDB, Dec 8: the patterned substrates are lattices
+of nanoholes, the bumps upside down. A 60 deg rotation with z -> -z (S6) is a symmetry of Bernal bilayer graphene, its
+stacking energy and the first-star pattern, so the bilayer on holes is the bumps solution rotated by 60 deg, i.e. by
+180 deg (each solution is C3 symmetric about a site), up to terms in the spacing modulation: at r it has the registry
+of the bumps at -r and the opposite heights (HOLES = True). The spacing is the exception: the free layer flattens over
+the pattern, which brings the layers closer over a bump (3.2 A at the tops) but should open them over a hole, and S6
+does not see this (it puts the pinned layer on top). So for holes the interlayer distance is the optimal one of the
+local stacking, d*(phi) of the fits of Zhou et al. (AB 3.39 A, AA 3.63 A), without the curvature part, until the holes
+run of the study replaces it. The color bar has tick marks only: the slide writes its label and numbers in LaTeX.
 Conventions (CDB's notes): zigzag along x, K = (4 pi/3a, 0), delta_A - delta_B = a0 y, Bernal phi = a0 y (layer 1, the
 top, shifted), so T_BA is the dimer. The study's registry (MoireRelax lattice, phi_AB at 150 deg) is turned by -60 deg
 into this frame, which maps its AB, AA and BA onto the Bernal shift, 0 and -a0 y.
@@ -31,6 +38,7 @@ A0 = 1.42                                         # carbon-carbon distance (Å)
 A = np.sqrt(3) * A0
 BETA = 3.0
 MM = 1 / 25.4
+HOLES = True                                      # the lattice of nanoholes (see above), not the bumps
 
 
 def load():
@@ -41,7 +49,21 @@ def load():
     xs = arr[:n]
     F = [arr[n + k * n * n: n + (k + 1) * n * n].reshape(n, n, order="F") for k in range(7)]
     names = ("hsub", "htop", "dist", "s1", "s2", "ux", "uy")
-    return dict(xs=xs, nm=nm, amp=amp, **dict(zip(names, F)))
+    q = dict(zip(names, F))
+    if HOLES:                                     # r -> -r (the grid is symmetric about a site), heights reversed
+        q = {k: (-1 if k in ("hsub", "htop") else 1) * v[::-1, ::-1] for k, v in q.items()}
+        q["dist"] = dstar(q["s1"], q["s2"])       # the spacing of the local stacking (see above)
+    return dict(xs=xs, nm=nm, amp=amp, **q)
+
+
+def dstar(s1, s2, d0=3.47889, c=(0.010764, -0.000715, -0.000150)):
+    """the optimal interlayer distance (A) at the registry with lattice coordinates s (b_i.phi/2pi): the D3 series of
+    the study (Patterned-Bernal.jl, par.Vd, units a, cosines only for G/G), AB = BA 3.390 A, AA 3.625 A"""
+    x1, x2 = 2 * np.pi * s1, 2 * np.pi * s2
+    star1 = np.cos(x1) + np.cos(x2) + np.cos(x1 + x2)
+    star2 = np.cos(x1 + 2 * x2) + np.cos(x2 + 2 * x1) + np.cos(x1 - x2)
+    star3 = np.cos(2 * x1) + np.cos(2 * x2) + np.cos(2 * x1 + 2 * x2)
+    return d0 + A * 2 * (c[0] * star1 + c[1] * star2 + c[2] * star3)
 
 
 def tb_stacking(s1, s2, ux=None, uy=None):
@@ -78,6 +100,7 @@ def tunneling(px, py, d, shells=3):
 # the layout in mm (CDB, Dec 8: the panel titles are slide text, set by slides4.tunneling; the color bar has the height
 # of the panels): three square panels of side S, gaps G, then the color bar
 S, G, CBGAP, CBW, CBLAB, M = 40.0, 3.0, 2.0, 2.4, 10.0, 1.8        # M: room above and below for the end ticks
+VMAX, TICKS = 1.0, [0, 0.25, 0.5, 0.75, 1.0]                   # the color scale of |T|/gamma1 (holes: at most 1)
 WIDTH = 3 * S + 2 * G + CBGAP + CBW + CBLAB
 HEIGHT = S + 2 * M
 
@@ -106,7 +129,7 @@ def make():
     fig = plt.figure(figsize=(WIDTH * MM, HEIGHT * MM))
     for j, key in enumerate(("BA", "AB", "AA")):
         ax = fig.add_axes([j * (S + G) / WIDTH, M / HEIGHT, S / WIDTH, S / HEIGHT])
-        im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=1.6,
+        im = ax.imshow((np.abs(rel[key]) / norm).T, origin="lower", extent=ext, cmap="magma", vmin=0, vmax=VMAX,
                        interpolation="bilinear")
         ax.set_xticks([]), ax.set_yticks([])
         if j == 0:
@@ -114,9 +137,9 @@ def make():
             ax.text(X[0] + 7, X[0] + 3.0, "10 nm", color="white", fontsize=5.6, ha="center", va="bottom", fontweight="bold")
     cax = fig.add_axes([(3 * S + 2 * G + CBGAP) / WIDTH, M / HEIGHT, CBW / WIDTH, S / HEIGHT])
     cb = fig.colorbar(im, cax=cax)
-    cb.set_label(r"$|T|\,/\,\gamma_1$", fontsize=5.6)
-    cb.set_ticks([0, 0.4, 0.8, 1.2, 1.6])
-    cb.ax.tick_params(labelsize=5.2, width=0.4, length=1.5)
+    cb.set_ticks(TICKS)                                                 # the numbers and label: on the slide, LaTeX
+    cb.ax.set_yticklabels([])
+    cb.ax.tick_params(width=0.4, length=1.5)
     cb.outline.set_linewidth(0.4)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, transparent=True)                                  # the exact canvas: the slide places the titles

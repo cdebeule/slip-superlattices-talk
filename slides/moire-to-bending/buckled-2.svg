@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>buckled-2</title>
 <g inkscape:groupmode="layer" inkscape:label="map">
-<text x="42.00" y="6.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN, θ = 0</tspan></text>
-<text x="28.67" y="10.10" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">suspended, clamped edges</text>
+<text x="42.00" y="6.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">graphene on hBN, θ = 0</tspan></text>
+<text x="28.43" y="10.10" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">suspended, clamped edges</text>
 <image x="24.000" y="13.000" width="36.000" height="36.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bWIkS44sisEAj6zT
 dzaglWln2qnedDHDAegHAHdEZCaLp7vf6ErvVcdwSBYPKz8cAcBgMMP/4//5/yIidyd3IiIiN1uf
 X/4AAAjoX4IFLMg/AhZiATNYGACDhZkBpvhchEXW94mFebAIIDyEH4f8GnwIPwb/Gvzr4L8O+cdD
@@ -3943,53 +3943,53 @@ BidtbgAAAABJRU5ErkJggg=="/>
 <circle cx="31.608" cy="25.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
 <circle cx="31.608" cy="13.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
 <rect x="24.00" y="13.00" width="36.00" height="36.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<text x="42.00" y="53.20" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve">mid-surface: ~5 Å peak to peak</text>
-<text x="42.00" y="56.80" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">red up, blue down; dots: AA</text>
+<text x="42.00" y="53.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">mid-surface: ~5 Å peak to peak</text>
+<text x="42.00" y="56.80" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">red up, blue down; dots: AA</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="energy">
-<text x="118.00" y="6.40" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">energy gain</tspan></text>
-<text x="99.50" y="10.10" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">against the rigid flat bilayer (meV/cell)</text>
+<text x="118.00" y="6.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">energy gain</tspan></text>
+<text x="99.17" y="10.10" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">against the rigid flat bilayer (meV/cell)</text>
 <rect x="106.00" y="14.10" width="6.12" height="3.00" rx="0" fill="#bdbdbd" stroke="none" stroke-width="0.15"/>
-<text x="104.50" y="16.35" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="end" xml:space="preserve">in-plane only</text>
-<text x="113.32" y="16.35" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">~1</text>
+<text x="104.50" y="16.35" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">in-plane only</text>
+<text x="113.32" y="16.35" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">~1</text>
 <rect x="106.00" y="20.10" width="30.00" height="3.00" rx="0" fill="#b30000" stroke="none" stroke-width="0.15"/>
-<text x="104.50" y="22.35" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="end" xml:space="preserve">with bending</text>
-<text x="137.20" y="22.35" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">~5</text>
+<text x="104.50" y="22.35" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">with bending</text>
+<text x="137.20" y="22.35" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">~5</text>
 <line x1="106.000" y1="12.600" x2="106.000" y2="24.600" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="118.00" y="30.60" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve">bending gains ~5× more</text>
+<text x="118.00" y="30.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">bending gains ~5× more</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="amplitude">
-<line x1="100.000" y1="51.000" x2="140.000" y2="51.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="100.000" y1="36.000" x2="100.000" y2="51.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="100.000" y1="51.000" x2="100.000" y2="51.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="100.00" y="54.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
-<line x1="110.000" y1="51.000" x2="110.000" y2="51.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="110.00" y="54.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">1°</text>
-<line x1="120.000" y1="51.000" x2="120.000" y2="51.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="120.00" y="54.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
-<line x1="130.000" y1="51.000" x2="130.000" y2="51.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="130.00" y="54.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
-<line x1="140.000" y1="51.000" x2="140.000" y2="51.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="140.00" y="54.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">4°</text>
-<line x1="99.200" y1="51.000" x2="100.000" y2="51.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="98.70" y="51.65" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">0</text>
-<line x1="99.200" y1="46.312" x2="100.000" y2="46.312" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="98.70" y="46.96" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">0.5</text>
-<line x1="99.200" y1="41.625" x2="100.000" y2="41.625" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="98.70" y="42.27" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">1</text>
-<line x1="99.200" y1="36.938" x2="100.000" y2="36.938" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="98.70" y="37.59" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="end" xml:space="preserve">1.5</text>
-<text transform="translate(93.60,43.50) rotate(-90)" font-family="Noto Sans" font-size="2.08" text-anchor="middle">rms (Å)</text>
-<text x="120.00" y="57.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">twist angle</text>
-<path d="M100.000 37.544L100.500 37.565L101.000 37.630L101.500 37.736L102.000 37.882L102.500 38.065L103.000 38.282L103.500 38.531L104.000 38.806L104.500 39.104L105.000 39.421L105.500 39.754L106.000 40.098L106.500 40.450L107.000 40.807L107.500 41.165L108.000 41.522L108.500 41.875L109.000 42.224L109.500 42.565L110.000 42.898L110.500 43.222L111.000 43.535L111.500 43.838L112.000 44.130L112.500 44.410L113.000 44.679L113.500 44.936L114.000 45.182L114.500 45.417L115.000 45.641L115.500 45.855L116.000 46.058L116.500 46.251L117.000 46.435L117.500 46.610L118.000 46.776L118.500 46.934L119.000 47.084L119.500 47.226L120.000 47.362L120.500 47.492L121.000 47.615L121.500 47.734L122.000 47.847L122.500 47.956L123.000 48.062L123.500 48.163L124.000 48.261L124.500 48.356L125.000 48.448L125.500 48.538L126.000 48.625L126.500 48.709L127.000 48.792L127.500 48.872L128.000 48.950L128.500 49.026L129.000 49.100L129.500 49.172L130.000 49.243L130.500 49.311L131.000 49.377L131.500 49.442L132.000 49.504L132.500 49.564L133.000 49.623L133.500 49.679L134.000 49.734L134.500 49.786L135.000 49.836L135.500 49.885L136.000 49.931L136.500 49.975L137.000 50.018L137.500 50.058L138.000 50.097L138.500 50.134L139.000 50.169L139.500 50.203L140.000 50.235" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="120.000" y1="36.938" x2="123.500" y2="36.938" stroke="#000000" stroke-width="0.45" stroke-linecap="round"/>
-<text x="124.50" y="37.54" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">graphene on hBN</text>
-<path d="M105.000 42.740L105.500 42.402L106.000 42.140L106.500 41.949L107.000 41.822L107.500 41.752L108.000 41.733L108.500 41.757L109.000 41.818L109.500 41.911L110.000 42.028L110.500 42.166L111.000 42.321L111.500 42.487L112.000 42.663L112.500 42.846L113.000 43.033L113.500 43.222L114.000 43.413L114.500 43.603L115.000 43.793L115.500 43.981L116.000 44.168L116.500 44.351L117.000 44.532L117.500 44.710L118.000 44.885L118.500 45.057L119.000 45.226L119.500 45.392L120.000 45.554L120.500 45.714L121.000 45.871L121.500 46.026L122.000 46.178L122.500 46.328L123.000 46.475L123.500 46.621L124.000 46.765L124.500 46.907L125.000 47.048L125.500 47.188L126.000 47.327L126.500 47.465L127.000 47.603L127.500 47.925L128.000 48.059L128.500 48.193L129.000 48.327L129.500 48.461L130.000 48.595L130.500 48.730L131.000 48.867L131.500 49.004L132.000 49.144L132.500 49.287L133.000 49.433L133.500 49.585L134.000 49.745L134.500 49.918L135.000 50.110L135.500 50.342L136.000 50.691L136.500 51.000L137.000 51.000L137.500 51.000L138.000 51.000L138.500 51.000L139.000 51.000L139.500 51.000L140.000 51.000" fill="none" stroke="#b30000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="120.000" y1="39.562" x2="123.500" y2="39.562" stroke="#b30000" stroke-width="0.45" stroke-linecap="round"/>
-<text x="124.50" y="40.16" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">twisted bilayer graphene</text>
+<line x1="100.000" y1="52.000" x2="140.000" y2="52.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="100.000" y1="37.000" x2="100.000" y2="52.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="100.000" y1="52.000" x2="100.000" y2="52.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="100.00" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
+<line x1="110.000" y1="52.000" x2="110.000" y2="52.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="110.00" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">1°</text>
+<line x1="120.000" y1="52.000" x2="120.000" y2="52.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="120.00" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
+<line x1="130.000" y1="52.000" x2="130.000" y2="52.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="130.00" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
+<line x1="140.000" y1="52.000" x2="140.000" y2="52.800" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="140.00" y="55.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">4°</text>
+<line x1="99.200" y1="52.000" x2="100.000" y2="52.000" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="98.70" y="52.65" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">0</text>
+<line x1="99.200" y1="47.312" x2="100.000" y2="47.312" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="98.70" y="47.96" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">0.5</text>
+<line x1="99.200" y1="42.625" x2="100.000" y2="42.625" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="98.70" y="43.27" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">1</text>
+<line x1="99.200" y1="37.938" x2="100.000" y2="37.938" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="98.70" y="38.59" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">1.5</text>
+<text transform="translate(93.60,44.50) rotate(-90)" font-family="Noto Sans" font-size="2.1166679999999998" text-anchor="middle">rms height (Å)</text>
+<text x="120.00" y="58.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">twist angle</text>
+<path d="M100.000 38.544L100.500 38.565L101.000 38.630L101.500 38.736L102.000 38.882L102.500 39.065L103.000 39.282L103.500 39.531L104.000 39.806L104.500 40.104L105.000 40.421L105.500 40.754L106.000 41.098L106.500 41.450L107.000 41.807L107.500 42.165L108.000 42.522L108.500 42.875L109.000 43.224L109.500 43.565L110.000 43.898L110.500 44.222L111.000 44.535L111.500 44.838L112.000 45.130L112.500 45.410L113.000 45.679L113.500 45.936L114.000 46.182L114.500 46.417L115.000 46.641L115.500 46.855L116.000 47.058L116.500 47.251L117.000 47.435L117.500 47.610L118.000 47.776L118.500 47.934L119.000 48.084L119.500 48.226L120.000 48.362L120.500 48.492L121.000 48.615L121.500 48.734L122.000 48.847L122.500 48.956L123.000 49.062L123.500 49.163L124.000 49.261L124.500 49.356L125.000 49.448L125.500 49.538L126.000 49.625L126.500 49.709L127.000 49.792L127.500 49.872L128.000 49.950L128.500 50.026L129.000 50.100L129.500 50.172L130.000 50.243L130.500 50.311L131.000 50.377L131.500 50.442L132.000 50.504L132.500 50.564L133.000 50.623L133.500 50.679L134.000 50.734L134.500 50.786L135.000 50.836L135.500 50.885L136.000 50.931L136.500 50.975L137.000 51.018L137.500 51.058L138.000 51.097L138.500 51.134L139.000 51.169L139.500 51.203L140.000 51.235" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120.000" y1="37.938" x2="123.500" y2="37.938" stroke="#000000" stroke-width="0.45" stroke-linecap="round"/>
+<text x="124.50" y="38.54" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">graphene on hBN</text>
+<path d="M105.000 43.740L105.500 43.402L106.000 43.140L106.500 42.949L107.000 42.822L107.500 42.752L108.000 42.733L108.500 42.757L109.000 42.818L109.500 42.911L110.000 43.028L110.500 43.166L111.000 43.321L111.500 43.487L112.000 43.663L112.500 43.846L113.000 44.033L113.500 44.222L114.000 44.413L114.500 44.603L115.000 44.793L115.500 44.981L116.000 45.168L116.500 45.351L117.000 45.532L117.500 45.710L118.000 45.885L118.500 46.057L119.000 46.226L119.500 46.392L120.000 46.554L120.500 46.714L121.000 46.871L121.500 47.026L122.000 47.178L122.500 47.328L123.000 47.475L123.500 47.621L124.000 47.765L124.500 47.907L125.000 48.048L125.500 48.188L126.000 48.327L126.500 48.465L127.000 48.603L127.500 48.925L128.000 49.059L128.500 49.193L129.000 49.327L129.500 49.461L130.000 49.595L130.500 49.730L131.000 49.867L131.500 50.004L132.000 50.144L132.500 50.287L133.000 50.433L133.500 50.585L134.000 50.745L134.500 50.918L135.000 51.110L135.500 51.342L136.000 51.691L136.500 52.000L137.000 52.000L137.500 52.000L138.000 52.000L138.500 52.000L139.000 52.000L139.500 52.000L140.000 52.000" fill="none" stroke="#b30000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120.000" y1="40.562" x2="123.500" y2="40.562" stroke="#b30000" stroke-width="0.45" stroke-linecap="round"/>
+<text x="124.50" y="41.16" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">twisted bilayer graphene</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="34.65" y="63.20" width="90.69" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="37.15" y="67.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">mismatch</tspan>: bends at every angle;  <tspan font-weight="bold">twist</tspan>: buckles only below ~3.5°</text>
+<rect x="34.31" y="65.38" width="91.37" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="36.81" y="69.22" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">mismatch</tspan>: bends at every angle;  <tspan font-weight="bold">twist</tspan>: buckles only below ~3.5°</text>
 </g>
 </svg>

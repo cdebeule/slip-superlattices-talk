@@ -2,11 +2,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>free-edges</title>
 <g inkscape:groupmode="layer" inkscape:label="system">
-<text x="80.00" y="5.20" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve">graphene on hBN, θ = 1.2°: the lowest state for each edge condition</text>
+<text x="80.00" y="6.20" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve">graphene on hBN, θ = 1.2°: the lowest state for each edge condition</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="clamped edges">
-<text x="29.33" y="10.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">clamped edges</tspan></text>
-<image x="13.833" y="12.000" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9a3okSY4thgOYR/Zd
+<text x="29.33" y="11.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">clamped edges</tspan></text>
+<image x="13.833" y="13.400" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9a3okSY4thgOYR/Zd
 gtag5WttmqlKuuHoBwB7uHsEWdXV936Sbk50TpDJyiQjDIbXeeD/+j/+T6eczpPspFOcQhGKOCnL
 L4gYYBAAEDGIAWZoplBAoQ32y7SpNlVTPaDN7FA96pOH2kvtaHo0bfFJy7+iqZppa2imzdQ0nsAU
 pqoq8a9ABRA1URUogPrmIIBIfUiX8c2TjA9Jcad3cSdF3N2d3elkPOnO+OTpfnb2zu7uLvNPSVJI
@@ -3760,21 +3760,21 @@ J/SAsTsz8T9+DbcS6anmbVjCetPxpEgm254JrWnlQ/V9G3zn7w1luN90/kvp/A51/E1KP+HG/6Wb
 dr87L5s1d2PBdN4EfnIkiOvdV/9Xa3L+7pUeLdkKVd638Q/lctdBql7v7TL5B+F2WGV8ykbnxXy6
 TUAeloL/YKD4sbh4IxH9KVpxo7Up/+61qPy/H//vx//78f9+/P/tx3+94v+/+8f/B4BCrBx3u5A7
 AAAAAElFTkSuQmCC"/>
-<circle cx="20.384" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.282" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="29.333" cy="37.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="20.384" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.282" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="29.333" cy="27.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="20.384" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.282" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="29.333" cy="17.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="20.384" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.282" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="13.83" y="12.00" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="13.83" y="43.60" width="31.00" height="1.30" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="19.31" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">bending (</text>
-<g id="eq133" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,28.2374,46.2779)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$C_3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<circle cx="20.384" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.282" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="29.333" cy="39.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="20.384" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.282" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="29.333" cy="28.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="20.384" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.282" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="29.333" cy="18.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="20.384" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.282" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="13.83" y="13.40" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="13.83" y="45.00" width="31.00" height="1.30" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="19.13" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">bending (</text>
+<g id="eq477" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,28.2181,47.6405)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$C_3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.8)">
@@ -3792,13 +3792,13 @@ AAAAAElFTkSuQmCC"/>
 </g>
 
 </g>
-<text x="31.64" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">)</text>
-<text x="32.26" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">, ±1.4 Å</text>
-<text x="29.33" y="52.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = 0 (reference)</text>
+<text x="31.68" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">)</text>
+<text x="32.31" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">, ±1.4 Å</text>
+<text x="29.33" y="53.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = 0 (reference)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="free edges, moiré cell">
-<text x="80.00" y="10.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">free edges, moiré cell</tspan></text>
-<image x="64.500" y="12.000" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42tT965YcR441CmID5pRK
+<text x="80.00" y="11.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">free edges, moiré cell</tspan></text>
+<image x="64.500" y="13.400" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42tT965YcR441CmID5pRK
 1TNr3mKeeZ7zdKlKDAcwPwCYwdw9MpMUu79zKF9cySRFRngYHLd9wf/v//P/BRGDhIhBA/jG+G2w
 HCLfZPw+xu/j+IeMfxzHH+PbH9+Ofx7jn/84/uv38Y/fjz9+P/7rj/Fff/Af/+Tf/wt//L/4j/+i
 3/+Lfv+Dvv3h4zc/fqdv/7Tx23en12l/qf/ntO/q8cW/X/rnS//10j9f+u+X/fld//yu//rr/PP7
@@ -7085,26 +7085,26 @@ hF7g4abtD58sL251eYaiqaMSqvFU9yBiW2UNq/FUN8TQFLpcFU09UuZ8cMShI5wmgF61279IL5rO
 0ObRAEmfbEaAAwfrQJ8KusFOIzggvapxXf4g04T2nwMSgIadEFhIWf7c6vCthvEKzAK4lJLbj/R/
 /5ddF961yP9/+oX/o/+TDm5D3Nbu8+7b92BwWGDfhtvYTxe1HPbgb4Cg/XF7hNHhuz/HOGYNjVJe
 ZT9Gu7l8x7+pVP+vrL//wRL8fxSK+d3oKupuAAAAAElFTkSuQmCC"/>
-<circle cx="71.051" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="88.949" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="80.000" cy="37.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.051" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="88.949" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="80.000" cy="27.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.051" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="88.949" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="80.000" cy="17.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.051" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="88.949" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="64.50" y="12.00" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="64.50" y="43.60" width="31.00" height="1.30" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
-<text x="72.52" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">nematic</text>
-<text x="80.38" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">, ±2.6 Å</text>
-<text x="80.00" y="52.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = −0.80 meV/cell</text>
+<circle cx="71.051" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="88.949" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="80.000" cy="39.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.051" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="88.949" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="80.000" cy="28.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.051" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="88.949" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="80.000" cy="18.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.051" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="88.949" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="64.50" y="13.40" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="64.50" y="45.00" width="31.00" height="1.30" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
+<text x="72.39" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">nematic</text>
+<text x="80.39" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">, ±2.6 Å</text>
+<text x="80.00" y="53.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = −0.80 meV/cell</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="free edges, 2×1 cell">
-<text x="130.67" y="10.00" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">free edges, 2×1 cell</tspan></text>
-<image x="115.167" y="12.000" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9WYIbS3ItaMcc1Nv/
+<text x="130.67" y="11.40" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">free edges, 2×1 cell</tspan></text>
+<image x="115.167" y="13.400" width="31.000" height="31.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9WYIbS3ItaMcc1Nv/
 Ono3vYdeRItwO/1hg5t7BIbkZZWkfu+KYpFJJDITiHAbzoT/6//+fxTyS/XXwC/VX4r/GPofAw+F
 KgZEFQN4AA+VAQyVoRiQAQwIxGAT9lvsKTZhU+yJ6X9+CifMhBM0MeP8zedT5pPzKTbFTMxoU+Yk
 TczigyRpQgoo0zinmIlwfdz/I/OXfwoFJhR/hv4w+nMa42GkUcTizzwfzPW7UOLbMU6j0Uj4Z5lx
@@ -10379,30 +10379,31 @@ YCOKRz7MP85LuUi18XGVRVcvwIjwJKQsEVNRSr4bWZJazsy2uYqeRjdjM3Row9528mdk47TG25UH
 3ibz3e504naYf9orLJCGztJJqXe6hG8eb5MwAxs+RRzsAaYnyljrY1+jT/AgtzQoVWGd72dgJ7Hv
 3DlFGKnqOQI+M0ixXGHYiVM1X08ko6rwEYANEZP/fiLpf+a//y+2xCWVc8mVuwAAAABJRU5ErkJg
 gg=="/>
-<circle cx="121.718" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="139.616" cy="43.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="130.667" cy="37.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="121.718" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="139.616" cy="32.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="130.667" cy="27.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="121.718" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="139.616" cy="22.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="130.667" cy="17.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="121.718" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="139.616" cy="12.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="115.17" y="12.00" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="115.17" y="43.60" width="31.00" height="1.30" rx="0" fill="#bcdcae" stroke="none" stroke-width="0.15"/>
-<text x="111.52" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">smectic: stripes, period doubled</text>
-<text x="142.72" y="48.40" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">, ±6.0 Å</text>
-<text x="130.67" y="52.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = −0.92 meV/cell</text>
+<circle cx="121.718" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="139.616" cy="44.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="130.667" cy="39.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="121.718" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="139.616" cy="34.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="130.667" cy="28.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="121.718" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="139.616" cy="23.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="130.667" cy="18.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="121.718" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="139.616" cy="13.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="115.17" y="13.40" width="31.00" height="31.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="115.17" y="45.00" width="31.00" height="1.30" rx="0" fill="#bcdcae" stroke="none" stroke-width="0.15"/>
+<text x="111.18" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">smectic: stripes, period doubled</text>
+<text x="142.93" y="49.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">, ±6.0 Å</text>
+<text x="130.67" y="53.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">ΔE = −0.92 meV/cell</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="32.72" y="56.20" width="94.56" height="5.60" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="35.22" y="60.01" font-family="Noto Sans" font-size="2.8" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">free edges</tspan>: the lowest state depends on the cell, so it is not physical</text>
+<rect x="32.37" y="58.18" width="95.27" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="34.87" y="62.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">free edges</tspan>: the lowest state depends on the cell, so it is not physical</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="notes">
-<text x="30.44" y="66.20" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">free edges: rms 1.6, 2.4, 3.4, 2.5, 8.1 Å in the 1×1, √3×√3, 2×1, 2×2, 3×1 cells; the lowest, 2×2, keeps </text>
-<g id="eq135" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,126.1595,64.0779)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$C_3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="25.06" y="67.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">•  </text>
+<text x="26.96" y="67.60" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">free edges: rms height 1.6, 2.4, 3.4, 2.5, 8.1 Å in the 1×1, √3×√3, 2×1, 2×2, 3×1 cells, the lowest (2×2) keeps </text>
+<g id="eq481" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,131.4754,65.4405)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$C_3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.8)">
@@ -10420,6 +10421,7 @@ gg=="/>
 </g>
 
 </g>
-<text x="80.00" y="70.20" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="middle" xml:space="preserve">clamped: 0.7 Å in every cell, since an anisotropic average slope costs stretching energy</text>
+<text x="25.06" y="71.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">•  </text>
+<text x="26.96" y="71.20" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">clamped: 0.7 Å in every cell, since an anisotropic average slope costs stretching</text>
 </g>
 </svg>

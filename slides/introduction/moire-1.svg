@@ -84,9 +84,9 @@ M29.31 0.90L28.34 0.95M29.31 0.90L29.83 1.71M29.31 0.90L29.75 0.04M27.81 0.14L26
 <text x="29.92" y="15.92" font-family="Noto Sans" font-size="3.0" fill="#c0143c" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="0.6" stroke-linejoin="round" style="paint-order:stroke markers fill"><tspan font-weight="bold" font-style="italic">L</tspan></text>
 
 </g>
-<text x="30.00" y="43.24" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
-<text x="18.44" y="46.94" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
-<g id="eq4" transform="matrix(0.24024166666666666,0,0,0.24024166666666666,39.7608,44.7922)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.681" textext:alignment="middle left" textext:jacobian_sqrt="0.24024166666666666">
+<text x="30.00" y="43.24" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twist</tspan></text>
+<text x="18.24" y="46.94" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">identical layers, angle </text>
+<g id="eq4" transform="matrix(0.24447499999999997,0,0,0.24447499999999997,39.9329,44.7543)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.693" textext:alignment="middle left" textext:jacobian_sqrt="0.24447499999999997">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -96,6 +96,6 @@ M29.31 0.90L28.34 0.95M29.31 0.90L29.83 1.71M29.31 0.90L29.75 0.04M27.81 0.14L26
 </g>
 
 </g>
-<text x="17.38" y="50.24" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">e.g. twisted bilayer graphene</text>
+<text x="17.97" y="50.24" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">e.g. twisted bilayer graphene</text>
 </g>
 </svg>

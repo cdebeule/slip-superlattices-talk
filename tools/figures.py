@@ -383,11 +383,12 @@ def stacking_energy(w=58.0, h=36.0):
 
 
 # ------------------------------------------------------------------ the stacking along the normal (CDB's schematic)
-def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=True):
+def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=True, plain=False):
     """after tilt_shift_schematic.py: two layers a distance d apart along the normal of the mid-surface
     h = A cos(2 pi x) (one period = 1, scaled to W_ mm); bars join the atoms that face each other along the
     normal. kind 'flat': A = 0. For the highlighted pair (at the steepest slope), the dotted vertical and the
-    red arrow form a right triangle with the pair as hypotenuse: the arrow is the offset h0 sin(theta)."""
+    red arrow form a right triangle with the pair as hypotenuse: the arrow is the offset h0 sin(theta). plain: an icon,
+    with the offset (red) and no labels, angles or slope mark (written as tilt_<kind>_plain)."""
     if kind == "flat":
         A = 0.0
     k = W_                                                   # mm per unit
@@ -417,11 +418,17 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
     for xi in np.linspace(0, 1, npair):
         T, B = pair(xi)
         body += circle(Xs(T[0]), Ys(T[1]), 0.62, C["top"]) + circle(Xs(B[0]), Ys(B[1]), 0.62, C["bottom"])
-    LS = 3.4                                                   # CDB, Dec 8: larger symbols (the slide shows the
-    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), 3.6, "e")[0]           # figure at ~0.7 of its size)
-    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), 3.6, "e")[0]
+    LS, HA = 4.0, 0.9                                          # CDB, Dec 8: larger symbols, on white halos
     if kind != "flat":                                         # the mid-surface hbar, dashed
         body += polyline(list(zip(Xs(x), Ys(hh))), color="#000000", sw=0.28, dash="1.0,0.8")
+    if plain:
+        T, B = pair(XK)
+        body += line(Xs(T[0]), Ys(T[1]), Xs(T[0]), Ys(B[1]), sw=0.3, dash="0.5,0.6")
+        body += arrow(Xs(T[0]), Ys(B[1]), Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.5, head=1.6, both=True)
+        return write(f"tilt_{kind}_plain", body, pad_l + k + 2.0, 2 * pad_t + 0.6)
+    body += eq(r"2", Xs(0) - 1.6, Ys(A + d / 2), LS, "e")[0]
+    body += eq(r"1", Xs(0) - 1.6, Ys(A - d / 2), LS, "e")[0]
+    if kind != "flat":
         body += eq(r"\bar h", Xs(1.0) + 1.0, Ys(A), LS, "w")[0]
     if kind == "flat":
         T, B = pair(0.375)
@@ -435,30 +442,30 @@ def tilt(kind="bent", W_=54.0, A=0.13, d=0.28, XK=0.75, npair=9, label_delta=Tru
         body += arrow(*corner, Xs(B[0]), Ys(B[1]), color=C["slip"], sw=0.4, head=1.2, both=True)
         # the tilt angle between the vertical and the pair, at the top atom
         ang_v, ang_p = math.atan2(1, 0), math.atan2(Ys(B[1]) - Ys(T[1]), Xs(B[0]) - Xs(T[0]))
-        rr = 4.0
+        rr = 4.4
         arc = [(Xs(T[0]) + rr * math.cos(t), Ys(T[1]) + rr * math.sin(t)) for t in np.linspace(ang_v, ang_p, 20)]
         body += polyline(arc, sw=0.22)
         tm = (ang_v + ang_p) / 2
-        body += eq(r"\theta", Xs(T[0]) + (rr + 1.6) * math.cos(tm), Ys(T[1]) + (rr + 1.6) * math.sin(tm), LS)[0]
+        body += eq(r"\theta", Xs(T[0]) + (rr + 1.9) * math.cos(tm), Ys(T[1]) + (rr + 1.9) * math.sin(tm), LS,
+                   halo=HA)[0]
         ux, uy = Xs(T[0]) - Xs(B[0]), Ys(T[1]) - Ys(B[1])
         L_ = math.hypot(ux, uy)
         px_, py_ = -uy / L_, ux / L_                     # perpendicular to the pair, pointing up and to the right
-        # h0 along the upper part of the pair, so that the slope angle below has room
-        hx = Xs(B[0]) + 0.72 * ux + 1.6 * px_
-        hy = Ys(B[1]) + 0.72 * uy + 1.6 * py_
-        lab, lw, lh, _ = eq(r"h_0", hx, hy, LS, "w")
-        body += rect(hx - 0.3, hy - lh / 2 - 0.3, lw + 0.6, lh + 0.6, stroke="none", fill="#ffffff") + lab
+        # h0 beside the upper half of the pair, clear of the slope mark below it
+        hx, hy = Xs(B[0]) + 0.75 * ux + 2.9 * px_, Ys(B[1]) + 0.75 * uy + 2.9 * py_
+        body += eq(r"h_0", hx, hy, LS, "c", halo=HA)[0]
         # the slope of the mid-surface: the same angle theta between the horizontal and hbar, at the pair's center
         P = (Xs(XK), Ys(A * math.cos(2 * math.pi * XK)))
         phi = math.atan(-2 * math.pi * A * math.sin(2 * math.pi * XK))
-        body += line(P[0], P[1], P[0] + 8.0, P[1], sw=0.25, dash="0.6,0.5")
+        body += line(P[0], P[1], P[0] + 8.5, P[1], sw=0.25, dash="0.6,0.5")
         r2 = 5.0
         body += polyline([(P[0] + r2 * math.cos(t), P[1] - r2 * math.sin(t)) for t in np.linspace(0.0, phi, 20)], sw=0.22)
-        body += eq(r"\theta", P[0] + (r2 + 1.6) * math.cos(phi / 2), P[1] - (r2 + 1.6) * math.sin(phi / 2), LS)[0]
-        if label_delta:
-            body += eq(r"h_0\sin\theta", (corner[0] + Xs(B[0])) / 2, corner[1] + 3.2, LS, "c",
-                       color=C["slip"])[0]
-    hmax = 2 * pad_t + (4.2 if kind == "bent" else 0.0)
+        body += eq(r"\theta", P[0] + (r2 + 2.0) * math.cos(phi / 2), P[1] - (r2 + 2.0) * math.sin(phi / 2), LS,
+                   halo=HA)[0]
+        if label_delta:                                        # the offset, red, in the open space under the
+            body += eq(r"h_0\sin\theta", Xs(B[0]) - 1.3, Ys(B[1]) + 3.7, LS, "w", color=C["slip"],  # rising layer
+                       halo=HA)[0]
+    hmax = 2 * pad_t + (0.6 if kind == "bent" else 0.0)
     return write(f"tilt_{kind}", body, pad_l + k + (6.0 if kind != "flat" else 2.0), hmax)
 
 
@@ -490,6 +497,7 @@ def make_all():
     stacking_energy()
     tilt("flat")
     tilt("bent")
+    tilt("bent", plain=True)
     src = (ROOT / "tools" / "slip_mechanism_figure.tex").read_text()
     tikz_figure("slip_mechanism", src)
     tikz_figure("slip_teaser", src, drop_bottom=True)

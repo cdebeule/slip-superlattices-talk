@@ -4,7 +4,7 @@ Part 1 (title, acknowledgments, outline and dividers, introduction) and shared h
 Grid: content between x = 8 and 152 mm; boxes 0.15 mm; key messages at 3.0 mm in boxes of one height."""
 import pathlib
 
-from svgkit import (BOX, C, KEYBOX, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
+from svgkit import (CORNER, BOX, C, KEYBOX, MARGIN, SZ, W, arrow, boxwidth, circle, columns, document, embed, eq, eqbox, highlight, keybox, layer, line,
                     mixed, own, placeholder, rect, text, textwidth)
 from svgkit import cite as _cite
 
@@ -155,7 +155,7 @@ def acknowledgments():
     figures/logos/tsmc.png from CDB's tsmc.svg), the reference in the bottom-right corner"""
     from PIL import Image
     from svgkit import image
-    ph, top = 30.0, 5.0
+    ph, top = 30.0, 7.0                                       # CDB, Dec 8: the top part a little lower
     people = ((52.0, "covaci.png", "Lucian Covaci", ["University of Antwerp, Belgium",
                                                      "theory: atomistic modeling, molecular dynamics"]),
               (108.0, "chen.png", "Tse-Ming Chen", ["NCKU and QFort, Taiwan",
@@ -174,13 +174,13 @@ def acknowledgments():
     qw = 152.0 - (edges[1][1] + 4.0)                          # QFort, right of Tse-Ming, as large as the margin allows
     qh = qw * 302 / 839
     g += image(edges[1][1] + 4.0, top + ph / 2 - qh / 2, qw, qh, FG / "logos" / "qfort.png")
-    sh, th, yc = 12.0, 9.0, 65.4                              # the funding, bottom left: NCKU seal, text, TSMC logo
-    runs = [("Funding", "b"), (": NCKU start-up grant (TSMC endowment)", "")]
-    tw = textwidth(runs, SZ["label"])
+    sh, yc = 15.0, 64.4                                       # the funding, bottom left: NCKU seal and TSMC logo of one
+    runs = [("Funding", "b"), (": NCKU start-up grant (TSMC endowment)", "")]   # height (CDB: equal and larger)
+    tw = textwidth(runs, SZ["body"])
     g += image(8.0, yc - sh / 2, sh, sh * 958 / 960, FG / "logos" / "ncku.png")
-    g += text(8.0 + sh + 3.0, yc + 0.7, runs, SZ["label"])
-    g += image(8.0 + sh + 3.0 + tw + 3.0, yc - th / 2, th * 1000 / 789, th, FG / "logos" / "tsmc.png")
-    g += own(152.0, 71.6, ", L. Covaci, and T.-M. Chen, in preparation", anchor="end")
+    g += text(8.0 + sh + 3.0, yc + 0.85, runs, SZ["body"])
+    g += image(8.0 + sh + 3.0 + tw + 3.0, yc - sh / 2, sh * 1000 / 789, sh, FG / "logos" / "tsmc.png")
+    g += own(CORNER["x"], CORNER["bottom"], ", L. Covaci, and T.-M. Chen, in preparation", anchor="end")
     save("acknowledgments", g)
 
 
@@ -237,17 +237,17 @@ def patterns():
     smaller, photos larger and the captions on one baseline right under them. The photos are in figures/intro."""
     from PIL import Image
     cx, _ = columns(3)                                     # 30, 80, 130
-    yc = 21.6                                              # the centers of the grids
-    g = text(80, 6.8, [("a ", ""), ("moiré", "b"), (" is a visual interference pattern", "")], SZ["body"], anchor="middle")
+    yc = 24.6                                              # the centers of the grids (CDB, Dec 8: all lower)
+    g = text(80, 6.6, [("a ", ""), ("moiré", "b"), (" is a visual interference pattern", "")], SZ["body"], anchor="middle")
     g += grid(cx[0], yc) + grid(cx[1], yc, angle=10.0)
     g += grid(cx[2], yc, n=24) + grid(cx[2], yc, n=24, angle=10.0)
     xp, xe = (cx[0] + cx[1]) / 2, (cx[1] + cx[2]) / 2      # + and =
     g += line(xp - 3.5, yc, xp + 3.5, yc, sw=0.4) + line(xp, yc - 3.5, xp, yc + 3.5, sw=0.4)
     g += line(xe - 3.5, yc - 1.2, xe + 3.5, yc - 1.2, sw=0.4) + line(xe - 3.5, yc + 1.2, xe + 3.5, yc + 1.2, sw=0.4)
     for x, lab in zip(cx, ("pattern 1", "pattern 2", "moiré")):
-        g += text(x, 38.6, lab, SZ["label"], anchor="middle")
-    ph, top, gap = 20.0, 43.2, 3.0                         # the photos
-    yw, yl = top + ph + 2.4, top + ph + 6.2                # the credits; the captions, on one baseline
+        g += text(x, 42.2, lab, SZ["label"], anchor="middle")
+    ph, top, gap = 16.0, 47.4, 3.0                         # the photos, all 4:3 (cropped), smaller and lower
+    yw, yl = top + ph + 2.3, top + ph + 6.4                # the credits; the captions, on one baseline
     names = ("chair", "screen", "parrot")
     ws = []
     for nm in names:
@@ -350,8 +350,8 @@ def flatbands(n):
     two central bands against the twist (figures/tbg_flat_bands.svg, w = 110 meV, v_F = 1e6 m/s; BMContinuum.jl)"""
     g = layer("bands", fig("tbg_flat_bands", 80, 3.0, 144)
               + cite(80, 58.4, "R. Bistritzer and A. H. MacDonald", "PNAS", "108", "12233 (2011)", "middle"))
-    g += layer("references", cite(152.0, 3.6, "E. Suárez Morell et al.", "PRB", "82", "121407 (2010)", "end")   # CDB, Dec 8
-               + cite(152.0, 6.0, "E. J. Mele", "PRB", "81", "161405 (2010)", "end"))
+    g += layer("references", cite(CORNER["x"], CORNER["top"], "E. Suárez Morell et al.", "PRB", "82", "121407 (2010)", "end")
+               + cite(CORNER["x"], CORNER["top"] + CORNER["dy"], "E. J. Mele", "PRB", "81", "161405 (2010)", "end"))
     if n >= 2:
         g += layer("message", keybox(80, 65.6, [("flat bands", "b"), (": kinetic energy is quenched, Coulomb interaction "
                                                                   "dominates", "")])[0])
@@ -393,60 +393,57 @@ def jpeg(x, y, w, h, path):
 
 def phases(n):
     """CDB, Dec 8: the spacing of the first mock (boxes of one width, panels of one height and aligned). The top box
-    names the moiré bands as a platform ("flat bands" is the key of the previous frame); the reviews, stacked in the
-    bottom-right corner (CDB: just "reviews:"): Andrei et al., Nat. Rev. Mater. 6, 201 (2021); Mak and Shan,
-    Nat. Nanotechnol. 17, 686 (2022) and Natl. Sci. Rev. 13, nwag069 (2026)."""
+    names the moiré bands as a platform ("flat bands" is the key of the previous frame); the reviews in one long line in
+    the bottom-right corner (CDB: just "reviews:"): Andrei et al., Nat. Rev. Mater. 6, 201 (2021); Mak and Shan,
+    Nat. Nanotechnol. 17, 686 (2022) and Natl. Sci. Rev. 13, nwag069 (2026); the bottom box low."""
     from PIL import Image
     top = [("moiré bands", "b"), (": platform for correlations, topology, quantum geometry", "")]
     bot = [("the local stacking sets the moiré bands → ", ""), ("the structure matters", "b")]
     bw = max(boxwidth(top), boxwidth(bot))
     g = layer("message", keybox(80, 6.6, top, width=bw)[0])
     cx, cw = columns(3)
-    ptop, ph = 20.4, 24.0
+    ptop, ph = 21.0, 28.0                                    # CDB, Dec 8: larger panels, the box lower
     for i, (head, sub, png, refs) in enumerate(COLS[:n]):
         x = cx[i]
         w0, h0 = Image.open(FG / "papers" / png).size
         w, h = min(cw, ph * w0 / h0), min(ph, cw * h0 / w0)
-        c = (text(x, 14.4, [(head, "b")], SZ["body"], anchor="middle")
-             + text(x, 17.8, sub, SZ["small"], anchor="middle")
+        c = (text(x, 14.6, [(head, "b")], SZ["body"], anchor="middle")
+             + text(x, 18.2, sub, SZ["small"], anchor="middle")
              + paper(png, x, ptop + (ph - h) / 2, height=h)[0])
         for j, (au, jo, vo, rest) in enumerate(refs):
             c += cite(x, ptop + ph + 3.4 + 2.6 * j, au, jo, vo, rest, anchor="middle")
         g += layer(head, c)
     if n == 3:
-        g += layer("structure matters", keybox(80, 61.0, bot, width=bw)[0])
-        reviews = [[("E. Y. Andrei et al., Nat. Rev. Mater. ", ""), ("6", "b"), (", 201 (2021)", "")],
-                   [("K. F. Mak and J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022)", "")],
-                   [("K. F. Mak and J. Shan, Natl. Sci. Rev. ", ""), ("13", "b"), (", nwag069 (2026)", "")]]
-        w0 = textwidth(reviews[0], SZ["cite"])
-        g += layer("reviews", text(152.0 - w0 - 0.8, 67.2, "reviews:", SZ["cite"], anchor="end")
-                   + "".join(text(152.0, 67.2 + 2.4 * j, r, SZ["cite"], anchor="end", color=C["cite"])
-                             for j, r in enumerate(reviews)))
+        g += layer("structure matters", keybox(80, 68.4, bot, width=bw)[0])
+        reviews = [("reviews: ", ""), ("E. Y. Andrei et al., Nat. Rev. Mater. ", ""), ("6", "b"), (", 201 (2021); ", ""),
+                   ("K. F. Mak and J. Shan, Nat. Nanotechnol. ", ""), ("17", "b"), (", 686 (2022); Natl. Sci. Rev. ", ""),
+                   ("13", "b"), (", nwag069 (2026)", "")]
+        w0 = textwidth(reviews[:1], SZ["cite"])
+        wr = textwidth(reviews[1:], SZ["cite"])
+        g += layer("reviews", text(CORNER["x"] - wr, CORNER["bottom"], reviews[:1], SZ["cite"], anchor="end")
+                   + text(CORNER["x"], CORNER["bottom"], reviews[1:], SZ["cite"], anchor="end", color=C["cite"]))
     save(f"phases-{n}", g)
 
 
 # ------------------------------------------------------------------ frame 3: lattice relaxation
 def relax(n):
     """CDB, Dec 8 (after the first mock's spacing): rigid and relaxed side by side, the stacking energy larger on the
-    right, with Alden et al. as its reference (CDB's choice; the curve is the fit of Zhou et al. 2015, AA 17.6 and SP
-    3.06 meV/cell, Alden's Fig. 1B line cut is Popov et al.'s, SP 2.1 meV/atom). The relaxed map (MoireRelax, 0.5 deg)
-    marks the local rotation: ~3.6 theta at AA (twists more), ~0.24 theta in the AB and BA domains (untwist); under it
-    CDB's analytical theory (PRL 133, 266201 (2024) and PRB 113, L241402 (2026), the marginal-twist Letter,
-    arXiv:2503.19162). Below (CDB, Dec 8): the message as bullets on the left, Yoo et al.'s dark field larger on the
-    right; no Alden panel and no box."""
-    top, ms = 4.6, 29.0                                      # headings; map width
-    xr, xd, xe = 27.0, 68.0, 122.0                           # rigid, relaxed, stacking energy
-    ym = top + 2.2
+    right (no reference: the curve is well known). The relaxed map (MoireRelax, 0.5 deg) marks the local rotation:
+    ~3.6 theta at AA (twists more), ~0.24 theta in the AB and BA domains (untwist); under it CDB's analytical theory
+    (PRL 133, 266201 (2024) and PRB 113, L241402 (2026), the marginal-twist Letter, arXiv:2503.19162). Below: the
+    message as larger bullets on the left, with Alden et al.'s PNAS (the AB/BA domains of bilayer graphene) under them,
+    and Yoo et al.'s dark field on the right; everything spread over the page."""
+    top, ms = 5.6, 31.0                                      # headings; map width
+    xr, xd, xe = 26.0, 67.0, 122.0                           # rigid, relaxed, stacking energy
+    ym = top + 2.6
     _, mh = figsize("twist_moire_stackings", ms)
-    ye = ym + mh + 4.4                                       # the equations
+    ye = ym + mh + 4.6                                       # the equations
     g = layer("rigid moiré", text(xr, top, [("rigid", "b")], SZ["body"], anchor="middle")
               + fig("twist_moire_stackings", xr, ym, ms)
               + mixed(xr, ye, [("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r")], SZ["body"], "middle")[0])
-    _, eh = figsize("stacking_energy", 52)
     g += layer("stacking energy", text(xe, top, [("stacking energy", "b"), (" (bilayer graphene)", "")], SZ["body"],
                                        anchor="middle")
-               + fig("stacking_energy", xe, top + 2.6, 52)
-               + cite(xe, top + 2.6 + eh + 2.6, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)", "middle"))
+               + fig("stacking_energy", xe, top + 3.0, 52))
     if n >= 2:
         lead = [("analytical theory: ", "")]
         ref1 = [("M. M. Al Ezzi, ", ""), ("CDB", "b"), (" et al., PRL ", ""), ("133", "b"), (", 266201 (2024)", "")]
@@ -456,22 +453,23 @@ def relax(n):
                    + fig("twist_moire_relaxed", xd, ym, ms)
                    + mixed(xd, ye, [("$", r"\bm\phi(\bm r)=\bm\phi_0(\bm r)+\bm u_2(\bm r)-\bm u_1(\bm r)")],
                            SZ["body"], "middle")[0]
-                   + text(xd, ye + 3.8, "AB and BA untwist, AA twists more", SZ["label"], anchor="middle",
+                   + text(xd, ye + 4.0, "AB and BA untwist, AA twists more", SZ["label"], anchor="middle",
                           color=C["slip"])
-                   + text(x1, ye + 6.9, lead, SZ["cite"]) + text(x1 + wl, ye + 6.9, ref1, SZ["cite"], color=C["cite"])
-                   + text(xd, ye + 9.3, [("CDB", "b"), (" et al., PRB ", ""), ("113", "b"), (", L241402 (2026)", "")], SZ["cite"],
+                   + text(x1, ye + 7.3, lead, SZ["cite"]) + text(x1 + wl, ye + 7.3, ref1, SZ["cite"], color=C["cite"])
+                   + text(xd, ye + 9.7, [("CDB", "b"), (" et al., PRB ", ""), ("113", "b"), (", L241402 (2026)", "")], SZ["cite"],
                           anchor="middle", color=C["cite"]))
     if n >= 3:
-        yt, yh, xy = ye + 12.6, 15.0, 115.0                  # Yoo et al.: top, height, center
+        yt, yh, xy = ye + 12.0, 15.0, 120.0                  # Yoo et al.: top, height, center
         yoo, wy, hy = paper("yoo2019_df.jpg", xy, yt, height=yh)
-        c = (yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, yt + hy + 2.4, lab, SZ["small"], anchor="middle")
+        c = (yoo + "".join(text(xy - wy / 2 + wy * (k + 0.5) / 4, yt + hy + 2.6, lab, SZ["small"], anchor="middle")
                            for k, lab in enumerate(["0.1°", "0.4°", "0.8°", "1.2°"]))
-             + cite(xy, yt + hy + 5.2, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
-        rows = [["•  ", ("relaxation", "b"), ": AB/BA domains, separated by domain walls"],
-                ["•  domain walls are partial dislocations, ", ("$", r"\sim6"), " nm wide"],
-                ["•  strong below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
-        yc = yt + hy / 2                                     # the bullets, centered on the dark field
-        c += "".join(mixed(10.0, yc - 4.6 + 4.6 * j + 0.8, r, SZ["body"])[0] for j, r in enumerate(rows))
+             + cite(xy, yt + hy + 5.4, "H. Yoo et al.", "Nat. Mater.", "18", "448 (2019)", "middle"))
+        rows = [["•  ", ("relaxation", "b"), ": AB/BA domains and walls"],
+                ["•  walls: partial dislocations, ", ("$", r"\sim6"), " nm wide"],
+                ["•  below ", ("$", r"\theta\sim1^\circ"), ": triangular domains"]]
+        yc = yt + hy / 2 - 1.2                               # the bullets (key size), centered on the dark field
+        c += "".join(mixed(9.0, yc - 5.4 + 5.4 * j + 1.0, r, SZ["key"])[0] for j, r in enumerate(rows))
+        c += cite(9.0 + 3.6, yc + 5.4 + 5.0, "J. S. Alden et al.", "PNAS", "110", "11256 (2013)")
         g += layer("experiment and message", c)
     save(f"relax-{n}", g)
 
@@ -485,7 +483,7 @@ def relaxbands(n):
     references lower. Jung et al. (2015), aligned graphene on hBN: the gap at the Dirac point is ~1 meV rigid, ~7 meV
     relaxed, ~20 meV with exchange (Fig. 1b)."""
     cx, cw = columns(2, gutter=8)
-    top, ph_h = 14.0, 42.0
+    top, ph_h = 16.0, 42.0                                   # CDB, Dec 8: the figures and the box lower
     nk, wn, hn = paper("namkoshino2020_bands.png", cx[0], top, height=ph_h)
     k = ph_h / 780.0                                          # mm per pixel of the panel image
     xa = cx[0] + wn / 2 + 2.0                                 # the gap arrows, right of the panel
@@ -496,7 +494,7 @@ def relaxbands(n):
         gaps += text(xa + 1.4, (y0 + y1) / 2 + 0.7, lab, SZ["small"])
     g = layer("twisted bilayer graphene",
               text(cx[0], 5.6, [("twisted bilayer graphene", "b")], SZ["body"], anchor="middle")
-              + text(cx[0], 9.6, "relaxation isolates the flat bands", SZ["label"], anchor="middle")
+              + text(cx[0], 10.2, "relaxation isolates flat bands from dispersive bands", SZ["label"], anchor="middle")
               + nk + text(cx[0] + wn / 2 + 1.2, top + 6.0, "relaxed", SZ["small"])
               + text(cx[0] + wn / 2 + 1.2, top + 9.0, "rigid", SZ["small"], color="#d40000")
               + layer("gaps", gaps)
@@ -505,10 +503,10 @@ def relaxbands(n):
         jg, wj, hj = paper("jung2015_gap.png", cx[1], top, height=ph_h)
         g += layer("graphene on hBN",
                    text(cx[1], 5.6, [("graphene on hBN", "b")], SZ["body"], anchor="middle")
-                   + text(cx[1], 9.6, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
+                   + text(cx[1], 10.2, "relaxation opens the gap at the Dirac point", SZ["label"], anchor="middle")
                    + jg
                    + cite(cx[1], top + ph_h + 4.2, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
-        g += layer("message", keybox(80, 67.4, [("structural relaxation", "b"), (" reshapes the moiré bands", "")])[0])
+        g += layer("message", keybox(80, 69.6, [("structural relaxation", "b"), (" reshapes the moiré bands", "")])[0])
     save(f"relaxbands-{n}", g)
 
 

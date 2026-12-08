@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:textext="http://www.iki.fi/pav/software/textext/" width="160mm" height="76.4mm" viewBox="0 0 160 76.4">
 <title>suspended-ghbn-moire</title>
-<text x="35.50" y="7.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
-<text x="48.70" y="7.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">1.2°</text>
-<text x="61.90" y="7.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
-<text x="75.10" y="7.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
-<text x="120.40" y="7.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">lowest state against the twist angle</text>
+<text x="35.50" y="6.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
+<text x="48.70" y="6.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">1.2°</text>
+<text x="61.90" y="6.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
+<text x="75.10" y="6.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
+<text x="120.40" y="6.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">lowest state against the twist angle</text>
 <g inkscape:groupmode="layer" inkscape:label="free contraction">
-<text x="28.00" y="15.20" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="end" xml:space="preserve">free contraction</text>
-<image x="30.000" y="9.000" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXZjSY4tCmLD7FBe
+<text x="28.00" y="14.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">free contraction</text>
+<image x="30.000" y="7.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXZjSY4tCmLD7FBe
 Va/H0tPrifXMbma4eAxA/wBgBjs8lOSRWXXvW/1icXlIcrm7SBoMX/sD/+//z/+X8j8zM6P66fwY
 QP14fQYC4L/Gf0wgIhBzfIFAYHA8GAwwGqM3HMy9oTf0xp1xNByNj86P5l/nR+NH50fnj86Phs58
 MI7Gj8ZHw6PxR+OPjkeL3+1MB6MDnXE07kyNtNmAPHF+YjwhTzp/4/yLPv/S3/+03//Qv/5hf/1D
@@ -3842,21 +3842,21 @@ S9LqKGNb7HiTf+A7s6+/+8Ozd/q2jGBenhbYJXtCLsYv7xKXIGA3GtjEUoiMkJ4zPEnGaSLgYzEO
 Z6W5wcBL0ISrms7t1d/adqC6oLsE27OkwLb4ZbvNE24esbUm3pIwuNU5pfPx72paof/9+G8lj/bu
 /r+Sxf0rmSkeinHffNi7hr399u/if9/9//34/zFg8YtAoG9HMd9cBL7/nf/xj/8LwQTMO2iauSQA
 AAAASUVORK5CYII="/>
-<circle cx="38.675" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="18.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="14.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="10.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="30.00" y="9.00" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="30.00" y="20.50" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="35.50" y="23.70" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±4.3 Å</text>
-<image x="43.200" y="9.000" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42tT965YcR441CmID5pRK
+<circle cx="38.675" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="16.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="13.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="9.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="30.00" y="7.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="30.00" y="19.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="35.50" y="22.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±4.3 Å</text>
+<image x="43.200" y="7.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42tT965YcR441CmID5pRK
 1TNr3mKeeZ7zdKlKDAcwPwCYwdw9MpMUu79zKF9cySRFRngYHLd9wf/v//P/BRGDhIhBA/jG+G2w
 HCLfZPw+xu/j+IeMfxzHH+PbH9+Ofx7jn/84/uv38Y/fjz9+P/7rj/Fff/Af/+Tf/wt//L/4j/+i
 3/+Lfv+Dvv3h4zc/fqdv/7Tx23en12l/qf/ntO/q8cW/X/rnS//10j9f+u+X/fld//yu//rr/PP7
@@ -7143,21 +7143,21 @@ hF7g4abtD58sL251eYaiqaMSqvFU9yBiW2UNq/FUN8TQFLpcFU09UuZ8cMShI5wmgF61279IL5rO
 0ObRAEmfbEaAAwfrQJ8KusFOIzggvapxXf4g04T2nwMSgIadEFhIWf7c6vCthvEKzAK4lJLbj/R/
 /5ddF961yP9/+oX/o/+TDm5D3Nbu8+7b92BwWGDfhtvYTxe1HPbgb4Cg/XF7hNHhuz/HOGYNjVJe
 ZT9Gu7l8x7+pVP+vrL//wRL8fxSK+d3oKupuAAAAAElFTkSuQmCC"/>
-<circle cx="45.525" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="18.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="14.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="10.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="43.20" y="9.00" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="43.20" y="20.50" width="11.00" height="1.10" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
-<text x="48.70" y="23.70" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±2.6 Å</text>
-<image x="56.400" y="9.000" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uT9a5Ykt441iGKDFimp
+<circle cx="45.525" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="16.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="13.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="9.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="43.20" y="7.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="43.20" y="19.30" width="11.00" height="1.10" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
+<text x="48.70" y="22.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±2.6 Å</text>
+<image x="56.400" y="7.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uT9a5Ykt441iGKDFimp
 ejp3fj2uHtfXVZLCjdj3B0ASpNHcPSJTOrVW57FSRUa+3M1JI4D9wv/v//5/RISkUEhS9j8AAAIF
 IIAA0KKqAAAFFFr0KPgo+uPQj0N/FP1x6I8DP4p+HPrbR/nto/x+6G8f+lvRH0U/iv5Q/Cj626G/
 Hfpb0d+KfhT9KPhQHAWHyoH+NT4UhSb1U85P1E/UT6kPnA/YA/XBx9/8/Ms+/+LnX/L5yfNTHp98
@@ -9994,21 +9994,21 @@ o25mw/Fsz35b+WanVHwHs10o6kvMkzR9J/lgQfFTa2zfgyyZaFjRivyH3tgSFaEmEydLC0vNa6Or
 Fj9BKXMXu79pkqGPUpWUN0NA4l3jeHW/d1MH54hvgSjuRiOYzpWRVsmHtmBpESbdY3btYUXjf1YG
 MwipGZ0vREX+c94P/9kPyP/ljzdd1D8KHcXPQobm87T8jt3R2Cj3Xml/xuD8/4////grDlj8B5vr
 HzybBj+i7sG74n9zJB2v7bM9+L8wnb77EmwwmQAAAABJRU5ErkJggg=="/>
-<circle cx="58.725" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="18.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="14.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="10.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="56.40" y="9.00" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="56.40" y="20.50" width="11.00" height="1.10" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
-<text x="61.90" y="23.70" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±1.2 Å</text>
-<image x="69.600" y="9.000" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9WXokSa4sDEKgxjrn
+<circle cx="58.725" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="16.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="13.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="9.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="56.40" y="7.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="56.40" y="19.30" width="11.00" height="1.10" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
+<text x="61.90" y="22.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±1.2 Å</text>
+<image x="69.600" y="7.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9WXokSa4sDEKgxjrn
 LqpX2IvqbXWGm0L+BwwKNTN3MiKzztB9o/yLIhlMDu4KxSACEfy//t//HxEhGX9TSH/v4Q8AoN7x
 d6GKehsKVRnAUAzFAFTzbYUqBnAMfA0cqqpyqB5DjwEFhuJr4GvooTiGDoh//oAMjU8Y8REo5FAc
 CgUUGBAFhkp80/ggAPEfGCKa76oI8tcREYXAf4PtNxXI9iHIP/NH2xe9fP36USEChfoTnj+MQlRE
@@ -13226,31 +13226,31 @@ X8ffac2/g1z+j7/rm4v6/xoZlr+5JhvBbVeghFw2DXx3rT+1Ee8jIHcQtxV0v3uvC4a8YhtOjleQ
 108J5GyTKBNaiDrL4hJVHtq7mf17e5x5yeVFw9NgNywxBVvfgL/E0SMcuQHwvxwGdE8ruvzUTij7
 vzsr/Py26sOlbeH55vbfdntcTzYscuyZryKzfUZ05fDbu0JnQ0Pjk7Dsh379wy/9f8fl//36+9r+
 f/bb+H+//t+v/+Nj7X/oL/v/Af+7aMesun5yAAAAAElFTkSuQmCC"/>
-<circle cx="71.925" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="18.167" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="14.500" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="10.833" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="20.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="16.333" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="12.667" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="9.000" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="69.60" y="9.00" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="69.60" y="20.50" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="75.10" y="23.70" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±0.5 Å</text>
-<rect x="88.80" y="12.80" width="5.14" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<rect x="93.94" y="12.80" width="28.44" height="3.40" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
-<text x="108.16" y="15.17" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">nematic</text>
-<rect x="122.38" y="12.80" width="26.86" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="135.81" y="15.17" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
-<rect x="149.24" y="12.80" width="2.76" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
-<rect x="88.80" y="12.80" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<circle cx="71.925" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="16.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="13.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="9.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="18.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="15.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="11.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="7.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="69.60" y="7.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="69.60" y="19.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="75.10" y="22.50" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±0.5 Å</text>
+<rect x="88.80" y="11.60" width="5.14" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<rect x="93.94" y="11.60" width="28.44" height="3.40" rx="0" fill="#cdb8de" stroke="none" stroke-width="0.15"/>
+<text x="108.16" y="13.94" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">nematic</text>
+<rect x="122.38" y="11.60" width="26.86" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="135.81" y="13.94" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
+<rect x="149.24" y="11.60" width="2.76" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
+<rect x="88.80" y="11.60" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="isotropic contraction">
-<text x="28.00" y="30.60" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="end" xml:space="preserve">isotropic contraction</text>
-<image x="30.000" y="24.400" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXZjSY4tCmLD7FBe
+<text x="28.00" y="29.40" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">isotropic contraction</text>
+<image x="30.000" y="23.200" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXZjSY4tCmLD7FBe
 Va/H0tPrifXMbma4eAxA/wBgBjs8lOSRWXXvW/1icXlIcrm7SBoMX/sD/+//z/+X8j8zM6P66fwY
 QP14fQYC4L/Gf0wgIhBzfIFAYHA8GAwwGqM3HMy9oTf0xp1xNByNj86P5l/nR+NH50fnj86Phs58
 MI7Gj8ZHw6PxR+OPjkeL3+1MB6MDnXE07kyNtNmAPHF+YjwhTzp/4/yLPv/S3/+03//Qv/5hf/1D
@@ -17084,21 +17084,21 @@ S9LqKGNb7HiTf+A7s6+/+8Ozd/q2jGBenhbYJXtCLsYv7xKXIGA3GtjEUoiMkJ4zPEnGaSLgYzEO
 Z6W5wcBL0ISrms7t1d/adqC6oLsE27OkwLb4ZbvNE24esbUm3pIwuNU5pfPx72paof/9+G8lj/bu
 /r+Sxf0rmSkeinHffNi7hr399u/if9/9//34/zFg8YtAoG9HMd9cBL7/nf/xj/8LwQTMO2iauSQA
 AAAASUVORK5CYII="/>
-<circle cx="38.675" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="33.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="29.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="26.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="30.00" y="24.40" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="30.00" y="35.90" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="35.50" y="39.10" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±4.3 Å</text>
-<image x="43.200" y="24.400" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz97ZYbSa4kAMIAj1Td
+<circle cx="38.675" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="32.367" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="28.700" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="25.033" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="30.00" y="23.20" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="30.00" y="34.70" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="35.50" y="37.90" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±4.3 Å</text>
+<image x="43.200" y="23.200" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz97ZYbSa4kAMIAj1Td
 2d/7EPvs+3wz05UMwPYHAHePYDCl6ttzdvecUfOoKUolZZIOx4cZzPD//n/+v0LkDL4oJ+mUIClC
 kaDkD4gAoiIAVEQhKmIQAwYwFENhpmrQoXqoHWZf9aR/NjtUv9S+1I6hh+kxbAzt5/o1dAwdpsMw
 TE0xTIepGUxF82FQE6gAAsjjD1IiSJdwiZAIutODERHk6XSP0+OMOM94nXyd+Ut/nfE6eXp4xOuM
@@ -20956,21 +20956,21 @@ SuXyYf8bSUFIxLH8/t1/6LZrJH8KWOK8a3vfcPv58ZbxxnXwv3s5tNHuRgVSyFHtbSfur655M5Wu
 257j49Th2j16AjqSeNz+Vzvm2vjGBfiDgarZz6PsLjPJwG2RyyfNrcQuv5QE9y/qPlTBuvsPm8wf
 KtP/4IMnIxI2Ixb5r7gK8NhJbmezZyWET1bJ+U/if2+x+/+//o9/Z/lPdjr/j7279qWG/4DqPmjL
 /c/Ww3/3NBj9qxfv/11f/wvb7CxiMZAWkgAAAABJRU5ErkJggg=="/>
-<circle cx="45.525" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="33.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="29.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="26.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="43.20" y="24.40" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="43.20" y="35.90" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="48.70" y="39.10" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±1.9 Å</text>
-<image x="56.400" y="24.400" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXYkSY4kikKgxuru
+<circle cx="45.525" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="32.367" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="28.700" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="25.033" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="43.20" y="23.20" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="43.20" y="34.70" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="48.70" y="37.90" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±1.9 Å</text>
+<image x="56.400" y="23.200" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bXYkSY4kikKgxuru
 u523vrevt7RJuink/cCHQs3MnYzM6p6550yUnygGg8lwuisUHyIQwf/n//v/ExGSFCEplPhFIfMP
 EABSvwDAf4u/gooq4m8gUEDhv3SoDqhiAAoMxTH8oV+KY+hX/vFQfA09hh4DX6r+ZV9D/zVwKAYw
 FF+qX4qh/nH8VwdwDHwpDtWhGBAFBkQVAzJUBqAQYP2Vf0YhEBGbwilmoAkNNoUmpNCEJuKfpz/i
@@ -24320,21 +24320,21 @@ hx/+V796mH768u118vGuIbxPkO5mWq/4b1tW6+bE6sIBmIGaLrR1j/iX3Bi8a7LyqyGJsTOc7aRz
 i7DVJPoPFtDZPTDf9yRdYIY70oqodZ+Pu/ngjR/GA9KY+4dX+kUg7OVPY502/IGdA9q8Gis7+h6D
 m+hjYK/iB5r3Zpqxnyuz7xteFBTRR0YzztzmqFX3LN7i6Bds6IN5LmZm4FooxN+RppKD/t7+3vD3
 Jfh7+3v7e6vb/wL0TIns4gsF0wAAAABJRU5ErkJggg=="/>
-<circle cx="58.725" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="33.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="29.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="26.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="56.40" y="24.40" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="56.40" y="35.90" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="61.90" y="39.10" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±1.1 Å</text>
-<image x="69.600" y="24.400" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9WXokSa4sDEKgxjrn
+<circle cx="58.725" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="32.367" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="28.700" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="25.033" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="56.40" y="23.20" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="56.40" y="34.70" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="61.90" y="37.90" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±1.1 Å</text>
+<image x="69.600" y="23.200" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9WXokSa4sDEKgxjrn
 LqpX2IvqbXWGm0L+BwwKNTN3MiKzztB9o/yLIhlMDu4KxSACEfy//t//HxEhGX9TSH/v4Q8AoN7x
 d6GKehsKVRnAUAzFAFTzbYUqBnAMfA0cqqpyqB5DjwEFhuJr4GvooTiGDoh//oAMjU8Y8REo5FAc
 CgUUGBAFhkp80/ggAPEfGCKa76oI8tcREYXAf4PtNxXI9iHIP/NH2xe9fP36USEChfoTnj+MQlRE
@@ -27552,28 +27552,28 @@ l//j7/rmov6/Roblb67JRnDbFSghl00D313rT23E+wjIHcRtBd3v3uuCIa/YhpPjFeT1UwI52yTK
 hBaizrK4RJWH9m5m/94eZ15yedHwNNgNS0zB1jfgL3H0CEduAPwvhwHd04ouP7UTyv7vzgo/v636
 cGlbeL65/bfdHteTDYsce+aryGyfEV05/Pau0NnQ0PgkLPuhX//wS//fcfl/v/6+tv+f/Tb+36//
 9+v/+Fj7H/rL/n8qToKKrnql7gAAAABJRU5ErkJggg=="/>
-<circle cx="71.925" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="33.567" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="29.900" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="26.233" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="35.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="31.733" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="28.067" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="24.400" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="69.60" y="24.40" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="69.60" y="35.90" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="75.10" y="39.10" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±0.5 Å</text>
-<rect x="88.80" y="28.20" width="60.43" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="119.02" y="30.57" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
-<rect x="149.24" y="28.20" width="2.76" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
-<rect x="88.80" y="28.20" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<circle cx="71.925" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="32.367" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="28.700" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="25.033" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="34.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="30.533" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="26.867" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="23.200" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="69.60" y="23.20" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="69.60" y="34.70" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="75.10" y="37.90" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±0.5 Å</text>
+<rect x="88.80" y="27.00" width="60.43" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="119.02" y="29.34" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
+<rect x="149.24" y="27.00" width="2.76" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
+<rect x="88.80" y="27.00" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="fixed box">
-<text x="28.00" y="46.00" font-family="Noto Sans" font-size="2.08" fill="#000000" text-anchor="end" xml:space="preserve">fixed box</text>
-<image x="30.000" y="39.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bWIkS44sisEAj6zT
+<text x="28.00" y="44.80" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="end" xml:space="preserve">fixed box</text>
+<image x="30.000" y="38.600" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9bWIkS44sisEAj6zT
 dzaglWln2qnedDHDAegHAHdEZCaLp7vf6ErvVcdwSBYPKz8cAcBgMMP/4//5/yIidyd3IiIiN1uf
 X/4AAAjoX4IFLMg/AhZiATNYGACDhZkBpvhchEXW94mFebAIIDyEH4f8GnwIPwb/Gvzr4L8O+cdD
 /jrk18G/hvw1+Nfgh/CvwX8N/ofIr8G/Bh7Ch+Ah/GA6BIfwAB1wIcP8wvmF+YX5hfM3nf/0r//2
@@ -31500,21 +31500,21 @@ vQzgF9XrW8P31hxYjunyjx/dxNtTQbDJx/9+bdgL2Ipi/siNfNkxfLk9XBAe/s06GHs05v+HawM+
 rfv+/H4BhNepvWKrBr+AUftyHVp6lC7LTzLTxuDDj0cOMmZP6vwMdfb4lreVKdkpZLH3ReuxRt1w
 9KG07Br5pvUj/DW417a8iTgR/9Mr+d8f//3xf2SH+b/nkfXfH//98f/Jj/8FgTtP6s56jAYAAAAA
 SUVORK5CYII="/>
-<circle cx="38.675" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="48.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="45.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="38.675" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="35.500" cy="41.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="32.325" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="30.00" y="39.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="30.00" y="51.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="35.50" y="54.50" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±2.5 Å</text>
-<image x="43.200" y="39.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9a3okSY4thgOYR/Zd
+<circle cx="38.675" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="47.767" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="44.100" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="38.675" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="35.500" cy="40.433" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="32.325" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="30.00" y="38.60" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="30.00" y="50.10" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="35.50" y="53.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±2.5 Å</text>
+<image x="43.200" y="38.600" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9a3okSY4thgOYR/Zd
 gtag5WttmqlKuuHoBwB7uHsEWdXV936Sbk50TpDJyiQjDIbXeeD/+j/+T6eczpPspFOcQhGKOCnL
 L4gYYBAAEDGIAWZoplBAoQ32y7SpNlVTPaDN7FA96pOH2kvtaHo0bfFJy7+iqZppa2imzdQ0nsAU
 pqoq8a9ABRA1URUogPrmIIBIfUiX8c2TjA9Jcad3cSdF3N2d3elkPOnO+OTpfnb2zu7uLvNPSVJI
@@ -35268,21 +35268,21 @@ E278X7oZPrCI//tZoTG0fkCudQBYDRl4++LP/8Q//d6WVt2a3vYJEh5+2x8EfbGZ/mRwhKWRhf/W
 vZHK3Gdr97vzsllzNxZM503gJ0eCuN599X+1JufvXunRkq1Q5X0b/1Audx2k6vXeLpN/EG6HVcan
 bHRezKfbBORhKfgPBoofi4s3EtGfohU3Wpvy716Lyv/78f9+/L8f/+/H/99+/Ncr/v+7f/x/yDCw
 HRcwuYoAAAAASUVORK5CYII="/>
-<circle cx="45.525" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="48.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="45.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="48.700" cy="41.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="45.525" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="51.875" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="43.20" y="39.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="43.20" y="51.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="48.70" y="54.50" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±1.4 Å</text>
-<image x="56.400" y="39.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9bXYkyY4sBoMH685o
+<circle cx="45.525" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="47.767" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="44.100" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="48.700" cy="40.433" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="45.525" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="51.875" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="43.20" y="38.60" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="43.20" y="50.10" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="48.70" y="53.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±1.4 Å</text>
+<image x="56.400" y="38.600" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uy9bXYkyY4sBoMH685o
 JdqdtqbdvWlmOEw/8OHwiEiSVd139KQzdfLykix2kcx0OACDmQH/5//1f4uIGUkhKZT44x/ufwAI
 8q3/vwoUgADw/1MVKFShqlDogCr8M1Co6hgYhx5DD8XH0F+Hfhz4UP0Y+Dj8Q/01xq9Dfx34GPox
 9NfQXwO/Bg7VQ3EM/VD8Gvg19EPxoXoMHIpDRQUDMhQDUPX35fAPISpUmtBgU2zCTuEUm0ITm7AZ
@@ -38709,21 +38709,21 @@ jvD//XTx1PmCmx9FaofxUZQ41hrcRYHuPeyXUGhLk6g3GubyeaYuq+/bbvKqRr/f/tx0znbBkdqn
 SjUKrSFg+/kWy2z9VvjgGEL9otnZP4Gy//F9h7SQ+E9UvOUvb63+zbdO4L8jLWjIJfy/q52eFE3+
 uAcKM13gLyOxYhC36Lsh3GpRZ0sTIZRKI/oaMCH/WFr6ydPZZmnx9Oby3jE/MkRqV3T9zI9fN5X/
 /fU/4hf/1fj8H/Yj/++v//31P+xk/l8F8vIy532q+gAAAABJRU5ErkJggg=="/>
-<circle cx="58.725" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="58.725" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="48.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="45.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="61.900" cy="41.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="65.075" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="56.40" y="39.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="56.40" y="51.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="61.90" y="54.50" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±0.8 Å</text>
-<image x="69.600" y="39.800" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9XXokS44kCkIA48nq
+<circle cx="58.725" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="58.725" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="47.767" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="44.100" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="61.900" cy="40.433" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="65.075" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="56.40" y="38.60" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="56.40" y="50.10" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="61.90" y="53.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±0.8 Å</text>
+<image x="69.600" y="38.600" width="11.000" height="11.000" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAIICAIAAACEnoE0AAEAAElEQVR42uz9XXokS44kCkIA48nq
 5cz+Zl+ztNtJN4XMAwBVqJk5fyJPVmXfryO9WCSDh0G6KxSAQCCC/8//9/8nFDrrj8w//QMA/X1A
 BPEOVAEVaHwJVKEGKPKPQhWmMNNDcZgehsNwmH4oDtOP+FD1w/Bx2F+HfhgO1cPwoWoKUzk0vhim
 OJBv4z8/FAYcClPE+woBBBAFFGKQ+NEUyM+LAFBZXwYRhUAE9avGr4v8feuv2nMj/Zn60R8IcP0c
@@ -41996,48 +41996,68 @@ G+jsz7Uatm2A8aK5Gu8yX0XdMf//NM0tfcPYMT+l2fz1eQPe3g85V4143fdBPqbvz0fkssxiQSI+
 3Nw9wUAoLM/huh+Q0XSgZ9DOB7TYe8OtCQOKp0gTDjuoiU9zmsQsshHfvYjPNrgQd6AAQPg/3Yt9
 o7ek560PpTei07HnsGkXdV0i/YeqT7XBAFBgc2ujwTeI6KXioPlql7jI1y8e7Wfl/Dx+Hj+Pn8f/
 c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
-<circle cx="71.925" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="71.925" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="48.967" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="45.300" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="75.100" cy="41.633" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="50.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="47.133" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="43.467" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<circle cx="78.275" cy="39.800" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
-<rect x="69.60" y="39.80" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
-<rect x="69.60" y="51.30" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="75.10" y="54.50" font-family="Noto Sans" font-size="1.76" fill="#000000" text-anchor="middle" xml:space="preserve">±0.4 Å</text>
-<rect x="88.80" y="43.60" width="59.64" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
-<text x="118.62" y="45.97" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
-<rect x="148.44" y="43.60" width="3.56" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
-<rect x="88.80" y="43.60" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<circle cx="71.925" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="71.925" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="47.767" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="44.100" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="75.100" cy="40.433" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="49.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="45.933" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="42.267" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<circle cx="78.275" cy="38.600" r="0.280" fill="#000000" stroke="none" stroke-width="0.2"/>
+<rect x="69.60" y="38.60" width="11.00" height="11.00" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
+<rect x="69.60" y="50.10" width="11.00" height="1.10" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="75.10" y="53.30" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">±0.4 Å</text>
+<rect x="88.80" y="42.40" width="59.64" height="3.40" rx="0" fill="#c4c4c4" stroke="none" stroke-width="0.15"/>
+<text x="118.62" y="44.74" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">bending</text>
+<rect x="148.44" y="42.40" width="3.56" height="3.40" rx="0" fill="#f0f0f0" stroke="none" stroke-width="0.15"/>
+<rect x="88.80" y="42.40" width="63.20" height="3.40" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 </g>
-<line x1="88.800" y1="47.000" x2="88.800" y2="47.800" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
-<text x="88.80" y="50.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
-<line x1="104.600" y1="47.000" x2="104.600" y2="47.800" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
-<text x="104.60" y="50.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">1°</text>
-<line x1="120.400" y1="47.000" x2="120.400" y2="47.800" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
-<text x="120.40" y="50.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
-<line x1="136.200" y1="47.000" x2="136.200" y2="47.800" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
-<text x="136.20" y="50.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
-<line x1="152.000" y1="47.000" x2="152.000" y2="47.800" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
-<text x="152.00" y="50.30" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">4°</text>
+<line x1="88.800" y1="45.800" x2="88.800" y2="46.600" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
+<text x="88.80" y="49.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">0°</text>
+<line x1="104.600" y1="45.800" x2="104.600" y2="46.600" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
+<text x="104.60" y="49.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">1°</text>
+<line x1="120.400" y1="45.800" x2="120.400" y2="46.600" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
+<text x="120.40" y="49.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">2°</text>
+<line x1="136.200" y1="45.800" x2="136.200" y2="46.600" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
+<text x="136.20" y="49.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">3°</text>
+<line x1="152.000" y1="45.800" x2="152.000" y2="46.600" stroke="#000000" stroke-width="0.2" stroke-linecap="round"/>
+<text x="152.00" y="49.10" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="middle" xml:space="preserve">4°</text>
 <g inkscape:groupmode="layer" inkscape:label="legend">
-<g transform="translate(101.886,55.700)">
+<g transform="translate(102.283,54.500)">
 <rect x="0.00" y="-2.00" width="3.00" height="2.40" rx="0" fill="#f0f0f0" stroke="#000000" stroke-width="0.15"/>
-<text x="4.00" y="0.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">flat</text>
-<rect x="10.82" y="-2.00" width="3.00" height="2.40" rx="0" fill="#c4c4c4" stroke="#000000" stroke-width="0.15"/>
-<text x="14.82" y="0.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">bending</text>
-<rect x="26.04" y="-2.00" width="3.00" height="2.40" rx="0" fill="#cdb8de" stroke="#000000" stroke-width="0.15"/>
-<text x="30.04" y="0.00" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">nematic</text>
+<text x="4.00" y="0.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">flat</text>
+<rect x="10.69" y="-2.00" width="3.00" height="2.40" rx="0" fill="#c4c4c4" stroke="#000000" stroke-width="0.15"/>
+<text x="14.69" y="0.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">bending</text>
+<rect x="25.57" y="-2.00" width="3.00" height="2.40" rx="0" fill="#cdb8de" stroke="#000000" stroke-width="0.15"/>
+<text x="29.57" y="0.00" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">nematic</text>
 </g>
+<text x="104.52" y="58.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">maps of </text>
+<g id="eq469" transform="matrix(0.20355277777777775,0,0,0.20355277777777775,111.3749,56.6000)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.577" textext:alignment="middle left" textext:jacobian_sqrt="0.20355277777777775">
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(2.095,7.649)">
+<path d="M 4.28125 -5.578125 L 4.28125 -5.875 L 0.6875 -5.875 L 0.6875 -5.578125 Z M 4.28125 -5.578125 " />
+
+      </g>
+</g>
+
+  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+
+    <g transform="translate(1.993,10.278)">
+<path d="M 2.859375 -6.8125 C 2.859375 -6.8125 2.859375 -6.921875 2.734375 -6.921875 C 2.5 -6.921875 1.78125 -6.84375 1.515625 -6.8125 C 1.4375 -6.8125 1.328125 -6.796875 1.328125 -6.625 C 1.328125 -6.5 1.421875 -6.5 1.5625 -6.5 C 2.046875 -6.5 2.0625 -6.4375 2.0625 -6.328125 L 2.03125 -6.125 L 0.59375 -0.390625 C 0.546875 -0.25 0.546875 -0.234375 0.546875 -0.171875 C 0.546875 0.0625 0.75 0.109375 0.84375 0.109375 C 1 0.109375 1.15625 -0.015625 1.203125 -0.15625 L 1.390625 -0.90625 L 1.609375 -1.796875 C 1.671875 -2.03125 1.734375 -2.25 1.78125 -2.46875 C 1.796875 -2.53125 1.890625 -2.859375 1.890625 -2.921875 C 1.921875 -3.015625 2.234375 -3.5625 2.578125 -3.84375 C 2.796875 -4 3.09375 -4.1875 3.53125 -4.1875 C 3.953125 -4.1875 4.0625 -3.84375 4.0625 -3.484375 C 4.0625 -2.953125 3.6875 -1.859375 3.453125 -1.25 C 3.375 -1.03125 3.3125 -0.90625 3.3125 -0.703125 C 3.3125 -0.234375 3.671875 0.109375 4.140625 0.109375 C 5.078125 0.109375 5.4375 -1.34375 5.4375 -1.421875 C 5.4375 -1.53125 5.359375 -1.53125 5.328125 -1.53125 C 5.21875 -1.53125 5.21875 -1.5 5.171875 -1.34375 C 5.03125 -0.8125 4.703125 -0.109375 4.15625 -0.109375 C 3.984375 -0.109375 3.921875 -0.203125 3.921875 -0.4375 C 3.921875 -0.6875 4 -0.921875 4.09375 -1.140625 C 4.25 -1.578125 4.703125 -2.765625 4.703125 -3.34375 C 4.703125 -3.984375 4.3125 -4.40625 3.5625 -4.40625 C 2.9375 -4.40625 2.453125 -4.09375 2.078125 -3.640625 Z M 2.859375 -6.8125 " />
+
+      </g>
+</g>
+
+</g>
+<text x="113.06" y="58.70" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">: red up, blue down, AA dots</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="box conditions">
-<rect x="34.81" y="59.23" width="90.38" height="7.54" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq126" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,36.9119,61.0619)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar f=\\langle\\nabla h\\,\\nabla h\\rangle$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<rect x="32.28" y="60.07" width="95.43" height="9.06" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<g id="eq472" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,34.3626,62.5483)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar f=\\langle\\nabla h\\,\\nabla h\\rangle$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(4.137,7.649)">
@@ -42107,8 +42127,8 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 
 </g>
-<text x="52.92" y="63.84" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve"> costs  </text>
-<g id="eq127" transform="matrix(0.2691694444444444,0,0,0.2691694444444444,59.9366,59.6103)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\frac{H_0}A=\\frac{\\lambda+\\mu}8(\\mathrm{tr}\\,\\bar f)^2+\\frac\\mu8\\big|\\bar f_{xx}-\\bar f_{yy}+2i\\bar f_{xy}\\big|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.763" textext:alignment="middle left" textext:jacobian_sqrt="0.2691694444444444">
+<text x="51.31" y="65.49" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"> costs  </text>
+<g id="eq473" transform="matrix(0.28504444444444443,0,0,0.28504444444444443,58.7519,61.0111)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\displaystyle \\frac{H_0}A=\\frac{\\lambda+\\mu}8(\\mathrm{tr}\\,\\bar f)^2+\\frac\\mu8\\big|\\bar f_{xx}-\\bar f_{yy}+2i\\bar f_{xy}\\big|^2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.808" textext:alignment="middle left" textext:jacobian_sqrt="0.28504444444444443">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(3.188,8.911)">
@@ -42412,27 +42432,7 @@ c960Pv4FUjSGjAPfKdgAAAAASUVORK5CYII="/>
 </g>
 
 </g>
-<text x="111.79" y="63.84" font-family="Noto Sans" font-size="2.33" fill="#000000" text-anchor="start" xml:space="preserve">  per layer</text>
-<text x="80.00" y="68.80" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="middle" xml:space="preserve">fixed box: both terms, the same state in every cell;  isotropic: the second;  free: neither (these two depend on the cell: not physical)</text>
-<text x="63.72" y="71.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">maps: </text>
-<g id="eq131" transform="matrix(0.21343055555555554,0,0,0.21343055555555554,69.1758,69.3981)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.605" textext:alignment="middle left" textext:jacobian_sqrt="0.21343055555555554">
-<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-
-    <g transform="translate(2.095,7.649)">
-<path d="M 4.28125 -5.578125 L 4.28125 -5.875 L 0.6875 -5.875 L 0.6875 -5.578125 Z M 4.28125 -5.578125 " />
-
-      </g>
-</g>
-
-  <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-
-    <g transform="translate(1.993,10.278)">
-<path d="M 2.859375 -6.8125 C 2.859375 -6.8125 2.859375 -6.921875 2.734375 -6.921875 C 2.5 -6.921875 1.78125 -6.84375 1.515625 -6.8125 C 1.4375 -6.8125 1.328125 -6.796875 1.328125 -6.625 C 1.328125 -6.5 1.421875 -6.5 1.5625 -6.5 C 2.046875 -6.5 2.0625 -6.4375 2.0625 -6.328125 L 2.03125 -6.125 L 0.59375 -0.390625 C 0.546875 -0.25 0.546875 -0.234375 0.546875 -0.171875 C 0.546875 0.0625 0.75 0.109375 0.84375 0.109375 C 1 0.109375 1.15625 -0.015625 1.203125 -0.15625 L 1.390625 -0.90625 L 1.609375 -1.796875 C 1.671875 -2.03125 1.734375 -2.25 1.78125 -2.46875 C 1.796875 -2.53125 1.890625 -2.859375 1.890625 -2.921875 C 1.921875 -3.015625 2.234375 -3.5625 2.578125 -3.84375 C 2.796875 -4 3.09375 -4.1875 3.53125 -4.1875 C 3.953125 -4.1875 4.0625 -3.84375 4.0625 -3.484375 C 4.0625 -2.953125 3.6875 -1.859375 3.453125 -1.25 C 3.375 -1.03125 3.3125 -0.90625 3.3125 -0.703125 C 3.3125 -0.234375 3.671875 0.109375 4.140625 0.109375 C 5.078125 0.109375 5.4375 -1.34375 5.4375 -1.421875 C 5.4375 -1.53125 5.359375 -1.53125 5.328125 -1.53125 C 5.21875 -1.53125 5.21875 -1.5 5.171875 -1.34375 C 5.03125 -0.8125 4.703125 -0.109375 4.15625 -0.109375 C 3.984375 -0.109375 3.921875 -0.203125 3.921875 -0.4375 C 3.921875 -0.6875 4 -0.921875 4.09375 -1.140625 C 4.25 -1.578125 4.703125 -2.765625 4.703125 -3.34375 C 4.703125 -3.984375 4.3125 -4.40625 3.5625 -4.40625 C 2.9375 -4.40625 2.453125 -4.09375 2.078125 -3.640625 Z M 2.859375 -6.8125 " />
-
-      </g>
-</g>
-
-</g>
-<text x="70.94" y="71.60" font-family="Noto Sans" font-size="1.85" fill="#000000" text-anchor="start" xml:space="preserve">, red up, blue down;  dots: AA</text>
+<text x="113.66" y="65.49" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">  per layer</text>
+<text x="80.00" y="72.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">the fixed box pays both terms, isotropic contraction the second, free contraction neither</text>
 </g>
 </svg>

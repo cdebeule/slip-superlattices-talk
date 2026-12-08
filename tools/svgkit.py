@@ -25,7 +25,11 @@ TEXMF = os.environ.get("TEXMFHOME", "")  # extra TeX packages, if any are not in
 
 W, H = 160.0, 76.4                       # regular slide; full page 160 x 90
 FONT = "Noto Sans"
-SZ = dict(key=2.8, body=2.33, label=2.08, small=1.85, cite=1.76, outline=10 * 0.352778)   # outline: 10 pt   # font sizes (mm)
+PT = 0.352778                                               # mm per point
+SZ = dict(key=8 * PT, body=7 * PT, label=6 * PT, small=5 * PT, cite=5 * PT, outline=10 * PT)   # font sizes (mm): whole points
+# (CDB, Dec 8: every Noto Sans size an integer number of points; they were 7.9, 6.6, 5.9, 5.2 and 5.0 pt)
+CORNER = dict(x=159.0, xl=1.0, top=2.1, bottom=75.6, dy=2.2)   # CDB, Dec 8: flush to the edges  # citations in a corner: right edge under the frame number,
+# left edge, first baseline at the top, last baseline at the bottom (just above the footer), line spacing (CDB, Dec 8)
 C = dict(navy="#011f5b", cite="#44aa00", slip="#b30000", period="#c0143c", ph="#9a9a9a",
          top="#000000", bottom="#8c8c8c", substrate="#e6e6e6", hl="#eaeaea", pink="#ffd5d5", green="#ccffaa",
          boron="#e0789a", nitrogen="#2f6db5")                # the atoms of hBN in the unit cells of frame 1
@@ -266,9 +270,10 @@ def _tt_attrs(src, scale, alignment, jac):
     return " ".join(f'textext:{k}="{html.escape(v, quote=True)}"' for k, v in meta.items())
 
 
-def eq(expr, x, y, size=SZ["body"], anchor="c", color=None):
+def eq(expr, x, y, size=SZ["body"], anchor="c", color=None, halo=None):
     """an equation (a TexText object) at font size `size` (mm). anchor: 'c' center of the box, 'w'/'e' left/right
-    middle, 'bl'/'bc'/'br' left/center/right on the baseline y. Returns (group, width, height, ascent)"""
+    middle, 'bl'/'bc'/'br' left/center/right on the baseline y. halo: width (mm) of a white outline behind the
+    glyphs, for labels on drawings. Returns (group, width, height, ascent)"""
     src = tt_source(expr, color)
     s, ht, dp, wd = latex(src)
     scale = round(size * MATH_SCALE / 3.514, 3)    # TexText scale factor: 10 pt LaTeX at scale 1 is 3.514 mm
@@ -278,7 +283,9 @@ def eq(expr, x, y, size=SZ["body"], anchor="c", color=None):
     y0 = y - asc if anchor.startswith("b") else y - h / 2
     b = TT_BORDER * k                              # the page has a border, so no glyph is clipped to the TeX box
     body = _prefix_ids(_tt_body(s))
-    g = (f'<g id="eq{_uid[0]}" transform="matrix({k!r},0,0,{k!r},{x0 - b:.4f},{y0 - b:.4f})" '
+    ha = (f'stroke="#ffffff" stroke-width="{halo / k:.3f}" stroke-linejoin="round" '
+          f'style="paint-order:stroke markers fill" ') if halo else ""
+    g = (f'<g id="eq{_uid[0]}" transform="matrix({k!r},0,0,{k!r},{x0 - b:.4f},{y0 - b:.4f})" {ha}'
          f'{_tt_attrs(src, scale, TT_ALIGN[anchor], k)}>{body}</g>')
     return g, w, h, asc
 

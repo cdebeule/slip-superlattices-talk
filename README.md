@@ -21,7 +21,7 @@ The generators in `tools/`:
 - `relaxed_tbg.jl`: the in-plane relaxed TBG of frame 7 (MoireRelax, 0.5°; data in `tools/data/relaxed/`);
 - `bumps_fields.jl` and `tunneling_maps.py`: the interlayer tunneling of the relaxed slip superlattice (outlook), from the fields of `studies/Patterned-Bernal`;
 - `paper_panels.py`: the literature panels, cropped from the papers' PDFs (which are not in the repository);
-- `patterned_panels.py`: the 1D and 2D maps of the Patterned-Bernal study, from its poster figures;
+- `patterned_panels.py`: the 1D and 2D maps of the Patterned-Bernal study, from its poster figures; the 2D maps of the lattice of nanoholes come from `studies/Patterned-Bernal/holes_maps.jl` (the bumps run turned upside down and rotated by 180°, by the S6 symmetry of Bernal bilayer graphene);
 - `slip_mechanism_figure.tex`: the TikZ source of the slip figure.
 
 To rebuild from the repository root: `python3 tools/figures.py`, then `python3 tools/slides.py`, `tools/slides2.py`, `tools/slides3.py`, `tools/slides4.py` and `tools/slides_backup.py`. They need Python 3 with Pillow and numpy, pdflatex (amsmath, bm, standalone) and Inkscape. The raster figures are rebuilt separately and need more: `suspended_maps.py` needs matplotlib, scipy and the exported fields; `paper_panels.py` needs the PDFs (`python3 tools/paper_panels.py FOLDER`). A rebuild overwrites the slides, so edits made in Inkscape belong in the generators or in a copy (`slides/titleslide.svg` is the exception, below). The BM data: `julia -t auto bm/bm_flat_bands.jl bm_output`.
@@ -36,7 +36,7 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - Recompiling them with your TexText 1.13 (and that preamble) leaves each one where it is, to within 0.001 mm.
 - **Moiré patterns** (`introduction/patterns.svg`): your `introduction-1.svg`, redrawn by `slides.py` (`patterns()`) in Noto Sans on the column grid.
 - **Peierls–Nabarro:** the main talk has one slide, the moiré as a generalized Peierls–Nabarro problem (two elastic layers and the stacking energy of their relative displacement, the name of Dai, Xiang and Srolovitz, Nano Lett. 16, 5923 (2016)); the classical picture and the comparison with Frenkel–Kontorova are a backup (`backup/models.svg`).
-- **Part 3 opening slide** (`bending-to-moire/question.svg`, rebuilt Dec 8): the hinge, centered; the 1D and 2D results of Patterned-Bernal on top; below, the experiments of Tse-Ming Chen's group: Ho et al.'s 3D schematic of the corrugated substrate (2021) and the AFM of the nanohole lattice (Hsieh et al., arXiv:2609.31581).
+- **Part 3 opening slide** (`bending-to-moire/question.svg`, rebuilt Dec 8): the hinge, centered; 1D: the stripes maps over Ho et al.'s 3D schematic of the corrugated substrate (2021); 2D: the lattice of nanoholes, its maps and the AFM of Hsieh et al. (arXiv:2609.31581) in one row; the credit to Tse-Ming Chen's group in the bottom-right corner.
 - **Free-standing moirés** (frame 17): the fixed box (clamped), with the moiré cell and the 2×1 and √3×√3 supercells for both systems. `moire-to-bending/suspended-free-*.svg` is the same frame with free contraction; it is kept but not in `talk.tex`.
 - **Outlook** (`outlook/`): your tight-binding model and its continuum limit, an extension of the continuum model of Vafek and Kang (in-plane deformations and the local interlayer distance: their Eq. (15) takes the heights at the center of mass, so the slope of the layers is not in it) to bent layers; the interlayer tunneling of the bilayer; the moiré potential of the slip superlattice (panel titles are slide text; the color bar has the height of the panels).
 - **Backup** (`backup/`): Peierls–Nabarro or Frenkel–Kontorova (the name of the model); the local stacking of a bent bilayer (plain lines); the cost of a stacking shift (the steps behind frame 15, in two columns); the free-standing moirés for the three box conditions (G/hBN with supercells, G/hBN in the moiré cell alone as on the poster, TBG); graphene on hBN with free edges (the nematic of the poster and the 2×1 smectic, against the clamped state; free edges give a state that depends on the cell, `tools/data/suspended/cells_check.txt`); their energetics (all three boxes; the fixed box is the main slide's; isotropic and free contraction depend on the largest cell allowed); the tunneling of a bent bilayer with the corrected α₁ (no ½) and α₂ (opposite sign), the hopping at a + φ + dẑ, and the comparison with Vafek and Kang's Eq. (15).
@@ -55,9 +55,9 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
   - `view3d_<system>_<θ>_<box>.png`: 3D views in the title's style (heights and interlayer distance ×5 and ×4, top layer colored by the stacking energy on the linear scale of `energy_bar.svg`; honeycomb textures of lattice constant L/22, twisted or mismatched so that they make the moiré).
   - `energetics.svg`: the energy of each supercell relative to the moiré cell and the rms buckling, against θ, per box.
 - `twist_moire_relaxed.svg`: frame 7's relaxed moiré: the relaxed stacking energy of TBG at 0.5° in the frame of `twist_moire_stackings.svg`, with the honeycombs moved by ±u/2.
-- `outlook/tunneling_maps.svg`: |T_BA|, |T_AB|, |T_AA| of the relaxed slip superlattice (bumps, 20 nm, 6 Å rms).
+- `outlook/tunneling_maps.svg`: |T_BA|, |T_AB|, |T_AA| of the relaxed slip superlattice on the lattice of nanoholes (20 nm, 6 Å rms): the bumps registry rotated by 180°, with the interlayer distance of the local stacking (the curvature part of the spacing changes sign from bumps to holes, which S6 does not capture).
 - `papers/`: the literature panels (each one's source and figure number in `tools/paper_panels.py`); panel letters are removed.
-- `patterned/`: the substrate-height and stacking-energy maps of Patterned-Bernal, 1D (stripes) and 2D (bumps).
+- `patterned/`: the substrate-height and stacking-energy maps of Patterned-Bernal, 1D (stripes), 2D (bumps, and `holes_maps.png` for the lattice of nanoholes).
 - `logos/`: NCKU and QFort (from your title slide), UAntwerp (your acknowledgments file) and TSMC (rendered from your `tsmc.svg`).
 - `intro/`: the photos of the moiré-patterns slide, from your `introduction-1.svg` (the parrot and the textile from Wikipedia).
 - `poster_map_*.png`: the three slip-moiré maps cropped from your NCKU poster (`titleslide-maps`).
@@ -71,7 +71,8 @@ To rebuild from the repository root: `python3 tools/figures.py`, then `python3 t
 - **Fonts:** Noto Sans for text; math in standard LaTeX (Computer Modern), scaled 1.15× to match the text. All text is black; no gray text.
 - **Key boxes (yours):** 0.2 mm black line, 2.0 times the text height (Dec 7: shorter), 2.5 mm side padding; pink highlight `#ffd5d5`; gray side remarks `#eaeaea`.
 - **Bold:** only headings, the label before a colon (the keyword of a box), and CDB in citations; no bold for emphasis inside sentences, and none on backup slides.
-- **Margins:** the last line at least 4 mm above the footer, like the gap under the header. No "see backup" on slides.
+- **Margins:** the last line at least 4 mm above the footer, like the gap under the header, with the white space at the bottom about that at the top. No "see backup" on slides.
+- **Citations:** a single citation goes in the header when the title leaves room (`{\headcite{...}\slide{...}{...}}` in `talk.tex`); otherwise citations sit flush in a corner (`svgkit.CORNER`), stacked. Font sizes are whole points.
 - **Citations:** green `#44aa00`, "A. Author et al., Journal **vol**, page (year)", centered under each panel; your own work with CDB in bold.
 - **Stacking:** the stacking-energy map (white to gold) with AA, AB and BA written on it, as on the poster.
 - **Colors:**
