@@ -295,7 +295,8 @@ def models():
     """CDB, Dec 8: the name of the model, as a backup (the main talk keeps one slide, the moiré as a generalized
     Peierls-Nabarro problem). Peierls-Nabarro: two elastic bodies that both relax, coupled by the misfit energy of
     their relative slip (for bilayers: two elastic layers and the stacking energy, the generalized Peierls-Nabarro model
-    of Dai, Xiang and Srolovitz). Frenkel-Kontorova: a discrete chain in a rigid periodic potential; its continuum limit
+    of Dai, Xiang and Srolovitz, PRB 93, 085410 (2016), who replace the half-crystals by membranes and call the 1D
+    soliton model of Alden et al. "Frenkel-Kontorova-like"). Frenkel-Kontorova: a discrete chain in a rigid periodic potential; its continuum limit
     is the same sine-Gordon wall as for layers with local elasticity. Both fit, for different questions: the bilayer has
     two relaxing layers (Peierls-Nabarro), its walls are much wider than a (continuum)."""
     g = layer("schematic", pn_schematic(80, 20.0))
@@ -317,7 +318,7 @@ def models():
                                             ("$", r"\ell\sim4"), " nm ", ("$", r"\gg a"), ": continuum"])[0])
     refs = [("R. Peierls, Proc. Phys. Soc. ", "52", ", 34 (1940)"), ("F. R. N. Nabarro, Proc. Phys. Soc. ", "59", ", 256 (1947)"),
             ("Ya. I. Frenkel and T. A. Kontorova, Zh. Eksp. Teor. Fiz. ", "8", ", 1340 (1938)"),
-            ("S. Dai, Y. Xiang, and D. J. Srolovitz, Nano Lett. ", "16", ", 5923 (2016)")]
+            ("S. Dai, Y. Xiang, and D. J. Srolovitz, PRB ", "93", ", 085410 (2016)")]
     g += layer("references", "".join(text(152.0, 3.6 + 2.4 * j, [(a, ""), (v, "b"), (r, "")], SZ["cite"], anchor="end",
                                           color=C["cite"]) for j, (a, v, r) in enumerate(refs)))
     save("models", g)

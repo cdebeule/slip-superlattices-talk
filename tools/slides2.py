@@ -16,10 +16,10 @@ S3 = math.sqrt(3)
 HINGE = r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1+\textcolor{slip}{h_0\nabla\bar h}"
 
 
-def heads(x, y, head, sub=None):
+def heads(x, y, head, sub=None, gap=3.7):
     g = text(x, y, [(head, "b")], SZ["body"], anchor="middle")
     if sub:
-        g += mixed(x, y + 3.7, sub if isinstance(sub, list) else [sub], SZ["label"], "middle")[0]
+        g += mixed(x, y + gap, sub if isinstance(sub, list) else [sub], SZ["label"], "middle")[0]
     return g
 
 
@@ -75,7 +75,7 @@ def environments(n):
             s_ += text(x, 48.0 + 4.0 * j, row, SZ["body"], anchor="middle")
         g += layer(head, s_)
     if n >= 2:
-        g += layer("message", keybox(80, 65.0, [("same materials, different moirés: the ", ""), ("environment", "b"),
+        g += layer("message", keybox(80, 67.0, [("same materials, different moirés: the ", ""), ("environment", "b"),
                                                 (" sets the relaxation", "")])[0])
     save(f"environments-{n}", g)
 
@@ -90,26 +90,27 @@ def ghbn(n):
     from PIL import Image
     from slides import paper
     cx, cw = columns(2, gutter=8)
-    top, ph = 13.2, 36.0
+    top, ph = 14.6, 36.0                                      # CDB, Dec 8: the top text spaced out, all lower
     w0, h0 = Image.open(FG / "papers" / "argentero2017_relaxed.png").size
     wa = min(cw - 4.0, ph * w0 / h0)
     ha = wa * h0 / w0
     wd, ww, hw = paper("woods2014_modulus.jpg", cx[0], top, height=ph)
     g = layer("on a substrate",
-              heads(cx[0], 6.4, "on thick hBN", "graphene stretches to match the hBN: commensurate domains")
+              heads(cx[0], 5.6, "on thick hBN", "graphene stretches to match the hBN: commensurate domains", gap=4.0)
               + wd + text(cx[0] + ww / 2 + 1.2, top + 3.0, "Young's", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 5.6, "modulus", SZ["small"])
               + text(cx[0] + ww / 2 + 1.2, top + 8.2, "(14 nm moiré)", SZ["small"])
-              + cite(cx[0], top + ph + 3.2, "C. R. Woods et al.", "Nat. Phys.", "10", "451 (2014)", "middle")
-              + text(cx[0], top + ph + 8.2, "flat (< 50 pm): in-plane relaxation", SZ["body"], anchor="middle"))
+              + cite(cx[0], top + ph + 4.0, "C. R. Woods et al.", "Nat. Phys.", "10", "451 (2014)", "middle")
+              + text(cx[0], top + ph + 9.4, "flat (< 50 pm): in-plane relaxation", SZ["body"], anchor="middle"))
     if n >= 2:
         ag = paper("argentero2017_relaxed.png", cx[1], top + (ph - ha) / 2, width=wa)[0]
         g += layer("suspended",
-                   heads(cx[1], 6.4, "suspended", "graphene on monolayer hBN: (a) rigid and (b) relaxed model of STEM data")
+                   heads(cx[1], 5.6, "suspended", "graphene on monolayer hBN: (a) rigid and (b) relaxed model of STEM data",
+                         gap=4.0)
                    + ag
-                   + cite(cx[1], top + ph + 3.2, "G. Argentero et al.", "Nano Lett.", "17", "1409 (2017)", "middle")
-                   + text(cx[1], top + ph + 8.2, "bends with the moiré period", SZ["body"], anchor="middle"))
-        g += layer("question", keybox(80, 66.0, [("why does the moiré ", ""), ("bend", "b"), (" the bilayer?", "")])[0])
+                   + cite(cx[1], top + ph + 4.0, "G. Argentero et al.", "Nano Lett.", "17", "1409 (2017)", "middle")
+                   + text(cx[1], top + ph + 9.4, "bends with the moiré period", SZ["body"], anchor="middle"))
+        g += layer("question", keybox(80, 67.6, [("why does the moiré ", ""), ("bend", "b"), (" the bilayer?", "")])[0])
     save(f"ghbn-{n}", g)
 
 
@@ -308,8 +309,9 @@ def domain_wall(x0, y0, w=64.0, h=16.0):
 
 def pn(n):
     """the moiré as a generalized Peierls-Nabarro problem (CDB, Dec 8: the name used for two elastic layers coupled by the
-    stacking energy of their relative displacement, Dai, Xiang and Srolovitz, Nano Lett. 16, 5923 (2016), who include
-    bending; no separate slide on the classical model, whose half-crystals give a different wall profile). No repeat of frame 7's stacking
+    stacking energy of their relative displacement: Dai, Xiang and Srolovitz, PRB 93, 085410 (2016), membranes in
+    place of Peierls's half-crystals, with buckling, and Nano Lett. 16, 5923 (2016), twisted bilayer graphene; no
+    separate slide on the classical model, whose half-crystals give a different wall profile). No repeat of frame 7's stacking
     energy and rigid map): the energy, elastic energy of each layer and stacking energy V of the local stacking phi(r)
     (periodic in the monolayer lattice); a single wall from AB to BA, width l = sqrt((lambda + 2 mu)/2V''); in 2D the
     relaxed twisted bilayer (frame 7) is a network of such walls"""
@@ -334,8 +336,10 @@ def pn(n):
                                                         ("$", r"\ell=\sqrt{(\lambda+2\mu)/2V''}\sim4"), " nm"])[0]
                    + mixed(80, 70.6, [("$", r"L\gg\ell"), ": domains (twisted bilayer graphene below ", ("$", r"\sim1^\circ"),
                                       ");   ", ("$", r"L\lesssim\ell"), ": nearly rigid"], SZ["label"], "middle")[0])
-    g += layer("reference", cite(152.0, 3.6, "S. Dai, Y. Xiang, and D. J. Srolovitz", "Nano Lett.", "16", "5923 (2016)",
-                                  anchor="end"))
+    g += layer("references", cite(152.0, 3.6, "S. Dai, Y. Xiang, and D. J. Srolovitz", "PRB", "93", "085410 (2016)",
+                                   anchor="end")
+               + text(152.0, 6.0, [("Nano Lett. ", ""), ("16", "b"), (", 5923 (2016)", "")], SZ["cite"], anchor="end",
+                      color=C["cite"]))
     save(f"pn-{n}", g)
 
 

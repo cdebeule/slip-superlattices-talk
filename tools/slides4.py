@@ -109,13 +109,13 @@ def summary():
            + text(80, 27.4, "stacking along", SZ["label"], anchor="middle")
            + text(80, 33.2, "the normal", SZ["label"], anchor="middle"))
     g += layer("two ways", left + right + mid)
-    refs_l = [("M. M. Al Ezzi, ..., ", "PRL", "133", "266201 (2024)", True),
-              ("", "arXiv:2503.19162 (2025)", None, None, False),
+    refs_l = [("M. M. Al Ezzi, ..., ", "PRL", "133", "266201 (2024)", True),       # CDB, Dec 8: say "analytical theory";
+              ("", "PRB", "113", "L241402 (2026)", False),                         # the marginal-twist Letter (arXiv:2503.19162)
+              ("", "arXiv:2605.17805 (2026)", None, None, False),                  # heterobilayers (accepted in PRB)
               ("", "PRL", "134", "046404 (2025)", False),
-              ("", "arXiv:2605.17805 (2026)", None, None, False),
               ("", "PRB", "107", "045405 (2023)", False)]
-    notes_l = ["relaxation, analytical", "relaxation, marginal twist", "elastic screening", "moiré-driven buckling",
-               "periodically strained graphene"]
+    notes_l = ["analytical theory, twisted moirés", "analytical theory, marginal twist", "analytical theory, heterobilayers",
+               "elastic screening", "periodically strained graphene"]
     y0 = 56.6
     col_l, col_r = 8.0, 88.0
     c = text(col_l, y0 - 3.4, [("relaxation and buckling", "b")], SZ["small"])
@@ -127,7 +127,7 @@ def summary():
             runs = [("CDB", "b"), (" et al., " + jo + " ", ""), (vo, "b"), (", " + rest, "")]
         else:
             runs = [("CDB", "b"), (" et al., " + jo, "")]
-        c += text(col_l, y, note + ": ", SZ["cite"]) + text(col_l + 27.0, y, runs, SZ["cite"], color=C["cite"])
+        c += text(col_l, y, note + ": ", SZ["cite"]) + text(col_l + 29.0, y, runs, SZ["cite"], color=C["cite"])
     refs_r = [("corrugated bilayer", [("S.-C. Ho et al., Nat. Electron. ", ""), ("4", "b"), (", 116 (2021)", "")]),
               ("frustrated magnetism", [("Y.-C. Hsieh, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")]),
               ("graphene nanoslide", [("CDB", "b"), (", M.-H. Liu et al., PRB ", ""), ("113", "b"), (", L201403 (2026)", "")]),
