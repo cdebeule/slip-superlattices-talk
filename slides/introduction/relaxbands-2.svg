@@ -2809,9 +2809,9 @@ opcA9BoAP3hiVas3bty4bt26srKyEydOdHR0BAUFxcXFzZ8/PyoqCv0DoNcA+BehoaF6vR4T0AHi
 <text x="118.00" y="60.80" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="middle" xml:space="preserve">J. Jung et al., Nat. Commun. <tspan font-weight="bold">6</tspan>, 6308 (2015)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="message">
-<rect x="36.37" y="66.78" width="87.27" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="38.87" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">structure</text>
-<g id="eq121" transform="matrix(0.3175,0,0,0.3175,50.4985,68.8162)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
+<rect x="33.37" y="66.78" width="93.27" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="35.87" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">lattice relaxation</text>
+<g id="eq121" transform="matrix(0.3175,0,0,0.3175,57.4453,68.8162)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(4.76,5.647)">
@@ -2821,8 +2821,8 @@ opcA9BoAP3hiVas3bty4bt26srKyEydOdHR0BAUFxcXFzZ8/PyoqCv0DoNcA+BehoaF6vR4T0AHi
 </g>
 
 </g>
-<text x="56.24" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">interlayer moiré potential</text>
-<g id="eq122" transform="matrix(0.3175,0,0,0.3175,89.6306,68.8162)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
+<text x="63.19" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">interlayer moiré potential</text>
+<g id="eq122" transform="matrix(0.3175,0,0,0.3175,96.5774,68.8162)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\;\\rightarrow\\;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(4.76,5.647)">
@@ -2832,6 +2832,6 @@ opcA9BoAP3hiVas3bty4bt26srKyEydOdHR0BAUFxcXFzZ8/PyoqCv0DoNcA+BehoaF6vR4T0AHi
 </g>
 
 </g>
-<text x="95.37" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">electronic structure</text>
+<text x="102.32" y="70.62" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve">electronic bands</text>
 </g>
 </svg>

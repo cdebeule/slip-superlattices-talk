@@ -571,9 +571,10 @@ def relaxbands(n):
                    + jg
                    + cite(cx[1], top + ph_h + 4.2, "J. Jung et al.", "Nat. Commun.", "6", "6308 (2015)", "middle"))
         arrow_ = ("$", r"\;\rightarrow\;")
-        g += layer("message", keybox(80, 69.6, ["structure", arrow_, "interlayer moiré potential", arrow_,
-                                                "electronic structure"])[0])          # CDB, Dec 8 (23:30): no bold, the
-        # box is the emphasis and the three links of the chain are equal
+        g += layer("message", keybox(80, 69.6, ["lattice relaxation", arrow_, "interlayer moiré potential", arrow_,
+                                                "electronic bands"])[0])          # CDB, Dec 8 (23:30): no bold, the
+        # box is the emphasis and the three links of the chain are equal; (Dec 9, 00:55) "structure" only once:
+        # relaxation, the moiré potential it changes, the bands of the two panels (and of the title)
     save(f"relaxbands-{n}", g)
 
 
