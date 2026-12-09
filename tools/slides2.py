@@ -440,11 +440,17 @@ def mechanisms(n, name="mechanisms"):
     Delta_g = i h0 g hbar_g and E_b = 1/2 sum kappa_b g^2 |Delta_g|^2 / h0^2: both costs go as g^2, so their ratio
     h0^2/(kappa_b K_par) ~ 40 does not depend on g: the moiré period drops out. Right, twisted bilayer graphene: the
     twist phi0 = theta z x r needs transverse shifts (local twists), Delta_g perp g, which bending cannot give: twisted
-    bilayers relax in plane, encapsulated or not, unless a free-standing bilayer buckles in a larger cell (below
-    theta_c: the next slides). CDB, Dec 8 (17:23): the boxes lower, apart from the bullets; the twisted bilayer's
-    column wider and as far from the right edge as graphene on hBN is from the left one. CDB, Dec 8 (21:08): Delta and
-    Delta_g defined; "(curl free)" in parentheses; the rows further apart; the line under the left box lower, and the
-    caveat of the free-standing twisted bilayer under the right box; the relaxed map larger."""
+    bilayers relax in plane, encapsulated or not, unless a free-standing bilayer buckles below theta_c (the next
+    slides). CDB, Dec 8 (17:23): the boxes lower, apart from the bullets; the twisted bilayer's column wider and as far
+    from the right edge as graphene on hBN is from the left one. CDB, Dec 8 (21:08): Delta and Delta_g defined;
+    "(curl free)" in parentheses; the rows further apart; the line under the left box lower, and the caveat of the
+    free-standing twisted bilayer under the right box; the relaxed map larger. CDB, Dec 9 (13:53): the right bullet
+    says why, in the words of the column heading: a slope is curl free, so it cannot change the local twist, the only
+    thing the twist's stacking force drives (div f = V_ij d_i phi0_j = 0: a symmetric Hessian against an antisymmetric
+    gradient), and the stacking energy changes by int f . h0 grad hbar = 0 to first order in hbar; the gain is of second
+    order, (h0^2/2) int d_i hbar V_ij d_j hbar < 0 where V curves down, and beats the bending cost only below theta_c.
+    The caveat under the box accordingly: not "buckles by breaking moiré translations" (the moiré cell itself buckles
+    below about 2.8 deg)."""
     from figures import TWIST_MORE, UNTWIST
     xL, cA, cB, xR, xd = 51.0, 29.0, 74.0, 127.0, 95.0        # graphene on hBN (its two columns); twisted bilayer; divider
                                                                # (CDB, Dec 8, 23:30 and Dec 9, 01:00: further left)
@@ -481,27 +487,30 @@ def mechanisms(n, name="mechanisms"):
                    + mixed(xL, yk2 + 6.3, ["independent of the moiré period;  ", ("$", r"h_0\sim3"),
                                            " Å: interlayer distance"], SZ["label"], "middle")[0])   # CDB, Dec 9
     if n >= 3:
-        row1 = ["bending gives only ", ("$", r"\bm\Delta=h_0\nabla\bar h"), ","]
-        wb = mixed(0, 0, ["•  "] + row1, fb)[1]
-        xr = xR - wb / 2                                       # the bullet centered on the column
+        ind = textwidth("•  ", fb)
+        rows = [["bending gives only ", ("$", r"\bm\Delta=h_0\nabla\bar h"), ","],      # CDB, Dec 9 (13:53): why
+                ["curl free: it cannot change the local twist"],                        # no first-order gain, in the
+                ["(no energy gain to first order in ", ("$", r"\bar h"), ")"]]          # heading's words
+        wb = ind + max(mixed(0, 0, r, fb)[1] for r in rows)
+        xr = xR - wb / 2                                       # the bullet centered on the column, by its widest line
         right = (text(xR, yh, [("twisted bilayer graphene", "b"), (": twist", "")], SZ["body"], anchor="middle")
                  + mixed(xR, ys, [("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"), ": transverse shifts, ",
                                   ("$", r"\bm\Delta_{\bm g}\perp\bm g")], fb, "middle")[0]
                  + text(xR, yk, [("local twists", "b"), (": ", ""), ("AA twists more", "", TWIST_MORE), (", ", ""),
                                  ("AB/BA untwist", "", UNTWIST)], fs, anchor="middle")
                  + fig("twist_moire_relaxed_28", xR, yi + 0.6, 28.0)          # CDB, Dec 8 (23:30): the map and the
-                 + bul(xr, yb + dy, row1)                                      # bullet lower, on the left's second row,
-                 + mixed(xr + textwidth("•  ", fb), yb + dy + 4.2, ["curl free: no transverse part"], fb)[0]
-                 + mixed(xr + textwidth("•  ", fb), yb + dy + 8.4, ["so no gain at linear order"], fb)[0]  # CDB, Dec 9  # less
-                                                                               # white space above the box
+                 + bul(xr, yb + dy, rows[0])                                   # bullet lower, on the left's second row
+                 + "".join(mixed(xr + ind, yb + dy + 4.2 * k, rows[k], fb)[0] for k in (1, 2))
                  + keybox(xR, yk2, [("twist", "b"), (": relaxes ", ""), ("in plane", "b")])[0]
-                 + text(xR, yk2 + 6.3, "free standing: buckles by breaking moiré translations", SZ["label"],
-                        anchor="middle"))                      # CDB, Dec 8 (21:08): the caveat
+                 + mixed(xR, yk2 + 6.3, ["free standing: buckles only below ", ("$", r"\theta_c")], SZ["label"],
+                         "middle")[0])                         # CDB, Dec 8 (21:08): the caveat; Dec 9 (13:53): not
+                                                               # "by breaking moiré translations"
         g += layer("twisted bilayer", right + line(xd, 4.0, xd, 74.0, color="#d0d0d0", sw=0.2))
         for parts, x in (([("$", r"\bm\phi_0=\theta\,\hat{\bm z}\times\bm r"), ": transverse shifts, ",
-                           ("$", r"\bm\Delta_{\bm g}\perp\bm g")], xR), (["•  "] + row1, xr + wb / 2)):
+                           ("$", r"\bm\Delta_{\bm g}\perp\bm g")], xR),):
             w_ = mixed(0, 0, parts, fb)[1]
             assert x - w_ / 2 > xd + 1.0 and x + w_ / 2 < 153.0, (x - w_ / 2, x + w_ / 2)
+        assert xr > xd + 1.0 and xr + wb < 153.0, (xr, xr + wb)
     save(f"{name}-{n}", g)
 
 
