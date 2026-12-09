@@ -247,8 +247,9 @@ def summary(n=3, name=None):
               ("", "PRB", "107", "045405 (2023)", False)]
     notes_l = ["analytical theory, twisted moirés", "analytical theory, marginal twist", "analytical theory, heterobilayers",
                "elastic screening", "periodically strained graphene"]
-    y0, dy = 61.9, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount;
-                                                             # (23:32) back up halfway (60.6 before 22:29)
+    y0, dy = 62.6, 2.7                                       # CDB, Dec 8 (22:29): both blocks lower, by one amount;
+                                                             # (23:32) back up halfway (60.6 before 22:29); Dec 9
+                                                             # (13:36) a bit down again, halfway to 63.2
     col_l, col_r = 8.0, 88.0
     c = text(col_l, y0 - 3.6, [("relaxation and buckling in moirés", "b")], SZ["small"])      # CDB, Dec 9
     for k, ((pre, jo, vo, rest, mid_cdb), note) in enumerate(zip(refs_l, notes_l)):
