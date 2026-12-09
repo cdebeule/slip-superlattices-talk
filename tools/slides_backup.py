@@ -413,6 +413,22 @@ def models():
     save("models", g)
 
 
+def pn_dislocation():
+    """CDB, Dec 9 (14:14): a backup with only the sketch of the classical Peierls-Nabarro dislocation (tools/pn_sketch.py:
+    the elastic half-crystals, the glide plane, the disregistry), drawn at the slide's size with the body's text (7 pt,
+    math 8 pt), centered in the frame; Peierls and Nabarro in the corner, as on the models slide"""
+    from pn_sketch import sketch
+    from svgkit import BODY_H
+    k, fl = 1.6, SZ["body"]
+    _, (l, t, r, b) = sketch(0.0, 0.0, k=k, fl=fl)          # the extent, then centered
+    body, _ = sketch(80.0 - (r + l) / 2, BODY_H / 2 - (b + t) / 2, k=k, fl=fl)
+    ref = [("R. Peierls, Proc. Phys. Soc. ", ""), ("52", "b"), (", 34 (1940); F. R. N. Nabarro, Proc. Phys. Soc. ", ""),
+           ("59", "b"), (", 256 (1947)", "")]
+    g = layer("sketch", body) + layer("references", text(CORNER["x"], CORNER["top"], ref, SZ["cite"], anchor="end",
+                                                         color=C["cite"]))
+    save("pn-dislocation", g)
+
+
 def make_all():
     stacking_derivation()
     cost_derivation()
@@ -422,7 +438,8 @@ def make_all():
     free_edges()
     suspended_backup("tbg")
     energetics()
-    models()                                                # CDB, Dec 8: the classic Peierls-Nabarro slide, the last backup
+    models()                                                # CDB, Dec 8: the classic Peierls-Nabarro slide
+    pn_dislocation()                                        # CDB, Dec 9 (14:14): its sketch alone, the last backup
 
 
 if __name__ == "__main__":
