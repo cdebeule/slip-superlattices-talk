@@ -68,6 +68,10 @@ def question(n=3):
         g += layer("2D", c)
     if n >= 3:
         g += layer("findings", b)
+    wi = 40.0 * 6 / 7                                          # CDB, Dec 9 (14:07): slide 5's stacking icons again, top
+    g += layer("stackings", fig("stacking_icons", CORNER["xl"] + (20.0 - 3.267) * wi / 40, -0.6, wi))   # left, so that the
+    # audience keeps AA, AB and BA in mind; at 6/7 of their 40 mm (labels 6 pt, whole points), clear of the 1D heading;
+    # 3.267 mm: the icons' left edge in their own 40 mm frame, put on the corner's left edge
     g += layer("credit", text(CORNER["x"], CORNER["top"], [("experiments", "b"), (": Tse-Ming Chen and Yi-Chun Chen", "")],
                               SZ["small"], anchor="end")
                + text(CORNER["x"], CORNER["top"] + CORNER["dy"], "NCKU and QFort", SZ["small"], anchor="end"))
