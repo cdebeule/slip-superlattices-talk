@@ -449,7 +449,8 @@ def mechanisms(n, name="mechanisms"):
     xL, cA, cB, xR, xd = 51.0, 29.0, 74.0, 127.0, 95.0        # graphene on hBN (its two columns); twisted bilayer; divider
                                                                # (CDB, Dec 8, 23:30 and Dec 9, 01:00: further left)
     yh, ys, yk, yi = 6.0, 10.6, 17.6, 21.0                    # headings, their lines, column headings, icons
-    yb, dy, yk2 = 46.0, 6.6, 66.0                             # bullets, their spacing; the key boxes
+    yb, dy, yk2 = 46.0, 6.6, 67.0                             # bullets, their spacing; the key boxes (Dec 9: 1 mm
+                                                              # lower, for the right bullet's third line)
     fs, fb = SZ["label"], SZ["body"]                          # CDB, Dec 8: lines with math at the body size
     bul = lambda x, y, parts: mixed(x, y, ["•  "] + parts, fb)[0]
     g = layer("graphene on hBN",
@@ -490,7 +491,8 @@ def mechanisms(n, name="mechanisms"):
                                  ("AB/BA untwist", "", UNTWIST)], fs, anchor="middle")
                  + fig("twist_moire_relaxed_28", xR, yi + 0.6, 28.0)          # CDB, Dec 8 (23:30): the map and the
                  + bul(xr, yb + dy, row1)                                      # bullet lower, on the left's second row,
-                 + mixed(xr + textwidth("•  ", fb), yb + dy + 4.4, ["curl free: no transverse part"], fb)[0]  # less
+                 + mixed(xr + textwidth("•  ", fb), yb + dy + 4.2, ["curl free: no transverse part"], fb)[0]
+                 + mixed(xr + textwidth("•  ", fb), yb + dy + 8.4, ["so no gain at linear order"], fb)[0]  # CDB, Dec 9  # less
                                                                                # white space above the box
                  + keybox(xR, yk2, [("twist", "b"), (": relaxes ", ""), ("in plane", "b")])[0]
                  + text(xR, yk2 + 6.3, "free standing: buckles by breaking moiré translations", SZ["label"],

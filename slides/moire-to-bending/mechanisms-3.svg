@@ -889,10 +889,10 @@ tilt_bent_plain</title>
 </g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="ratio">
-<rect x="23.35" y="63.18" width="55.30" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="25.85" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">bending</tspan></text>
-<text x="37.40" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"> is cheaper by </text>
-<g id="eq233" transform="matrix(0.3175,0,0,0.3175,55.8336,63.7965)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0^2/\\kappa_bK_\\parallel\\sim40$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
+<rect x="23.35" y="64.18" width="55.30" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="25.85" y="68.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">bending</tspan></text>
+<text x="37.40" y="68.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"> is cheaper by </text>
+<g id="eq233" transform="matrix(0.3175,0,0,0.3175,55.8336,64.7965)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0^2/\\kappa_bK_\\parallel\\sim40$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle left" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.102)">
@@ -974,8 +974,8 @@ tilt_bent_plain</title>
 </g>
 
 </g>
-<text x="19.51" y="72.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">independent of the moiré period;  </text>
-<g id="eq235" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,53.3397,70.0912)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sim3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<text x="19.51" y="73.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">independent of the moiré period;  </text>
+<g id="eq235" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,53.3397,71.0912)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sim3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -1009,7 +1009,7 @@ tilt_bent_plain</title>
 </g>
 
 </g>
-<text x="61.02" y="72.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> Å: interlayer distance</text>
+<text x="61.02" y="73.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve"> Å: interlayer distance</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="twisted bilayer">
 <text x="127.00" y="6.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="middle" xml:space="preserve"><tspan font-weight="bold">twisted bilayer graphene</tspan>: twist</text>
@@ -3210,10 +3210,11 @@ M26.64 32.86L27.51 33.32M27.41 31.43L28.30 31.89M28.18 30.02L29.08 30.47M28.94 2
 
 </g>
 <text x="145.83" y="52.60" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">,</text>
-<text x="109.73" y="57.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">curl free: no transverse part</text>
-<rect x="109.51" y="63.18" width="34.99" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<text x="112.01" y="67.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">twist</tspan>: relaxes <tspan font-weight="bold">in plane</tspan></text>
-<text x="127.00" y="72.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">free standing: buckles by breaking moiré translations</text>
+<text x="109.73" y="56.80" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">curl free: no transverse part</text>
+<text x="109.73" y="61.00" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">so no gain at linear order</text>
+<rect x="109.51" y="64.18" width="34.99" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
+<text x="112.01" y="68.02" font-family="Noto Sans" font-size="2.822224" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">twist</tspan>: relaxes <tspan font-weight="bold">in plane</tspan></text>
+<text x="127.00" y="73.30" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="middle" xml:space="preserve">free standing: buckles by breaking moiré translations</text>
 <line x1="95.000" y1="4.000" x2="95.000" y2="74.000" stroke="#d0d0d0" stroke-width="0.2" stroke-linecap="round"/>
 </g>
 </svg>
