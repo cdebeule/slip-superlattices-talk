@@ -51986,7 +51986,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 <line x1="92.375" y1="63.500" x2="93.600" y2="62.275" stroke="#a6a6a6" stroke-width="0.14" stroke-linecap="round"/>
 <line x1="93.225" y1="63.500" x2="93.600" y2="63.125" stroke="#a6a6a6" stroke-width="0.14" stroke-linecap="round"/>
 <rect x="93.60" y="60.10" width="36.00" height="3.40" rx="0" fill="#bcdcae" stroke="none" stroke-width="0.15"/>
-<g id="eq89" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,109.2952,60.6064)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2{\\times}1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle center" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq93" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,109.2952,60.6064)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2{\\times}1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle center" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.413)">
@@ -52013,7 +52013,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 
 </g>
 <rect x="129.60" y="60.10" width="14.40" height="3.40" rx="0" fill="#79b273" stroke="none" stroke-width="0.15"/>
-<g id="eq90" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,132.7313,60.2760)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sqrt3{\\times}\\sqrt3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle center" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq94" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,132.7313,60.2760)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\sqrt3{\\times}\\sqrt3$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle center" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,2.789)">
@@ -52140,7 +52140,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 <rect x="79.000" y="50.720" width="2.000" height="0.210" fill="#185493"/>
 <rect x="79.00" y="39.40" width="2.00" height="11.50" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 <line x1="81.000" y1="50.900" x2="81.600" y2="50.900" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq91" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,49.7711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$-$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq95" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,49.7711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$-$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -52151,7 +52151,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 
 </g>
 <line x1="81.000" y1="45.150" x2="81.600" y2="45.150" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq92" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,44.0446)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq96" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,44.0446)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -52162,7 +52162,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 
 </g>
 <line x1="81.000" y1="39.400" x2="81.600" y2="39.400" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq93" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,38.2711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$+$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq97" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,38.2711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$+$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -52172,7 +52172,7 @@ H//7+N/H/z7+9/G/D/r4f6XZe2qfLIbJAAAAAElFTkSuQmCC"/>
 </g>
 
 </g>
-<g id="eq94" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,78.7947,34.8524)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="eq98" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,78.7947,34.8524)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(2.095,7.649)">

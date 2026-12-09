@@ -57,7 +57,7 @@ def slab(x, y, w, h, label=None):
 
 ENVIRONMENTS = [("encapsulated", ["twisted bilayer graphene in hBN", "relaxes in plane only"]),     # CDB, Dec 8:
                 ("free-standing", ["homo- or heterobilayer", "free to bend: it can buckle"]),         # two lines each,
-                ("on a thick substrate", ["graphene on thick hBN", "held flat, no buckling"])]  # no repeats (CDB, 23:56)
+                ("on a thick substrate", ["aligned graphene on thick hBN", "held flat, no buckling"])]  # no repeats (CDB, 23:56)
 
 
 def environments(n):
@@ -350,7 +350,10 @@ def domain_wall(x0, y0, w=64.0, h=16.0, sp=False):
     if sp:                                                    # CDB, Dec 8: V1 named on the wall, at the SP stacking:
         col = energy_color(0.85)                              # a dashed line in the stacking energy's color, not red
         g += line(x0 - w / 2, Y(1.5 * a0), x0 + w / 2, Y(1.5 * a0), color=col, sw=0.3, dash="1.0,0.7")
-        g += mixed(x0 - w / 2 + 1.0, Y(1.5 * a0) - 1.0, ["SP: barrier ", ("$", r"V_1")], SZ["label"], color=col)[0]
+        bl = ["barrier: ", ("$", r"V(\mathrm{SP})-V(\mathrm{AB})=V_1")]   # CDB, Dec 9: on the dashed line's left end,
+        bw = mixed(0, 0, bl, SZ["small"])[1]                  # at the small size, so that it ends before the wall
+        assert x0 - w / 2 + bw < x0 - 1.0, "the barrier label reaches the wall"
+        g += mixed(x0 - w / 2, Y(1.5 * a0) - 1.0, bl, SZ["small"], color=col)[0]
     return g
 
 
@@ -366,9 +369,11 @@ def pn(n):
     about 24 a ~ 6 nm for c1 ~ 4.5e-5 (CDB et al., PRB 113, L241402 (2026), SM Eqs. (S12)-(S20))."""
     e, bounds, ew = terms([r"E=", r"\sum\nolimits_lE_{\rm el}[\bm u_l,h_l]", r"+", r"\int\!d^2\bm r\;V(\bm\phi(\bm r))"], 80, 8.0)
     xm1, xm3 = (bounds[1][0] + bounds[1][1]) / 2, (bounds[3][0] + bounds[3][1]) / 2
-    lab = (text(xm1, 13.6, "elastic energy of each layer", SZ["label"], anchor="middle")
-           + text(xm3 - textwidth("stacking energy", SZ["label"]) / 2, 13.6, "interlayer stacking energy",
-                  SZ["label"]))                              # CDB, Dec 9: "interlayer", on the old left edge
+    yl, ya = 15.0, 11.4                                      # CDB, Dec 9 (09:40): the words below and outward, an
+    lab = (text(xm1 - 6.2, yl, "elastic energy of each layer", SZ["label"], anchor="end")   # arrow to each term
+           + arrow(xm1 - 5.6, yl - 1.9, xm1 - 0.8, ya, sw=0.25, head=0.9)
+           + text(xm3 + 6.2, yl, "interlayer stacking energy", SZ["label"])
+           + arrow(xm3 + 5.6, yl - 1.9, xm3 + 0.8, ya, sw=0.25, head=0.9))
     phi = [("$", r"\bm\phi=\bm\phi_0+\bm u_2-\bm u_1+\textcolor{slip}{h_0\nabla\bar h}")]
     per = [("$", r"V(\bm\phi+\bm a)=V(\bm\phi)")]
     gl = [("$", r"\bm a"), ": monolayer lattice vector"]           # CDB, Dec 8: math at the body size
@@ -469,10 +474,11 @@ def mechanisms(n, name="mechanisms"):
                    + bul(xb, yb, [("$", r"\bm\Delta=h_0\nabla\bar h")])
                    + text(xb + row + 3.0, yb, "(curl free)", fb)              # CDB, Dec 8 (21:08): apart, in parentheses
                    + bul(xb, yb + dy, [("$", r"E_h=\tfrac12\textstyle\sum_{\bm g}\kappa_b\,g^2|\bm\Delta_{\bm g}|^2/h_0^2")])
-                   + mixed(xb + textwidth("•  ", fb), yb + dy + 4.6,                  # CDB, Dec 9: h0 under E_h, as
-                           [("$", r"h_0\sim3"), " Å: interlayer distance"], fb)[0])       # K_par under E_u
+                   + mixed(xb + textwidth("•  ", fb), yb + dy + 4.6,                  # CDB, Dec 9: kappa_b under E_h,
+                           [("$", r"\kappa_b=\textstyle\sum_l\kappa_l")], fb)[0])          # as K_par under E_u
         g += layer("ratio", keybox(xL, yk2, [("bending", "b"), (" is cheaper by ", ""), ("$", r"h_0^2/\kappa_bK_\parallel\sim40")])[0]
-                   + text(xL, yk2 + 6.3, "independent of the moiré period", SZ["label"], anchor="middle"))
+                   + mixed(xL, yk2 + 6.3, ["independent of the moiré period;  ", ("$", r"h_0\sim3"),
+                                           " Å: interlayer distance"], SZ["label"], "middle")[0])   # CDB, Dec 9
     if n >= 3:
         row1 = ["bending gives only ", ("$", r"\bm\Delta=h_0\nabla\bar h"), ","]
         wb = mixed(0, 0, ["•  "] + row1, fb)[1]
@@ -783,8 +789,8 @@ def suspended(n, box=MAIN_BOX, name="suspended"):
     g += layer("related work", "".join(text(CORNER["x"], CORNER["bottom"] - CORNER["dy"] * (1 - j), r, SZ["cite"],
                                             anchor="end", color=C["cite"]) for j, r in enumerate(refs)))
     key = {"fixed": "fixed box (clamped)", "free": "free contraction", "iso": "isotropic contraction"}[box]
-    g += layer("key", text(CORNER["xl"], CORNER["bottom"], key + ";  three moiré periods per map;  hatched: not computed",
-                           SZ["small"]))
+    g += layer("key", text(CORNER["xl"], CORNER["bottom"], key + ";  three moiré periods per map"
+                           + (";  hatched: not computed" if n >= 2 else ""), SZ["small"]))   # CDB, Dec 9: with the hatch
     save(f"{name}-{n}", g)
 
 

@@ -51,7 +51,7 @@ def question(n=3):
     c += text(xr, yc, [("Y.-C. Hsieh, W.-H. Kao, ", ""), ("CDB", "b"), (" et al., arXiv:2609.31581 (2026)", "")], SZ["cite"],
               anchor="middle", color=C["cite"])
     rows = [["strain: a pseudomagnetic mosaic of ", ("$", r"\sim\pm5"), " T"],      # CDB, Dec 8 (17:23): the paper's
-            ["exchange: localized spins, an emergent ruby lattice (proposed)"],     # hypothesis; the slip superlattice
+            ["exchange: localized spins, an emergent ruby lattice"],              # CDB, Dec 9: no "(proposed)"     # hypothesis; the slip superlattice
             [("new", "b"), ": bending also shifts the stacking, a ", ("slip superlattice", "i")]]  # is not in the paper
     b = ""                                                     # CDB, Dec 9 (01:05): steps: 1D; 2D; the findings
     xb, fb = x0 + 2.0, SZ["body"]                              # CDB, Dec 8 (21:08): evenly spaced; the new one marked

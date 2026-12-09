@@ -11,7 +11,7 @@ tbg_flat_bands</title>
 
 <defs>
 
-<clipPath id="u123-bandclip1">
+<clipPath id="u120-bandclip1">
 
 <rect x="9.000" y="4.000" width="34.000" height="40.000"/>
 
@@ -23,7 +23,7 @@ tbg_flat_bands</title>
 
 <line x1="35.815" y1="4.000" x2="35.815" y2="44.000" stroke="#cfcfcf" stroke-width="0.15" stroke-linecap="round"/>
 
-<g clip-path="url(#u123-bandclip1)">
+<g clip-path="url(#u120-bandclip1)">
 
 <path d="M9.000 62.645L9.121 62.481L9.242 62.324L9.362 62.175L9.483 62.033L9.604 61.898L9.725 61.772L9.845 61.654L9.966 61.545L10.087 61.444L10.208 61.352L10.328 61.269L10.449 61.194L10.570 61.129L10.691 61.072L10.811 61.025L10.932 60.986L11.053 60.955L11.174 60.933L11.294 60.920L11.415 60.914L11.536 60.915L11.657 60.925L11.777 60.941L11.898 60.965L12.019 60.995L12.140 61.032L12.260 61.074L12.381 61.123L12.502 61.178L12.623 61.238L12.743 61.303L12.864 61.373L12.985 61.448L13.106 61.527L13.226 61.610L13.347 61.696L13.468 61.784L13.589 61.874L13.710 61.963L13.830 62.047L13.951 62.118L14.072 62.161L14.193 62.143L14.313 62.035L14.434 61.847L14.555 61.613L14.676 61.357L14.796 61.089L14.917 60.815L15.038 60.537L15.159 60.257L15.279 59.976L15.400 59.693L15.521 59.411L15.642 59.127L15.762 58.844L15.883 58.561L16.004 58.278L16.125 57.995L16.245 57.713L16.366 57.430L16.487 57.148L16.608 56.867L16.728 56.586L16.849 56.305L16.970 56.025L17.091 55.745L17.211 55.466L17.332 55.188L17.453 54.909L17.574 54.632L17.695 54.355L17.815 54.079L17.936 53.803L18.057 53.528L18.178 53.254L18.298 52.980L18.419 52.707L18.540 52.435L18.661 52.164L18.781 51.893L18.902 51.623L19.023 51.354L19.144 51.086L19.264 50.818L19.385 50.552L19.506 50.286L19.627 50.021L19.747 49.757L19.868 49.494L19.989 49.232L20.110 48.971L20.230 48.711L20.351 48.453L20.472 48.195L20.593 47.938L20.713 47.682L20.834 47.428L20.955 47.175L21.076 46.923L21.196 46.672L21.317 46.423L21.438 46.175L21.559 45.929L21.679 45.685L21.800 45.442L21.921 45.201L22.042 44.962L22.163 44.725L22.283 44.491L22.404 44.260L22.525 44.033L22.646 43.810L22.766 43.592L22.887 43.382L23.008 43.183L23.129 42.998L23.249 42.835L23.370 42.702L23.491 42.820L23.612 42.940L23.733 43.063L23.853 43.189L23.974 43.317L24.095 43.447L24.216 43.580L24.337 43.715L24.458 43.852L24.578 43.992L24.699 44.133L24.820 44.278L24.941 44.424L25.062 44.572L25.182 44.723L25.303 44.876L25.424 45.031L25.545 45.188L25.666 45.347L25.787 45.508L25.907 45.672L26.028 45.837L26.149 46.004L26.270 46.173L26.391 46.344L26.512 46.517L26.632 46.692L26.753 46.868L26.874 47.047L26.995 47.227L27.116 47.408L27.236 47.592L27.357 47.777L27.478 47.964L27.599 48.152L27.720 48.342L27.841 48.533L27.961 48.726L28.082 48.920L28.203 49.115L28.324 49.312L28.445 49.510L28.566 49.710L28.686 49.922L28.807 50.135L28.928 50.350L29.049 50.566L29.170 50.784L29.290 51.003L29.411 51.222L29.532 51.444L29.653 51.666L29.774 51.890L29.895 52.114L30.015 52.340L30.136 52.567L30.257 52.795L30.378 53.025L30.499 53.255L30.620 53.486L30.740 53.719L30.861 53.952L30.982 54.186L31.103 54.422L31.224 54.658L31.344 54.895L31.465 55.133L31.586 55.372L31.707 55.612L31.828 55.852L31.949 56.093L32.069 56.335L32.190 56.578L32.311 56.822L32.432 57.066L32.553 57.311L32.674 57.556L32.794 57.802L32.915 58.049L33.036 58.296L33.157 58.543L33.278 58.791L33.398 59.040L33.519 59.288L33.640 59.538L33.761 59.787L33.882 60.037L34.003 60.287L34.123 60.537L34.244 60.787L34.365 61.037L34.486 61.287L34.607 61.538L34.728 61.788L34.848 62.038L34.969 62.287L35.090 62.537L35.211 62.786L35.332 63.034L35.452 63.282L35.573 63.529L35.694 63.776L35.815 64.022L35.937 63.993L36.059 63.919L36.180 63.820L36.302 63.708L36.424 63.590L36.546 63.469L36.667 63.348L36.789 63.227L36.911 63.107L37.033 62.988L37.155 62.871L37.276 62.756L37.398 62.644L37.520 62.533L37.642 62.425L37.763 62.320L37.885 62.217L38.007 62.118L38.129 62.021L38.251 61.927L38.372 61.837L38.494 61.750L38.616 61.666L38.738 61.586L38.859 61.510L38.981 61.437L39.103 61.369L39.225 61.305L39.347 61.246L39.468 61.191L39.590 61.141L39.712 61.096L39.834 61.056L39.955 61.022L40.077 60.994L40.199 60.972L40.321 60.956L40.443 60.947L40.564 60.945L40.686 60.949L40.808 60.962L40.930 60.982L41.052 61.010L41.173 61.047L41.295 61.092L41.417 61.145L41.539 61.208L41.660 61.280L41.782 61.360L41.904 61.450L42.026 61.548L42.148 61.656L42.269 61.772L42.391 61.897L42.513 62.031L42.635 62.173L42.756 62.322L42.878 62.480L43.000 62.645" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -41,7 +41,7 @@ tbg_flat_bands</title>
 
 <rect x="9.00" y="4.00" width="34.00" height="40.00" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 
-<g id="u123-eq1" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,7.7947,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq1" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,7.7947,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -58,7 +58,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq2" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,22.1684,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq2" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,22.1684,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -75,7 +75,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq3" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,34.5771,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq3" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,34.5771,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -92,7 +92,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq4" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,41.4483,44.8496)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq4" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,41.4483,44.8496)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -142,7 +142,7 @@ tbg_flat_bands</title>
 
 <text x="7.60" y="4.65" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="end" xml:space="preserve">200</text>
 
-<g id="u123-eq6" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,22.0609,0.1912)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=2^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq6" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,22.0609,0.1912)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\theta=2^\\circ$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -204,7 +204,7 @@ tbg_flat_bands</title>
 
 <polygon points="23.370,41.354 22.930,40.254 23.810,40.254" fill="#2f6db5"/>
 
-<g id="u123-eq7" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,24.0056,22.4713)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.184,0.427,0.71}W$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="u120-eq7" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,24.0056,22.4713)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.184,0.427,0.71}W$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 
 <g fill="rgb(18.399048%, 42.698669%, 70.999146%)" fill-opacity="1">
 
@@ -223,7 +223,7 @@ tbg_flat_bands</title>
 
 <defs>
 
-<clipPath id="u123-bandclip2">
+<clipPath id="u120-bandclip2">
 
 <rect x="48.000" y="4.000" width="34.000" height="40.000"/>
 
@@ -235,7 +235,7 @@ tbg_flat_bands</title>
 
 <line x1="74.815" y1="4.000" x2="74.815" y2="44.000" stroke="#cfcfcf" stroke-width="0.15" stroke-linecap="round"/>
 
-<g clip-path="url(#u123-bandclip2)">
+<g clip-path="url(#u120-bandclip2)">
 
 <path d="M48.000 61.641L48.121 61.568L48.242 61.496L48.362 61.426L48.483 61.359L48.604 61.293L48.725 61.231L48.845 61.170L48.966 61.112L49.087 61.057L49.208 61.005L49.328 60.955L49.449 60.908L49.570 60.864L49.691 60.823L49.811 60.785L49.932 60.751L50.053 60.721L50.174 60.695L50.294 60.674L50.415 60.659L50.536 60.653L50.657 60.656L50.777 60.674L50.898 60.711L51.019 60.769L51.140 60.850L51.260 60.950L51.381 61.063L51.502 61.185L51.623 61.314L51.743 61.447L51.864 61.583L51.985 61.598L52.106 61.466L52.226 61.335L52.347 61.206L52.468 61.078L52.589 60.953L52.710 60.832L52.830 60.720L52.951 60.625L53.072 60.559L53.193 60.528L53.313 60.521L53.434 60.528L53.555 60.543L53.676 60.562L53.796 60.586L53.917 60.612L54.038 60.641L54.159 60.672L54.279 60.705L54.400 60.740L54.521 60.777L54.642 60.815L54.762 60.856L54.883 60.898L55.004 60.941L55.125 60.984L55.245 61.020L55.366 60.966L55.487 60.834L55.608 60.697L55.728 60.558L55.849 60.418L55.970 60.279L56.091 60.140L56.211 60.000L56.332 59.861L56.453 59.722L56.574 59.583L56.695 59.444L56.815 59.305L56.936 59.166L57.057 59.027L57.178 58.889L57.298 58.750L57.419 58.612L57.540 58.474L57.661 58.336L57.781 58.198L57.902 58.060L58.023 57.922L58.144 57.784L58.264 57.647L58.385 57.509L58.506 57.372L58.627 57.235L58.747 57.098L58.868 56.961L58.989 56.824L59.110 56.687L59.230 56.551L59.351 56.415L59.472 56.278L59.593 56.142L59.713 56.006L59.834 55.871L59.955 55.735L60.076 55.600L60.196 55.464L60.317 55.329L60.438 55.194L60.559 55.059L60.679 54.925L60.800 54.790L60.921 54.656L61.042 54.522L61.163 54.388L61.283 54.254L61.404 54.120L61.525 53.987L61.646 53.854L61.766 53.721L61.887 53.588L62.008 53.456L62.129 53.324L62.249 53.192L62.370 53.066L62.491 53.143L62.612 53.219L62.733 53.297L62.853 53.375L62.974 53.454L63.095 53.533L63.216 53.612L63.337 53.692L63.458 53.773L63.578 53.854L63.699 53.936L63.820 54.018L63.941 54.100L64.062 54.183L64.182 54.266L64.303 54.350L64.424 54.434L64.545 54.518L64.666 54.603L64.787 54.689L64.907 54.775L65.028 54.861L65.149 54.947L65.270 55.034L65.391 55.122L65.512 55.209L65.632 55.298L65.753 55.386L65.874 55.475L65.995 55.564L66.116 55.654L66.236 55.744L66.357 55.834L66.478 55.925L66.599 56.016L66.720 56.107L66.841 56.199L66.961 56.291L67.082 56.384L67.203 56.476L67.324 56.569L67.445 56.662L67.566 56.756L67.686 56.849L67.807 56.943L67.928 57.037L68.049 57.131L68.170 57.225L68.290 57.319L68.411 57.413L68.532 57.507L68.653 57.600L68.774 57.693L68.895 57.785L69.015 57.875L69.136 57.964L69.257 58.051L69.378 58.136L69.499 58.223L69.620 58.321L69.740 58.419L69.861 58.517L69.982 58.615L70.103 58.714L70.224 58.813L70.344 58.913L70.465 59.012L70.586 59.112L70.707 59.212L70.828 59.312L70.949 59.413L71.069 59.514L71.190 59.615L71.311 59.716L71.432 59.818L71.553 59.920L71.674 60.022L71.794 60.124L71.915 60.227L72.036 60.329L72.157 60.432L72.278 60.535L72.398 60.639L72.519 60.742L72.640 60.846L72.761 60.950L72.882 61.054L73.003 61.159L73.123 61.263L73.244 61.368L73.365 61.393L73.486 61.501L73.607 61.609L73.728 61.717L73.848 61.826L73.969 61.934L74.090 62.043L74.211 62.151L74.332 62.260L74.452 62.369L74.573 62.478L74.694 62.587L74.815 62.644L74.937 62.612L75.059 62.508L75.180 62.403L75.302 62.299L75.424 62.196L75.546 62.095L75.667 62.001L75.789 61.921L75.911 61.864L76.033 61.825L76.155 61.793L76.276 61.763L76.398 61.734L76.520 61.705L76.642 61.676L76.763 61.646L76.885 61.617L77.007 61.586L77.129 61.556L77.251 61.526L77.372 61.496L77.494 61.465L77.616 61.436L77.738 61.406L77.859 61.377L77.981 61.348L78.103 61.320L78.225 61.292L78.347 61.265L78.468 61.240L78.590 61.215L78.712 61.191L78.834 61.169L78.955 61.148L79.077 61.128L79.199 61.110L79.321 61.094L79.443 61.081L79.564 61.069L79.686 61.060L79.808 61.053L79.930 61.050L80.052 61.050L80.173 61.053L80.295 61.059L80.417 61.070L80.539 61.085L80.660 61.104L80.782 61.128L80.904 61.157L81.026 61.190L81.148 61.229L81.269 61.273L81.391 61.322L81.513 61.376L81.635 61.435L81.756 61.499L81.878 61.568L82.000 61.641" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -289,7 +289,7 @@ tbg_flat_bands</title>
 
 <rect x="48.00" y="4.00" width="34.00" height="40.00" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 
-<g id="u123-eq8" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,46.7947,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq8" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,46.7947,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -306,7 +306,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq9" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,61.1684,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq9" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,61.1684,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -323,7 +323,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq10" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,73.5771,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq10" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,73.5771,45.6429)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -340,7 +340,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq11" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,80.4483,44.8496)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq11" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,80.4483,44.8496)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -396,7 +396,7 @@ tbg_flat_bands</title>
 
 <circle cx="112.000" cy="12.800" r="0.380" fill="#000000" stroke="none" stroke-width="0.2"/>
 
-<g id="u123-eq12" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,109.0904,11.5344)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle right" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq12" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,109.0904,11.5344)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\gamma$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle right" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -413,7 +413,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq13" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,16.3745)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq13" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,16.3745)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -430,7 +430,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq14" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,6.7779)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq14" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,6.7779)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\kappa&#x27;$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -460,7 +460,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq15" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,11.5344)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq15" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,119.4343,11.5344)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\mu$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -483,7 +483,7 @@ tbg_flat_bands</title>
 
 <polygon points="103.272,8.800 103.632,9.700 102.912,9.700" fill="#000000"/>
 
-<g id="u123-eq16" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,92.5146,11.0714)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_\\theta\\sim\\theta/a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle right" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq16" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,92.5146,11.0714)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_\\theta\\sim\\theta/a$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle right" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -571,7 +571,7 @@ tbg_flat_bands</title>
 
 <polygon points="126.000,18.600 126.360,19.500 125.640,19.500" fill="#000000"/>
 
-<g id="u123-eq17" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,129.2061,20.2635)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_x$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq17" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,129.2061,20.2635)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_x$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -601,7 +601,7 @@ tbg_flat_bands</title>
 
 </g>
 
-<g id="u123-eq18" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,126.1061,17.1954)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_y$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq18" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,126.1061,17.1954)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$k_y$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -633,7 +633,7 @@ tbg_flat_bands</title>
 
 <rect x="99.00" y="26.00" width="44.00" height="18.00" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
 
-<path d="M99.000 34.728L99.200 34.811L99.400 34.904L99.600 35.009L99.800 35.128L100.000 35.260L100.200 35.409L100.400 35.577L100.600 35.765L100.800 35.978L101.000 36.220L101.200 36.499L101.400 36.835L101.600 37.304L101.800 37.892L102.000 38.673L102.200 39.821L102.400 41.988L102.600 43.168L102.800 42.387L103.000 40.987L103.200 39.427L103.400 38.443L103.600 37.721L103.800 37.148L104.000 36.672L104.200 36.264L104.400 35.908L104.600 35.591L104.800 35.305L105.000 35.044L105.200 34.805L105.400 34.584L105.600 34.379L105.800 34.186L106.000 34.006L106.200 33.836L106.400 33.675L106.600 33.522L106.800 33.377L107.000 33.239L108.000 32.630L109.000 32.125L110.000 31.694L111.000 31.319L112.000 30.986L113.000 30.688L114.000 30.418L115.000 30.172L116.000 29.945L117.000 29.735L118.000 29.539L119.000 29.357L120.000 29.186L121.000 29.024L122.000 28.872L123.000 28.728L124.000 28.590L125.000 28.460L126.000 28.335L127.000 28.216L128.000 28.102L129.000 27.992L130.000 27.887L131.000 27.786L132.000 27.688L133.000 27.594L134.000 27.503L135.000 27.415L136.000 27.330L137.000 27.247L138.000 27.167L139.000 27.090L140.000 27.014L141.000 26.941L142.000 26.869L143.000 26.800" fill="none" stroke="#000000" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.000 34.728L99.200 34.811L99.400 34.904L99.600 35.009L99.800 35.128L100.000 35.260L100.200 35.409L100.400 35.577L100.600 35.765L100.800 35.978L101.000 36.220L101.200 36.499L101.400 36.835L101.600 37.304L101.800 37.892L102.000 38.673L102.200 39.821L102.400 41.988L102.600 43.168L102.800 42.387L103.000 40.987L103.200 39.427L103.400 38.443L103.600 37.721L103.800 37.148L104.000 36.672L104.200 36.264L104.400 35.908L104.600 35.591L104.800 35.305L105.000 35.044L105.200 34.805L105.400 34.584L105.600 34.379L105.800 34.186L106.000 34.006L106.200 33.836L106.400 33.675L106.600 33.522L106.800 33.377L107.000 33.239L108.000 32.630L109.000 32.125L110.000 31.694L111.000 31.319L112.000 30.986L113.000 30.688L114.000 30.418L115.000 30.172L116.000 29.945L117.000 29.735L118.000 29.539L119.000 29.357L120.000 29.186L121.000 29.024L122.000 28.872L123.000 28.728L124.000 28.590L125.000 28.460L126.000 28.335L127.000 28.216L128.000 28.102L129.000 27.992L130.000 27.887L131.000 27.786L132.000 27.688L133.000 27.594L134.000 27.503L135.000 27.415L136.000 27.330L137.000 27.247L138.000 27.167L139.000 27.090L140.000 27.014L141.000 26.941L142.000 26.869L143.000 26.800" fill="none" stroke="#2f6db5" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
 
 <circle cx="102.500" cy="43.637" r="0.700" fill="#c0143c" stroke="none" stroke-width="0.2"/>
 
@@ -671,7 +671,7 @@ tbg_flat_bands</title>
 
 <text x="-10.21" y="0.00" font-family="Noto Sans" font-size="2.1166679999999998" fill="#000000" text-anchor="start" xml:space="preserve">bandwidth </text>
 
-<g id="u123-eq20" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,0.6534,-2.1813)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.184,0.427,0.71}W$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
+<g id="u120-eq20" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,0.6534,-2.1813)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.184,0.427,0.71}W$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle left" textext:jacobian_sqrt="0.2469444444444444">
 
 <g fill="rgb(18.399048%, 42.698669%, 70.999146%)" fill-opacity="1">
 

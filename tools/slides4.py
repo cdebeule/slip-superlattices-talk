@@ -139,11 +139,12 @@ def electrons(n):
     # CDB, Dec 8 (22:29): the two columns on common lines: headings; H_K and T_ss' on one baseline at one size (T
     # smaller than before), "Dirac Hamiltonian" under H_K; then the bullets on common rows, the T's of the Bernal and
     # slope rows aligned
-    yh, ye, y1, dyr = 34.2, 44.6, 55.0, 5.8                         # headings; equations; first bullet row, spacing
+    yh, ye, y1, dyr = 36.2, 46.8, 57.2, 5.4                         # headings; equations; first bullet row, spacing
+    # (CDB, Dec 9, 09:40: both halves lower, away from the tight-binding block)
     ez = SZ["body"]                                                 # the size of the two equations (whole points)
     xb = cx[0] - cw / 2 + 1.0
-    left = (text(cx[0], yh, [("intralayer", "b"), (": continuum limit", "")], body, anchor="middle")
-            + dirac_cones(20.5, ye - 2.0)
+    left = (text(cx[0], yh, [("intralayer", "b"), (" (continuum limit)", "")], body, anchor="middle")
+            + dirac_cones(20.5, ye - 1.3)                   # CDB, Dec 9: its K at the height of H_K's math axis
             + fit(r"H_K=\hbar v_F\,\bm\sigma\cdot(-i\nabla+\bm A)+\Xi\,u_{ii}", 55.0, ye, big, 44.0)  # Dec 9: larger
             + text(55.0, ye + 4.4, "Dirac Hamiltonian", SZ["small"], anchor="middle")
             + bul(xb, y1, ["pseudogauge field with internal strain:"])

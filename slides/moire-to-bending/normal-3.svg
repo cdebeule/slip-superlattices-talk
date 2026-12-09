@@ -68,7 +68,7 @@ tilt_flat</title>
 
 <circle cx="61.000" cy="17.620" r="0.620" fill="#8c8c8c" stroke="none" stroke-width="0.2"/>
 
-<g id="u189-eq1" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u195-eq1" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -85,7 +85,7 @@ tilt_flat</title>
 
 </g>
 
-<g id="u189-eq2" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u195-eq2" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -108,7 +108,7 @@ tilt_flat</title>
 
 <polygon points="30.450,16.820 29.850,15.320 31.050,15.320" fill="#000000"/>
 
-<g id="u189-eq3" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,30.5991,7.4128)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u195-eq3" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,30.5991,7.4128)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -140,7 +140,7 @@ tilt_flat</title>
 
 </g>
 <text x="22.22" y="36.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">local stacking: </text>
-<g id="eq191" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,38.7379,34.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq197" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,38.7379,34.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">
@@ -293,7 +293,7 @@ tilt_bent</title>
 
 <path d="M7.000 10.060L7.135 10.061L7.271 10.063L7.406 10.068L7.541 10.074L7.677 10.082L7.812 10.091L7.947 10.103L8.083 10.116L8.218 10.130L8.353 10.147L8.489 10.165L8.624 10.185L8.759 10.207L8.895 10.230L9.030 10.255L9.165 10.282L9.301 10.310L9.436 10.340L9.571 10.372L9.707 10.405L9.842 10.440L9.977 10.477L10.113 10.515L10.248 10.555L10.383 10.597L10.519 10.640L10.654 10.685L10.789 10.731L10.925 10.779L11.060 10.829L11.195 10.880L11.331 10.933L11.466 10.987L11.602 11.042L11.737 11.100L11.872 11.158L12.008 11.218L12.143 11.280L12.278 11.343L12.414 11.407L12.549 11.473L12.684 11.540L12.820 11.609L12.955 11.679L13.090 11.750L13.226 11.823L13.361 11.897L13.496 11.972L13.632 12.048L13.767 12.126L13.902 12.205L14.038 12.285L14.173 12.366L14.308 12.449L14.444 12.532L14.579 12.617L14.714 12.703L14.850 12.790L14.985 12.878L15.120 12.967L15.256 13.057L15.391 13.148L15.526 13.240L15.662 13.333L15.797 13.427L15.932 13.522L16.068 13.618L16.203 13.715L16.338 13.812L16.474 13.910L16.609 14.009L16.744 14.109L16.880 14.210L17.015 14.311L17.150 14.413L17.286 14.515L17.421 14.619L17.556 14.722L17.692 14.827L17.827 14.932L17.962 15.037L18.098 15.143L18.233 15.250L18.368 15.357L18.504 15.464L18.639 15.572L18.774 15.680L18.910 15.788L19.045 15.897L19.180 16.006L19.316 16.116L19.451 16.225L19.586 16.335L19.722 16.445L19.857 16.555L19.992 16.666L20.128 16.776L20.263 16.887L20.398 16.997L20.534 17.108L20.669 17.218L20.805 17.329L20.940 17.439L21.075 17.549L21.211 17.660L21.346 17.770L21.481 17.880L21.617 17.989L21.752 18.099L21.887 18.208L22.023 18.317L22.158 18.426L22.293 18.534L22.429 18.642L22.564 18.750L22.699 18.857L22.835 18.964L22.970 19.070L23.105 19.176L23.241 19.281L23.376 19.386L23.511 19.490L23.647 19.593L23.782 19.696L23.917 19.798L24.053 19.900L24.188 20.001L24.323 20.101L24.459 20.200L24.594 20.299L24.729 20.397L24.865 20.494L25.000 20.590L25.135 20.685L25.271 20.780L25.406 20.873L25.541 20.966L25.677 21.057L25.812 21.148L25.947 21.237L26.083 21.326L26.218 21.414L26.353 21.500L26.489 21.585L26.624 21.670L26.759 21.753L26.895 21.835L27.030 21.915L27.165 21.995L27.301 22.073L27.436 22.150L27.571 22.226L27.707 22.301L27.842 22.374L27.977 22.446L28.113 22.516L28.248 22.586L28.383 22.654L28.519 22.720L28.654 22.785L28.789 22.849L28.925 22.911L29.060 22.972L29.195 23.031L29.331 23.089L29.466 23.146L29.602 23.201L29.737 23.254L29.872 23.306L30.008 23.356L30.143 23.405L30.278 23.452L30.414 23.498L30.549 23.542L30.684 23.584L30.820 23.625L30.955 23.664L31.090 23.701L31.226 23.737L31.361 23.772L31.496 23.804L31.632 23.835L31.767 23.864L31.902 23.892L32.038 23.918L32.173 23.942L32.308 23.964L32.444 23.985L32.579 24.004L32.714 24.022L32.850 24.037L32.985 24.051L33.120 24.063L33.256 24.074L33.391 24.082L33.526 24.089L33.662 24.095L33.797 24.098L33.932 24.100L34.068 24.100L34.203 24.098L34.338 24.095L34.474 24.089L34.609 24.082L34.744 24.074L34.880 24.063L35.015 24.051L35.150 24.037L35.286 24.022L35.421 24.004L35.556 23.985L35.692 23.964L35.827 23.942L35.962 23.918L36.098 23.892L36.233 23.864L36.368 23.835L36.504 23.804L36.639 23.772L36.774 23.737L36.910 23.701L37.045 23.664L37.180 23.625L37.316 23.584L37.451 23.542L37.586 23.498L37.722 23.452L37.857 23.405L37.992 23.356L38.128 23.306L38.263 23.254L38.398 23.201L38.534 23.146L38.669 23.089L38.805 23.031L38.940 22.972L39.075 22.911L39.211 22.849L39.346 22.785L39.481 22.720L39.617 22.654L39.752 22.586L39.887 22.516L40.023 22.446L40.158 22.374L40.293 22.301L40.429 22.226L40.564 22.150L40.699 22.073L40.835 21.995L40.970 21.915L41.105 21.835L41.241 21.753L41.376 21.670L41.511 21.585L41.647 21.500L41.782 21.414L41.917 21.326L42.053 21.237L42.188 21.148L42.323 21.057L42.459 20.966L42.594 20.873L42.729 20.780L42.865 20.685L43.000 20.590L43.135 20.494L43.271 20.397L43.406 20.299L43.541 20.200L43.677 20.101L43.812 20.001L43.947 19.900L44.083 19.798L44.218 19.696L44.353 19.593L44.489 19.490L44.624 19.386L44.759 19.281L44.895 19.176L45.030 19.070L45.165 18.964L45.301 18.857L45.436 18.750L45.571 18.642L45.707 18.534L45.842 18.426L45.977 18.317L46.113 18.208L46.248 18.099L46.383 17.989L46.519 17.880L46.654 17.770L46.789 17.660L46.925 17.549L47.060 17.439L47.195 17.329L47.331 17.218L47.466 17.108L47.602 16.997L47.737 16.887L47.872 16.776L48.008 16.666L48.143 16.555L48.278 16.445L48.414 16.335L48.549 16.225L48.684 16.116L48.820 16.006L48.955 15.897L49.090 15.788L49.226 15.680L49.361 15.572L49.496 15.464L49.632 15.357L49.767 15.250L49.902 15.143L50.038 15.037L50.173 14.932L50.308 14.827L50.444 14.722L50.579 14.619L50.714 14.515L50.850 14.413L50.985 14.311L51.120 14.210L51.256 14.109L51.391 14.009L51.526 13.910L51.662 13.812L51.797 13.715L51.932 13.618L52.068 13.522L52.203 13.427L52.338 13.333L52.474 13.240L52.609 13.148L52.744 13.057L52.880 12.967L53.015 12.878L53.150 12.790L53.286 12.703L53.421 12.617L53.556 12.532L53.692 12.449L53.827 12.366L53.962 12.285L54.098 12.205L54.233 12.126L54.368 12.048L54.504 11.972L54.639 11.897L54.774 11.823L54.910 11.750L55.045 11.679L55.180 11.609L55.316 11.540L55.451 11.473L55.586 11.407L55.722 11.343L55.857 11.280L55.992 11.218L56.128 11.158L56.263 11.100L56.398 11.042L56.534 10.987L56.669 10.933L56.805 10.880L56.940 10.829L57.075 10.779L57.211 10.731L57.346 10.685L57.481 10.640L57.617 10.597L57.752 10.555L57.887 10.515L58.023 10.477L58.158 10.440L58.293 10.405L58.429 10.372L58.564 10.340L58.699 10.310L58.835 10.282L58.970 10.255L59.105 10.230L59.241 10.207L59.376 10.185L59.511 10.165L59.647 10.147L59.782 10.130L59.917 10.116L60.053 10.103L60.188 10.091L60.323 10.082L60.459 10.074L60.594 10.068L60.729 10.063L60.865 10.061L61.000 10.060" fill="none" stroke="#000000" stroke-width="0.28" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.0,0.8"/>
 
-<g id="u192-eq4" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq4" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,0.2782)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$2$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -310,7 +310,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u192-eq5" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq5" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,2.4218,15.3982)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$1$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle right" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -327,7 +327,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u192-eq6" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,61.1491,7.4399)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq6" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,61.1491,7.4399)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -367,7 +367,7 @@ tilt_bent</title>
 
 <path d="M42.718 15.625L42.876 15.622L43.034 15.614L43.192 15.599L43.350 15.579L43.506 15.554L43.662 15.522L43.816 15.486L43.969 15.443L44.120 15.395L44.269 15.342L44.417 15.284L44.562 15.220L44.705 15.151L44.845 15.076L44.982 14.997L45.117 14.913L45.248 14.824L45.376 14.731L45.501 14.633" fill="none" stroke="#000000" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round"/>
 
-<g id="u192-eq7" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,42.6135,15.3923)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq7" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,42.6135,15.3923)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -384,7 +384,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u192-eq8" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,44.3239,9.6707)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq8" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,44.3239,9.6707)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -418,7 +418,7 @@ tilt_bent</title>
 
 <path d="M52.500 17.080L52.497 16.900L52.487 16.720L52.471 16.540L52.448 16.362L52.419 16.184L52.384 16.007L52.342 15.832L52.294 15.658L52.239 15.486L52.179 15.316L52.112 15.149L52.039 14.984L51.961 14.822L51.877 14.662L51.787 14.506L51.691 14.353L51.590 14.204L51.484 14.059L51.372 13.917" fill="none" stroke="#000000" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round"/>
 
-<g id="u192-eq9" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,51.8740,12.9626)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq9" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,51.8740,12.9626)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle center" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
@@ -435,7 +435,7 @@ tilt_bent</title>
 
 </g>
 
-<g id="u192-eq10" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,50.1316,23.9878)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.702,0,0}h_0\\sin\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
+<g id="u198-eq10" transform="matrix(0.42544999999999994,0,0,0.42544999999999994,50.1316,23.9878)" stroke="#ffffff" stroke-width="2.115" stroke-linejoin="round" style="paint-order:stroke markers fill" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\color[rgb]{0.702,0,0}h_0\\sin\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="1.206" textext:alignment="middle left" textext:jacobian_sqrt="0.42544999999999994">
 
 <g fill="rgb(70.199585%, 0%, 0%)" fill-opacity="1">
 
@@ -507,7 +507,7 @@ tilt_bent</title>
 
 </g>
 <text x="95.08" y="36.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">tilt of the average height: </text>
-<g id="eq194" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,124.5372,34.0287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\tan\\alpha=|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq200" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,124.5372,34.0287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\tan\\alpha=|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -578,7 +578,7 @@ tilt_bent</title>
 
 </g>
 <text x="93.92" y="41.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve">local stacking shifts by </text>
-<g id="eq196" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,120.0537,39.0287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sin\\alpha\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq202" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,120.0537,39.0287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\sin\\alpha\\simeq h_0|\\nabla\\bar h|$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -683,7 +683,7 @@ tilt_bent</title>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hinge">
 <rect x="59.14" y="47.12" width="41.73" height="5.64" rx="0" fill="none" stroke="#000000" stroke-width="0.2"/>
-<g id="eq197" transform="matrix(0.3175,0,0,0.3175,61.0022,47.6763)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle center" textext:jacobian_sqrt="0.3175">
+<g id="eq203" transform="matrix(0.3175,0,0,0.3175,61.0022,47.6763)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm\\phi=\\bm\\phi_0+\\bm u_2-\\bm u_1+\\textcolor[rgb]{0.702,0,0}{h_0\\nabla\\bar h}$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.9" textext:alignment="middle center" textext:jacobian_sqrt="0.3175">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -834,7 +834,7 @@ tilt_bent</title>
 <circle cx="33.936" cy="57.340" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
 <circle cx="37.418" cy="55.949" r="0.420" fill="#000000" stroke="none" stroke-width="0.2"/>
 <text x="43.77" y="60.34" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">a rigid tilt</tspan> keeps the stacking: in projection </text>
-<g id="eq203" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,94.1202,57.4287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1=-h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq209" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,94.1202,57.4287)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bm u_2-\\bm u_1=-h_0\\nabla\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,10.278)">
@@ -955,7 +955,7 @@ tilt_bent</title>
 <line x1="37.774" y1="66.570" x2="38.119" y2="65.525" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
 <line x1="39.540" y1="67.243" x2="39.979" y2="66.234" stroke="#b30000" stroke-width="0.32" stroke-linecap="round"/>
 <text x="43.77" y="69.94" font-family="Noto Sans" font-size="2.469446" fill="#000000" text-anchor="start" xml:space="preserve"><tspan font-weight="bold">a bend</tspan> does not: the outer layer is longer by </text>
-<g id="eq205" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,95.5799,67.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\,\\Delta\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
+<g id="eq211" transform="matrix(0.2822222222222222,0,0,0.2822222222222222,95.5799,67.4160)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$h_0\\,\\Delta\\alpha$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.8" textext:alignment="middle left" textext:jacobian_sqrt="0.2822222222222222">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.911)">

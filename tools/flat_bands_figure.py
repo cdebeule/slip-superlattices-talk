@@ -86,7 +86,7 @@ def width_panel(x0, y0, w, h):
     th0, th1, lo, hi = 0.8, 3.0, 1.0, 1000.0
     X = lambda t: x0 + w * (t - th0) / (th1 - th0)
     Y = lambda v: y0 + h - h * (np.log10(v) - np.log10(lo)) / (np.log10(hi) - np.log10(lo))
-    g += sk.polyline([(X(t), Y(max(1000 * v, lo))) for t, v in zip(thetas, W)], sw=0.45)
+    g += sk.polyline([(X(t), Y(max(1000 * v, lo))) for t, v in zip(thetas, W)], color=sk.C["nitrogen"], sw=0.45)  # as W
     g += sk.circle(X(tm), Y(max(1000 * Wf.min(), lo)), 0.7, sk.C["period"])
     for v, lab in ((1, "1"), (10, "10"), (100, "100"), (1000, "1000")):
         g += sk.line(x0 - 0.8, Y(v), x0, Y(v), sw=0.2) + sk.text(x0 - 1.4, Y(v) + 0.65, lab, sk.SZ["small"], anchor="end")

@@ -29780,7 +29780,7 @@ energy_bar_22</title>
 <rect x="79.000" y="50.720" width="2.000" height="0.210" fill="#185493"/>
 <rect x="79.00" y="39.40" width="2.00" height="11.50" rx="0" fill="none" stroke="#000000" stroke-width="0.15"/>
 <line x1="81.000" y1="50.900" x2="81.600" y2="50.900" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq40" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,49.7711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$-$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq42" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,49.7711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$-$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -29791,7 +29791,7 @@ energy_bar_22</title>
 
 </g>
 <line x1="81.000" y1="45.150" x2="81.600" y2="45.150" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq41" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,44.0446)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq43" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,44.0446)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$0$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,8.412)">
@@ -29802,7 +29802,7 @@ energy_bar_22</title>
 
 </g>
 <line x1="81.000" y1="39.400" x2="81.600" y2="39.400" stroke="#000000" stroke-width="0.15" stroke-linecap="round"/>
-<g id="eq42" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,38.2711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$+$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
+<g id="eq44" transform="matrix(0.21166666666666664,0,0,0.21166666666666664,81.7767,38.2711)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$+$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.6" textext:alignment="middle left" textext:jacobian_sqrt="0.21166666666666664">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(1.993,7.804)">
@@ -29812,7 +29812,7 @@ energy_bar_22</title>
 </g>
 
 </g>
-<g id="eq43" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,78.7947,34.8524)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
+<g id="eq45" transform="matrix(0.2469444444444444,0,0,0.2469444444444444,78.7947,34.8524)" textext:version="1.13.0" textext:texconverter="pdflatex" textext:pdfconverter="inkscape" textext:text="$\\bar h$" textext:preamble="/home/cdebeule/.config/inkscape/extensions/textext/default_packages.tex" textext:scale="0.7" textext:alignment="middle center" textext:jacobian_sqrt="0.2469444444444444">
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 
     <g transform="translate(2.095,7.649)">
@@ -29837,6 +29837,6 @@ energy_bar_22</title>
 <text x="156.50" y="75.40" font-family="Noto Sans" font-size="1.76389" fill="#338000" text-anchor="end" xml:space="preserve">S. Dai, Y. Xiang, and D. J. Srolovitz, Nano Lett. <tspan font-weight="bold">16</tspan>, 5923 (2016)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="key">
-<text x="3.50" y="75.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">fixed box (clamped);  three moiré periods per map;  hatched: not computed</text>
+<text x="3.50" y="75.40" font-family="Noto Sans" font-size="1.76389" fill="#000000" text-anchor="start" xml:space="preserve">fixed box (clamped);  three moiré periods per map</text>
 </g>
 </svg>

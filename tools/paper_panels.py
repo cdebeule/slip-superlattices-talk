@@ -31,7 +31,7 @@ PANELS = {
                      (312.5, 55.0, 461.0, 160.0), "jpg",
                      "Alden et al., PNAS 110, 11256 (2013), Fig. 1C: dark-field TEM of bilayer graphene, AB (gray) and "
                      "BA (black) domains separated by domain walls"),
-    "yoo2019_df": ("03d1ef1c-s41563-019-0346-z.pdf", 2, (221.0, 56.0, 556.5, 135.0), "jpg",
+    "yoo2019_df": ("03d1ef1c-s41563-019-0346-z.pdf", 2, (215.8, 55.8, 547.5, 135.0), "jpg",   # the full strip (Dec 9)
                    "Yoo et al., Nat. Mater. 18, 448 (2019), Fig. 1d: dark-field TEM of TBG at 0.1, 0.4, 0.8 and 1.2 deg: "
                    "AB/BA triangles at small angles"),
     "namkoshino2020_bands": ("a5ebfb66-PhysRevB.101.099901.pdf", 4, (299.0, 265.0, 477.0, 454.0), "png",

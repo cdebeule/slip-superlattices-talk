@@ -505,12 +505,12 @@ def relax(n):
     g += layer("rigid moiré", text(xr, top, [("rigid", "b")], SZ["body"], anchor="middle")
                + fig("twist_moire_stackings_28", xr, ym, ms)
                + mixed(xr, ye, [("$", r"\bm\phi_0(\bm r)=\theta\,\hat{\bm z}\times\bm r")], SZ["body"], "middle")[0])
-    g += layer("stacking energy", text(xe, top, [("stacking energy", "b"), (" (bilayer graphene)", "")], SZ["body"],
-                                       anchor="middle")
-               + fig("stacking_energy", xe, top + 2.6, 49)         # drawn 49 mm wide
-               + mixed(xe, top + 2.6 + figsize("stacking_energy", 49)[1] + 3.2,   # CDB, Dec 9: the symmetry that
-                       [("$", r"C_{6v}"), " stacking symmetry: AB and BA equivalent"], SZ["label"], "middle")[0])  # sets
-                                                                    # its shape (other moirés have others)
+    xc = xe - 24.5 + 30.0                                    # the plot's center (figures.stacking_energy: box 13-47 mm)
+    g += layer("stacking energy", text(xc, top, [("stacking energy", "b"), (" (bilayer graphene)", "")], SZ["body"],
+                                       anchor="middle")    # CDB, Dec 9 (09:40): over the curve, the symmetry under it
+               + mixed(xc, top + 3.2, [("$", r"C_{6v}"), " stacking symmetry: AB and BA equivalent"], SZ["small"],
+                       "middle")[0]
+               + fig("stacking_energy", xe, top + 4.2, 49))        # drawn 49 mm wide
     if n >= 2:
         g += layer("relaxed", mixed(xd, top, [("relaxed", "b"), " (", ("$", r"\theta=0.5^\circ"), ")"], SZ["body"],
                                     "middle")[0]
